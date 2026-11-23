@@ -27,24 +27,26 @@ Numbers below are from `docs/model/validation.json` and
 
 ## Day 2 — gate: FAILED (reported, not hidden)
 
-Split: train 2024–2025 (927 tenders) → test 2026 (581 tenders),
-after multi-lot recovery. Primary spec (sign-stable + ablated):
-strength + cpv_fit / home_nuts3 / buyer_hist.
+Split: fit 2024 → calibrate temperature on held-out 2025 → test 2026
+(927 fit+cal tenders, 581 test). Primary v2 spec: strength + cpv_fit /
+dist_nuts / buyer_hist / mervarde / opp_size (β = −0.22, −0.13, +0.85,
+0.0, −0.32: distance, buyer history and opponent-size signs correct;
+cpv fragile as known; mervarde exactly 0 — no signal).
 
 | Model | Log-loss ↓ | Brier ↓ |
 |---|---|---|
-| Primary 3-feature | 1.303 | 0.703 |
+| Primary v2 | 1.363 | — |
+| + temperature held-out (T=3.6) | 1.288 | — |
 | Uniform 1/n | **1.284** | **0.695** |
 | Historical win rate (Laplace) | 1.369 | 0.732 |
 
-(Full ablation in `validation.json`: + size_fit, + firm_size/price,
-strength-only all 1.31–1.35; temperature T≈0.3 explodes to ~1.7;
-τ² grid 0.25→1.293, 0.5→1.303, 1.0→1.323, 2.0→1.357:
-stronger shrinkage monotonically better yet never beats 1/n.)
-Caveat new in this run: cpv_fit β flipped to −0.01 (was +0.05 pre-recovery;
-recovered lots share the notice-level CPV, diluting the signal) while home
-(+0.26) and buyer (+0.24) stay positive — the CPV4 definition is fragile
-and needs CPV-6/lot-text before any GTM use.
+`passes_gate: false` — by 0.004. The held-out temperature does its job
+(train logits far too sharp, T=3.6 softens) but cannot create signal that
+isn't there. Pre-recovery τ² grid and rejected specs in `validation.json`.
+XML findings (1,295 award XMLs parsed): numeric award weights do NOT exist
+in UBL notices (criterion types only); green/social flags do (env 21%,
+soc 11%) and feed the count model; per-lot criterion overrides the
+notice-level value for recovered lots.
 
 Why: firm strength barely separates bidders in new tenders; most 2026
 firms are thinly seen in training and shrink to the prior. Per
@@ -53,7 +55,8 @@ part.
 
 ## Day 4–5 — participation (descriptive) + account list
 
-- Count model (Poisson on log value / price / Stockholm) and cell-backed
+- Count model (Poisson on log value / price / Stockholm / quality / green,
+  the last two from XML flags) and cell-backed
   propensity (NUTS2 x CPV2 x criterion with global backoff) are implemented
   and tested on synthetic data (`src/tender_model/participation.py`);
   ex-ante Monte Carlo is available but not yet wired to the weekly signal.

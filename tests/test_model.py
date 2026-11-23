@@ -65,7 +65,8 @@ def test_temperature_stays_near_one_on_balanced_data():
     theta = M.fit_map(data)
     X = [np.zeros((len(t["bidders"]), 2)) for t in data.tenders]
     beta = np.zeros(2)
-    temp = M.fit_temperature(data, X, theta, beta)
+    by_firm = {f: theta[data.index[f]] for f in data.firms}
+    temp = M.fit_temperature(data, X, by_firm, beta)
     assert 0.3 < temp < 3.0
 
 

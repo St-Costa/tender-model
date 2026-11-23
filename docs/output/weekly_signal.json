@@ -26,184 +26,184 @@
   "seed": 0,
   "top": [
     {
-      "firm": "ncc industry",
-      "tender": "737295-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5781
-    },
-    {
-      "firm": "ncc industry",
-      "tender": "753193-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5727
-    },
-    {
-      "firm": "ncc industry",
-      "tender": "778604-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5704
-    },
-    {
-      "firm": "ncc industry",
-      "tender": "795044-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5638
+      "firm": "t3 hus 2",
+      "tender": "723634-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.6035
     },
     {
       "firm": "nyab mälardalen",
       "tender": "785618-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5597
+      "p_exante": 0.5851
     },
     {
-      "firm": "t3 hus 2",
-      "tender": "723634-2026",
+      "firm": "rekab entreprenad",
+      "tender": "764233-2026",
       "buyer": "Aktiebolaget Svenska Bostäder",
-      "p_exante": 0.5572
+      "p_exante": 0.5734
     },
     {
       "firm": "t3 hus 2",
       "tender": "764233-2026",
       "buyer": "Aktiebolaget Svenska Bostäder",
-      "p_exante": 0.5486
+      "p_exante": 0.5712
     },
     {
       "firm": "ncc industry",
-      "tender": "785775-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5431
-    },
-    {
-      "firm": "t3 hus 2",
       "tender": "795044-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5395
+      "p_exante": 0.5677
     },
     {
-      "firm": "t3 hus 2",
-      "tender": "755233-2026",
-      "buyer": "Huddinge kommun",
-      "p_exante": 0.5386
-    },
-    {
-      "firm": "nyab mälardalen",
-      "tender": "753193-2026",
+      "firm": "ncc industry",
+      "tender": "737295-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5367
-    },
-    {
-      "firm": "nyab mälardalen",
-      "tender": "755233-2026",
-      "buyer": "Huddinge kommun",
-      "p_exante": 0.5363
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "808162-2026",
-      "buyer": "Aktiebolaget Svenska Bostäder",
-      "p_exante": 0.5337
+      "p_exante": 0.5659
     },
     {
       "firm": "ncc industry",
       "tender": "788853-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5335
+      "p_exante": 0.5642
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "755233-2026",
+      "buyer": "Huddinge kommun",
+      "p_exante": 0.5601
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "753193-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5592
     },
     {
       "firm": "ncc industry",
       "tender": "785618-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5321
+      "p_exante": 0.5514
     },
     {
-      "firm": "skanska sverige",
-      "tender": "795044-2026",
+      "firm": "ncc industry",
+      "tender": "753193-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5297
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "797259-2026",
-      "buyer": "Östersunds kommun",
-      "p_exante": 0.5245
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "781654-2026",
-      "buyer": "Lunds kommun",
-      "p_exante": 0.5194
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "764127-2026#LOT-1",
-      "buyer": "Sigtuna kommun",
-      "p_exante": 0.5192
+      "p_exante": 0.5475
     },
     {
       "firm": "nyab mälardalen",
       "tender": "795044-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.517
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "782924-2026",
-      "buyer": "Region Västerbotten",
-      "p_exante": 0.5111
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "751364-2026",
-      "buyer": "Umeå universitet",
-      "p_exante": 0.5108
-    },
-    {
-      "firm": "t3 hus 2",
-      "tender": "768118-2026",
-      "buyer": "Region Örebro Län",
-      "p_exante": 0.5081
-    },
-    {
-      "firm": "skanska sverige",
-      "tender": "753193-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5058
-    },
-    {
-      "firm": "skanska sverige",
-      "tender": "785618-2026",
-      "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5049
+      "p_exante": 0.5461
     },
     {
       "firm": "rekab entreprenad",
-      "tender": "755233-2026",
-      "buyer": "Huddinge kommun",
-      "p_exante": 0.5037
+      "tender": "723634-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5452
     },
     {
-      "firm": "infrakraft sverige",
-      "tender": "785618-2026",
+      "firm": "nyab mälardalen",
+      "tender": "723634-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5426
+    },
+    {
+      "firm": "ncc industry",
+      "tender": "778604-2026",
       "buyer": "Trafikverket Myndighet",
-      "p_exante": 0.5036
+      "p_exante": 0.5425
     },
     {
-      "firm": "rekab entreprenad",
-      "tender": "782924-2026",
-      "buyer": "Region Västerbotten",
-      "p_exante": 0.5002
+      "firm": "nyab mälardalen",
+      "tender": "764233-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5385
     },
     {
       "firm": "t3 hus 2",
       "tender": "763174-2026",
       "buyer": "Region Gävleborg",
-      "p_exante": 0.5001
+      "p_exante": 0.5276
     },
     {
-      "firm": "rekab entreprenad",
-      "tender": "751364-2026",
-      "buyer": "Umeå universitet",
-      "p_exante": 0.4998
+      "firm": "t3 hus 2",
+      "tender": "755233-2026",
+      "buyer": "Huddinge kommun",
+      "p_exante": 0.5243
+    },
+    {
+      "firm": "ncc industry",
+      "tender": "785775-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5234
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "778604-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5219
+    },
+    {
+      "firm": "skanska sverige",
+      "tender": "764233-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5109
+    },
+    {
+      "firm": "t3 hus 2",
+      "tender": "797259-2026",
+      "buyer": "Östersunds kommun",
+      "p_exante": 0.5077
+    },
+    {
+      "firm": "infrakraft sverige",
+      "tender": "785618-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5058
+    },
+    {
+      "firm": "asplunds bygg i örebro",
+      "tender": "723634-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.504
+    },
+    {
+      "firm": "skanska sverige",
+      "tender": "723634-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5037
+    },
+    {
+      "firm": "t3 hus 2",
+      "tender": "785775-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5037
+    },
+    {
+      "firm": "skanska sverige",
+      "tender": "785618-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5023
+    },
+    {
+      "firm": "arcona",
+      "tender": "723634-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5015
+    },
+    {
+      "firm": "asplunds bygg i örebro",
+      "tender": "764233-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.4995
+    },
+    {
+      "firm": "skanska sverige",
+      "tender": "753193-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.4985
     }
   ]
 }

@@ -19,6 +19,7 @@ from pathlib import Path
 import duckdb
 import numpy as np
 
+from tender_model import award_xml as AX
 from tender_model import features as F
 from tender_model import model as M
 from tender_model import participation as P
@@ -28,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
 OUT_JSON = ROOT / "docs" / "output" / "weekly_signal.json"
 OUT_MD = ROOT / "docs" / "output" / "weekly_signal.md"
+FLAGS = AX.load_flags(ROOT / "data" / "raw")
 
 N_NEW = 20
 N_FIRMS = 40
@@ -47,6 +49,7 @@ def load(year: str) -> list[dict]:
             continue
         bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
         tenderers = [b[0] for b in bids]
+        entry = FLAGS.get(pub.split("#")[0], {})
         recs.append(
             {
                 "id": pub,
@@ -56,15 +59,19 @@ def load(year: str) -> list[dict]:
                 "nuts": nuts,
                 "buyer": buyer,
                 "value": value,
-                "criterion": crit,
+                "criterion": AX.lot_criterion(FLAGS, pub, crit),
                 "decision_date": ddate or "",
+                "has_quality": any(
+                    "quality" in c for cs in (entry.get("lots") or {}).values() for c in cs
+                ),
+                "has_env": bool(entry.get("env")),
             }
         )
     con.close()
     return recs
 
 
-KEEP = [0, 1, 2]
+KEEP = None  # v2 spec uses all 5 featurize outputs; ex_ante slices nothing.
 
 
 def main() -> None:
@@ -73,9 +80,7 @@ def main() -> None:
     new = sorted(load("2026"), key=lambda r: r["decision_date"])[-N_NEW:]
     train_data = M.build_choice_data(train)
     profiles = F.build_profiles(train)
-    X_train = [
-        np.array([F.featurize(r, f, profiles) for f in r["tenderers"]])[:, KEEP] for r in train
-    ]
+    X_train = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]]) for r in train]
     theta, beta = M.fit_map_with_features(train_data, X_train)
     theta_by_firm = {f: float(theta[train_data.index[f]]) for f in train_data.firms}
     count_beta = P.fit_poisson(
@@ -92,8 +97,17 @@ def main() -> None:
         lam = max(2.0, P.predict_lam(count_beta, t))
         for f in top_firms:
             p = P.ex_ante_win_prob(
-                f, t, theta_by_firm, beta, profiles, prop, lam,
-                train_data.firms, rng, draws=DRAWS, keep=KEEP,
+                f,
+                t,
+                theta_by_firm,
+                beta,
+                profiles,
+                prop,
+                lam,
+                train_data.firms,
+                rng,
+                draws=DRAWS,
+                keep=KEEP,
             )
             opps.append(
                 {"firm": f, "tender": t["id"], "buyer": t["buyer"], "p_exante": round(float(p), 4)}

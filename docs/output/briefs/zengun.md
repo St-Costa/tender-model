@@ -5,11 +5,11 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 8, wins 2, expected 1.56.
-- Strength (hierarchical posterior): +0.79±0.53 (post.).
+- Bids 8, wins 2, expected 1.55.
+- Strength (hierarchical posterior): +1.25±0.85 (post.).
 - Bids with p < 20% (won): 6 (0).
-- Avoidable cost (base c=0.6%, M=3%): 8.6 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 103190300, 'c=0.006,M=0.03': 8621099, 'c=0.004,M=0.04': 0}.
+- Avoidable cost (base c=0.6%, M=3%): 8.7 MSEK.
+- Sensitivity: {'c=0.01,M=0.02': 103237182, 'c=0.006,M=0.03': 8694599, 'c=0.004,M=0.04': 0}.
 - Usually against: in3prenör (7), oljibe (4), bygg dialog (3), skanska sverige (3), sh bygg sten & anläggning (3).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 0, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 6, 'wins_lost': 0}, {'threshold': 0.3, 'bids_saved': 8, 'wins_lost': 2}, {'threshold': 0.5, 'bids_saved': 8, 'wins_lost': 2}].
 

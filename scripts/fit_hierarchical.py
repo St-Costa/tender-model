@@ -62,12 +62,13 @@ def main() -> None:
         "warmup": args.warmup,
         "samples": args.samples,
         "seed": args.seed,
-        "mu_mean": round(float(post["mu"].mean()), 3),
+        "parameterization": "non-centered, sum-to-zero (mu dropped as unidentified)",
         "tau_mean": round(float(post["tau"].mean()), 3),
+        "sigma_eta_mean": round(float(post["sigma_eta"].mean()), 3),
         "firms": firms,
     }
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False))
-    print(f"wrote {len(firms)} firms; tau={out['tau_mean']} mu={out['mu_mean']}")
+    print(f"wrote {len(firms)} firms; tau={out['tau_mean']} sigma_eta={out['sigma_eta_mean']}")
 
 
 if __name__ == "__main__":

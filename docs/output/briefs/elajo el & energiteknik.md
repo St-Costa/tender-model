@@ -6,10 +6,10 @@
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
 - Bids 7, wins 1, expected 1.1.
-- Strength (hierarchical posterior): n/a (<3 bids).
+- Strength (hierarchical posterior): +0.74±1.04 (post.).
 - Bids with p < 20% (won): 5 (0).
 - Avoidable cost (base c=0.6%, M=3%): 5.5 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 13156894, 'c=0.006,M=0.03': 5489665, 'c=0.004,M=0.04': 1318617}.
+- Sensitivity: {'c=0.01,M=0.02': 13140021, 'c=0.006,M=0.03': 5465168, 'c=0.004,M=0.04': 1283899}.
 - Usually against: bravida sverige (4), arka energy (3), energilagret nordic group (3), fyrstads entek (3), laxviks el & solpanel (3).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 3, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 5, 'wins_lost': 0}, {'threshold': 0.3, 'bids_saved': 7, 'wins_lost': 1}, {'threshold': 0.5, 'bids_saved': 7, 'wins_lost': 1}].
 

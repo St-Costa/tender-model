@@ -24,12 +24,19 @@ from scipy.optimize import minimize
 
 
 def tender_row(tender: dict) -> list[float]:
-    """Observable features for the count model: [1, log value, price, sthlm]."""
+    """Observable features for the count model.
+
+    [1, log value, price-only, Stockholm, quality criterion, green req].
+    Quality/green come from eForms XML (award_flags.json); missing XML
+    means 0 with the gap documented, not imputed.
+    """
     v = tender.get("value")
     lv = math.log(v) if v and v > 0 else math.log(30_000_000.0)  # median fallback, documented
     price = 1.0 if tender.get("criterion") == "price" else 0.0
     sthlm = 1.0 if (tender.get("nuts") or "").startswith("SE11") else 0.0
-    return [1.0, lv, price, sthlm]
+    quality = 1.0 if tender.get("has_quality") else 0.0
+    green = 1.0 if tender.get("has_env") else 0.0
+    return [1.0, lv, price, sthlm, quality, green]
 
 
 def fit_poisson(ns: list[int], rows: list[list[float]]) -> np.ndarray:

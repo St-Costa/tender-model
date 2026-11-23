@@ -5,13 +5,13 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 171, wins 43, expected 43.78.
-- Strength (hierarchical posterior): +0.53±0.27 (post.).
-- Bids with p < 20% (won): 75 (8).
+- Bids 171, wins 43, expected 43.76.
+- Strength (hierarchical posterior): +0.88±0.53 (post.).
+- Bids with p < 20% (won): 65 (7).
 - Avoidable cost (base c=0.6%, M=3%): 9.0 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 93283130, 'c=0.006,M=0.03': 8960402, 'c=0.004,M=0.04': 599394}.
+- Sensitivity: {'c=0.01,M=0.02': 93449728, 'c=0.006,M=0.03': 9010418, 'c=0.004,M=0.04': 582967}.
 - Usually against: peab anläggning (48), terranor (46), peab asfalt (41), ncc industry (33), skanska industrial solutions (20).
-- Selectivity: [{'threshold': 0.1, 'bids_saved': 18, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 75, 'wins_lost': 8}, {'threshold': 0.3, 'bids_saved': 108, 'wins_lost': 18}, {'threshold': 0.5, 'bids_saved': 162, 'wins_lost': 37}].
+- Selectivity: [{'threshold': 0.1, 'bids_saved': 22, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 65, 'wins_lost': 7}, {'threshold': 0.3, 'bids_saved': 109, 'wins_lost': 18}, {'threshold': 0.5, 'bids_saved': 162, 'wins_lost': 37}].
 
 ## Low-probability tenders
 - p=5% 806589-2026 Kretslopp och vatten 9 bidders 96 MSEK

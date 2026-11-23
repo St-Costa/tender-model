@@ -22,6 +22,7 @@ from pathlib import Path
 import duckdb
 import numpy as np
 
+from tender_model import award_xml as AX
 from tender_model import decision as D
 from tender_model import features as F
 from tender_model import model as M
@@ -31,19 +32,19 @@ DB = ROOT / "data" / "ted.duckdb"
 OUT_DIR = ROOT / "docs" / "output"
 BRIEFS = OUT_DIR / "briefs"
 HIER = ROOT / "docs" / "model" / "hierarchical.json"
+FLAGS = AX.load_flags(ROOT / "data" / "raw")
 
 BASE_C, BASE_M = 0.006, 0.03
 SCENARIOS = [(0.01, 0.02), (0.006, 0.03), (0.004, 0.04)]
-# Primary spec from validation: cpv_fit, home_nuts3, buyer_hist.
-KEEP = [0, 1, 2]
+# Primary v2 spec: all 5 featurize outputs (cpv, dist, buyer, mervarde, opp_size).
 
 
 def load_all(con) -> list[dict]:
     rows = con.execute(
-        "SELECT publication_number, winner, cpv, nuts, buyer, value FROM tenders"
+        "SELECT publication_number, winner, cpv, nuts, buyer, value, criterion FROM tenders"
     ).fetchall()
     recs = []
-    for pub, winner, cpv, nuts, buyer, value in rows:
+    for pub, winner, cpv, nuts, buyer, value, crit in rows:
         bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
         tenderers = [b[0] for b in bids]
         if winner in tenderers:
@@ -56,6 +57,7 @@ def load_all(con) -> list[dict]:
                     "nuts": nuts,
                     "buyer": buyer,
                     "value": value,
+                    "criterion": AX.lot_criterion(FLAGS, pub, crit),
                 }
             )
     return recs
@@ -71,7 +73,7 @@ def main() -> None:
     con.close()
     data = M.build_choice_data(recs)
     profiles = F.build_profiles(recs)
-    X = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]])[:, KEEP] for r in recs]
+    X = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]]) for r in recs]
     theta, beta = M.fit_map_with_features(data, X)
     hier = json.loads(HIER.read_text()) if HIER.exists() else {"firms": []}
     hier_by_firm = {r["firm"]: r for r in hier.get("firms", [])}
@@ -112,8 +114,7 @@ def main() -> None:
         h = hier_by_firm.get(firm)
         strength = f"{h['mean']:+.2f}±{h['sd']:.2f} (post.)" if h else "n/a (<3 bids)"
         sens = {
-            f"c={c},M={m}": D.avoidable_cost(d["probs"], d["values"], c, m)[0]
-            for c, m in SCENARIOS
+            f"c={c},M={m}": D.avoidable_cost(d["probs"], d["values"], c, m)[0] for c, m in SCENARIOS
         }
         rows.append(
             {
@@ -149,7 +150,7 @@ def main() -> None:
             f"- Bids {r['bids']}, wins {r['wins']}, expected {r['expected']}.",
             f"- Strength (hierarchical posterior): {r['strength']}.",
             f"- Bids with p < 20% (won): {r['below20']} ({r['below20_won']}).",
-            f"- Avoidable cost (base c=0.6%, M=3%): {r['avoidable_base']/1e6:.1f} MSEK.",
+            f"- Avoidable cost (base c=0.6%, M=3%): {r['avoidable_base'] / 1e6:.1f} MSEK.",
             f"- Sensitivity: {r['sensitivity']}.",
             f"- Usually against: {', '.join(f'{n} ({c})' for n, c in r['competitors'])}.",
             f"- Selectivity: {r['curve']}.",
@@ -157,12 +158,12 @@ def main() -> None:
             "## Low-probability tenders",
         ]
         for e in r["examples"]:
-            v = f"{e['value']/1e6:.0f} MSEK" if e["value"] else "value n/a"
+            v = f"{e['value'] / 1e6:.0f} MSEK" if e["value"] else "value n/a"
             lines.append(f"- p={e['p']:.0%} {e['id']} {e['buyer']} {e['n']} bidders {v}")
             lines.append(f"  {e['url']}")
         (BRIEFS / f"{r['firm'][:60]}.md").write_text("\n".join(lines), encoding="utf-8")
     top0 = top[0]
-    msg = f"wrote {len(top)} accounts; top: {top0['firm']} {top0['avoidable_base']/1e6:.1f} MSEK"
+    msg = f"wrote {len(top)} accounts; top: {top0['firm']} {top0['avoidable_base'] / 1e6:.1f} MSEK"
     print(msg)
 
 

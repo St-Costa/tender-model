@@ -1,22 +1,20 @@
-"""Tender features x_ia for the bid-win model (layer 1, full version).
+"""Tender features x_ia for the bid-win model (primary spec, v2).
 
 theta_ia = theta_i + beta . x_ia. Every feature is firm x tender (known
-before bidding); pure tender-level constants cancel in the softmax and
-belong to the participation model instead.
+before bidding); pure tender-level constants cancel in the softmax.
 
-Features (all documented, all testable):
-- cpv_fit: tender CPV4 matches the firm's modal CPV4 in training.
-- home3: tender NUTS3 equals the firm's modal NUTS3.
-- buyer_hist: log1p(past bids by this firm with this buyer, train only).
-- size_fit: -|log(value) - firm median log value| (0 when value missing;
-  larger = closer to the firm's usual size).
-- firm_size: firm median log value, standardized across firms (big firms
-  win more often holding the field fixed).
-- price_x_size: price-only criterion dummy times firm_size (do big firms
-  have an extra edge when price decides?).
+v2 changes (evidence-driven, see docs/model/results-1-2-3.md):
+- home_nuts3 (binary) -> dist_nuts (ordered 0/1/2/3 on the NUTS hierarchy;
+  missing -> 2). Proxy for SCB-workplace distance until the SCB +
+  Lantmäteriet APIs are wired (needs keys, documented in research notes).
+- size_fit and firm_size dropped: rejected by sign/collinearity.
+- mervarde: Trafikverket x non-price criterion. Trafikverket awards quality
+  as absolute monetary deductions ("mervärden", up to ~50%), not weighted
+  scores, so price-only interactions model the wrong mechanism.
+- opp_size: mean size_z of the other bidders (Maskin–Riley: weak bidders
+  shade less against strong opponents; size_z proxies strength ex-ante).
 
-Firm profiles are built on TRAIN tenders only and frozen; test tenders
-are featurized against those profiles (honest ex-ante).
+Firm profiles are built on TRAIN tenders only and frozen.
 """
 
 from __future__ import annotations
@@ -28,6 +26,19 @@ from dataclasses import dataclass
 
 def cpv4(cpv: str | None) -> str | None:
     return cpv[:4] if cpv and len(cpv) >= 4 else None
+
+
+def nuts_dist(tender_nuts: str | None, firm_nuts: str | None) -> float:
+    """Ordered NUTS distance: 0 same NUTS3, 1 same NUTS2, 2 same NUTS1, 3 else."""
+    if not tender_nuts or not firm_nuts:
+        return 2.0
+    if tender_nuts == firm_nuts:
+        return 0.0
+    if tender_nuts[:4] == firm_nuts[:4]:
+        return 1.0
+    if tender_nuts[:3] == firm_nuts[:3]:
+        return 2.0
+    return 3.0
 
 
 @dataclass
@@ -75,20 +86,19 @@ def featurize(tender: dict, firm: str, profiles: dict[str, FirmProfile]) -> list
     """Feature vector for (firm, tender). Fixed order, see FEATURE_NAMES."""
     p = profiles.get(firm)
     cpv_hit = 1.0 if (p and p.modal_cpv4 and cpv4(tender.get("cpv")) == p.modal_cpv4) else 0.0
-    home = (
-        1.0
-        if (p and p.modal_nuts and tender.get("nuts") and tender.get("nuts") == p.modal_nuts)
-        else 0.0
-    )
+    dist = nuts_dist(tender.get("nuts"), p.modal_nuts if p else None)
     buyer = 0.0
     if p and tender.get("buyer"):
         buyer = math.log1p(p.buyer_counts.get(tender["buyer"], 0))
-    size = 0.0
-    if p and p.median_log_value is not None and tender.get("value") and tender["value"] > 0:
-        size = -abs(math.log(tender["value"]) - p.median_log_value)
-    firm_size = p.size_z if p else 0.0
-    price = 1.0 if tender.get("criterion") == "price" else 0.0
-    return [cpv_hit, home, buyer, size, firm_size, price * firm_size]
+    merv = 0.0
+    if "trafikverket" in str(tender.get("buyer") or "").lower():
+        if tender.get("criterion") in ("quality", "cost"):
+            merv = 1.0
+    opp = 0.0
+    others = [f for f in tender.get("tenderers", []) if f != firm]
+    if others:
+        opp = sum(profiles[f].size_z if f in profiles else 0.0 for f in others) / len(others)
+    return [cpv_hit, dist, buyer, merv, opp]
 
 
-FEATURE_NAMES = ["cpv_fit", "home_nuts3", "buyer_hist", "size_fit", "firm_size", "price_x_size"]
+FEATURE_NAMES = ["cpv_fit", "dist_nuts", "buyer_hist", "mervarde", "opp_size"]

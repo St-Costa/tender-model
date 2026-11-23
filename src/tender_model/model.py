@@ -86,21 +86,28 @@ def _numpyro_model(n_firms: int, ptr: list[int], bidder_idx: jnp.ndarray, winner
     import numpyro
     from jax.scipy.special import logsumexp
 
-    mu = npy_sample("mu", Normal(0.0, 1.0))
-    tau = npy_sample("tau", HalfNormal(1.0))
-    theta = npy_sample("theta", Normal(mu, tau).expand([n_firms]))
+    # Non-centered (funnel-safe with sparse firms) + sum-to-zero (identified:
+    # only strength differences matter, mu is dropped).
+    tau = npy_sample("tau", HalfNormal(0.7))
+    z = npy_sample("z", Normal(0.0, 1.0).expand([n_firms]))
+    theta = tau * z
+    theta = theta - theta.mean()
+    # Auction-level random effect (Krasnokutskaya: ~1/3 of cost variation is
+    # unobserved heterogeneity); integrated out at prediction time.
+    sigma_eta = npy_sample("sigma_eta", HalfNormal(0.5))
+    eta = npy_sample("eta", Normal(0.0, sigma_eta).expand([len(ptr) - 1]))
     # One factor per tender: categorical log-prob of the observed winner.
-    # ptr / winners are plain Python ints (static data); only theta is traced.
+    # ptr / winners are plain Python ints (static data); only theta/eta traced.
     for a in range(len(ptr) - 1):
         s, e = ptr[a], ptr[a + 1]
-        logits = theta[bidder_idx[s:e]]
+        logits = theta[bidder_idx[s:e]] + eta[a]
         numpyro.factor(f"ll_{a}", logits[winners[a]] - logsumexp(logits))
 
 
 def fit_hierarchical(
     data: ChoiceData, num_warmup: int = 500, num_samples: int = 500, seed: int = 0
 ) -> dict[str, np.ndarray]:
-    """Full hierarchical fit (layer 3). Returns posterior samples of theta/mu/tau."""
+    """Full hierarchical fit (layer 3). Returns posterior samples of theta/tau/sigma_eta."""
     ptr = [0]
     flat: list[int] = []
     for t in data.tenders:
@@ -112,7 +119,10 @@ def fit_hierarchical(
         NUTS(_numpyro_model), num_warmup=num_warmup, num_samples=num_samples, progress_bar=False
     )
     mcmc.run(random.PRNGKey(seed), len(data.firms), ptr, bidder_idx, winners)
-    return {k: np.asarray(v) for k, v in mcmc.get_samples().items()}
+    post = {k: np.asarray(v) for k, v in mcmc.get_samples().items()}
+    theta = post["tau"][:, None] * post["z"]
+    post["theta"] = theta - theta.mean(axis=1, keepdims=True)
+    return post
 
 
 def expected_wins(theta: np.ndarray, data: ChoiceData) -> np.ndarray:
@@ -224,11 +234,14 @@ def predict_with_features(
 def fit_temperature(
     data: ChoiceData,
     feat_arrays: list[np.ndarray],
-    theta: np.ndarray,
+    theta_by_firm: dict[str, float],
     beta: np.ndarray,
+    default_theta: float = 0.0,
 ) -> float:
-    """Single-scalar calibration: T minimizing train NLL (lives on train only)."""
+    """Single-scalar calibration: T minimizing NLL on held-out data (lives there only)."""
     from scipy.optimize import minimize_scalar
+
+    theta = np.array([theta_by_firm.get(f, default_theta) for f in data.firms])
 
     def nll(logt: float) -> float:
         t = float(np.exp(logt))

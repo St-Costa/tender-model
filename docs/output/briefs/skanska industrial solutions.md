@@ -5,11 +5,11 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 38, wins 5, expected 6.09.
-- Strength (hierarchical posterior): +0.15±0.46 (post.).
+- Bids 38, wins 5, expected 6.07.
+- Strength (hierarchical posterior): +0.15±0.71 (post.).
 - Bids with p < 20% (won): 31 (3).
 - Avoidable cost (base c=0.6%, M=3%): 6.5 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 31713310, 'c=0.006,M=0.03': 6544082, 'c=0.004,M=0.04': 121792}.
+- Sensitivity: {'c=0.01,M=0.02': 31813687, 'c=0.006,M=0.03': 6529700, 'c=0.004,M=0.04': 111486}.
 - Usually against: peab asfalt (32), ncc industry (28), svevia (20), peab anläggning (3), sandahls grus & asfalt (3).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 1, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 31, 'wins_lost': 3}, {'threshold': 0.3, 'bids_saved': 37, 'wins_lost': 5}, {'threshold': 0.5, 'bids_saved': 38, 'wins_lost': 5}].
 
