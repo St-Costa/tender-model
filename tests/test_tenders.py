@@ -1,0 +1,76 @@
+"""Tests for the usable-tender filter (encodes docs/data/ted.md)."""
+
+import pytest
+
+from tender_model.tenders import (
+    contract_value,
+    is_usable,
+    normalize_name,
+    parse_usable,
+    usable_reason,
+)
+
+BASE = {
+    "publication-number": "123-2025",
+    "result-lot-identifier": ["LOT-1"],
+    "framework-agreement-lot": ["none"],
+    "organisation-name-tenderer": ["Peab Sverige AB", "NCC Sverige AB", "Skanska Sverige AB"],
+    "winner-name": ["Peab Sverige AB"],
+    "received-submissions-type-code": ["tenders"],
+    "received-submissions-type-val": ["3"],
+    "tender-value": ["10000000"],
+    "buyer-name": ["Trafikverket"],
+    "classification-cpv": ["45210000"],
+    "award-criterion-type-lot": ["price"],
+    "place-of-performance": ["SE11"],
+}
+
+
+def test_normalize_name_strips_suffixes():
+    assert normalize_name("Peab Sverige AB") == "peab sverige"
+    assert normalize_name("Foo Aktiebolag (publ)") == "foo"
+
+
+def test_usable_base_case():
+    assert is_usable(BASE) is True
+    assert usable_reason(BASE) is None
+    t = parse_usable(BASE)
+    assert t["winner"] == "peab sverige"
+    assert t["n_bidders"] == 3
+    assert t["value"] == 10000000.0
+
+
+def test_rejects_framework_multilot_and_bad_winner():
+    fw = dict(BASE, **{"framework-agreement-lot": ["framework"]})
+    assert usable_reason(fw) == "framework"
+    multi = dict(BASE, **{"result-lot-identifier": ["A", "B"]})
+    assert usable_reason(multi) == "multi-lot"
+    nowin = dict(BASE, **{"winner-name": ["Someone Else AB"]})
+    assert usable_reason(nowin) == "winner-not-tenderer"
+
+
+def test_count_tolerance_pm1():
+    off_by_one = dict(
+        BASE,
+        **{
+            "organisation-name-tenderer": ["A AB", "B AB"],
+            "winner-name": ["A AB"],
+            "received-submissions-type-code": ["tenders"],
+            "received-submissions-type-val": ["3"],
+        },
+    )
+    assert is_usable(off_by_one) is True
+    off_by_two = dict(off_by_one, **{"received-submissions-type-val": ["4"]})
+    assert usable_reason(off_by_two) == "count-mismatch"
+
+
+def test_contract_value_skips_placeholders():
+    assert (
+        contract_value({"tender-value": ["0.01"], "estimated-value-proc": ["5000000"]}) == 5000000.0
+    )
+    assert contract_value({"tender-value": ["0"]}) is None
+
+
+def test_parse_usable_raises_with_reason():
+    with pytest.raises(ValueError, match="framework"):
+        parse_usable(dict(BASE, **{"framework-agreement-lot": ["framework"]}))
