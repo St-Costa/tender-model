@@ -50,33 +50,10 @@ def predict_lam(beta: np.ndarray, tender: dict) -> float:
     return float(np.exp(np.dot(tender_row(tender), beta)))
 
 
-@dataclass
-class Propensity:
-    cell_rate: dict[tuple[str, str, str], float]
-    global_rate: dict[str, float]
-    n_train_tenders: int
-
-
 def _cell(tender: dict) -> tuple[str, str, str]:
     nuts2 = (tender.get("nuts") or "??")[:4]
     cpv2 = (tender.get("cpv") or "??")[:2]
     return (nuts2, cpv2, tender.get("criterion") or "?")
-
-
-def fit_propensity(train_records: list[dict]) -> Propensity:
-    """Smoothed P(firm bids | cell): (cell bids + 0.5) / (cell tenders + 1)."""
-    n = len(train_records)
-    cell_tenders: dict[tuple, int] = {}
-    cell_bids: dict[tuple, dict[str, int]] = {}
-    firm_bids: dict[str, int] = {}
-    for r in train_records:
-        c = _cell(r)
-        cell_tenders[c] = cell_tenders.get(c, 0) + 1
-        for f in r["tenderers"]:
-            firm_bids[f] = firm_bids.get(f, 0) + 1
-            cell_bids.setdefault(c, {}).setdefault(f, 0)
-            cell_bids[c][f] += 1
-    return Propensity(cell_rate={}, global_rate={}, n_train_tenders=n)
 
 
 @dataclass
@@ -122,9 +99,16 @@ def ex_ante_win_prob(
     firms: list[str],
     rng: np.random.Generator,
     draws: int = 200,
+    keep: list[int] | None = None,
 ) -> float:
     """Monte Carlo ex-ante win prob: sample fields, average conditional prob."""
     from tender_model.features import featurize
+
+    def z_of(name: str, t: dict) -> float:
+        x = np.array(featurize(t, name, profiles))
+        if keep is not None:
+            x = x[keep]
+        return float(theta_by_firm.get(name, 0.0) + np.dot(x, beta_feat))
 
     cand = [f for f in firms if f != firm]
     p_bid = np.array([prop.p_bid(f, tender) for f in cand])
@@ -140,12 +124,7 @@ def ex_ante_win_prob(
             field = rng.choice(len(cand), size=k, replace=False, p=w).tolist()
         names = [firm] + [cand[i] for i in field]
         t = dict(tender, tenderers=names)
-        z = np.array(
-            [
-                theta_by_firm.get(f, 0.0) + float(np.dot(featurize(t, f, profiles), beta_feat))
-                for f in names
-            ]
-        )
+        z = np.array([z_of(f, t) for f in names])
         e = np.exp(z - z.max())
         probs.append(float((e / e.sum())[0]))
     return float(np.mean(probs))

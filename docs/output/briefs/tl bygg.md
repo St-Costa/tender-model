@@ -6,9 +6,10 @@
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
 - Bids 14, wins 1, expected 1.71.
+- Strength (hierarchical posterior): +0.26±0.46 (post.).
 - Bids with p < 20% (won): 13 (1).
 - Avoidable cost (base c=0.6%, M=3%): 4.6 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 16000827, 'c=0.006,M=0.03': 4605820, 'c=0.004,M=0.04': 343383}.
+- Sensitivity: {'c=0.01,M=0.02': 16009052, 'c=0.006,M=0.03': 4621257, 'c=0.004,M=0.04': 345991}.
 - Usually against: byggconstruct (7), byggpartner i dalarna (7), in3prenör (6), arcona (4), sh bygg sten & anläggning (3).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 3, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 13, 'wins_lost': 1}, {'threshold': 0.3, 'bids_saved': 14, 'wins_lost': 1}, {'threshold': 0.5, 'bids_saved': 14, 'wins_lost': 1}].
 

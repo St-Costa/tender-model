@@ -1,10 +1,10 @@
 """Weekly signal (layer 4 wired): who to call on newly published tenders.
 
-Train win model + count + propensity on 2024-2025; score "new" tenders
-(the 20 largest 2026 publication numbers — numeric prefix is roughly
-chronological; documented proxy until publication-date is stored).
-For each (firm, tender) among the 40 most active train firms, ex-ante win
-prob via Monte Carlo over sampled competitor fields (seed fixed).
+Train win model + count + propensity on 2024-2025; score the 20 most
+recent 2026 tenders by winner decision date. Primary 3-feature spec
+(cpv_fit, home_nuts3, buyer_hist). For each (firm, tender) among the 40
+most active train firms, ex-ante win prob via Monte Carlo over sampled
+competitor fields (seed fixed).
 
 Writes docs/output/weekly_signal.json + .md (git-tracked).
 Honest limit: win model has no OOS edge (see results-1-2-3.md); the
@@ -37,10 +37,11 @@ SEED = 0
 def load(year: str) -> list[dict]:
     con = duckdb.connect(str(DB), read_only=True)
     rows = con.execute(
-        "SELECT publication_number, winner, cpv, nuts, buyer, value, criterion FROM tenders"
+        "SELECT publication_number, winner, cpv, nuts, buyer, value, criterion,"
+        " decision_date FROM tenders"
     ).fetchall()
     recs = []
-    for pub, winner, cpv, nuts, buyer, value, crit in rows:
+    for pub, winner, cpv, nuts, buyer, value, crit, ddate in rows:
         if pub.rsplit("-", 1)[-1] != year:
             continue
         bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
@@ -55,19 +56,25 @@ def load(year: str) -> list[dict]:
                 "buyer": buyer,
                 "value": value,
                 "criterion": crit,
+                "decision_date": ddate or "",
             }
         )
     con.close()
     return recs
 
 
+KEEP = [0, 1, 2]
+
+
 def main() -> None:
     rng = np.random.default_rng(SEED)
     train = load("2024") + load("2025")
-    new = sorted(load("2026"), key=lambda r: r["id"])[-N_NEW:]
+    new = sorted(load("2026"), key=lambda r: r["decision_date"])[-N_NEW:]
     train_data = M.build_choice_data(train)
     profiles = F.build_profiles(train)
-    X_train = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]]) for r in train]
+    X_train = [
+        np.array([F.featurize(r, f, profiles) for f in r["tenderers"]])[:, KEEP] for r in train
+    ]
     theta, beta = M.fit_map_with_features(train_data, X_train)
     theta_by_firm = {f: float(theta[train_data.index[f]]) for f in train_data.firms}
     count_beta = P.fit_poisson(
@@ -85,7 +92,7 @@ def main() -> None:
         for f in top_firms:
             p = P.ex_ante_win_prob(
                 f, t, theta_by_firm, beta, profiles, prop, lam,
-                train_data.firms, rng, draws=DRAWS,
+                train_data.firms, rng, draws=DRAWS, keep=KEEP,
             )
             opps.append(
                 {"firm": f, "tender": t["id"], "buyer": t["buyer"], "p_exante": round(float(p), 4)}

@@ -97,10 +97,15 @@ def winner_discount_slope(
     yhat = slope * x + intercept
     ss_res = float(((y - yhat) ** 2).sum())
     ss_tot = float(((y - y.mean()) ** 2).sum())
+    # Standard error of the slope (homoskedastic OLS) + 95% CI.
+    sxx = float(((x - x.mean()) ** 2).sum())
+    se = float(np.sqrt(ss_res / max(n - 2, 1) / sxx)) if sxx > 0 else float("nan")
     return {
         "slope": float(slope),
         "intercept": float(intercept),
         "n": n,
         "r2": float(1 - ss_res / ss_tot) if ss_tot > 0 else 0.0,
         "dropped": int((~mask).sum()),
+        "se": se,
+        "ci95": [float(slope - 1.96 * se), float(slope + 1.96 * se)] if sxx > 0 else None,
     }

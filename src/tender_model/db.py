@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS tenders (
     nuts VARCHAR,
     value DOUBLE,
     n_bidders INTEGER,
-    winner VARCHAR
+    winner VARCHAR,
+    decision_date VARCHAR
 );
 CREATE TABLE IF NOT EXISTS bids (
     tender_id VARCHAR,
@@ -51,8 +52,9 @@ def insert_tender(
     org_ids = org_ids or {}
     con.execute(
         """INSERT OR REPLACE INTO tenders
-           (publication_number, buyer, cpv, criterion, nuts, value, n_bidders, winner)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+           (publication_number, buyer, cpv, criterion, nuts, value, n_bidders, winner,
+            decision_date)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         [
             tender["publication_number"],
             tender.get("buyer"),
@@ -62,6 +64,7 @@ def insert_tender(
             tender.get("value"),
             tender["n_bidders"],
             tender["winner"],
+            tender.get("decision_date"),
         ],
     )
     con.execute("DELETE FROM bids WHERE tender_id = ?", [tender["publication_number"]])

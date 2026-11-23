@@ -6,9 +6,10 @@
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
 - Bids 12, wins 0, expected 1.12.
+- Strength (hierarchical posterior): +0.07±0.52 (post.).
 - Bids with p < 20% (won): 12 (0).
-- Avoidable cost (base c=0.6%, M=3%): 5.0 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 15604426, 'c=0.006,M=0.03': 5007294, 'c=0.004,M=0.04': 892304}.
+- Avoidable cost (base c=0.6%, M=3%): 5.1 MSEK.
+- Sensitivity: {'c=0.01,M=0.02': 15638858, 'c=0.006,M=0.03': 5058942, 'c=0.004,M=0.04': 895660}.
 - Usually against: peab anläggning (8), skanska sverige (7), salboheds bygg och anläggningstjänst (6), nyab mälardalen (5), bro & väg mälardalen (5).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 8, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 12, 'wins_lost': 0}, {'threshold': 0.3, 'bids_saved': 12, 'wins_lost': 0}, {'threshold': 0.5, 'bids_saved': 12, 'wins_lost': 0}].
 

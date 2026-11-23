@@ -111,12 +111,29 @@ def main() -> None:
     theta_test = np.array([theta_by_firm.get(f, 0.0) for f in test.firms])
     _, probs_plain = M.loglik_and_probs(theta_test, test)
 
-    # Strength + features MAP.
-    theta_f, beta = M.fit_map_with_features(train, X_train)
-    theta_f_by_firm = {f: theta_f[train.index[f]] for f in train.firms}
-    probs_feat = M.predict_with_features(
-        theta_f, beta, test, X_test, theta_by_firm=theta_f_by_firm
+    # Motivated-4 spec (primary): cpv_fit, home, buyer_hist, size_fit.
+    FOUR = [0, 1, 2, 3]
+    Xtr4 = [X[:, FOUR] for X in X_train]
+    Xte4 = [X[:, FOUR] for X in X_test]
+    theta_4, beta_4 = M.fit_map_with_features(train, Xtr4)
+    t4_by_firm = {f: theta_4[train.index[f]] for f in train.firms}
+    probs_4 = M.predict_with_features(theta_4, beta_4, test, Xte4, theta_by_firm=t4_by_firm)
+    # Temperature scaling on the primary spec, fitted on train only.
+    temp = M.fit_temperature(train, Xtr4, theta_4, beta_4)
+    probs_cal = M.predict_with_features(
+        theta_4, beta_4, test, Xte4, theta_by_firm=t4_by_firm, temp=temp
     )
+    # Diagnostics: full-6 (firm_size is collinear with theta by construction)
+    # and 3-feature (size_fit dropped).
+    theta_f, beta = M.fit_map_with_features(train, X_train)
+    t_by_firm = {f: theta_f[train.index[f]] for f in train.firms}
+    probs_full = M.predict_with_features(theta_f, beta, test, X_test, theta_by_firm=t_by_firm)
+    THREE = [0, 1, 2]
+    Xtr3 = [X[:, THREE] for X in X_train]
+    Xte3 = [X[:, THREE] for X in X_test]
+    theta_3, beta_3 = M.fit_map_with_features(train, Xtr3)
+    t3_by_firm = {f: theta_3[train.index[f]] for f in train.firms}
+    probs_3 = M.predict_with_features(theta_3, beta_3, test, Xte3, theta_by_firm=t3_by_firm)
 
     uni = M.baseline_probs(test, "uniform")
     wins = np.zeros(len(train.firms))
@@ -134,22 +151,33 @@ def main() -> None:
         r = np.maximum(r, 1e-6)
         hist.append(r / r.sum())
 
-    s_plain, s_feat = M.score(probs_plain, test), M.score(probs_feat, test)
+    s_plain = M.score(probs_plain, test)
+    s_4 = M.score(probs_4, test)
+    s_cal, s_full, s_3 = M.score(probs_cal, test), M.score(probs_full, test), M.score(probs_3, test)
     s_uni, s_hist = M.score(uni, test), M.score(hist, test)
+    names3 = ["cpv_fit", "home_nuts3", "buyer_hist"]
+    names4 = [F.FEATURE_NAMES[i] for i in FOUR]
     result = {
         "train_tenders": len(train.tenders),
         "train_firms": len(train.firms),
         "test_tenders": len(test.tenders),
         "test_firms": len(test.firms),
         "model_strength_only": s_plain,
-        "model_with_features": s_feat,
-        "model": s_feat,
+        "model_with_features": s_4,
+        "model_full6": s_full,
+        "model_no_sizefit": s_3,
+        "model_calibrated": s_cal,
+        "model": s_3,
         "uniform": s_uni,
         "history": s_hist,
-        "beta": {name: float(v) for name, v in zip(F.FEATURE_NAMES, beta, strict=False)},
-        "reliability": reliability(probs_feat, test),
+        "beta": {n: float(v) for n, v in zip(names3, beta_3, strict=False)},
+        "beta_4feat": {n: float(v) for n, v in zip(names4, beta_4, strict=False)},
+        "beta_full6": {name: float(v) for name, v in zip(F.FEATURE_NAMES, beta, strict=False)},
+        "temperature_on_4feat": temp,
+        "temperature": temp,
+        "reliability": reliability(probs_3, test),
         "passes_gate": bool(
-            s_feat["logloss"] < s_uni["logloss"] and s_feat["logloss"] < s_hist["logloss"]
+            s_3["logloss"] < s_uni["logloss"] and s_3["logloss"] < s_hist["logloss"]
         ),
     }
     OUT.write_text(json.dumps(result, indent=2))

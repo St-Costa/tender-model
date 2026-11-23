@@ -5,10 +5,11 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 15, wins 1, expected 1.96.
+- Bids 15, wins 1, expected 1.95.
+- Strength (hierarchical posterior): +0.15±0.53 (post.).
 - Bids with p < 20% (won): 13 (1).
 - Avoidable cost (base c=0.6%, M=3%): 4.9 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 12954260, 'c=0.006,M=0.03': 4856590, 'c=0.004,M=0.04': 1095443}.
+- Sensitivity: {'c=0.01,M=0.02': 12980137, 'c=0.006,M=0.03': 4887854, 'c=0.004,M=0.04': 1099090}.
 - Usually against: rekab entreprenad (11), peab sverige (10), skanska sverige (5), ncc sverige (5), of bygg (4).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 8, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 13, 'wins_lost': 1}, {'threshold': 0.3, 'bids_saved': 13, 'wins_lost': 1}, {'threshold': 0.5, 'bids_saved': 15, 'wins_lost': 1}].
 

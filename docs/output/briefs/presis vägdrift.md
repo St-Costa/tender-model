@@ -5,10 +5,11 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 12, wins 0, expected 1.41.
+- Bids 12, wins 0, expected 1.42.
+- Strength (hierarchical posterior): -0.04±0.51 (post.).
 - Bids with p < 20% (won): 12 (0).
-- Avoidable cost (base c=0.6%, M=3%): 8.1 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 25895732, 'c=0.006,M=0.03': 8104536, 'c=0.004,M=0.04': 365005}.
+- Avoidable cost (base c=0.6%, M=3%): 8.0 MSEK.
+- Sensitivity: {'c=0.01,M=0.02': 25829028, 'c=0.006,M=0.03': 8004479, 'c=0.004,M=0.04': 358437}.
 - Usually against: svevia (12), terranor (12), peab anläggning (11), infrakraft drift & underhåll sverige (3), infrakraft sverige (2).
 - Selectivity: [{'threshold': 0.1, 'bids_saved': 3, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 12, 'wins_lost': 0}, {'threshold': 0.3, 'bids_saved': 12, 'wins_lost': 0}, {'threshold': 0.5, 'bids_saved': 12, 'wins_lost': 0}].
 

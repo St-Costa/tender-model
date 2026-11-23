@@ -119,6 +119,7 @@ def parse_usable(notice: dict) -> dict:
         raise ValueError(f"unusable tender: {reason}")
     tenderers = tenderer_names(notice)
     winner = winner_names(notice)[0]
+    dates = vals(notice, "winner-decision-date")
     return {
         "publication_number": (vals(notice, "publication-number") or [None])[0],
         "tenderers": tenderers,
@@ -129,6 +130,7 @@ def parse_usable(notice: dict) -> dict:
         "cpv": (vals(notice, "classification-cpv") or [None])[0],
         "criterion": (vals(notice, "award-criterion-type-lot") or [None])[0],
         "nuts": (vals(notice, "place-of-performance") or [None])[0],
+        "decision_date": dates[0] if dates else None,
     }
 
 

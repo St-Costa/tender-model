@@ -5,12 +5,13 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 24, wins 4, expected 4.05.
+- Bids 24, wins 4, expected 4.04.
+- Strength (hierarchical posterior): +0.50±0.43 (post.).
 - Bids with p < 20% (won): 16 (2).
 - Avoidable cost (base c=0.6%, M=3%): 5.2 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 24612703, 'c=0.006,M=0.03': 5154675, 'c=0.004,M=0.04': 511905}.
+- Sensitivity: {'c=0.01,M=0.02': 24654645, 'c=0.006,M=0.03': 5195445, 'c=0.004,M=0.04': 509486}.
 - Usually against: byggpartner i dalarna (10), peab sverige (10), ncc sverige (9), byggmäster i mälardalen (7), tuna entreprenad (5).
-- Selectivity: [{'threshold': 0.1, 'bids_saved': 5, 'wins_lost': 2}, {'threshold': 0.2, 'bids_saved': 16, 'wins_lost': 2}, {'threshold': 0.3, 'bids_saved': 22, 'wins_lost': 2}, {'threshold': 0.5, 'bids_saved': 24, 'wins_lost': 4}].
+- Selectivity: [{'threshold': 0.1, 'bids_saved': 5, 'wins_lost': 2}, {'threshold': 0.2, 'bids_saved': 16, 'wins_lost': 2}, {'threshold': 0.3, 'bids_saved': 20, 'wins_lost': 2}, {'threshold': 0.5, 'bids_saved': 24, 'wins_lost': 4}].
 
 ## Low-probability tenders
 - p=6% 405677-2026 Fortifikationsverket 14 bidders 94 MSEK

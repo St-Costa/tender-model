@@ -21,18 +21,24 @@ Numbers below are from `docs/model/validation.json` and
 ## Day 2 — gate: FAILED (reported, not hidden)
 
 Split: train 2024–2025 (663 tenders, 851 firms) → test 2026
-(490 tenders, 693 firms).
+(490 tenders, 693 firms). Primary spec (sign-stable + ablated):
+strength + cpv_fit / home_nuts3 / buyer_hist (β = 0.05, 0.15, 0.23).
 
 | Model | Log-loss ↓ | Brier ↓ |
 |---|---|---|
-| Strength-only MAP | 1.327 | 0.713 |
-| Strength + features MAP (`cpv_fit`, `home_nuts3`, `buyer_hist`, `size_fit`; β = 0.07, 0.17, 0.22, −0.05) | 1.323 | 0.712 |
+| Primary 3-feature | 1.320 | 0.710 |
+| + size_fit | 1.323 | 0.712 |
+| + firm_size, price_x_size | 1.347 | 0.721 |
+| Strength-only | 1.327 | 0.713 |
+| + temperature (T=0.31) | 1.674 | 0.841 |
 | Uniform 1/n | **1.300** | **0.701** |
-| Historical win rate (Laplace-smoothed) | 1.403 | 0.745 |
+| Historical win rate (Laplace) | 1.403 | 0.745 |
 
-`passes_gate: false`. Calibration is reasonable (bin 0.14–0.29:
-predicted 0.208 vs empirical 0.210; top bin overconfident 0.636 vs 0.50
-on n=56), so the model is honest but not sharper than 1/n out of sample.
+`passes_gate: false`. Rejected: size_fit β<0 twice ("similarity wins"
+is wrong); firm_size β=−0.42 (collinear with θᵢ by construction);
+temperature explodes (train wants sharpening, test punishes: opposite
+miscalibration = over-shrinkage + unseen firms). Calibration of the
+primary is reasonable; honest but not sharper than 1/n.
 
 Why: firm strength alone barely separates bidders in new tenders; the four
 tender features help (+0.004 log-loss) with sensible signs except `size_fit`
@@ -47,11 +53,12 @@ dispersion work therefore stays the main part.
   and tested on synthetic data (`src/tender_model/participation.py`);
   ex-ante Monte Carlo is available but not yet wired to the weekly signal.
 - `scripts/build_accounts.py` ranks firms with ≥5 bids by avoidable cost at
-  base (c=0.6%, M=3%, p*=20%) with the 3-scenario sensitivity grid. Top:
-  peab sverige (151 bids, 26 wins, 26.4 expected, 70.9 MSEK base; 226.4
-  conservative / 10.0 optimistic). Every brief in `docs/output/briefs/`
-  carries the no-edge + unchecked-bankruptcy limits. Descriptive fitted
-  values, not predictions to sell on.
+  base (c=0.6%, M=3%, p*=20%) with the 3-scenario sensitivity grid, primary
+  3-feature spec, and hierarchical strength intervals in every brief. Top:
+  peab sverige (151 bids, 26 wins, 26.4 expected, 71.6 MSEK base; 226.4
+  conservative / 10.0 optimistic). `weekly_signal.py` scores the 20 most
+  recent 2026 tenders by decision date (no more numeric-prefix proxy).
+  Descriptive fitted values, not predictions to sell on.
 - Full hierarchical NUTS (`scripts/fit_hierarchical.py`, 300+300, all 1,153
   tenders / 1,217 firms → `docs/model/hierarchical.json`): τ̄=0.545,
   356 firms with ≥3 bids. Top strength: baltazar agro +1.61 (sd 0.50, 9 bids),
@@ -62,9 +69,12 @@ dispersion work therefore stays the main part.
 
 ## Day 3 — Europe: pooled slope holds, segments noisy
 
-- Pooled winner-discount slope on ln(n): **−0.092 (n=4,067)**,
-  vs the −0.10 reference. R² is tiny (0.002) — expected: buyer
-  optimism/pessimism shifts the intercept, only the slope tests the model.
+- Pooled winner-discount slope on ln(n): **−0.092, 95% CI [−0.155, −0.028]
+  (n=4,067)** — significant, vs the −0.10 reference. R² is tiny (0.002) —
+  expected: buyer optimism/pessimism shifts the intercept, only the slope
+  tests the model. Per-country: DEU −0.20 [−0.26, −0.14] and FRA −0.36
+  [−0.57, −0.16] significant; ESP, POL, SWE, BEL inconclusive (CI covers 0);
+  NLD +0.09 [−0.79, +0.97] pure noise — excluded from every claim.
 - Range-based σ̂ medians reproduce the reference table:
   BE 8.3% (ref 8.5), ES 6.0% (6.3), NL 10.4% (11.6), PL 12.8% (12.8),
   SE 13.7% (15.0), DE 15.9% (15.9).

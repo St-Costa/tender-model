@@ -204,13 +204,40 @@ def predict_with_features(
     feat_arrays: list[np.ndarray],
     theta_by_firm: dict[str, float] | None = None,
     default_theta: float = 0.0,
+    temp: float = 1.0,
 ) -> list[np.ndarray]:
-    """Win probabilities with features; unseen firms fall back to default_theta."""
+    """Win probabilities with features; unseen firms fall back to default_theta.
+
+    temp rescales logits (temperature scaling, fitted on train): temp > 1
+    softens overconfident spreads, temp < 1 sharpens them.
+    """
     if theta_by_firm is not None:
         theta = np.array([theta_by_firm.get(f, default_theta) for f in data.firms])
     probs = []
     for t, X in zip(data.tenders, feat_arrays, strict=False):
-        z = theta[t["bidders"]] + X @ beta
+        z = (theta[t["bidders"]] + X @ beta) / temp
         e = np.exp(z - z.max())
         probs.append(e / e.sum())
     return probs
+
+
+def fit_temperature(
+    data: ChoiceData,
+    feat_arrays: list[np.ndarray],
+    theta: np.ndarray,
+    beta: np.ndarray,
+) -> float:
+    """Single-scalar calibration: T minimizing train NLL (lives on train only)."""
+    from scipy.optimize import minimize_scalar
+
+    def nll(logt: float) -> float:
+        t = float(np.exp(logt))
+        ll = 0.0
+        for tn, X in zip(data.tenders, feat_arrays, strict=False):
+            z = (theta[tn["bidders"]] + X @ beta) / t
+            z = z - z.max()
+            e = np.exp(z)
+            ll += float(z[tn["bidders"].index(tn["winner"])] - np.log(e.sum()))
+        return -ll
+
+    return float(np.exp(minimize_scalar(nll, bounds=(-2.0, 2.0), method="bounded").x))

@@ -30,9 +30,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
 OUT_DIR = ROOT / "docs" / "output"
 BRIEFS = OUT_DIR / "briefs"
+HIER = ROOT / "docs" / "model" / "hierarchical.json"
 
 BASE_C, BASE_M = 0.006, 0.03
 SCENARIOS = [(0.01, 0.02), (0.006, 0.03), (0.004, 0.04)]
+# Primary spec from validation: cpv_fit, home_nuts3, buyer_hist.
+KEEP = [0, 1, 2]
 
 
 def load_all(con) -> list[dict]:
@@ -68,8 +71,10 @@ def main() -> None:
     con.close()
     data = M.build_choice_data(recs)
     profiles = F.build_profiles(recs)
-    X = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]]) for r in recs]
+    X = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]])[:, KEEP] for r in recs]
     theta, beta = M.fit_map_with_features(data, X)
+    hier = json.loads(HIER.read_text()) if HIER.exists() else {"firms": []}
+    hier_by_firm = {r["firm"]: r for r in hier.get("firms", [])}
     probs_all = M.predict_with_features(theta, beta, data, X)
 
     per_firm: dict[str, dict] = {}
@@ -104,6 +109,8 @@ def main() -> None:
         cost, n_low, _ = D.avoidable_cost(d["probs"], d["values"], BASE_C, BASE_M)
         pstar = BASE_C / BASE_M
         low_wins = sum(1 for p, w in zip(d["probs"], d["won"], strict=False) if p < pstar and w)
+        h = hier_by_firm.get(firm)
+        strength = f"{h['mean']:+.2f}±{h['sd']:.2f} (post.)" if h else "n/a (<3 bids)"
         sens = {
             f"c={c},M={m}": D.avoidable_cost(d["probs"], d["values"], c, m)[0]
             for c, m in SCENARIOS
@@ -114,6 +121,7 @@ def main() -> None:
                 "bids": d["bids"],
                 "wins": d["wins"],
                 "expected": round(d["exp"], 2),
+                "strength": strength,
                 "below20": n_low,
                 "below20_won": low_wins,
                 "avoidable_base": round(cost),
@@ -139,6 +147,7 @@ def main() -> None:
             "> Avoidable cost is a lower bound (TED covers above-threshold tenders only).",
             "",
             f"- Bids {r['bids']}, wins {r['wins']}, expected {r['expected']}.",
+            f"- Strength (hierarchical posterior): {r['strength']}.",
             f"- Bids with p < 20% (won): {r['below20']} ({r['below20_won']}).",
             f"- Avoidable cost (base c=0.6%, M=3%): {r['avoidable_base']/1e6:.1f} MSEK.",
             f"- Sensitivity: {r['sensitivity']}.",

@@ -66,6 +66,8 @@ def main() -> None:
             "slope": slope["slope"] if slope else None,
             "intercept": slope["intercept"] if slope else None,
             "r2": slope["r2"] if slope else None,
+            "slope_se": slope["se"] if slope else None,
+            "slope_ci95": slope["ci95"] if slope else None,
             "sigma_median": float(np.median(sigmas)) if sigmas else None,
             "sigma_n": len(sigmas),
         }

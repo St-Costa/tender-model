@@ -60,6 +60,15 @@ def test_expected_wins_sums_to_n_tenders():
     assert abs(exp.sum() - len(data.tenders)) < 1e-9
 
 
+def test_temperature_stays_near_one_on_balanced_data():
+    data = tiny_data()
+    theta = M.fit_map(data)
+    X = [np.zeros((len(t["bidders"]), 2)) for t in data.tenders]
+    beta = np.zeros(2)
+    temp = M.fit_temperature(data, X, theta, beta)
+    assert 0.3 < temp < 3.0
+
+
 def test_features_improve_when_signal_exists():
     # Feature 0 marks the winner in every tender: beta must go positive
     # and the model must beat uniform out of sample (same data here).

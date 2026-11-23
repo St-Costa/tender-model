@@ -45,8 +45,9 @@ def test_profiles_and_featurize():
     }
     f = featurize(t, "alpha", profs)
     assert f[0] == 1.0 and f[1] == 1.0 and f[2] > 0 and f[3] > -0.5
+    assert len(f) == 6
     # Unknown firm => zeros, never crashes.
-    assert featurize(t, "nobody", profs) == [0.0, 0.0, 0.0, 0.0]
+    assert featurize(t, "nobody", profs) == [0.0] * 6
     # Missing value => size feature 0.
     t2 = dict(t, value=None)
     assert featurize(t2, "alpha", profs)[3] == 0.0
