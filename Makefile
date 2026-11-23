@@ -15,12 +15,12 @@ test-one: ## Run a single test — usage: make test-one T=tests/test_x.py::test_
 	uv run pytest $(T)
 
 lint: ## Lint and check formatting (no changes)
-	uv run ruff check src tests
-	uv run ruff format --check src tests
+	uv run ruff check src tests scripts
+	uv run ruff format --check src tests scripts
 
 format: ## Auto-format and apply safe lint fixes
-	uv run ruff format src tests
-	uv run ruff check --fix src tests
+	uv run ruff format src tests scripts
+	uv run ruff check --fix src tests scripts
 
 audit: ## Check locked dependencies for known vulnerabilities (pip-audit)
 	@mkdir -p tmp

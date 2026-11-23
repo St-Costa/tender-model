@@ -1,118 +1,520 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tender-model — who to call, why, when</title>
-<style>body{font-family:sans-serif;max-width:900px;margin:auto;padding:1em}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}section{border-top:1px solid #ddd;margin-top:1em}</style>
+<title>Tender Model</title>
+<meta name="description" content="What Swedish and European public construction tenders say about who wins, how crowded a tender will be, and which firms spend most on long shots.">
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5e59;--line:#dcd9d0;--card:#ffffff;
+--accent:#1f5fbf;--accent2:#c9672b;--good:#2f7d4f;--grid:#e9e6de}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;
+--muted:#a6a59f;--line:#3a3935;--card:#1f1f1d;--accent:#7fb0ff;--accent2:#f0a36d;--good:#7fcf9c;
+--grid:#2c2b28}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--muted:#a6a59f;--line:#3a3935;--card:#1f1f1d;
+--accent:#7fb0ff;--accent2:#f0a36d;--good:#7fcf9c;--grid:#2c2b28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
+"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 12px}
+h2{font-size:1.35rem;margin:48px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:24px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
+p{margin:8px 0}a{color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
+.lead{font-size:1.1rem}
+.findings{display:grid;gap:12px;margin:20px 0;padding:0;list-style:none}
+.findings li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.findings b{display:block;margin-bottom:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.tile .v{font-size:1.5rem;font-weight:650}.tile .l{color:var(--muted);font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
+table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
+svg{width:100%;height:auto;display:block;margin:12px 0}
+svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:12px}
+svg .axis{fill:var(--muted);font-size:13px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
+svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.75}
+svg .bar-a{fill:var(--accent2)}svg .bar-b{fill:var(--accent)}
+.legend{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
+details.brief{background:var(--card);border:1px solid var(--line);border-radius:8px;
+margin:8px 0;padding:0 14px}
+details.brief summary{cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;
+gap:12px;flex-wrap:wrap}
+details.brief[open]{padding-bottom:12px}
+.pass{color:var(--good);font-weight:600}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+</style>
 </head>
-<body>
-<h1>Which companies lose the most effort on tenders they could not win</h1>
-<p><strong>Limits, read first:</strong> no out-of-sample edge yet
-(model None vs 1/n None);
-briefs are descriptive in-sample fits; bankruptcy gate unchecked;
-avoidable cost is a lower bound (above-threshold TED only).
-Europe pooled slope None (n=None).</p>
+<body><main>
 
-<h2>Account list (Sweden, top 30)</h2>
-<table><tr><th>Firm</th><th>Bids</th><th>Wins</th><th>Exp</th><th>&lt;20% (won)</th><th>MSEK</th><th>Vs</th></tr>
-<tr><td>ncc sverige</td><td>167</td><td>35</td><td>35.24</td><td>94 (7)</td><td>90.1</td><td>skanska sverige (61), peab sverige (57), bygg dialog (34)</td></tr>
-<tr><td>peab sverige</td><td>187</td><td>36</td><td>36.03</td><td>127 (13)</td><td>68.4</td><td>skanska sverige (59), ncc sverige (57), bygg dialog (29)</td></tr>
-<tr><td>nåiden bygg</td><td>23</td><td>1</td><td>2.6</td><td>21 (1)</td><td>60.4</td><td>peab sverige (16), rekab entreprenad (15), ncc sverige (9)</td></tr>
-<tr><td>bygg dialog</td><td>67</td><td>19</td><td>18.19</td><td>26 (3)</td><td>47.0</td><td>ncc sverige (34), skanska sverige (32), peab sverige (29)</td></tr>
-<tr><td>ssea svensk samverkansentreprenadaktiebolag</td><td>16</td><td>4</td><td>3.7</td><td>8 (2)</td><td>43.0</td><td>ncc sverige (11), skanska sverige (9), bygg dialog (8)</td></tr>
-<tr><td>byggpartner i dalarna</td><td>44</td><td>6</td><td>6.53</td><td>35 (0)</td><td>40.4</td><td>bygg dialog (21), ncc sverige (18), skanska sverige (16)</td></tr>
-<tr><td>ssea</td><td>6</td><td>0</td><td>0.57</td><td>6 (0)</td><td>34.2</td><td>bygg dialog (4), peab sverige (4), byggpartner i dalarna (3)</td></tr>
-<tr><td>österling bygg</td><td>6</td><td>0</td><td>1.04</td><td>2 (0)</td><td>30.1</td><td>byggpartner i dalarna (5), skanska sverige (3), bygg dialog (2)</td></tr>
-<tr><td>jsb construction</td><td>43</td><td>3</td><td>4.07</td><td>39 (2)</td><td>18.7</td><td>peab sverige (16), thage i skåne (7), byggmästar´n i skåne (6)</td></tr>
-<tr><td>peab anläggning</td><td>160</td><td>32</td><td>32.66</td><td>91 (13)</td><td>17.7</td><td>svevia (48), terranor (37), skanska sverige (30)</td></tr>
-<tr><td>veidekke entreprenad</td><td>53</td><td>11</td><td>11.06</td><td>31 (2)</td><td>14.9</td><td>skanska sverige (20), peab sverige (15), ncc sverige (14)</td></tr>
-<tr><td>skanska sverige</td><td>174</td><td>49</td><td>48.11</td><td>59 (10)</td><td>13.6</td><td>ncc sverige (61), peab sverige (59), bygg dialog (32)</td></tr>
-<tr><td>ncc construction sverige</td><td>8</td><td>3</td><td>2.46</td><td>3 (1)</td><td>13.4</td><td>peab sverige (3), bygg dialog (3), byggpartner i dalarna (3)</td></tr>
-<tr><td>bravida sverige</td><td>23</td><td>3</td><td>3.63</td><td>19 (1)</td><td>12.9</td><td>assemblin el (4), elajo el &amp; energiteknik (4), assemblin vs (3)</td></tr>
-<tr><td>serneke sverige</td><td>23</td><td>2</td><td>2.79</td><td>20 (2)</td><td>12.5</td><td>peab sverige (15), skanska sverige (7), henrik anderssons byggnads (7)</td></tr>
-<tr><td>betbygg sverige</td><td>18</td><td>1</td><td>2.01</td><td>14 (0)</td><td>9.4</td><td>peab sverige (10), serneke sverige (6), henrik anderssons byggnads (5)</td></tr>
-<tr><td>svevia</td><td>171</td><td>43</td><td>43.76</td><td>65 (7)</td><td>9.0</td><td>peab anläggning (48), terranor (46), peab asfalt (41)</td></tr>
-<tr><td>zengun</td><td>8</td><td>2</td><td>1.55</td><td>6 (0)</td><td>8.7</td><td>in3prenör (7), oljibe (4), bygg dialog (3)</td></tr>
-<tr><td>presis vägdrift</td><td>12</td><td>0</td><td>1.36</td><td>12 (0)</td><td>8.3</td><td>svevia (12), terranor (12), peab anläggning (11)</td></tr>
-<tr><td>wästbygg entreprenad</td><td>13</td><td>1</td><td>1.4</td><td>13 (1)</td><td>7.9</td><td>peab sverige (9), serneke sverige (6), jsb construction (5)</td></tr>
-<tr><td>henrik anderssons byggnads</td><td>18</td><td>2</td><td>2.22</td><td>16 (2)</td><td>7.3</td><td>peab sverige (12), floden byggnads (8), peterson &amp; hansson bygg (8)</td></tr>
-<tr><td>ro-gruppen göteborg</td><td>6</td><td>0</td><td>0.5</td><td>6 (0)</td><td>7.0</td><td>peab sverige (6), bygg dialog (4), skanska sverige (4)</td></tr>
-<tr><td>brixly</td><td>34</td><td>5</td><td>5.75</td><td>25 (2)</td><td>6.7</td><td>rune adielsson byggnads (16), peab sverige (10), skanska sverige (8)</td></tr>
-<tr><td>skanska industrial solutions</td><td>38</td><td>5</td><td>6.07</td><td>31 (3)</td><td>6.5</td><td>peab asfalt (32), ncc industry (28), svevia (20)</td></tr>
-<tr><td>rune adielsson byggnads</td><td>27</td><td>3</td><td>3.89</td><td>23 (0)</td><td>6.2</td><td>brixly (16), peab sverige (11), skanska sverige (7)</td></tr>
-<tr><td>mvb öst</td><td>16</td><td>2</td><td>2.65</td><td>12 (0)</td><td>6.2</td><td>arcona (8), bygg dialog (6), ncc sverige (6)</td></tr>
-<tr><td>bab bygg</td><td>11</td><td>0</td><td>0.87</td><td>11 (0)</td><td>5.9</td><td>byggmästar´n i skåne (6), treano bygg (5), lagans byggnads (4)</td></tr>
-<tr><td>tage &amp; söner i varberg</td><td>13</td><td>2</td><td>2.15</td><td>10 (2)</td><td>5.9</td><td>peab sverige (8), floden byggnads (7), hedin construction (5)</td></tr>
-<tr><td>elajo el &amp; energiteknik</td><td>7</td><td>1</td><td>1.1</td><td>5 (0)</td><td>5.5</td><td>bravida sverige (4), arka energy (3), energilagret nordic group (3)</td></tr>
-<tr><td>arcona</td><td>29</td><td>7</td><td>6.96</td><td>12 (3)</td><td>5.4</td><td>in3prenör (10), mvb öst (8), ncc sverige (7)</td></tr></table>
+<h1>Who wins public construction tenders, and what that means for whom to call</h1>
+<p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
+every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
+or less elsewhere). 1,508 Swedish tenders and 6,253 bids
+from January 2024 – 23 November 2026, plus award data from six more countries, answer three
+questions.</p>
 
-<h2>Strength with interval (hierarchical, top 15)</h2>
-<table><tr><th>Firm</th><th>Bids</th><th>θ ± sd</th></tr></table>
+<ul class="findings">
+<li><b>Once you know who is bidding, the winner is close to a lottery.</b>
+A model of each firm's strength does not beat a plain "1 in n" on 2026 tenders
+(log-loss difference +0.005, 95% interval
+[-0.006, +0.015]). Firms that beat the odds in 2025 did not
+in 2026 (correlation 0.12 over 63 firms).</li>
+<li><b>So the number of bidders is what matters, and it can be forecast on the day a tender
+is published.</b> A model written down before it was tested beats the average on 2026
+<span class="pass">(passed)</span>; the least crowded tenth of tenders drew
+3.0 bids, the most crowded tenth 7.6.</li>
+<li><b>Crowded tenders are expensive for bidders.</b> 37% of all bids went to
+tenders with six or more bidders, where the chance of winning is 1 in 6 or less. Across seven
+EU countries the winning bid falls about 11% further below the buyer's
+estimate each time the number of bidders doubles.</li>
+</ul>
 
-<h2>Calibration (feature model, test 2026)</h2>
-<svg width="300" height="300" role="img"><rect x="0" y="0" width="300" height="300" fill="none" stroke="#999"/><line x1="0" y1="300" x2="300" y2="0" stroke="#999" stroke-dasharray="4"/></svg>
+<div class="tiles">
+<div class="tile"><div class="v">1,508</div><div class="l">Swedish tenders, all bidders known</div></div>
+<div class="tile"><div class="v">1,320</div><div class="l">companies</div></div>
+<div class="tile"><div class="v">37%</div><div class="l">of bids in tenders with 6+ bidders</div></div>
+<div class="tile"><div class="v">1,020</div><div class="l">2026 tenders in the pre-registered test</div></div>
+</div>
 
-<h2>Europe: dispersion by country (σ̂ median)</h2>
-<p>n/a</p>
+<h2>1. Who wins</h2>
+<p>Each dot is a company with at least 20 bids. If winning were a lottery among the bidders,
+dots would sit on the dashed line. They do, within the noise.</p>
+<svg viewBox="0 0 560 360" role="img" aria-labelledby="sc-t"><title id="sc-t">Wins against wins expected if every bidder had a 1 in n chance</title><line class="grid" x1="48.0" x2="544.0" y1="312.0" y2="312.0"/><text class="tick" x="40" y="316.0" text-anchor="end">0</text><text class="tick" x="48.0" y="330" text-anchor="middle">0</text><line class="grid" x1="48.0" x2="544.0" y1="256.06651549508695" y2="256.06651549508695"/><text class="tick" x="40" y="260.06651549508695" text-anchor="end">10</text><text class="tick" x="141.72637944066514" y="330" text-anchor="middle">10</text><line class="grid" x1="48.0" x2="544.0" y1="200.13303099017384" y2="200.13303099017384"/><text class="tick" x="40" y="204.13303099017384" text-anchor="end">20</text><text class="tick" x="235.4527588813303" y="330" text-anchor="middle">20</text><line class="grid" x1="48.0" x2="544.0" y1="144.19954648526078" y2="144.19954648526078"/><text class="tick" x="40" y="148.19954648526078" text-anchor="end">30</text><text class="tick" x="329.1791383219955" y="330" text-anchor="middle">30</text><line class="grid" x1="48.0" x2="544.0" y1="88.2660619803477" y2="88.2660619803477"/><text class="tick" x="40" y="92.2660619803477" text-anchor="end">40</text><text class="tick" x="422.9055177626606" y="330" text-anchor="middle">40</text><line class="grid" x1="48.0" x2="544.0" y1="32.33257747543462" y2="32.33257747543462"/><text class="tick" x="40" y="36.33257747543462" text-anchor="end">50</text><text class="tick" x="516.6318972033257" y="330" text-anchor="middle">50</text><line class="ref" x1="48.0" y1="312.0" x2="544.0" y2="16.0"/><circle class="dot" cx="489.5" cy="93.9" r="4.5"><title>NCC Sverige AB: 39 wins, 47.1 expected, 185 bids</title></circle><circle class="dot" cx="409.8" cy="37.9" r="4.5"><title>Skanska Sverige AB: 49 wins, 38.6 expected, 175 bids</title></circle><circle class="dot" cx="204.5" cy="188.9" r="4.5"><title>Bygg Dialog AB: 22 wins, 16.7 expected, 74 bids</title></circle><circle class="dot" cx="429.5" cy="110.6" r="4.5"><title>Peab Sverige AB: 36 wins, 40.7 expected, 187 bids</title></circle><circle class="dot" cx="98.6" cy="284.0" r="4.5"><title>SSEA Svensk Samverkansentreprenadaktiebolag: 5 wins, 5.4 expected, 25 bids</title></circle><circle class="dot" cx="134.2" cy="278.4" r="4.5"><title>Byggpartner i Dalarna AB: 6 wins, 9.2 expected, 46 bids</title></circle><circle class="dot" cx="77.1" cy="272.8" r="4.5"><title>Tuna Entreprenad AB: 7 wins, 3.1 expected, 20 bids</title></circle><circle class="dot" cx="108.0" cy="261.7" r="4.5"><title>In3prenör AB: 9 wins, 6.4 expected, 29 bids</title></circle><circle class="dot" cx="157.7" cy="250.5" r="4.5"><title>Veidekke Entreprenad AB: 11 wins, 11.7 expected, 53 bids</title></circle><circle class="dot" cx="126.7" cy="295.2" r="4.5"><title>JSB Construction AB: 3 wins, 8.4 expected, 46 bids</title></circle><circle class="dot" cx="113.6" cy="267.3" r="4.5"><title>Floden Byggnads AB: 8 wins, 7.0 expected, 38 bids</title></circle><circle class="dot" cx="89.2" cy="300.8" r="4.5"><title>Serneke Sverige AB: 2 wins, 4.4 expected, 23 bids</title></circle><circle class="dot" cx="90.2" cy="284.0" r="4.5"><title>Byggmästar´n i Skåne AB: 5 wins, 4.5 expected, 26 bids</title></circle><circle class="dot" cx="94.9" cy="295.2" r="4.5"><title>Bravida Sverige AB: 3 wins, 5.0 expected, 23 bids</title></circle><circle class="dot" cx="429.5" cy="133.0" r="4.5"><title>Peab Anläggning AB: 32 wins, 40.7 expected, 160 bids</title></circle><circle class="dot" cx="73.3" cy="295.2" r="4.5"><title>Peterson &amp; Hansson Bygg AB: 3 wins, 2.7 expected, 20 bids</title></circle><circle class="dot" cx="78.0" cy="295.2" r="4.5"><title>MTA Bygg &amp; Anläggning AB: 3 wins, 3.2 expected, 21 bids</title></circle><circle class="dot" cx="107.0" cy="272.8" r="4.5"><title>Arcona Aktiebolag: 7 wins, 6.3 expected, 29 bids</title></circle><circle class="dot" cx="129.5" cy="267.3" r="4.5"><title>SH Bygg Sten &amp; Anläggning AB: 8 wins, 8.7 expected, 45 bids</title></circle><circle class="dot" cx="496.0" cy="71.5" r="4.5"><title>Svevia AB: 43 wins, 47.8 expected, 171 bids</title></circle><circle class="dot" cx="86.4" cy="289.6" r="4.5"><title>HMB Construction AB: 4 wins, 4.1 expected, 24 bids</title></circle><circle class="dot" cx="116.4" cy="284.0" r="4.5"><title>Brixly: 5 wins, 7.3 expected, 34 bids</title></circle><circle class="dot" cx="96.7" cy="295.2" r="4.5"><title>Rune Adielsson Byggnads Aktiebolag: 3 wins, 5.2 expected, 27 bids</title></circle><circle class="dot" cx="142.7" cy="250.5" r="4.5"><title>GRK Sverige AB: 11 wins, 10.1 expected, 46 bids</title></circle><circle class="dot" cx="115.5" cy="239.3" r="4.5"><title>Rekab Entreprenad AB: 13 wins, 7.2 expected, 34 bids</title></circle><circle class="dot" cx="132.4" cy="261.7" r="4.5"><title>Anläggning &amp; Kabel Entreprenad i Malmö AB: 9 wins, 9.0 expected, 38 bids</title></circle><circle class="dot" cx="132.4" cy="244.9" r="4.5"><title>NYAB Infrastruktur AB: 12 wins, 9.0 expected, 36 bids</title></circle><circle class="dot" cx="121.1" cy="278.4" r="4.5"><title>Nordic Railway Construction Group Sverige AB: 6 wins, 7.8 expected, 30 bids</title></circle><circle class="dot" cx="102.4" cy="284.0" r="4.5"><title>NYAB Sverige AB: 5 wins, 5.8 expected, 27 bids</title></circle><circle class="dot" cx="101.4" cy="289.6" r="4.5"><title>SVEAB Anläggning AB: 4 wins, 5.7 expected, 27 bids</title></circle><circle class="dot" cx="119.2" cy="261.7" r="4.5"><title>Infranord AB: 9 wins, 7.6 expected, 29 bids</title></circle><circle class="dot" cx="203.6" cy="239.3" r="4.5"><title>Terranor AB: 13 wins, 16.6 expected, 59 bids</title></circle><circle class="dot" cx="147.3" cy="239.3" r="4.5"><title>NYAB Mälardalen AB: 13 wins, 10.6 expected, 44 bids</title></circle><circle class="dot" cx="208.3" cy="194.5" r="4.5"><title>Infrakraft Sverige AB: 21 wins, 17.1 expected, 57 bids</title></circle><circle class="dot" cx="102.4" cy="306.4" r="4.5"><title>Nåiden Bygg AB: 1 wins, 5.8 expected, 25 bids</title></circle><circle class="dot" cx="84.6" cy="306.4" r="4.5"><title>Bro &amp; Väg Mälardalen AB: 1 wins, 3.9 expected, 21 bids</title></circle><circle class="dot" cx="139.9" cy="239.3" r="4.5"><title>Linjemontage i Grästorp AB: 13 wins, 9.8 expected, 30 bids</title></circle><circle class="dot" cx="106.1" cy="261.7" r="4.5"><title>Järfälla VA- &amp; Byggentreprenad Aktiebolag: 9 wins, 6.2 expected, 25 bids</title></circle><circle class="dot" cx="105.2" cy="261.7" r="4.5"><title>Asplunds Bygg i Örebro AB: 9 wins, 6.1 expected, 24 bids</title></circle><circle class="dot" cx="115.5" cy="278.4" r="4.5"><title>Mark &amp; Energibyggarna i Göteborg Aktiebolag: 6 wins, 7.2 expected, 24 bids</title></circle><circle class="dot" cx="103.3" cy="233.7" r="4.5"><title>GOODWAY Entreprenad AB: 14 wins, 5.9 expected, 20 bids</title></circle><circle class="dot" cx="155.8" cy="284.0" r="4.5"><title>Skanska Industrial Solutions AB: 5 wins, 11.5 expected, 38 bids</title></circle><circle class="dot" cx="253.3" cy="149.8" r="4.5"><title>NCC Industry Aktiebolag: 29 wins, 21.9 expected, 68 bids</title></circle><circle class="dot" cx="112.7" cy="300.8" r="4.5"><title>One Nordic AB: 2 wins, 6.9 expected, 20 bids</title></circle><circle class="dot" cx="152.0" cy="233.7" r="4.5"><title>Vattenfall Services Nordic AB: 14 wins, 11.1 expected, 30 bids</title></circle><circle class="dot" cx="261.7" cy="172.2" r="4.5"><title>Peab Asfalt AB: 25 wins, 22.8 expected, 65 bids</title></circle><circle class="dot" cx="127.7" cy="267.3" r="4.5"><title>Craftor AB: 8 wins, 8.5 expected, 25 bids</title></circle><circle class="dot" cx="194.2" cy="233.7" r="4.5"><title>Nordic House Construction Aktiebolag: 14 wins, 15.6 expected, 42 bids</title></circle><text class="axis" x="304.0" y="354" text-anchor="middle">wins expected at 1 in n</text><text class="axis" x="14" y="156.0" text-anchor="middle" transform="rotate(-90 14 156.0)">actual wins</text></svg>
+<p>The bid-win model (a conditional logit with a prior on firm strength, fitted in NumPyro)
+was trained on 2024, recalibrated on 2025 and scored on 581 tenders from
+2026. Lower log-loss is better:</p>
+<table class="compact"><thead><tr><th>Predictor</th><th>Log-loss</th></tr></thead>
+<tbody><tr><td>1 in n (every bidder equal)</td><td>1.284</td></tr><tr><td>Firm's historical win rate</td><td>1.375</td></tr><tr><td>Firm strength</td><td>1.302</td></tr><tr><td>Firm strength + four features</td><td>1.359</td></tr><tr><td>Same, recalibrated on 2025</td><td>1.289</td></tr></tbody></table>
+<p class="muted">Within a single year firms differ a little more than chance would allow
+(variance ratio 1.38); those differences do not carry over to
+the next year. Details: <a href="https://github.com/St-Costa/tender-model/blob/main/docs/model/results.md">results</a>.
+The model is now frozen and being scored on awards published after
+2026-11-23 (waiting: 0 of 150 tenders for a first reading).</p>
 
-<h2>Variant radar (Germany 2025, demo)</h2>
-<p>7597 modifications, 97 linked
-(1.3%),
-median value 0.07 MEUR.
-Causes: {&#x27;additional_works&#x27;: 5561, &#x27;unforeseen&#x27;: 1933, &#x27;replacement&#x27;: 25, &#x27;de_minimis&#x27;: 13, &#x27;non_substantial&#x27;: 58, &#x27;review_clause&#x27;: 7}.</p>
+<h2>2. How crowded a tender will be</h2>
+<p>Predicted from what is known on publication day: estimated value, procedure, award
+criteria, framework or not, place and type of work. Tested on 1,020
+tenders from 2026 against the average number of bidders, with the rule fixed in advance
+(<a href="https://github.com/St-Costa/tender-model/blob/main/docs/model/preregistration.md">pre-registration</a>): log score
++0.061 per tender, 95% interval [0.026,
+0.094].</p>
+<div class="legend"><span><i style="background:var(--accent2)"></i>predicted</span>
+<span><i style="background:var(--accent)"></i>observed</span></div>
+<svg viewBox="0 0 560 280" role="img" aria-labelledby="cb-t"><title id="cb-t">Predicted and observed number of bidders by decile, 2026</title><line class="grid" x1="44" x2="550" y1="236.0" y2="236.0"/><text class="tick" x="36" y="240.0" text-anchor="end">0</text><line class="grid" x1="44" x2="550" y1="186.66666666666666" y2="186.66666666666666"/><text class="tick" x="36" y="190.66666666666666" text-anchor="end">2</text><line class="grid" x1="44" x2="550" y1="137.33333333333331" y2="137.33333333333331"/><text class="tick" x="36" y="141.33333333333331" text-anchor="end">4</text><line class="grid" x1="44" x2="550" y1="88.0" y2="88.0"/><text class="tick" x="36" y="92.0" text-anchor="end">6</text><line class="grid" x1="44" x2="550" y1="38.66666666666666" y2="38.66666666666666"/><text class="tick" x="36" y="42.66666666666666" text-anchor="end">8</text><rect class="bar-a" x="50.1" y="175.2" width="18.2" height="60.8"><title>predicted 2.5</title></rect><rect class="bar-b" x="70.3" y="161.0" width="18.2" height="75.0"><title>observed 3.0 (102 tenders)</title></rect><text class="tick" x="69.3" y="252" text-anchor="middle">1</text><rect class="bar-a" x="100.7" y="160.9" width="18.2" height="75.1"><title>predicted 3.0</title></rect><rect class="bar-b" x="120.9" y="153.5" width="18.2" height="82.5"><title>observed 3.3 (102 tenders)</title></rect><text class="tick" x="119.9" y="252" text-anchor="middle">2</text><rect class="bar-a" x="151.3" y="147.0" width="18.2" height="89.0"><title>predicted 3.6</title></rect><rect class="bar-b" x="171.5" y="137.3" width="18.2" height="98.7"><title>observed 4.0 (102 tenders)</title></rect><text class="tick" x="170.5" y="252" text-anchor="middle">3</text><rect class="bar-a" x="201.9" y="136.2" width="18.2" height="99.8"><title>predicted 4.0</title></rect><rect class="bar-b" x="222.1" y="146.5" width="18.2" height="89.5"><title>observed 3.6 (102 tenders)</title></rect><text class="tick" x="221.1" y="252" text-anchor="middle">4</text><rect class="bar-a" x="252.5" y="128.6" width="18.2" height="107.4"><title>predicted 4.4</title></rect><rect class="bar-b" x="272.7" y="131.0" width="18.2" height="105.0"><title>observed 4.3 (102 tenders)</title></rect><text class="tick" x="271.7" y="252" text-anchor="middle">5</text><rect class="bar-a" x="303.1" y="119.7" width="18.2" height="116.3"><title>predicted 4.7</title></rect><rect class="bar-b" x="323.3" y="119.0" width="18.2" height="117.0"><title>observed 4.7 (102 tenders)</title></rect><text class="tick" x="322.3" y="252" text-anchor="middle">6</text><rect class="bar-a" x="353.7" y="110.2" width="18.2" height="125.8"><title>predicted 5.1</title></rect><rect class="bar-b" x="373.9" y="118.7" width="18.2" height="117.3"><title>observed 4.8 (102 tenders)</title></rect><text class="tick" x="372.9" y="252" text-anchor="middle">7</text><rect class="bar-a" x="404.3" y="100.1" width="18.2" height="135.9"><title>predicted 5.5</title></rect><rect class="bar-b" x="424.5" y="124.8" width="18.2" height="111.2"><title>observed 4.5 (102 tenders)</title></rect><text class="tick" x="423.5" y="252" text-anchor="middle">8</text><rect class="bar-a" x="454.9" y="87.8" width="18.2" height="148.2"><title>predicted 6.0</title></rect><rect class="bar-b" x="475.1" y="87.8" width="18.2" height="148.2"><title>observed 6.0 (102 tenders)</title></rect><text class="tick" x="474.1" y="252" text-anchor="middle">9</text><rect class="bar-a" x="505.5" y="64.7" width="18.2" height="171.3"><title>predicted 6.9</title></rect><rect class="bar-b" x="525.7" y="47.9" width="18.2" height="188.1"><title>observed 7.6 (102 tenders)</title></rect><text class="tick" x="524.7" y="252" text-anchor="middle">10</text><text class="axis" x="302.0" y="274" text-anchor="middle">decile of predicted crowding (1 = least crowded)</text></svg>
 
-<h2>Weekly signal (demo)</h2>
-<table><tr><th>Firm</th><th>Tender</th><th>Buyer</th><th>P</th></tr><tr><td>t3 hus 2</td><td>723634-2026</td><td>Aktiebolaget Svenska Bostäder</td><td>60.4%</td></tr>
-<tr><td>nyab mälardalen</td><td>785618-2026</td><td>Trafikverket Myndighet</td><td>58.5%</td></tr>
-<tr><td>rekab entreprenad</td><td>764233-2026</td><td>Aktiebolaget Svenska Bostäder</td><td>57.3%</td></tr>
-<tr><td>t3 hus 2</td><td>764233-2026</td><td>Aktiebolaget Svenska Bostäder</td><td>57.1%</td></tr>
-<tr><td>ncc industry</td><td>795044-2026</td><td>Trafikverket Myndighet</td><td>56.8%</td></tr>
-<tr><td>ncc industry</td><td>737295-2026</td><td>Trafikverket Myndighet</td><td>56.6%</td></tr>
-<tr><td>ncc industry</td><td>788853-2026</td><td>Trafikverket Myndighet</td><td>56.4%</td></tr>
-<tr><td>nyab mälardalen</td><td>755233-2026</td><td>Huddinge kommun</td><td>56.0%</td></tr>
-<tr><td>nyab mälardalen</td><td>753193-2026</td><td>Trafikverket Myndighet</td><td>55.9%</td></tr>
-<tr><td>ncc industry</td><td>785618-2026</td><td>Trafikverket Myndighet</td><td>55.1%</td></tr>
-<tr><td>ncc industry</td><td>753193-2026</td><td>Trafikverket Myndighet</td><td>54.8%</td></tr>
-<tr><td>nyab mälardalen</td><td>795044-2026</td><td>Trafikverket Myndighet</td><td>54.6%</td></tr>
-<tr><td>rekab entreprenad</td><td>723634-2026</td><td>Aktiebolaget Svenska Bostäder</td><td>54.5%</td></tr>
-<tr><td>nyab mälardalen</td><td>723634-2026</td><td>Aktiebolaget Svenska Bostäder</td><td>54.3%</td></tr>
-<tr><td>ncc industry</td><td>778604-2026</td><td>Trafikverket Myndighet</td><td>54.2%</td></tr>
-<tr><td>nyab mälardalen</td><td>764233-2026</td><td>Aktiebolaget Svenska Bostäder</td><td>53.8%</td></tr>
-<tr><td>t3 hus 2</td><td>763174-2026</td><td>Region Gävleborg</td><td>52.8%</td></tr>
-<tr><td>t3 hus 2</td><td>755233-2026</td><td>Huddinge kommun</td><td>52.4%</td></tr>
-<tr><td>ncc industry</td><td>785775-2026</td><td>Trafikverket Myndighet</td><td>52.3%</td></tr>
-<tr><td>nyab mälardalen</td><td>778604-2026</td><td>Trafikverket Myndighet</td><td>52.2%</td></tr></table>
+<h3>This week: 2026-11-16 to 2026-11-23</h3>
+<p>34 new Swedish construction tenders, most crowded first. The frequent
+bidders are past behaviour, not a forecast; together with the expected crowding they are
+the reason to call a firm this week.</p>
+<div class="scroll"><table><thead><tr><th>Tender</th><th>Deadline</th><th>Expected bidders</th><th>P(6+)</th><th>Frequent bidders, this work and region</th></tr></thead><tbody><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/798188-2026">Brunnsborrning</a><div class="muted">Sinfra · Sweden (no region given)</div></td><td class="date">2026-12-18</td><td>6.8</td><td>57%</td><td>Geomatikk Sverige AB, Eningo AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/796797-2026">Ramavtal Entreprenad Bygg, Luleå, Boden och Sunderbyn</a><div class="muted">Region Norrbotten · Upper Norrland</div></td><td class="date">2026-12-17</td><td>6.7</td><td>56%</td><td>GRK Sverige AB, Peab Sverige AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/799735-2026">Beläggningsarbeten och anläggningsarbeten - Hudiksvalls kommun</a><div class="muted">Hudiksvalls kommun · North Middle Sweden</div></td><td class="date">2026-12-18</td><td>6.7</td><td>56%</td><td>Linjemontage i Grästorp AB, Craftor AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/812236-2026">Ramavtal servicearbeten inom bygg</a><div class="muted">Aktiebolaget Trelleborgshem · South Sweden</div></td><td class="date">2027-01-11</td><td>6.6</td><td>55%</td><td>Skanska Sverige AB, Peab Sverige AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/798469-2026">Bryggor trä, betong och övriga konstruktioner</a><div class="muted">Kalmar Kommun · Småland and islands</div></td><td class="date">2027-01-08</td><td>6.3</td><td>52%</td><td>Peab Sverige AB, NCC Sverige AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/811261-2026">Maskin och transporttjänster</a><div class="muted">Västerbergslagen Energi AB · North Middle Sweden</div></td><td class="date">2026-12-22</td><td>6.3</td><td>52%</td><td>Linjemontage i Grästorp AB, Craftor AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/799685-2026">Ramavtal markentreprenad på Solna sjukhusområde</a><div class="muted">Locum AB · Stockholm</div></td><td class="date">2027-01-19</td><td>6.1</td><td>50%</td><td>Infranord AB, Infrakraft Sverige AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/801427-2026">Ramavtal mark- och beläggningsarbeten</a><div class="muted">Österåkers kommun · Stockholm</div></td><td class="date">2026-11-30</td><td>6.1</td><td>50%</td><td>Infranord AB, Infrakraft Sverige AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">Ramavtal Byggarbeten</a><div class="muted">Eskilstuna Kommunfastigheter Aktiebolag · East Middle Sweden</div></td><td class="date">2027-01-14</td><td>6.0</td><td>48%</td><td>NCC Sverige AB, Byggpartner i Dalarna AB</td></tr><tr><td><a href="https://ted.europa.eu/en/notice/-/detail/800384-2026">Ramavtal plantering och skötsel av träd</a><div class="muted">Trafikkontoret · Stockholm</div></td><td class="date">2026-12-17</td><td>5.8</td><td>47%</td><td>Infranord AB, Infrakraft Sverige AB</td></tr></tbody></table></div>
+<p class="muted">All 34 tenders, with frequent bidders per buyer:
+<a href="weekly_signal.md">weekly_signal.md</a>. Every forecast is stored in
+<code>forecasts/</code> to be scored when the awards are published.</p>
 
-<h2>Account briefs</h2>
-<section><h3>ncc sverige</h3><p>Bids 167, wins 35, expected 35.24; below 20%: 94 (7 won); avoidable base 90.1 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 416894143, &#x27;c=0.006,M=0.03&#x27;: 90073209, &#x27;c=0.004,M=0.04&#x27;: 10737370}.</p><p>Usually against: skanska sverige (61), peab sverige (57), bygg dialog (34), peab anläggning (24), byggpartner i dalarna (18).</p><p>p=5% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=5% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=7% 771861-2026 Fortifikationsverket 13 bidders <a href="https://ted.europa.eu/en/notice/771861-2026/xml">TED</a></p></section>
-<section><h3>peab sverige</h3><p>Bids 187, wins 36, expected 36.03; below 20%: 127 (13 won); avoidable base 68.4 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 340185061, &#x27;c=0.006,M=0.03&#x27;: 68382597, &#x27;c=0.004,M=0.04&#x27;: 5354353}.</p><p>Usually against: skanska sverige (59), ncc sverige (57), bygg dialog (29), rekab entreprenad (27), floden byggnads (20).</p><p>p=5% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=5% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=6% 102849-2026#LOT-1 Laholmshem AB 12 bidders <a href="https://ted.europa.eu/en/notice/102849-2026#LOT-1/xml">TED</a></p></section>
-<section><h3>nåiden bygg</h3><p>Bids 23, wins 1, expected 2.6; below 20%: 21 (1 won); avoidable base 60.4 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 191277321, &#x27;c=0.006,M=0.03&#x27;: 60378142, &#x27;c=0.004,M=0.04&#x27;: 1839426}.</p><p>Usually against: peab sverige (16), rekab entreprenad (15), ncc sverige (9), skanska sverige (7), nyab sverige (7).</p><p>p=4% 510057-2025 Fortifikationsverket 11 bidders <a href="https://ted.europa.eu/en/notice/510057-2025/xml">TED</a></p><p>p=4% 510601-2025 Fortifikationsverket 11 bidders <a href="https://ted.europa.eu/en/notice/510601-2025/xml">TED</a></p><p>p=5% 272867-2026 Bostaden i Umeå AB 6 bidders <a href="https://ted.europa.eu/en/notice/272867-2026/xml">TED</a></p></section>
-<section><h3>bygg dialog</h3><p>Bids 67, wins 19, expected 18.19; below 20%: 26 (3 won); avoidable base 47.0 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 245718052, &#x27;c=0.006,M=0.03&#x27;: 46961355, &#x27;c=0.004,M=0.04&#x27;: 243743}.</p><p>Usually against: ncc sverige (34), skanska sverige (32), peab sverige (29), byggpartner i dalarna (21), t3 hus 2 (9).</p><p>p=9% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=9% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=11% 165243-2026 Grums kommun 7 bidders <a href="https://ted.europa.eu/en/notice/165243-2026/xml">TED</a></p></section>
-<section><h3>ssea svensk samverkansentreprenadaktiebolag</h3><p>Bids 16, wins 4, expected 3.7; below 20%: 8 (2 won); avoidable base 43.0 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 147725004, &#x27;c=0.006,M=0.03&#x27;: 42982421, &#x27;c=0.004,M=0.04&#x27;: 69688}.</p><p>Usually against: ncc sverige (11), skanska sverige (9), bygg dialog (8), byggpartner i dalarna (5), peab sverige (4).</p><p>p=9% 475019-2026 Eskilstuna Kommunfastigheter Aktiebolag 9 bidders <a href="https://ted.europa.eu/en/notice/475019-2026/xml">TED</a></p><p>p=10% 614884-2024#LOT-1 Huddinge Samhällsfastigheter AB 8 bidders <a href="https://ted.europa.eu/en/notice/614884-2024#LOT-1/xml">TED</a></p><p>p=10% 614884-2024#LOT-2 Huddinge Samhällsfastigheter AB 8 bidders <a href="https://ted.europa.eu/en/notice/614884-2024#LOT-2/xml">TED</a></p></section>
-<section><h3>byggpartner i dalarna</h3><p>Bids 44, wins 6, expected 6.53; below 20%: 35 (0 won); avoidable base 40.4 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 123593871, &#x27;c=0.006,M=0.03&#x27;: 40373298, &#x27;c=0.004,M=0.04&#x27;: 3365360}.</p><p>Usually against: bygg dialog (21), ncc sverige (18), skanska sverige (16), peab sverige (14), in3prenör (12).</p><p>p=4% 299629-2024 Uppsala Kommun Skolfastigheter AB 12 bidders <a href="https://ted.europa.eu/en/notice/299629-2024/xml">TED</a></p><p>p=5% 405677-2026 Fortifikationsverket 14 bidders <a href="https://ted.europa.eu/en/notice/405677-2026/xml">TED</a></p><p>p=6% 210783-2025 AB Väsbyhem 9 bidders <a href="https://ted.europa.eu/en/notice/210783-2025/xml">TED</a></p></section>
-<section><h3>ssea</h3><p>Bids 6, wins 0, expected 0.57; below 20%: 6 (0 won); avoidable base 34.2 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 74568624, &#x27;c=0.006,M=0.03&#x27;: 34227937, &#x27;c=0.004,M=0.04&#x27;: 11852578}.</p><p>Usually against: bygg dialog (4), peab sverige (4), byggpartner i dalarna (3), skanska sverige (2), in3prenör (2).</p><p>p=6% 398097-2026 Upphandlingscenter Falun Borlänge-regionen 9 bidders <a href="https://ted.europa.eu/en/notice/398097-2026/xml">TED</a></p><p>p=6% 186058-2025 Lejonfastigheter AB 11 bidders <a href="https://ted.europa.eu/en/notice/186058-2025/xml">TED</a></p><p>p=7% 425156-2026 MKB Fastighets Aktiebolag 8 bidders <a href="https://ted.europa.eu/en/notice/425156-2026/xml">TED</a></p></section>
-<section><h3>österling bygg</h3><p>Bids 6, wins 0, expected 1.04; below 20%: 2 (0 won); avoidable base 30.1 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 71503625, &#x27;c=0.006,M=0.03&#x27;: 30110496, &#x27;c=0.004,M=0.04&#x27;: 7347328}.</p><p>Usually against: byggpartner i dalarna (5), skanska sverige (3), bygg dialog (2), ncc construction sverige (2), peab sverige (2).</p><p>p=8% 398097-2026 Upphandlingscenter Falun Borlänge-regionen 9 bidders <a href="https://ted.europa.eu/en/notice/398097-2026/xml">TED</a></p><p>p=9% 764054-2025 Upphandlingscenter Falun Borlänge-regionen 8 bidders <a href="https://ted.europa.eu/en/notice/764054-2025/xml">TED</a></p></section>
-<section><h3>jsb construction</h3><p>Bids 43, wins 3, expected 4.07; below 20%: 39 (2 won); avoidable base 18.7 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 46216142, &#x27;c=0.006,M=0.03&#x27;: 18721047, &#x27;c=0.004,M=0.04&#x27;: 6494040}.</p><p>Usually against: peab sverige (16), thage i skåne (7), byggmästar´n i skåne (6), skanska sverige (6), treano bygg (6).</p><p>p=3% 247089-2026#LOT-1 Höörs Fastighetsaktiebolag 15 bidders <a href="https://ted.europa.eu/en/notice/247089-2026#LOT-1/xml">TED</a></p><p>p=4% 299629-2024 Uppsala Kommun Skolfastigheter AB 12 bidders <a href="https://ted.europa.eu/en/notice/299629-2024/xml">TED</a></p><p>p=4% 399580-2026 Region Skåne, Regionfastigheter 11 bidders <a href="https://ted.europa.eu/en/notice/399580-2026/xml">TED</a></p></section>
-<section><h3>peab anläggning</h3><p>Bids 160, wins 32, expected 32.66; below 20%: 91 (13 won); avoidable base 17.7 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 158334739, &#x27;c=0.006,M=0.03&#x27;: 17694802, &#x27;c=0.004,M=0.04&#x27;: 1113910}.</p><p>Usually against: svevia (48), terranor (37), skanska sverige (30), ncc sverige (24), grk sverige (12).</p><p>p=4% 750726-2026#LOT-1 Göteborgs Begravningssamfällighet 13 bidders <a href="https://ted.europa.eu/en/notice/750726-2026#LOT-1/xml">TED</a></p><p>p=4% 750726-2026#LOT-2 Göteborgs Begravningssamfällighet 13 bidders <a href="https://ted.europa.eu/en/notice/750726-2026#LOT-2/xml">TED</a></p><p>p=4% 739273-2024 Umeå kommun 12 bidders <a href="https://ted.europa.eu/en/notice/739273-2024/xml">TED</a></p></section>
-<section><h3>veidekke entreprenad</h3><p>Bids 53, wins 11, expected 11.06; below 20%: 31 (2 won); avoidable base 14.9 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 79915092, &#x27;c=0.006,M=0.03&#x27;: 14929095, &#x27;c=0.004,M=0.04&#x27;: 2443252}.</p><p>Usually against: skanska sverige (20), peab sverige (15), ncc sverige (14), peab anläggning (11), grk sverige (9).</p><p>p=5% 739273-2024 Umeå kommun 12 bidders <a href="https://ted.europa.eu/en/notice/739273-2024/xml">TED</a></p><p>p=6% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=6% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p></section>
-<section><h3>skanska sverige</h3><p>Bids 174, wins 49, expected 48.11; below 20%: 59 (10 won); avoidable base 13.6 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 334375384, &#x27;c=0.006,M=0.03&#x27;: 13565384, &#x27;c=0.004,M=0.04&#x27;: 424774}.</p><p>Usually against: ncc sverige (61), peab sverige (59), bygg dialog (32), peab anläggning (30), veidekke entreprenad (20).</p><p>p=8% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=8% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=11% 165243-2026 Grums kommun 7 bidders <a href="https://ted.europa.eu/en/notice/165243-2026/xml">TED</a></p></section>
-<section><h3>ncc construction sverige</h3><p>Bids 8, wins 3, expected 2.46; below 20%: 3 (1 won); avoidable base 13.4 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 61621821, &#x27;c=0.006,M=0.03&#x27;: 13355080, &#x27;c=0.004,M=0.04&#x27;: 0}.</p><p>Usually against: peab sverige (3), bygg dialog (3), byggpartner i dalarna (3), skanska sverige (3), grk sverige (2).</p><p>p=15% 398097-2026 Upphandlingscenter Falun Borlänge-regionen 9 bidders <a href="https://ted.europa.eu/en/notice/398097-2026/xml">TED</a></p><p>p=15% 417861-2026 HAGFORS KOMMUN 7 bidders <a href="https://ted.europa.eu/en/notice/417861-2026/xml">TED</a></p><p>p=16% 764054-2025 Upphandlingscenter Falun Borlänge-regionen 8 bidders <a href="https://ted.europa.eu/en/notice/764054-2025/xml">TED</a></p></section>
-<section><h3>bravida sverige</h3><p>Bids 23, wins 3, expected 3.63; below 20%: 19 (1 won); avoidable base 12.9 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 67504040, &#x27;c=0.006,M=0.03&#x27;: 12946965, &#x27;c=0.004,M=0.04&#x27;: 2929644}.</p><p>Usually against: assemblin el (4), elajo el &amp; energiteknik (4), assemblin vs (3), arka energy (3), energilagret nordic group (3).</p><p>p=5% 151151-2024#LOT-1 Halmstads Energi och Miljö AB 11 bidders <a href="https://ted.europa.eu/en/notice/151151-2024#LOT-1/xml">TED</a></p><p>p=5% 151151-2024#LOT-2 Halmstads Energi och Miljö AB 11 bidders <a href="https://ted.europa.eu/en/notice/151151-2024#LOT-2/xml">TED</a></p><p>p=5% 151151-2024#LOT-3 Halmstads Energi och Miljö AB 11 bidders <a href="https://ted.europa.eu/en/notice/151151-2024#LOT-3/xml">TED</a></p></section>
-<section><h3>serneke sverige</h3><p>Bids 23, wins 2, expected 2.79; below 20%: 20 (2 won); avoidable base 12.5 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 36711335, &#x27;c=0.006,M=0.03&#x27;: 12478957, &#x27;c=0.004,M=0.04&#x27;: 2730505}.</p><p>Usually against: peab sverige (15), skanska sverige (7), henrik anderssons byggnads (7), wästbygg entreprenad (6), betbygg sverige (6).</p><p>p=4% 536793-2024#LOT-1 Laholmshem AB 11 bidders <a href="https://ted.europa.eu/en/notice/536793-2024#LOT-1/xml">TED</a></p><p>p=4% 536793-2024#LOT-2 Laholmshem AB 11 bidders <a href="https://ted.europa.eu/en/notice/536793-2024#LOT-2/xml">TED</a></p><p>p=6% 399580-2026 Region Skåne, Regionfastigheter 11 bidders <a href="https://ted.europa.eu/en/notice/399580-2026/xml">TED</a></p></section>
-<section><h3>betbygg sverige</h3><p>Bids 18, wins 1, expected 2.01; below 20%: 14 (0 won); avoidable base 9.4 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 25722580, &#x27;c=0.006,M=0.03&#x27;: 9409974, &#x27;c=0.004,M=0.04&#x27;: 3138566}.</p><p>Usually against: peab sverige (10), serneke sverige (6), henrik anderssons byggnads (5), jsb construction (4), byggmästar´n i skåne (3).</p><p>p=3% 102849-2026#LOT-1 Laholmshem AB 12 bidders <a href="https://ted.europa.eu/en/notice/102849-2026#LOT-1/xml">TED</a></p><p>p=3% 102849-2026#LOT-2 Laholmshem AB 12 bidders <a href="https://ted.europa.eu/en/notice/102849-2026#LOT-2/xml">TED</a></p><p>p=4% 74097-2025 Eskilstuna Kommunfastigheter Aktiebolag 14 bidders <a href="https://ted.europa.eu/en/notice/74097-2025/xml">TED</a></p></section>
-<section><h3>svevia</h3><p>Bids 171, wins 43, expected 43.76; below 20%: 65 (7 won); avoidable base 9.0 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 93449728, &#x27;c=0.006,M=0.03&#x27;: 9010418, &#x27;c=0.004,M=0.04&#x27;: 582967}.</p><p>Usually against: peab anläggning (48), terranor (46), peab asfalt (41), ncc industry (33), skanska industrial solutions (20).</p><p>p=5% 806589-2026 Kretslopp och vatten 9 bidders <a href="https://ted.europa.eu/en/notice/806589-2026/xml">TED</a></p><p>p=7% 831473-2025 Västerås stad 9 bidders <a href="https://ted.europa.eu/en/notice/831473-2025/xml">TED</a></p><p>p=7% 709981-2025 Fortifikationsverket 9 bidders <a href="https://ted.europa.eu/en/notice/709981-2025/xml">TED</a></p></section>
-<section><h3>zengun</h3><p>Bids 8, wins 2, expected 1.55; below 20%: 6 (0 won); avoidable base 8.7 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 103237182, &#x27;c=0.006,M=0.03&#x27;: 8694599, &#x27;c=0.004,M=0.04&#x27;: 0}.</p><p>Usually against: in3prenör (7), oljibe (4), bygg dialog (3), skanska sverige (3), sh bygg sten &amp; anläggning (3).</p><p>p=16% 735194-2025 Fortifikationsverket 5 bidders <a href="https://ted.europa.eu/en/notice/735194-2025/xml">TED</a></p><p>p=17% 105219-2026 Fastighetskontoret 4 bidders <a href="https://ted.europa.eu/en/notice/105219-2026/xml">TED</a></p><p>p=18% 78881-2025 Stockholms Konstnärliga Högskola 6 bidders <a href="https://ted.europa.eu/en/notice/78881-2025/xml">TED</a></p></section>
-<section><h3>presis vägdrift</h3><p>Bids 12, wins 0, expected 1.36; below 20%: 12 (0 won); avoidable base 8.3 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 26043317, &#x27;c=0.006,M=0.03&#x27;: 8325912, &#x27;c=0.004,M=0.04&#x27;: 577614}.</p><p>Usually against: svevia (12), terranor (12), peab anläggning (11), infrakraft drift &amp; underhåll sverige (3), infrakraft sverige (2).</p><p>p=5% 162437-2026 Trafikverket Myndighet 6 bidders <a href="https://ted.europa.eu/en/notice/162437-2026/xml">TED</a></p><p>p=8% 297204-2026 Trafikverket Myndighet 5 bidders <a href="https://ted.europa.eu/en/notice/297204-2026/xml">TED</a></p><p>p=9% 203566-2026 Trafikverket Myndighet 5 bidders <a href="https://ted.europa.eu/en/notice/203566-2026/xml">TED</a></p></section>
-<section><h3>wästbygg entreprenad</h3><p>Bids 13, wins 1, expected 1.4; below 20%: 13 (1 won); avoidable base 7.9 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 21753460, &#x27;c=0.006,M=0.03&#x27;: 7866295, &#x27;c=0.004,M=0.04&#x27;: 1182271}.</p><p>Usually against: peab sverige (9), serneke sverige (6), jsb construction (5), byggmästar´n i skåne (4), nimab entreprenad (4).</p><p>p=5% 74097-2025 Eskilstuna Kommunfastigheter Aktiebolag 14 bidders <a href="https://ted.europa.eu/en/notice/74097-2025/xml">TED</a></p><p>p=8% 399580-2026 Region Skåne, Regionfastigheter 11 bidders <a href="https://ted.europa.eu/en/notice/399580-2026/xml">TED</a></p><p>p=8% 298770-2024 Marks kommun 8 bidders <a href="https://ted.europa.eu/en/notice/298770-2024/xml">TED</a></p></section>
-<section><h3>henrik anderssons byggnads</h3><p>Bids 18, wins 2, expected 2.22; below 20%: 16 (2 won); avoidable base 7.3 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 21171860, &#x27;c=0.006,M=0.03&#x27;: 7256863, &#x27;c=0.004,M=0.04&#x27;: 1180150}.</p><p>Usually against: peab sverige (12), floden byggnads (8), peterson &amp; hansson bygg (8), serneke sverige (7), mvb syd (7).</p><p>p=7% 536793-2024#LOT-1 Laholmshem AB 11 bidders <a href="https://ted.europa.eu/en/notice/536793-2024#LOT-1/xml">TED</a></p><p>p=7% 536793-2024#LOT-2 Laholmshem AB 11 bidders <a href="https://ted.europa.eu/en/notice/536793-2024#LOT-2/xml">TED</a></p><p>p=7% 490993-2024 Aktiebolaget Kristianstadsbyggen 11 bidders <a href="https://ted.europa.eu/en/notice/490993-2024/xml">TED</a></p></section>
-<section><h3>ro-gruppen göteborg</h3><p>Bids 6, wins 0, expected 0.5; below 20%: 6 (0 won); avoidable base 7.0 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 15704151, &#x27;c=0.006,M=0.03&#x27;: 7024216, &#x27;c=0.004,M=0.04&#x27;: 2428765}.</p><p>Usually against: peab sverige (6), bygg dialog (4), skanska sverige (4), veidekke entreprenad (4), ncc sverige (3).</p><p>p=4% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=4% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=6% 538020-2025 Akademiska Hus Aktiebolag 11 bidders <a href="https://ted.europa.eu/en/notice/538020-2025/xml">TED</a></p></section>
-<section><h3>brixly</h3><p>Bids 34, wins 5, expected 5.75; below 20%: 25 (2 won); avoidable base 6.7 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 23264521, &#x27;c=0.006,M=0.03&#x27;: 6726405, &#x27;c=0.004,M=0.04&#x27;: 1358063}.</p><p>Usually against: rune adielsson byggnads (16), peab sverige (10), skanska sverige (8), gbj bygg väst (7), ncc sverige (6).</p><p>p=4% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=4% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=9% 438535-2026 Mölndals stad 8 bidders <a href="https://ted.europa.eu/en/notice/438535-2026/xml">TED</a></p></section>
-<section><h3>skanska industrial solutions</h3><p>Bids 38, wins 5, expected 6.07; below 20%: 31 (3 won); avoidable base 6.5 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 31813687, &#x27;c=0.006,M=0.03&#x27;: 6529700, &#x27;c=0.004,M=0.04&#x27;: 111486}.</p><p>Usually against: peab asfalt (32), ncc industry (28), svevia (20), peab anläggning (3), sandahls grus &amp; asfalt (3).</p><p>p=6% 168086-2026 Trafikverket Myndighet 5 bidders <a href="https://ted.europa.eu/en/notice/168086-2026/xml">TED</a></p><p>p=10% 250326-2026 Trafikverket Myndighet 5 bidders <a href="https://ted.europa.eu/en/notice/250326-2026/xml">TED</a></p><p>p=11% 210106-2024#LOT-2 Trafikverket Myndighet 5 bidders <a href="https://ted.europa.eu/en/notice/210106-2024#LOT-2/xml">TED</a></p></section>
-<section><h3>rune adielsson byggnads</h3><p>Bids 27, wins 3, expected 3.89; below 20%: 23 (0 won); avoidable base 6.2 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 17817803, &#x27;c=0.006,M=0.03&#x27;: 6206432, &#x27;c=0.004,M=0.04&#x27;: 1389451}.</p><p>Usually against: brixly (16), peab sverige (11), skanska sverige (7), bygg dialog (7), ncc sverige (6).</p><p>p=4% 277721-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/277721-2025/xml">TED</a></p><p>p=4% 283850-2025 Ale kommun 15 bidders <a href="https://ted.europa.eu/en/notice/283850-2025/xml">TED</a></p><p>p=4% 165243-2026 Grums kommun 7 bidders <a href="https://ted.europa.eu/en/notice/165243-2026/xml">TED</a></p></section>
-<section><h3>mvb öst</h3><p>Bids 16, wins 2, expected 2.65; below 20%: 12 (0 won); avoidable base 6.2 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 28620458, &#x27;c=0.006,M=0.03&#x27;: 6177819, &#x27;c=0.004,M=0.04&#x27;: 946698}.</p><p>Usually against: arcona (8), bygg dialog (6), ncc sverige (6), skanska sverige (6), byggpartner i dalarna (5).</p><p>p=7% 544856-2025 Eskilstuna Kommunfastigheter Aktiebolag 9 bidders <a href="https://ted.europa.eu/en/notice/544856-2025/xml">TED</a></p><p>p=7% 415943-2026 Eskilstuna Kommunfastigheter Aktiebolag 8 bidders <a href="https://ted.europa.eu/en/notice/415943-2026/xml">TED</a></p><p>p=8% 509430-2024 Fastighetskontoret 8 bidders <a href="https://ted.europa.eu/en/notice/509430-2024/xml">TED</a></p></section>
-<section><h3>bab bygg</h3><p>Bids 11, wins 0, expected 0.87; below 20%: 11 (0 won); avoidable base 5.9 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 13031037, &#x27;c=0.006,M=0.03&#x27;: 5936116, &#x27;c=0.004,M=0.04&#x27;: 2120020}.</p><p>Usually against: byggmästar´n i skåne (6), treano bygg (5), lagans byggnads (4), mta bygg o anläggning i halland (4), peterson &amp; hansson bygg (4).</p><p>p=5% 247089-2026#LOT-1 Höörs Fastighetsaktiebolag 15 bidders <a href="https://ted.europa.eu/en/notice/247089-2026#LOT-1/xml">TED</a></p><p>p=5% 536793-2024#LOT-1 Laholmshem AB 11 bidders <a href="https://ted.europa.eu/en/notice/536793-2024#LOT-1/xml">TED</a></p><p>p=5% 536793-2024#LOT-2 Laholmshem AB 11 bidders <a href="https://ted.europa.eu/en/notice/536793-2024#LOT-2/xml">TED</a></p></section>
-<section><h3>tage &amp; söner i varberg</h3><p>Bids 13, wins 2, expected 2.15; below 20%: 10 (2 won); avoidable base 5.9 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 18019665, &#x27;c=0.006,M=0.03&#x27;: 5921892, &#x27;c=0.004,M=0.04&#x27;: 1514177}.</p><p>Usually against: peab sverige (8), floden byggnads (7), hedin construction (5), lagans byggnads (5), peterson &amp; hansson bygg (4).</p><p>p=6% 102849-2026#LOT-1 Laholmshem AB 12 bidders <a href="https://ted.europa.eu/en/notice/102849-2026#LOT-1/xml">TED</a></p><p>p=6% 102849-2026#LOT-2 Laholmshem AB 12 bidders <a href="https://ted.europa.eu/en/notice/102849-2026#LOT-2/xml">TED</a></p><p>p=7% 538020-2025 Akademiska Hus Aktiebolag 11 bidders <a href="https://ted.europa.eu/en/notice/538020-2025/xml">TED</a></p></section>
-<section><h3>elajo el &amp; energiteknik</h3><p>Bids 7, wins 1, expected 1.1; below 20%: 5 (0 won); avoidable base 5.5 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 13140021, &#x27;c=0.006,M=0.03&#x27;: 5465168, &#x27;c=0.004,M=0.04&#x27;: 1283899}.</p><p>Usually against: bravida sverige (4), arka energy (3), energilagret nordic group (3), fyrstads entek (3), laxviks el &amp; solpanel (3).</p><p>p=8% 151151-2024#LOT-1 Halmstads Energi och Miljö AB 11 bidders <a href="https://ted.europa.eu/en/notice/151151-2024#LOT-1/xml">TED</a></p><p>p=8% 151151-2024#LOT-2 Halmstads Energi och Miljö AB 11 bidders <a href="https://ted.europa.eu/en/notice/151151-2024#LOT-2/xml">TED</a></p><p>p=8% 151151-2024#LOT-3 Halmstads Energi och Miljö AB 11 bidders <a href="https://ted.europa.eu/en/notice/151151-2024#LOT-3/xml">TED</a></p></section>
-<section><h3>arcona</h3><p>Bids 29, wins 7, expected 6.96; below 20%: 12 (3 won); avoidable base 5.4 MSEK; sensitivity {&#x27;c=0.01,M=0.02&#x27;: 34105234, &#x27;c=0.006,M=0.03&#x27;: 5440872, &#x27;c=0.004,M=0.04&#x27;: 29487}.</p><p>Usually against: in3prenör (10), mvb öst (8), ncc sverige (7), skanska sverige (7), winge byggnadsaktiebolag (6).</p><p>p=10% 76434-2026 Uppsala kommun skol- och omsorgsfastigheter AB 8 bidders <a href="https://ted.europa.eu/en/notice/76434-2026/xml">TED</a></p><p>p=10% 320590-2026 Uppsala kommun skol- och omsorgsfastigheter AB 8 bidders <a href="https://ted.europa.eu/en/notice/320590-2026/xml">TED</a></p><p>p=10% 80297-2026 Uppsala kommun skol- och omsorgsfastigheter AB 6 bidders <a href="https://ted.europa.eu/en/notice/80297-2026/xml">TED</a></p></section>
-</body>
+<h2>3. Who spends most on long shots</h2>
+<p>If the chance of winning is about 1 in n, a bid pays when 1/n is above the bid cost
+divided by the margin. With a bid cost of 0.6% of contract value and a
+3% margin (<a href="https://github.com/St-Costa/tender-model/blob/main/docs/model/thresholds.md">sources</a>), that means fewer
+than 6 bidders. Companies with at least five long shots are listed,
+ranked by the cost column: what the long shots cost beyond the
+margin they could be expected to bring: a lower bound, because tenders below the EU
+threshold are not in the data.</p>
+<h3>Regional and mid-size companies</h3>
+<div class="scroll"><table><thead><tr><th>Company</th><th>Bids</th><th>Long shots</th><th>Won / expected</th><th>Cost, MSEK</th></tr></thead><tbody><tr><td>Bygg Dialog AB</td><td>74</td><td>28</td><td>5 / 3.6</td><td>51.0</td></tr><tr><td>SSEA Svensk Samverkansentreprenadaktiebolag</td><td>25</td><td>12</td><td>2 / 1.5</td><td>40.1</td></tr><tr><td>Byggpartner i Dalarna AB</td><td>46</td><td>21</td><td>0 / 2.6</td><td>29.6</td></tr><tr><td>Tuna Entreprenad AB</td><td>20</td><td>15</td><td>3 / 1.9</td><td>23.3</td></tr><tr><td>In3prenör AB</td><td>29</td><td>12</td><td>2 / 1.7</td><td>20.8</td></tr><tr><td>JSB Construction AB</td><td>46</td><td>26</td><td>0 / 3.2</td><td>8.6</td></tr><tr><td>Floden Byggnads AB</td><td>38</td><td>24</td><td>3 / 3.1</td><td>7.7</td></tr><tr><td>Serneke Sverige AB</td><td>23</td><td>16</td><td>2 / 2.2</td><td>6.7</td></tr><tr><td>Byggmästar´n i Skåne AB</td><td>26</td><td>20</td><td>4 / 2.5</td><td>6.7</td></tr><tr><td>Bravida Sverige AB</td><td>23</td><td>8</td><td>0 / 1.0</td><td>6.7</td></tr><tr><td>Wästbygg Entreprenad AB</td><td>15</td><td>13</td><td>1 / 1.6</td><td>6.5</td></tr><tr><td>Henrik Anderssons Byggnads AB</td><td>18</td><td>16</td><td>2 / 2.0</td><td>5.7</td></tr><tr><td>Betbygg Sverige AB</td><td>18</td><td>13</td><td>0 / 1.5</td><td>5.5</td></tr><tr><td>Peterson &amp; Hansson Bygg AB</td><td>20</td><td>19</td><td>3 / 2.5</td><td>5.0</td></tr><tr><td>Arka Energy AB</td><td>10</td><td>6</td><td>1 / 0.7</td><td>4.9</td></tr><tr><td>MTA Bygg &amp; Anläggning AB</td><td>21</td><td>19</td><td>3 / 2.5</td><td>4.7</td></tr><tr><td>Arcona Aktiebolag</td><td>29</td><td>10</td><td>4 / 1.4</td><td>4.6</td></tr><tr><td>SH Bygg Sten &amp; Anläggning AB</td><td>45</td><td>24</td><td>2 / 3.2</td><td>4.5</td></tr><tr><td>Tage &amp; Söner i Varberg AB</td><td>13</td><td>8</td><td>1 / 1.0</td><td>4.5</td></tr><tr><td>HMB Construction AB</td><td>24</td><td>14</td><td>2 / 1.7</td><td>4.3</td></tr></tbody></table></div>
+<h3>National groups</h3>
+<p class="muted">Listed apart: a group-level sale, decided differently.</p>
+<div class="scroll"><table><thead><tr><th>Company</th><th>Bids</th><th>Long shots</th><th>Won / expected</th><th>Cost, MSEK</th></tr></thead><tbody><tr><td>NCC Sverige AB</td><td>185</td><td>66</td><td>4 / 8.9</td><td>59.6</td></tr><tr><td>Skanska Sverige AB</td><td>175</td><td>70</td><td>12 / 9.2</td><td>55.8</td></tr><tr><td>Peab Sverige AB</td><td>187</td><td>86</td><td>8 / 11.9</td><td>46.1</td></tr><tr><td>Veidekke Entreprenad AB</td><td>53</td><td>21</td><td>1 / 2.6</td><td>9.8</td></tr><tr><td>Peab Anläggning AB</td><td>160</td><td>44</td><td>6 / 6.0</td><td>5.6</td></tr><tr><td>Svevia AB</td><td>171</td><td>30</td><td>2 / 4.3</td><td>4.4</td></tr></tbody></table></div>
+<h3>Company briefs</h3>
+<details class="brief"><summary><span>Bygg Dialog AB</span>
+<span class="muted">28 long shots · 51.0 MSEK</span></summary>
+<p class="muted">org. nr 556705-6097 · regional / mid-size</p>
+<p><strong>74 tenders entered, 22 won</strong> (16.7 expected
+at 1 in n). <strong>28 were long shots</strong> (six or more bidders); it won
+5 of them (3.6 expected). Their cost beyond the margin they could
+be expected to bring: <strong>51.0 MSEK</strong> at the base assumptions
+(0.9 optimistic, 273.0 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>18</td><td>13</td><td>7.0</td></tr><tr><td>4-5</td><td>28</td><td>4</td><td>6.1</td></tr><tr><td>6-9</td><td>25</td><td>4</td><td>3.3</td></tr><tr><td>10+</td><td>3</td><td>1</td><td>0.2</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Arvika Fastighets AB: 5 bids, 0 won</li><li>Akademiska Hus Aktiebolag: 5 bids, 1 won</li><li>Locum AB: 4 bids, 1 won</li></ul>
+<h4>Most frequent competitors</h4><p>NCC Sverige AB (39), Skanska Sverige AB (35), Peab Sverige AB (33), Byggpartner i Dalarna AB (23), SSEA Svensk Samverkansentreprenadaktiebolag (12).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li><li>2026-06-03 · Falköpings kommun: 7 bidders, 275.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/442778-2026">notice 442778-2026</a></li><li>2026-06-02 · Hagfors kommun: 7 bidders, 250.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/417861-2026">notice 417861-2026</a></li></ul>
+</details><details class="brief"><summary><span>SSEA Svensk Samverkansentreprenadaktiebolag</span>
+<span class="muted">12 long shots · 40.1 MSEK</span></summary>
+<p class="muted">org. nr 559021-0794 · regional / mid-size</p>
+<p><strong>25 tenders entered, 5 won</strong> (5.4 expected
+at 1 in n). <strong>12 were long shots</strong> (six or more bidders); it won
+2 of them (1.5 expected). Their cost beyond the margin they could
+be expected to bring: <strong>40.1 MSEK</strong> at the base assumptions
+(0.1 optimistic, 202.3 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>8</td><td>3</td><td>2.8</td></tr><tr><td>4-5</td><td>5</td><td>0</td><td>1.1</td></tr><tr><td>6-9</td><td>11</td><td>2</td><td>1.4</td></tr><tr><td>10+</td><td>1</td><td>0</td><td>0.1</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Huddinge Samhällsfastigheter AB: 3 bids, 0 won</li><li>Fastighetskontoret: 3 bids, 1 won</li><li>Malmö kommun: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>NCC Sverige AB (14), Bygg Dialog AB (12), Skanska Sverige AB (12), Peab Sverige AB (10), Byggpartner i Dalarna AB (8).</p>
+<h4>Most recent long shots</h4><ul><li>2026-05-06 · Upphandlingscenter Falun Borlänge-regionen: 9 bidders, 7,500.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/398097-2026">notice 398097-2026</a></li><li>2026-04-27 · MKB Fastighets Aktiebolag: 8 bidders, 130.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/425156-2026">notice 425156-2026</a></li><li>2025-08-04 · Eskilstuna Kommunfastigheter Aktiebolag: 9 bidders, 9.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/544856-2025">notice 544856-2025</a></li></ul>
+</details><details class="brief"><summary><span>Byggpartner i Dalarna AB</span>
+<span class="muted">21 long shots · 29.6 MSEK</span></summary>
+<p class="muted">org. nr 556531-9984 · regional / mid-size</p>
+<p><strong>46 tenders entered, 6 won</strong> (9.2 expected
+at 1 in n). <strong>21 were long shots</strong> (six or more bidders); it won
+0 of them (2.6 expected). Their cost beyond the margin they could
+be expected to bring: <strong>29.6 MSEK</strong> at the base assumptions
+(0.2 optimistic, 114.3 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>7</td><td>2</td><td>2.7</td></tr><tr><td>4-5</td><td>18</td><td>4</td><td>3.9</td></tr><tr><td>6-9</td><td>19</td><td>0</td><td>2.5</td></tr><tr><td>10+</td><td>2</td><td>0</td><td>0.2</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Eskilstuna Kommunfastigheter Aktiebolag: 7 bids, 1 won</li><li>Upphandlingscenter Falun Borlänge-regionen: 4 bids, 0 won</li><li>Uppsala kommun skol- och omsorgsfastigheter AB: 4 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Bygg Dialog AB (23), NCC Sverige AB (21), Skanska Sverige AB (17), Peab Sverige AB (14), In3prenör AB (13).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li><li>2026-09-25 · Räddningstjänsten Mälardalen: 6 bidders, 120.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/778107-2026">notice 778107-2026</a></li><li>2026-06-02 · Hagfors kommun: 7 bidders, 250.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/417861-2026">notice 417861-2026</a></li></ul>
+</details><details class="brief"><summary><span>Tuna Entreprenad AB</span>
+<span class="muted">15 long shots · 23.3 MSEK</span></summary>
+<p class="muted">org. nr 556743-2520 · regional / mid-size</p>
+<p><strong>20 tenders entered, 7 won</strong> (3.1 expected
+at 1 in n). <strong>15 were long shots</strong> (six or more bidders); it won
+3 of them (1.9 expected). Their cost beyond the margin they could
+be expected to bring: <strong>23.3 MSEK</strong> at the base assumptions
+(0.3 optimistic, 72.1 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>1</td><td>1</td><td>0.3</td></tr><tr><td>4-5</td><td>4</td><td>3</td><td>0.9</td></tr><tr><td>6-9</td><td>13</td><td>3</td><td>1.7</td></tr><tr><td>10+</td><td>2</td><td>0</td><td>0.1</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Eskilstuna Kommunfastigheter Aktiebolag: 8 bids, 2 won</li><li>Västerås stad: 3 bids, 1 won</li><li>Eskilstuna Strängnäs Energi och Miljö Aktiebolag: 2 bids, 2 won</li></ul>
+<h4>Most frequent competitors</h4><p>HMB Construction AB (10), NCC Sverige AB (9), Peab Sverige AB (7), Byggmäster i Mälardalen AB (7), Byggpartner i Dalarna AB (7).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-22 · Fortifikationsverket: 13 bidders, 44.5 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/771861-2026">notice 771861-2026</a></li><li>2026-05-07 · Region Västmanland: 6 bidders, 90.9 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/343783-2026">notice 343783-2026</a></li><li>2026-05-06 · Upphandlingscenter Falun Borlänge-regionen: 9 bidders, 7,500.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/398097-2026">notice 398097-2026</a></li></ul>
+</details><details class="brief"><summary><span>In3prenör AB</span>
+<span class="muted">12 long shots · 20.8 MSEK</span></summary>
+<p class="muted">org. nr 556241-2964 · regional / mid-size</p>
+<p><strong>29 tenders entered, 9 won</strong> (6.4 expected
+at 1 in n). <strong>12 were long shots</strong> (six or more bidders); it won
+2 of them (1.7 expected). Their cost beyond the margin they could
+be expected to bring: <strong>20.8 MSEK</strong> at the base assumptions
+(0.0 optimistic, 139.8 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>5</td><td>1</td><td>2.2</td></tr><tr><td>4-5</td><td>12</td><td>6</td><td>2.6</td></tr><tr><td>6-9</td><td>12</td><td>2</td><td>1.7</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Akademiska Hus Aktiebolag: 6 bids, 3 won</li><li>Uppsala kommun skol- och omsorgsfastigheter AB: 5 bids, 2 won</li><li>Fastighetskontoret: 4 bids, 2 won</li></ul>
+<h4>Most frequent competitors</h4><p>Byggpartner i Dalarna AB (13), Skanska Sverige AB (11), NCC Sverige AB (11), Arcona Aktiebolag (10), Bygg Dialog AB (10).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li><li>2026-09-25 · Räddningstjänsten Mälardalen: 6 bidders, 120.0 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/778107-2026">notice 778107-2026</a></li><li>2026-03-05 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 250.0 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/320590-2026">notice 320590-2026</a></li></ul>
+</details><details class="brief"><summary><span>JSB Construction AB</span>
+<span class="muted">26 long shots · 8.6 MSEK</span></summary>
+<p class="muted">org. nr 556401-1756 · regional / mid-size</p>
+<p><strong>46 tenders entered, 3 won</strong> (8.4 expected
+at 1 in n). <strong>26 were long shots</strong> (six or more bidders); it won
+0 of them (3.2 expected). Their cost beyond the margin they could
+be expected to bring: <strong>8.6 MSEK</strong> at the base assumptions
+(0.6 optimistic, 39.2 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>6</td><td>1</td><td>2.0</td></tr><tr><td>4-5</td><td>14</td><td>2</td><td>3.3</td></tr><tr><td>6-9</td><td>20</td><td>0</td><td>2.7</td></tr><tr><td>10+</td><td>6</td><td>0</td><td>0.5</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Skolfastigheter i Stockholm Aktiebolag (SISAB): 3 bids, 0 won</li><li>Markaryds kommun: 2 bids, 0 won</li><li>Kommunfastigheter i Laholm AB: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (17), Byggmästar´n i Skåne AB (11), Thage i Skåne AB (7), Treano Bygg AB (7), NCC Sverige AB (7).</p>
+<h4>Most recent long shots</h4><ul><li>2026-01-30 · Aktiebolaget Karlsborgsbostäder: 7 bidders, 92.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/147214-2026">notice 147214-2026</a></li><li>2026-01-26 · Kinda kommun: 9 bidders, 150.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/97079-2026">notice 97079-2026</a></li><li>2026-01-09 · Skolfastigheter i Stockholm Aktiebolag (SISAB): 7 bidders, 61.8 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/66684-2026">notice 66684-2026</a></li></ul>
+</details><details class="brief"><summary><span>Floden Byggnads AB</span>
+<span class="muted">24 long shots · 7.7 MSEK</span></summary>
+<p class="muted">org. nr 556080-7389 · regional / mid-size</p>
+<p><strong>38 tenders entered, 8 won</strong> (7.0 expected
+at 1 in n). <strong>24 were long shots</strong> (six or more bidders); it won
+3 of them (3.1 expected). Their cost beyond the margin they could
+be expected to bring: <strong>7.7 MSEK</strong> at the base assumptions
+(0.9 optimistic, 40.9 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>6</td><td>2</td><td>2.2</td></tr><tr><td>4-5</td><td>8</td><td>3</td><td>1.8</td></tr><tr><td>6-9</td><td>18</td><td>3</td><td>2.6</td></tr><tr><td>10+</td><td>6</td><td>0</td><td>0.5</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Kommunfastigheter i Laholm AB: 9 bids, 0 won</li><li>Laholmshem AB: 7 bids, 3 won</li><li>Göteborgs Stad, Stadsfastighetsförvaltningen: 5 bids, 1 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (23), Peterson &amp; Hansson Bygg AB (18), MTA Bygg &amp; Anläggning AB (16), Skanska Sverige AB (10), Henrik Anderssons Byggnads AB (9).</p>
+<h4>Most recent long shots</h4><ul><li>2026-06-05 · Mölndals stad: 8 bidders, 76.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/438535-2026">notice 438535-2026</a></li><li>2026-03-02 · Västra Götalandsregionen: 7 bidders, 54.6 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/399486-2026">notice 399486-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li></ul>
+</details><details class="brief"><summary><span>Serneke Sverige AB</span>
+<span class="muted">16 long shots · 6.7 MSEK</span></summary>
+<p class="muted">org. nr 556621-6908 · regional / mid-size</p>
+<p><strong>23 tenders entered, 2 won</strong> (4.4 expected
+at 1 in n). <strong>16 were long shots</strong> (six or more bidders); it won
+2 of them (2.2 expected). Their cost beyond the margin they could
+be expected to bring: <strong>6.7 MSEK</strong> at the base assumptions
+(0.3 optimistic, 28.6 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>4</td><td>0</td><td>1.5</td></tr><tr><td>4-5</td><td>3</td><td>0</td><td>0.8</td></tr><tr><td>6-9</td><td>11</td><td>1</td><td>1.7</td></tr><tr><td>10+</td><td>5</td><td>1</td><td>0.5</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Lunds Kommuns Fastighets AB: 2 bids, 1 won</li><li>AB Ängelholmshem: 2 bids, 0 won</li><li>Laholmshem AB: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (15), Byggmästar´n i Skåne AB (9), Skanska Sverige AB (7), Henrik Anderssons Byggnads AB (7), Wästbygg Entreprenad AB (6).</p>
+<h4>Most recent long shots</h4><ul><li>2025-01-24 · Göteborgs Stad, Stadsfastighetsförvaltningen: 7 bidders, 21.2 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/127934-2025">notice 127934-2025</a></li><li>2025-01-15 · Uddevallahem, Bostadsstiftelsen: 8 bidders, 132.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/96022-2025">notice 96022-2025</a></li><li>2025-01-14 · MKB Fastighets Aktiebolag: 6 bidders, 159.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/230767-2025">notice 230767-2025</a></li></ul>
+</details><details class="brief"><summary><span>Byggmästar´n i Skåne AB</span>
+<span class="muted">20 long shots · 6.7 MSEK</span></summary>
+<p class="muted">org. nr 556463-5273 · regional / mid-size</p>
+<p><strong>26 tenders entered, 5 won</strong> (4.5 expected
+at 1 in n). <strong>20 were long shots</strong> (six or more bidders); it won
+4 of them (2.5 expected). Their cost beyond the margin they could
+be expected to bring: <strong>6.7 MSEK</strong> at the base assumptions
+(0.4 optimistic, 24.1 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>2</td><td>1</td><td>1.0</td></tr><tr><td>4-5</td><td>4</td><td>0</td><td>0.9</td></tr><tr><td>6-9</td><td>13</td><td>3</td><td>1.9</td></tr><tr><td>10+</td><td>7</td><td>1</td><td>0.6</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Laholmshem AB: 4 bids, 2 won</li><li>Lunds Kommuns Fastighets AB: 2 bids, 1 won</li><li>AB Ängelholmshem: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (14), JSB Construction AB (11), Henrik Anderssons Byggnads AB (9), Serneke Sverige AB (9), Thage i Skåne AB (9).</p>
+<h4>Most recent long shots</h4><ul><li>2026-04-27 · MKB Fastighets Aktiebolag: 8 bidders, 130.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/425156-2026">notice 425156-2026</a></li><li>2025-09-02 · Landskrona kommun: 6 bidders, 135.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/690997-2025">notice 690997-2025</a></li><li>2025-06-04 · Serviceförvaltningen (SEF): 9 bidders, 70.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/447074-2025">notice 447074-2025</a></li></ul>
+</details><details class="brief"><summary><span>Bravida Sverige AB</span>
+<span class="muted">8 long shots · 6.7 MSEK</span></summary>
+<p class="muted">org. nr 556197-4188 · regional / mid-size</p>
+<p><strong>23 tenders entered, 3 won</strong> (5.0 expected
+at 1 in n). <strong>8 were long shots</strong> (six or more bidders); it won
+0 of them (1.0 expected). Their cost beyond the margin they could
+be expected to bring: <strong>6.7 MSEK</strong> at the base assumptions
+(0.5 optimistic, 56.3 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>4</td><td>1</td><td>1.5</td></tr><tr><td>4-5</td><td>11</td><td>2</td><td>2.5</td></tr><tr><td>6-9</td><td>5</td><td>0</td><td>0.8</td></tr><tr><td>10+</td><td>3</td><td>0</td><td>0.3</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Halmstads Energi och Miljö AB: 3 bids, 0 won</li><li>Norrköpings kommun: 2 bids, 0 won</li><li>Täby kommun: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Elajo El &amp; Energiteknik AB (4), Assemblin El AB (4), Arka Energy AB (3), Energilagret Nordic Group AB (3), Fyrstads Entek AB (3).</p>
+<h4>Most recent long shots</h4><ul><li>2026-03-27 · Falköpings kommun: 7 bidders, 9.2 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/246438-2026">notice 246438-2026</a></li><li>2024-08-28 · Nodra AB: 6 bidders, 10.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/593088-2024">notice 593088-2024</a></li><li>2024-08-28 · Nodra AB: 6 bidders, 10.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/593088-2024">notice 593088-2024</a></li></ul>
+</details><details class="brief"><summary><span>Wästbygg Entreprenad AB</span>
+<span class="muted">13 long shots · 6.5 MSEK</span></summary>
+<p class="muted">org. nr 556083-0829 · regional / mid-size</p>
+<p><strong>15 tenders entered, 1 won</strong> (2.0 expected
+at 1 in n). <strong>13 were long shots</strong> (six or more bidders); it won
+1 of them (1.6 expected). Their cost beyond the margin they could
+be expected to bring: <strong>6.5 MSEK</strong> at the base assumptions
+(0.4 optimistic, 23.5 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>4-5</td><td>2</td><td>0</td><td>0.4</td></tr><tr><td>6-9</td><td>8</td><td>1</td><td>1.2</td></tr><tr><td>10+</td><td>5</td><td>0</td><td>0.5</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Lunds Kommuns Fastighets AB: 2 bids, 0 won</li><li>Region Skåne, Regionfastigheter: 2 bids, 0 won</li><li>Marks kommun: 1 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (10), Serneke Sverige AB (6), Byggmästar´n i Skåne AB (6), JSB Construction AB (6), NCC Sverige AB (5).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-25 · Räddningstjänsten Mälardalen: 6 bidders, 120.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/778107-2026">notice 778107-2026</a></li><li>2025-10-03 · Jönköpings kommun: 6 bidders, 111.3 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/787226-2025">notice 787226-2025</a></li><li>2025-06-04 · Serviceförvaltningen (SEF): 9 bidders, 70.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/447074-2025">notice 447074-2025</a></li></ul>
+</details><details class="brief"><summary><span>Henrik Anderssons Byggnads AB</span>
+<span class="muted">16 long shots · 5.7 MSEK</span></summary>
+<p class="muted">org. nr 556251-2037 · regional / mid-size</p>
+<p><strong>18 tenders entered, 2 won</strong> (2.6 expected
+at 1 in n). <strong>16 were long shots</strong> (six or more bidders); it won
+2 of them (2.0 expected). Their cost beyond the margin they could
+be expected to bring: <strong>5.7 MSEK</strong> at the base assumptions
+(0.2 optimistic, 19.8 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>1</td><td>0</td><td>0.3</td></tr><tr><td>4-5</td><td>1</td><td>0</td><td>0.2</td></tr><tr><td>6-9</td><td>12</td><td>0</td><td>1.7</td></tr><tr><td>10+</td><td>4</td><td>2</td><td>0.4</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Kommunfastigheter i Laholm AB: 8 bids, 0 won</li><li>AB Ängelholmslokaler: 3 bids, 0 won</li><li>AB Ängelholmshem: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (12), Byggmästar´n i Skåne AB (9), Floden Byggnads AB (9), MTA Bygg &amp; Anläggning AB (8), Peterson &amp; Hansson Bygg AB (8).</p>
+<h4>Most recent long shots</h4><ul><li>2024-10-16 · Kommunfastigheter i Laholm AB: 9 bidders, 60.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/749980-2024">notice 749980-2024</a></li><li>2024-10-16 · Kommunfastigheter i Laholm AB: 9 bidders, 60.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/749980-2024">notice 749980-2024</a></li><li>2024-09-26 · Kommunfastigheter i Laholm AB: 7 bidders, 150.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/749571-2024">notice 749571-2024</a></li></ul>
+</details><details class="brief"><summary><span>Betbygg Sverige AB</span>
+<span class="muted">13 long shots · 5.5 MSEK</span></summary>
+<p class="muted">org. nr 559123-6640 · regional / mid-size</p>
+<p><strong>18 tenders entered, 1 won</strong> (3.2 expected
+at 1 in n). <strong>13 were long shots</strong> (six or more bidders); it won
+0 of them (1.5 expected). Their cost beyond the margin they could
+be expected to bring: <strong>5.5 MSEK</strong> at the base assumptions
+(0.5 optimistic, 20.8 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>3</td><td>1</td><td>1.2</td></tr><tr><td>4-5</td><td>2</td><td>0</td><td>0.5</td></tr><tr><td>6-9</td><td>6</td><td>0</td><td>0.9</td></tr><tr><td>10+</td><td>7</td><td>0</td><td>0.6</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Lunds Kommuns Fastighets AB: 2 bids, 0 won</li><li>AB Ängelholmshem: 2 bids, 0 won</li><li>Lejonfastigheter AB: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (10), Serneke Sverige AB (6), Byggmästar´n i Skåne AB (5), Henrik Anderssons Byggnads AB (5), JSB Construction AB (4).</p>
+<h4>Most recent long shots</h4><ul><li>2026-01-30 · Aktiebolaget Karlsborgsbostäder: 7 bidders, 92.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/147214-2026">notice 147214-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li></ul>
+</details><details class="brief"><summary><span>Peterson &amp; Hansson Bygg AB</span>
+<span class="muted">19 long shots · 5.0 MSEK</span></summary>
+<p class="muted">org. nr 556089-1839 · regional / mid-size</p>
+<p><strong>20 tenders entered, 3 won</strong> (2.7 expected
+at 1 in n). <strong>19 were long shots</strong> (six or more bidders); it won
+3 of them (2.5 expected). Their cost beyond the margin they could
+be expected to bring: <strong>5.0 MSEK</strong> at the base assumptions
+(0.3 optimistic, 19.9 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>4-5</td><td>1</td><td>0</td><td>0.2</td></tr><tr><td>6-9</td><td>15</td><td>3</td><td>2.2</td></tr><tr><td>10+</td><td>4</td><td>0</td><td>0.3</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Laholmshem AB: 9 bids, 0 won</li><li>Kommunfastigheter i Laholm AB: 9 bids, 3 won</li><li>Halmstads kommun: 1 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>MTA Bygg &amp; Anläggning AB (18), Floden Byggnads AB (18), Peab Sverige AB (12), Mmb i Båstad ab (9), Tage &amp; Söner Byggnads AB (8).</p>
+<h4>Most recent long shots</h4><ul><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li><li>2025-03-11 · Halmstads kommun: 6 bidders, 354.5 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/230011-2025">notice 230011-2025</a></li></ul>
+</details><details class="brief"><summary><span>Arka Energy AB</span>
+<span class="muted">6 long shots · 4.9 MSEK</span></summary>
+<p class="muted">org. nr 559320-9223 · regional / mid-size</p>
+<p><strong>10 tenders entered, 2 won</strong> (1.9 expected
+at 1 in n). <strong>6 were long shots</strong> (six or more bidders); it won
+1 of them (0.7 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.9 MSEK</strong> at the base assumptions
+(0.5 optimistic, 12.3 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>2</td><td>1</td><td>0.8</td></tr><tr><td>4-5</td><td>2</td><td>0</td><td>0.4</td></tr><tr><td>6-9</td><td>3</td><td>1</td><td>0.4</td></tr><tr><td>10+</td><td>3</td><td>0</td><td>0.3</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Halmstads Energi och Miljö AB: 3 bids, 0 won</li><li>Håbohus Aktiebolag: 1 bids, 0 won</li><li>Aktiebolaget Upplands-Brohus: 1 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Rec Indovent AB (6), Oddes AB (5), Bravida Sverige AB (3), Elajo El &amp; Energiteknik AB (3), Energilagret Nordic Group AB (3).</p>
+<h4>Most recent long shots</h4><ul><li>2024-09-06 · AB Ängelholmslokaler: 9 bidders, 1.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/590506-2024">notice 590506-2024</a></li><li>2024-09-06 · Halmstads Fastighetsaktiebolag: 7 bidders, 1.0 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/590411-2024">notice 590411-2024</a></li><li>2024-08-15 · Håbohus Aktiebolag: 6 bidders, 1.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/521039-2024">notice 521039-2024</a></li></ul>
+</details><details class="brief"><summary><span>MTA Bygg &amp; Anläggning AB</span>
+<span class="muted">19 long shots · 4.7 MSEK</span></summary>
+<p class="muted">org. nr 556794-4847 · regional / mid-size</p>
+<p><strong>21 tenders entered, 3 won</strong> (3.2 expected
+at 1 in n). <strong>19 were long shots</strong> (six or more bidders); it won
+3 of them (2.5 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.7 MSEK</strong> at the base assumptions
+(0.3 optimistic, 17.8 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>2</td><td>0</td><td>0.7</td></tr><tr><td>6-9</td><td>15</td><td>3</td><td>2.2</td></tr><tr><td>10+</td><td>4</td><td>0</td><td>0.3</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Laholmshem AB: 9 bids, 0 won</li><li>Kommunfastigheter i Laholm AB: 9 bids, 3 won</li><li>Helsingborgshem AB: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peterson &amp; Hansson Bygg AB (18), Floden Byggnads AB (16), Peab Sverige AB (13), Mmb i Båstad ab (9), Tage &amp; Söner Byggnads AB (8).</p>
+<h4>Most recent long shots</h4><ul><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li><li>2025-10-08 · Perstorps kommun: 6 bidders, 71.3 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/847249-2025">notice 847249-2025</a></li></ul>
+</details><details class="brief"><summary><span>Arcona Aktiebolag</span>
+<span class="muted">10 long shots · 4.6 MSEK</span></summary>
+<p class="muted">org. nr 556066-3196 · regional / mid-size</p>
+<p><strong>29 tenders entered, 7 won</strong> (6.3 expected
+at 1 in n). <strong>10 were long shots</strong> (six or more bidders); it won
+4 of them (1.4 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.6 MSEK</strong> at the base assumptions
+(0.0 optimistic, 35.5 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>6</td><td>2</td><td>2.2</td></tr><tr><td>4-5</td><td>13</td><td>1</td><td>2.8</td></tr><tr><td>6-9</td><td>10</td><td>4</td><td>1.4</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Fastighetskontoret: 9 bids, 2 won</li><li>Locum AB: 6 bids, 1 won</li><li>Huddinge Samhällsfastigheter AB: 3 bids, 3 won</li></ul>
+<h4>Most frequent competitors</h4><p>In3prenör AB (10), MVB Öst AB (8), NCC Sverige AB (7), Skanska Sverige AB (7), Bygg Dialog AB (7).</p>
+<h4>Most recent long shots</h4><ul><li>2026-03-05 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 250.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/320590-2026">notice 320590-2026</a></li><li>2025-12-19 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 60.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/76434-2026">notice 76434-2026</a></li><li>2025-05-15 · Uppsala kommun skol- och omsorgsfastigheter AB: 6 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/80297-2026">notice 80297-2026</a></li></ul>
+</details><details class="brief"><summary><span>SH Bygg Sten &amp; Anläggning AB</span>
+<span class="muted">24 long shots · 4.5 MSEK</span></summary>
+<p class="muted">org. nr 556051-9232 · regional / mid-size</p>
+<p><strong>45 tenders entered, 8 won</strong> (8.7 expected
+at 1 in n). <strong>24 were long shots</strong> (six or more bidders); it won
+2 of them (3.2 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.5 MSEK</strong> at the base assumptions
+(0.2 optimistic, 27.8 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>4</td><td>1</td><td>1.5</td></tr><tr><td>4-5</td><td>17</td><td>5</td><td>4.1</td></tr><tr><td>6-9</td><td>21</td><td>2</td><td>2.9</td></tr><tr><td>10+</td><td>3</td><td>0</td><td>0.2</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Västerås stad: 7 bids, 0 won</li><li>Tierpsbyggen AB: 4 bids, 3 won</li><li>Akademiska Hus Aktiebolag: 3 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Anläggning AB (16), Bro &amp; Väg Mälardalen AB (11), Salboheds Bygg och Anläggningstjänst AB (11), Skanska Sverige AB (10), Scandinavian Roadconstruction AB (7).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-22 · Fortifikationsverket: 13 bidders, 44.5 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/771861-2026">notice 771861-2026</a></li><li>2026-05-07 · Region Västmanland: 6 bidders, 90.9 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/343783-2026">notice 343783-2026</a></li><li>2026-02-09 · Solna stad: 9 bidders, 54.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/660536-2026">notice 660536-2026</a></li></ul>
+</details><details class="brief"><summary><span>Tage &amp; Söner i Varberg AB</span>
+<span class="muted">8 long shots · 4.5 MSEK</span></summary>
+<p class="muted">org. nr 556158-2536 · regional / mid-size</p>
+<p><strong>13 tenders entered, 2 won</strong> (2.3 expected
+at 1 in n). <strong>8 were long shots</strong> (six or more bidders); it won
+1 of them (1.0 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.5 MSEK</strong> at the base assumptions
+(0.5 optimistic, 17.2 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>2</td><td>0</td><td>0.7</td></tr><tr><td>4-5</td><td>3</td><td>1</td><td>0.7</td></tr><tr><td>6-9</td><td>5</td><td>1</td><td>0.7</td></tr><tr><td>10+</td><td>3</td><td>0</td><td>0.3</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Göteborgs Stad, Stadsfastighetsförvaltningen: 3 bids, 0 won</li><li>Halmstads kommun: 2 bids, 1 won</li><li>Akademiska Hus Aktiebolag: 2 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Sverige AB (8), Floden Byggnads AB (7), Hedin Construction AB (5), Lagans Byggnads Aktiebolag (5), Peterson &amp; Hansson Bygg AB (4).</p>
+<h4>Most recent long shots</h4><ul><li>2025-12-12 · Akademiska Hus Aktiebolag: 8 bidders, 80.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/114727-2026">notice 114727-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li><li>2025-10-24 · Laholmshem AB: 12 bidders, 90.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/102849-2026">notice 102849-2026</a></li></ul>
+</details><details class="brief"><summary><span>HMB Construction AB</span>
+<span class="muted">14 long shots · 4.3 MSEK</span></summary>
+<p class="muted">org. nr 556483-0957 · regional / mid-size</p>
+<p><strong>24 tenders entered, 4 won</strong> (4.1 expected
+at 1 in n). <strong>14 were long shots</strong> (six or more bidders); it won
+2 of them (1.7 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.3 MSEK</strong> at the base assumptions
+(0.4 optimistic, 24.4 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>1</td><td>1</td><td>0.3</td></tr><tr><td>4-5</td><td>9</td><td>1</td><td>2.1</td></tr><tr><td>6-9</td><td>10</td><td>0</td><td>1.4</td></tr><tr><td>10+</td><td>4</td><td>2</td><td>0.3</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Eskilstuna Kommunfastigheter Aktiebolag: 6 bids, 1 won</li><li>Kopparstaden AB: 3 bids, 0 won</li><li>Västerås stad: 2 bids, 1 won</li></ul>
+<h4>Most frequent competitors</h4><p>Byggpartner i Dalarna AB (10), Peab Sverige AB (10), Tuna Entreprenad AB (10), NCC Sverige AB (9), Byggmäster i Mälardalen AB (7).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li><li>2026-05-07 · Region Västmanland: 6 bidders, 90.9 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/343783-2026">notice 343783-2026</a></li><li>2026-02-27 · Svenska Kraftnät: 10 bidders, 107.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/409282-2026">notice 409282-2026</a></li></ul>
+</details><details class="brief"><summary><span>NCC Sverige AB</span>
+<span class="muted">66 long shots · 59.6 MSEK</span></summary>
+<p class="muted">org. nr 556613-4929 · national group</p>
+<p><strong>185 tenders entered, 39 won</strong> (47.1 expected
+at 1 in n). <strong>66 were long shots</strong> (six or more bidders); it won
+4 of them (8.9 expected). Their cost beyond the margin they could
+be expected to bring: <strong>59.6 MSEK</strong> at the base assumptions
+(1.2 optimistic, 411.2 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>65</td><td>22</td><td>26.2</td></tr><tr><td>4-5</td><td>54</td><td>13</td><td>12.0</td></tr><tr><td>6-9</td><td>55</td><td>2</td><td>8.0</td></tr><tr><td>10+</td><td>11</td><td>2</td><td>0.9</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Umeå kommun: 9 bids, 1 won</li><li>Specialfastigheter Sverige AB: 9 bids, 1 won</li><li>Fortifikationsverket: 9 bids, 4 won</li></ul>
+<h4>Most frequent competitors</h4><p>Skanska Sverige AB (71), Peab Sverige AB (65), Bygg Dialog AB (39), Peab Anläggning AB (28), Byggpartner i Dalarna AB (21).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Kretslopp och vatten: 9 bidders, 96.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/806589-2026">notice 806589-2026</a></li><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li><li>2026-09-25 · Räddningstjänsten Mälardalen: 6 bidders, 120.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/778107-2026">notice 778107-2026</a></li></ul>
+</details><details class="brief"><summary><span>Skanska Sverige AB</span>
+<span class="muted">70 long shots · 55.8 MSEK</span></summary>
+<p class="muted">org. nr 556033-9086 · national group</p>
+<p><strong>175 tenders entered, 49 won</strong> (38.6 expected
+at 1 in n). <strong>70 were long shots</strong> (six or more bidders); it won
+12 of them (9.2 expected). Their cost beyond the margin they could
+be expected to bring: <strong>55.8 MSEK</strong> at the base assumptions
+(0.9 optimistic, 461.3 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>41</td><td>19</td><td>15.3</td></tr><tr><td>4-5</td><td>64</td><td>18</td><td>14.0</td></tr><tr><td>6-9</td><td>61</td><td>11</td><td>8.5</td></tr><tr><td>10+</td><td>9</td><td>1</td><td>0.8</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Trafikverket Myndighet: 8 bids, 5 won</li><li>Specialfastigheter Sverige AB: 7 bids, 1 won</li><li>Fastighetskontoret: 6 bids, 2 won</li></ul>
+<h4>Most frequent competitors</h4><p>NCC Sverige AB (71), Peab Sverige AB (59), Bygg Dialog AB (35), Peab Anläggning AB (31), Veidekke Entreprenad AB (21).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Kretslopp och vatten: 9 bidders, 96.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/806589-2026">notice 806589-2026</a></li><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li><li>2026-09-22 · Fortifikationsverket: 13 bidders, 44.5 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/771861-2026">notice 771861-2026</a></li></ul>
+</details><details class="brief"><summary><span>Peab Sverige AB</span>
+<span class="muted">86 long shots · 46.1 MSEK</span></summary>
+<p class="muted">org. nr 556099-9202 · national group</p>
+<p><strong>187 tenders entered, 36 won</strong> (40.7 expected
+at 1 in n). <strong>86 were long shots</strong> (six or more bidders); it won
+8 of them (11.9 expected). Their cost beyond the margin they could
+be expected to bring: <strong>46.1 MSEK</strong> at the base assumptions
+(1.6 optimistic, 341.7 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>38</td><td>16</td><td>14.7</td></tr><tr><td>4-5</td><td>63</td><td>12</td><td>14.1</td></tr><tr><td>6-9</td><td>73</td><td>8</td><td>10.8</td></tr><tr><td>10+</td><td>13</td><td>0</td><td>1.1</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Eskilstuna Kommunfastigheter Aktiebolag: 10 bids, 1 won</li><li>Fortifikationsverket: 9 bids, 0 won</li><li>Umeå kommun: 8 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>NCC Sverige AB (65), Skanska Sverige AB (59), Bygg Dialog AB (33), Rekab Entreprenad AB (27), Floden Byggnads AB (23).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-24 · Skellefteå kommun: 6 bidders, 150.8 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/790501-2026">notice 790501-2026</a></li><li>2026-08-14 · Fortifikationsverket: 7 bidders, 84.9 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/718120-2026">notice 718120-2026</a></li><li>2026-06-05 · Mölndals stad: 8 bidders, 76.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/438535-2026">notice 438535-2026</a></li></ul>
+</details><details class="brief"><summary><span>Veidekke Entreprenad AB</span>
+<span class="muted">21 long shots · 9.8 MSEK</span></summary>
+<p class="muted">org. nr 556508-6583 · national group</p>
+<p><strong>53 tenders entered, 11 won</strong> (11.7 expected
+at 1 in n). <strong>21 were long shots</strong> (six or more bidders); it won
+1 of them (2.6 expected). Their cost beyond the margin they could
+be expected to bring: <strong>9.8 MSEK</strong> at the base assumptions
+(1.1 optimistic, 85.2 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>14</td><td>4</td><td>5.0</td></tr><tr><td>4-5</td><td>18</td><td>6</td><td>4.2</td></tr><tr><td>6-9</td><td>14</td><td>1</td><td>2.0</td></tr><tr><td>10+</td><td>7</td><td>0</td><td>0.6</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Trafikverket Myndighet: 12 bids, 3 won</li><li>Fortifikationsverket: 5 bids, 2 won</li><li>Exploateringskontoret: 3 bids, 1 won</li></ul>
+<h4>Most frequent competitors</h4><p>Skanska Sverige AB (21), NCC Sverige AB (17), Peab Sverige AB (15), Peab Anläggning AB (11), GRK Sverige AB (9).</p>
+<h4>Most recent long shots</h4><ul><li>2026-10-20 · Trafikverket Myndighet: 9 bidders, 150.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/778604-2026">notice 778604-2026</a></li><li>2026-09-29 · Kretslopp och vatten: 9 bidders, 96.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/806589-2026">notice 806589-2026</a></li><li>2026-09-29 · Uppsala kommun skol- och omsorgsfastigheter AB: 8 bidders, 350.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/726845-2026">notice 726845-2026</a></li></ul>
+</details><details class="brief"><summary><span>Peab Anläggning AB</span>
+<span class="muted">44 long shots · 5.6 MSEK</span></summary>
+<p class="muted">org. nr 556568-6721 · national group</p>
+<p><strong>160 tenders entered, 32 won</strong> (40.7 expected
+at 1 in n). <strong>44 were long shots</strong> (six or more bidders); it won
+6 of them (6.0 expected). Their cost beyond the margin they could
+be expected to bring: <strong>5.6 MSEK</strong> at the base assumptions
+(0.1 optimistic, 137.8 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>55</td><td>15</td><td>20.7</td></tr><tr><td>4-5</td><td>61</td><td>11</td><td>14.0</td></tr><tr><td>6-9</td><td>39</td><td>6</td><td>5.6</td></tr><tr><td>10+</td><td>5</td><td>0</td><td>0.4</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Trafikverket Myndighet: 58 bids, 17 won</li><li>Linköpings kommun: 12 bids, 0 won</li><li>Exploateringskontoret: 10 bids, 1 won</li></ul>
+<h4>Most frequent competitors</h4><p>Svevia AB (48), Terranor AB (37), Skanska Sverige AB (31), NCC Sverige AB (28), SH Bygg Sten &amp; Anläggning AB (16).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-22 · Fortifikationsverket: 13 bidders, 44.5 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/771861-2026">notice 771861-2026</a></li><li>2026-09-14 · Västerås stad: 6 bidders, 43.3 MSEK, won · <a href="https://ted.europa.eu/en/notice/-/detail/675307-2026">notice 675307-2026</a></li><li>2026-08-18 · Göteborgs Begravningssamfällighet: 13 bidders, 9.5 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/750726-2026">notice 750726-2026</a></li></ul>
+</details><details class="brief"><summary><span>Svevia AB</span>
+<span class="muted">30 long shots · 4.4 MSEK</span></summary>
+<p class="muted">org. nr 556768-9848 · national group</p>
+<p><strong>171 tenders entered, 43 won</strong> (47.8 expected
+at 1 in n). <strong>30 were long shots</strong> (six or more bidders); it won
+2 of them (4.3 expected). Their cost beyond the margin they could
+be expected to bring: <strong>4.4 MSEK</strong> at the base assumptions
+(0.0 optimistic, 91.9 conservative).</p>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
+<th>Expected</th></tr></thead><tbody><tr><td>2-3</td><td>63</td><td>21</td><td>25.5</td></tr><tr><td>4-5</td><td>78</td><td>20</td><td>18.0</td></tr><tr><td>6-9</td><td>28</td><td>2</td><td>4.1</td></tr><tr><td>10+</td><td>2</td><td>0</td><td>0.2</td></tr></tbody></table>
+<h4>Most frequent buyers</h4><ul><li>Trafikverket Myndighet: 131 bids, 37 won</li><li>Exploateringskontoret: 7 bids, 1 won</li><li>Linköpings kommun: 6 bids, 0 won</li></ul>
+<h4>Most frequent competitors</h4><p>Peab Anläggning AB (48), Terranor AB (46), Peab Asfalt AB (41), NCC Industry Aktiebolag (33), Skanska Industrial Solutions AB (20).</p>
+<h4>Most recent long shots</h4><ul><li>2026-09-29 · Kretslopp och vatten: 9 bidders, 96.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/806589-2026">notice 806589-2026</a></li><li>2026-06-22 · Stadsmiljöförvaltningen: 6 bidders, 150.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/566833-2026">notice 566833-2026</a></li><li>2026-06-05 · Trafikverket Myndighet: 11 bidders, 60.0 MSEK, lost · <a href="https://ted.europa.eu/en/notice/-/detail/611423-2026">notice 611423-2026</a></li></ul>
+</details>
+
+<h2>4. Europe: more bidders, lower winning bids</h2>
+<p>Model: bids scatter around the true cost, the lowest wins, so the winning bid falls
+further below the buyer's estimate as bidders are added: linearly in the log of the number
+of bidders, with slope −s, where s measures how far apart bids are. Median winning bid
+against the estimate, 3,652 award notices from 2025:
+-12% with two bidders,
+-36% with 16+.</p>
+<svg viewBox="0 0 560 300" role="img" aria-labelledby="dc-t"><title id="dc-t">Median winning bid relative to the estimate, by number of bidders</title><line class="grid" x1="52" x2="544" y1="35.27272727272727" y2="35.27272727272727"/><text class="tick" x="44" y="39.27272727272727" text-anchor="end">0%</text><line class="grid" x1="52" x2="544" y1="77.81818181818183" y2="77.81818181818183"/><text class="tick" x="44" y="81.81818181818183" text-anchor="end">-10%</text><line class="grid" x1="52" x2="544" y1="120.36363636363636" y2="120.36363636363636"/><text class="tick" x="44" y="124.36363636363636" text-anchor="end">-18%</text><line class="grid" x1="52" x2="544" y1="162.90909090909088" y2="162.90909090909088"/><text class="tick" x="44" y="166.90909090909088" text-anchor="end">-26%</text><line class="grid" x1="52" x2="544" y1="205.45454545454544" y2="205.45454545454544"/><text class="tick" x="44" y="209.45454545454544" text-anchor="end">-33%</text><line class="grid" x1="52" x2="544" y1="248.0" y2="248.0"/><text class="tick" x="44" y="252.0" text-anchor="end">-39%</text><text class="tick" x="88.7" y="266" text-anchor="middle">2</text><text class="tick" x="165.7" y="266" text-anchor="middle">3</text><text class="tick" x="262.7" y="266" text-anchor="middle">5</text><text class="tick" x="352.0" y="266" text-anchor="middle">8</text><text class="tick" x="429.0" y="266" text-anchor="middle">12</text><text class="tick" x="526.0" y="266" text-anchor="middle">20</text><line class="fit" x1="52.0" y1="51.2" x2="544.0" y2="233.3"/><circle class="dot" cx="88.7" cy="88.5" r="6"><title>2 bidders: -11.8% (546 tenders)</title></circle><circle class="dot" cx="165.7" cy="98.6" r="6"><title>3 bidders: -13.8% (603 tenders)</title></circle><circle class="dot" cx="220.3" cy="108.9" r="6"><title>4-5 bidders: -15.9% (860 tenders)</title></circle><circle class="dot" cx="326.6" cy="132.8" r="6"><title>6-8 bidders: -20.5% (798 tenders)</title></circle><circle class="dot" cx="412.5" cy="171.6" r="6"><title>9-15 bidders: -27.4% (712 tenders)</title></circle><circle class="dot" cx="506.0" cy="227.8" r="6"><title>16+ bidders: -36.4% (133 tenders)</title></circle><text class="axis" x="306.0" y="294" text-anchor="middle">number of bidders (log scale)</text></svg>
+<p>Slope -0.165, 95% interval [-0.187, -0.144] (median
+regression, one intercept per country). The same s can be measured a second way, from the
+spread between the highest and lowest bid where both are published: it gives
+0.05–0.12
+by country, against 0.17 from the slope. The two agree
+in order of magnitude, but the slope is steeper than the bid spreads alone imply: part of the
+fall is probably in the estimates, not the bids (for example, buyers estimating more
+generously on tenders that attract many bidders). The model explains the direction and the
+log shape; it does not account for the whole size.</p>
+<div class="scroll"><table><thead><tr><th>Country</th><th>Notices</th>
+<th>Slope [95%]</th><th>s from bid range</th><th>Estimate = winning bid</th></tr></thead>
+<tbody><tr><td>BEL</td><td>27</td><td>too few</td><td>0.07</td><td>7%</td></tr><tr><td>DEU</td><td>2074</td><td>-0.18 [-0.21, -0.16]</td><td>0.12</td><td>5%</td></tr><tr><td>ESP</td><td>477</td><td>-0.05 [-0.10, -0.02]</td><td>0.05</td><td>6%</td></tr><tr><td>FRA</td><td>542</td><td>-0.48 [-0.78, -0.16]</td><td>–</td><td>12%</td></tr><tr><td>NLD</td><td>91</td><td>-0.31 [-0.43, +0.11]</td><td>0.08</td><td>43%</td></tr><tr><td>POL</td><td>97</td><td>-0.03 [-0.27, +0.16]</td><td>0.10</td><td>2%</td></tr><tr><td>SWE</td><td>344</td><td>-0.12 [-0.31, +0.08]</td><td>0.11</td><td>26%</td></tr></tbody></table></div>
+<p class="muted">The pattern is clear in Germany, where most of the data is, in France and
+in Spain; in the Netherlands, Poland and Sweden there are too few usable notices to tell. Notices whose "estimate" equals the winning bid (the
+contract value copied after the award) are left out:
+415 of them.</p>
+
+<h2>Appendix: change orders in Germany</h2>
+<p>Germany publishes contract modifications: 7,597 for construction in
+2025, each with the reason the buyer gives. Companies of the Deutsche Bahn group
+publish 5,515 of them. Only 97 can be
+linked to an award from the same year, so contractor-level figures need older awards first.</p>
+<table class="compact"><thead><tr><th>Reason given by the buyer</th><th>Count</th></tr></thead>
+<tbody><tr><td>additional works/services by the same contractor</td><td>5,561</td></tr><tr><td>need from circumstances a diligent authority could not foresee</td><td>1,933</td></tr><tr><td>non-substantial modification</td><td>58</td></tr><tr><td>replacement of the contractor</td><td>25</td></tr><tr><td>modification below the thresholds</td><td>13</td></tr></tbody></table>
+
+<h2>Limits</h2>
+<ul>
+<li>Only tenders above the EU threshold are on TED; most of a small firm's bidding is below it.</li>
+<li>Losing bid amounts are redacted in Swedish notices, so the Swedish analysis uses who bid
+and who won, not prices.</li>
+<li>Company status (bankruptcy, reorganisation) is not checked yet.</li>
+<li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
+scenarios.</li>
+<li>Nothing here says whether a company would buy software.</li>
+</ul>
+
+<footer>Built from public data (TED, the EU procurement journal) by
+<a href="https://github.com/St-Costa/tender-model/blob/main/README.md">tender-model</a>. Every figure is generated from the pipeline output; see
+<a href="https://github.com/St-Costa/tender-model/blob/main/docs/technical-note.md">the technical note</a>.</footer>
+</main></body>
 </html>
