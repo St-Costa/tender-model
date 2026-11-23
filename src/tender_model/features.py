@@ -3,7 +3,7 @@
 theta_ia = theta_i + beta . x_ia. Every feature is firm x tender (known
 before bidding); pure tender-level constants cancel in the softmax.
 
-v2 changes (evidence-driven, see docs/model/results-1-2-3.md):
+v2 changes (evidence-driven, see docs/model/results.md):
 - home_nuts3 (binary) -> dist_nuts (ordered 0/1/2/3 on the NUTS hierarchy;
   missing -> 2). Proxy for SCB-workplace distance until the SCB +
   Lantmäteriet APIs are wired (needs keys, documented in research notes).

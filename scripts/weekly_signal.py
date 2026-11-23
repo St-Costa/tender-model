@@ -7,7 +7,7 @@ most active train firms, ex-ante win prob via Monte Carlo over sampled
 competitor fields (seed fixed).
 
 Writes docs/output/weekly_signal.json + .md (git-tracked).
-Honest limit: win model has no OOS edge (see results-1-2-3.md); the
+Honest limit: win model has no OOS edge (see results.md); the
 signal shows the machinery working, not picks to sell on.
 """
 

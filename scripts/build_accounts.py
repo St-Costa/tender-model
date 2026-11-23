@@ -143,7 +143,7 @@ def main() -> None:
             f"# {r['firm']}",
             "",
             "> Descriptive brief (in-sample fitted probs). The win model has no",
-            "> out-of-sample edge yet (see docs/model/results-1-2-3.md) and the",
+            "> out-of-sample edge yet (see docs/model/results.md) and the",
             "> bankruptcy gate is unchecked (see docs/data/company-status.md).",
             "> Avoidable cost is a lower bound (TED covers above-threshold tenders only).",
             "",

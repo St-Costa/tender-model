@@ -6,7 +6,7 @@ credentials exist: `fetch_filing` downloads a company's latest annual
 report, `parse_financials` extracts turnover/employees from iXBRL facts.
 
 Until then firm size comes from tender values (size_z in profiles),
-with the collinearity caveat documented in results-1-2-3.md.
+with the collinearity caveat documented in results.md.
 """
 
 from __future__ import annotations
