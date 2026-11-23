@@ -1,0 +1,209 @@
+{
+  "new_tenders": [
+    "80297-2026",
+    "806589-2026",
+    "808162-2026",
+    "81746-2026",
+    "85420-2026",
+    "86482-2026",
+    "90659-2026",
+    "90876-2026",
+    "93498-2026",
+    "93564-2026",
+    "94988-2026",
+    "95233-2026",
+    "97029-2026",
+    "97079-2026",
+    "97977-2026",
+    "98016-2026",
+    "98504-2026",
+    "9881-2026",
+    "9895-2026",
+    "99416-2026"
+  ],
+  "firms_scored": 40,
+  "draws": 100,
+  "seed": 0,
+  "top": [
+    {
+      "firm": "rekab entreprenad",
+      "tender": "93564-2026",
+      "buyer": "Tierps kommun",
+      "p_exante": 0.5622
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "85420-2026",
+      "buyer": "Tierps kommun",
+      "p_exante": 0.5502
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "81746-2026",
+      "buyer": "Tierpsbyggen AB",
+      "p_exante": 0.5396
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "98504-2026",
+      "buyer": "Tierpsbyggen AB",
+      "p_exante": 0.5374
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "97029-2026",
+      "buyer": "Tierps kommun",
+      "p_exante": 0.5262
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "99416-2026",
+      "buyer": "Tierpsbyggen AB",
+      "p_exante": 0.5207
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "93498-2026",
+      "buyer": "Tierpsbyggen AB",
+      "p_exante": 0.5192
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "86482-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.5183
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "97977-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.5158
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "9895-2026",
+      "buyer": "Åre kommun",
+      "p_exante": 0.5154
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "808162-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.5109
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "90876-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.5106
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "95233-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.5104
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "98016-2026",
+      "buyer": "Kristianstads kommun",
+      "p_exante": 0.5039
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "94988-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.5027
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "97079-2026",
+      "buyer": "Kinda kommun",
+      "p_exante": 0.4927
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "93564-2026",
+      "buyer": "Tierps kommun",
+      "p_exante": 0.488
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "808162-2026",
+      "buyer": "Aktiebolaget Svenska Bostäder",
+      "p_exante": 0.4876
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "81746-2026",
+      "buyer": "Tierpsbyggen AB",
+      "p_exante": 0.4867
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "85420-2026",
+      "buyer": "Tierps kommun",
+      "p_exante": 0.4846
+    },
+    {
+      "firm": "peab asfalt",
+      "tender": "90876-2026",
+      "buyer": "Trafikverket Myndighet",
+      "p_exante": 0.4815
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "80297-2026",
+      "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+      "p_exante": 0.4791
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "9895-2026",
+      "buyer": "Åre kommun",
+      "p_exante": 0.4779
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "806589-2026",
+      "buyer": "Kretslopp och vatten",
+      "p_exante": 0.4713
+    },
+    {
+      "firm": "rekab entreprenad",
+      "tender": "9881-2026",
+      "buyer": "Öckerö kommun",
+      "p_exante": 0.4694
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "94988-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.4623
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "97977-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.462
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "86482-2026",
+      "buyer": "AB Tierps kommunfastigheter",
+      "p_exante": 0.4479
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "99416-2026",
+      "buyer": "Tierpsbyggen AB",
+      "p_exante": 0.4445
+    },
+    {
+      "firm": "nyab mälardalen",
+      "tender": "97029-2026",
+      "buyer": "Tierps kommun",
+      "p_exante": 0.4437
+    }
+  ]
+}
