@@ -16,27 +16,51 @@ differently) and are grouped only in the account list.
 
 from __future__ import annotations
 
+import html
 import re
 
 from .ted_api import vals
 
 _AB_SUFFIX = re.compile(r"\b(ab|aktiebolag|publ)\b")
+_APOSTROPHES = re.compile(r"[´'’`]")
 
 
 def normalize_name(name: str) -> str:
-    """Lower-case, strip Swedish company suffixes, collapse whitespace."""
-    s = name.lower().replace("(publ)", " ")
+    """Decode HTML entities, lower-case, strip Swedish company suffixes and
+    apostrophes, collapse whitespace ("Byggmästar´n i Skåne AB" ->
+    "byggmästarn i skåne")."""
+    s = html.unescape(name).lower().replace("(publ)", " ")
+    s = _APOSTROPHES.sub("", s)
     s = _AB_SUFFIX.sub(" ", s)
     s = re.sub(r"\s+", " ", s)
     return s.strip(" .,")
 
 
 def normalize_org_id(value: str | None) -> str | None:
-    """Normalise a Swedish organisation number (556xxx-xxxx) or return None."""
+    """Strip whitespace from a published organisation identifier, or None."""
     if value is None:
         return None
     s = str(value).strip()
     return s or None
+
+
+def canonical_org_id(value: str | None) -> str | None:
+    """One spelling per Swedish organisation number: "NNNNNN-NNNN".
+
+    Notices write the same number as "556613-4929", "5566134929" or as a VAT
+    number "SE556613492901"; all become "556613-4929". Identifiers that are
+    not Swedish organisation numbers are returned upper-cased and stripped,
+    so they still group with themselves.
+    """
+    s = normalize_org_id(value)
+    if s is None:
+        return None
+    digits = re.sub(r"\D", "", s)
+    if len(digits) == 12 and digits.endswith("01") and s.upper().startswith("SE"):
+        digits = digits[:10]
+    if len(digits) == 10:
+        return f"{digits[:6]}-{digits[6:]}"
+    return re.sub(r"\s+", "", s).upper()
 
 
 def notice_year(publication_number: str) -> str:
@@ -92,6 +116,37 @@ def contract_value(notice: dict) -> float | None:
     return None
 
 
+def estimated_value(notice: dict) -> float | None:
+    """Estimated value published before bidding (lot, else procedure), or None."""
+    for key in ("estimated-value-lot", "estimated-value-proc"):
+        for raw in vals(notice, key):
+            try:
+                v = float(raw)
+            except (TypeError, ValueError):
+                continue
+            if v > 1.0:
+                return v
+    return None
+
+
+def tenderer_records(notice: dict) -> tuple[dict[str, str | None], dict[str, str]]:
+    """Organisation number and published spelling per normalised tenderer name.
+
+    The API returns names and identifiers as parallel arrays; when the
+    identifier array is shorter, the missing tail is None.
+    """
+    names = [x for x in vals(notice, "organisation-name-tenderer") if x]
+    ids = vals(notice, "organisation-identifier-tenderer")
+    ids = ids + [None] * (len(names) - len(ids))
+    orgs: dict[str, str | None] = {}
+    raws: dict[str, str] = {}
+    for name, org in zip(names, ids, strict=False):
+        key = normalize_name(name)
+        orgs.setdefault(key, org or None)
+        raws.setdefault(key, name)
+    return orgs, raws
+
+
 def usable_reason(notice: dict) -> str | None:
     """None if the notice is a usable Swedish bid-win tender, else the reason."""
     if not is_single_lot(notice):
@@ -132,6 +187,7 @@ def parse_usable(notice: dict) -> dict:
         "winner": winner,
         "n_bidders": len(tenderers),
         "value": contract_value(notice),
+        "estimate": estimated_value(notice),
         "buyer": (vals(notice, "buyer-name") or [None])[0],
         "cpv": (vals(notice, "classification-cpv") or [None])[0],
         "criterion": (vals(notice, "award-criterion-type-lot") or [None])[0],

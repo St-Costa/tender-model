@@ -1,11 +1,13 @@
 """Download TED award/modification notices and build the DuckDB dataset.
 
 Usage:
-    uv run python scripts/build_dataset.py --all
-    uv run python scripts/build_dataset.py --skip-download   # rebuild DB from data/raw/
+    uv run python scripts/build_dataset.py --all            # download + build
+    uv run python scripts/build_dataset.py --skip-download  # rebuild DB from data/raw/
 
-Raw JSON is cached under data/raw/ (never re-downloaded). Derived tables go
-to data/ted.duckdb (gitignored, regenerable). See docs/data/pipeline.md.
+Raw JSON is cached under data/raw/ and the XML of multi-lot notices under
+data/raw/xml/ (filled by scripts/recover_multilot.py); nothing is downloaded
+twice. Derived tables go to data/ted.duckdb (gitignored, regenerable). See
+docs/data/pipeline.md.
 """
 
 from __future__ import annotations
@@ -15,12 +17,14 @@ import json
 from pathlib import Path
 
 from tender_model import db as store
+from tender_model import multilot as ml
 from tender_model import ted_api as api
 from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 DB_PATH = ROOT / "data" / "ted.duckdb"
+XML = RAW / "xml"
 
 SE_YEARS = [2023, 2024, 2025, 2026]
 EU_2025 = ["BEL", "NLD", "POL", "ESP", "FRA", "DEU"]  # SWE covered by SE files
@@ -87,6 +91,57 @@ def europe_row(notice: dict, country: str) -> dict:
     }
 
 
+def notice_row(notice: dict) -> dict:
+    """One Swedish award notice for the crowding model: ex-ante fields + count."""
+    vals = api.vals
+    crits = [c for c in vals(notice, "award-criterion-type-lot") if c]
+    pub = (vals(notice, "publication-number") or [None])[0]
+    return {
+        "publication_number": pub,
+        "year": int(T.notice_year(pub)) if pub else None,
+        "n_tenders": T.tender_count(notice),
+        "single_lot": T.is_single_lot(notice),
+        "estimate": T.estimated_value(notice),
+        "price_only": bool(crits) and all(c == "price" for c in crits),
+        "procedure": (vals(notice, "procedure-type") or [None])[0],
+        "framework": T.is_framework(notice),
+        "nuts": (vals(notice, "place-of-performance") or [None])[0],
+        "cpv": (vals(notice, "classification-cpv") or [None])[0],
+        "buyer": (vals(notice, "buyer-name") or [None])[0],
+    }
+
+
+NOTICE_COLUMNS = [
+    "publication_number",
+    "year",
+    "n_tenders",
+    "single_lot",
+    "estimate",
+    "price_only",
+    "procedure",
+    "framework",
+    "nuts",
+    "cpv",
+    "buyer",
+]
+
+
+def swedish_notices() -> list[dict]:
+    """All cached Swedish award notices, each publication number once."""
+    seen: set[str] = set()
+    out = []
+    for year in SE_YEARS:
+        path = raw_name(f"SWE-awards-{year}")
+        if not path.exists():
+            continue
+        for notice in api.load_raw(path):
+            pub = (api.vals(notice, "publication-number") or [None])[0]
+            if pub and pub not in seen:
+                seen.add(pub)
+                out.append(notice)
+    return out
+
+
 def build_db() -> dict:
     """Build DuckDB from cached raw files. Returns counts and filter stats."""
     con = store.connect(DB_PATH)
@@ -95,31 +150,51 @@ def build_db() -> dict:
                publication_number VARCHAR, country VARCHAR, n_bidders INTEGER,
                lowest DOUBLE, highest DOUBLE, estimate DOUBLE, winner_value DOUBLE)"""
     )
-    con.execute("DELETE FROM tenders")
-    con.execute("DELETE FROM bids")
-    con.execute("DELETE FROM europe")
+    con.execute(
+        """CREATE OR REPLACE TABLE notices_se (
+               publication_number VARCHAR, year INTEGER, n_tenders INTEGER,
+               single_lot BOOLEAN, estimate DOUBLE, price_only BOOLEAN,
+               procedure VARCHAR, framework BOOLEAN, nuts VARCHAR, cpv VARCHAR,
+               buyer VARCHAR)"""
+    )
+    for table in ("tenders", "bids", "firms", "europe"):
+        con.execute(f"DELETE FROM {table}")
 
-    stats: dict[str, int] = {"raw": 0, "usable": 0, "europe": 0}
+    stats: dict[str, int] = {"raw": 0, "usable_single_lot": 0, "europe": 0}
     reasons: dict[str, int] = {}
+    multilot: dict[str, int] = {"notices": 0, "lots": 0, "xml_missing": 0}
 
-    # Swedish bid-win corpus: all SE award years.
-    for year in SE_YEARS:
-        path = raw_name(f"SWE-awards-{year}")
-        if not path.exists():
-            continue
-        for notice in api.load_raw(path):
-            stats["raw"] += 1
-            reason = T.usable_reason(notice)
-            if reason is not None:
-                reasons[reason] = reasons.get(reason, 0) + 1
+    # Swedish bid-win corpus: single-lot notices from the API fields,
+    # multi-lot notices from the cached eForms XML.
+    notices = swedish_notices()
+    con.executemany(
+        f"INSERT INTO notices_se VALUES ({', '.join('?' * len(NOTICE_COLUMNS))})",
+        [[r[c] for c in NOTICE_COLUMNS] for r in map(notice_row, notices)],
+    )
+    for notice in notices:
+        stats["raw"] += 1
+        if ml.is_multi_lot(notice):
+            multilot["notices"] += 1
+            pub = api.vals(notice, "publication-number")[0]
+            xml_path = XML / f"{pub}.xml"
+            if not xml_path.exists():
+                multilot["xml_missing"] += 1
                 continue
-            tender = T.parse_usable(notice)
-            names = api.vals(notice, "organisation-name-tenderer")
-            ids = api.vals(notice, "organisation-identifier-tenderer")
-            padded = ids + [None] * len(names)
-            org = {T.normalize_name(n): (i or None) for n, i in zip(names, padded, strict=False)}
-            store.insert_tender(con, tender, org_ids=org)
-            stats["usable"] += 1
+            for lot in ml.recover_notice(notice, xml_path.read_bytes(), multilot):
+                store.insert_tender(
+                    con, lot, org_ids=lot.pop("org_ids"), raw_names=lot.pop("raw_names")
+                )
+            continue
+        reason = T.usable_reason(notice)
+        if reason is not None:
+            reasons[reason] = reasons.get(reason, 0) + 1
+            continue
+        tender = T.parse_usable(notice)
+        org_ids, raw_names = T.tenderer_records(notice)
+        store.insert_tender(con, tender, org_ids=org_ids, raw_names=raw_names)
+        stats["usable_single_lot"] += 1
+
+    identity = store.resolve_firms(con)
 
     # Europe dispersion corpus: 2025 awards for 7 countries
     # (SWE rows come from the SE file above, not a second download).
@@ -146,8 +221,21 @@ def build_db() -> dict:
 
     con.execute("VACUUM")
     counts = store.tender_counts(con)
+    by_year = dict(
+        con.execute(
+            "SELECT split_part(split_part(publication_number, '#', 1), '-', 2) AS y, COUNT(*)"
+            " FROM tenders GROUP BY y ORDER BY y"
+        ).fetchall()
+    )
     con.close()
-    summary = {"counts": counts, "stats": stats, "reasons": reasons}
+    summary = {
+        "counts": counts,
+        "usable_by_year": by_year,
+        "stats": stats,
+        "single_lot_rejections": reasons,
+        "multi_lot": multilot,
+        "identity": identity,
+    }
     (RAW / "build_summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
     return summary

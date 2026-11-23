@@ -106,3 +106,80 @@ def cc_iter(el):
     yield from list(el)
     for c in list(el):
         yield from cc_iter(c)
+
+
+def recover_notice(notice: dict, xml_bytes: bytes, stats: dict[str, int]) -> list[dict]:
+    """Usable lots of one multi-lot notice, as tender records.
+
+    Each record carries `org_ids` and `raw_names` (per normalised bidder name)
+    for the store. The winner of a lot is assigned only when it is
+    unambiguous: exactly one bidder of the lot shares an organisation number
+    with the notice's winners, or failing that exactly one bidder's name
+    matches a winner name. Ambiguous and single-bidder lots are counted in
+    `stats` and dropped. The estimated value is left empty: the API returns
+    lot estimates as an array that is not aligned with lots.
+    """
+    from . import tenders as T
+    from .ted_api import vals
+
+    orgs, ts = parse_lots(xml_bytes)
+    pub = notice.get("publication-number")
+    winners = {T.normalize_name(w) for w in vals(notice, "winner-name") if w}
+    winner_orgs = {norm_org(w) for w in vals(notice, "winner-identifier") if w}
+    winner_orgs.discard(None)
+    by_lot: dict[str, list] = {}
+    for t in ts:
+        org = orgs.get(t["org_id"] or "")
+        if t["lot_id"] and org and org.get("name"):
+            by_lot.setdefault(t["lot_id"], []).append(org)
+    out = []
+    for lot, bidders in sorted(by_lot.items()):
+        names = sorted({T.normalize_name(b["name"]) for b in bidders})
+        if len(names) < 2:
+            stats["single"] = stats.get("single", 0) + 1
+            continue
+        lot_orgs = {norm_org(b.get("company_id")) for b in bidders}
+        lot_orgs.discard(None)
+        org_hit = winner_orgs & lot_orgs
+        hit: set[str] = set()
+        if len(org_hit) == 1:
+            oid = next(iter(org_hit))
+            hit = {
+                T.normalize_name(b["name"]) for b in bidders if norm_org(b.get("company_id")) == oid
+            }
+        if not hit:
+            hit = winners & set(names)
+        if len(hit) != 1:
+            stats["ambiguous_winner"] = stats.get("ambiguous_winner", 0) + 1
+            continue
+        org_ids: dict[str, str | None] = {}
+        raw_names: dict[str, str] = {}
+        for b in bidders:
+            key = T.normalize_name(b["name"])
+            org_ids.setdefault(key, b.get("company_id") or None)
+            raw_names.setdefault(key, b["name"])
+        stats["lots"] = stats.get("lots", 0) + 1
+        out.append(
+            {
+                "publication_number": f"{pub}#{lot}",
+                "tenderers": names,
+                "winner": next(iter(hit)),
+                "n_bidders": len(names),
+                "value": T.contract_value(notice),
+                "estimate": None,
+                "buyer": (vals(notice, "buyer-name") or [None])[0],
+                "cpv": (vals(notice, "classification-cpv") or [None])[0],
+                "criterion": (vals(notice, "award-criterion-type-lot") or [None])[0],
+                "nuts": (vals(notice, "place-of-performance") or [None])[0],
+                "decision_date": (vals(notice, "winner-decision-date") or [None])[0],
+                "org_ids": org_ids,
+                "raw_names": raw_names,
+            }
+        )
+    return out
+
+
+def is_multi_lot(notice: dict) -> bool:
+    lots = notice.get("result-lot-identifier")
+    lots = lots if isinstance(lots, list) else ([lots] if lots else [])
+    return len(set(map(str, lots))) > 1
