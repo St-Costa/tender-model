@@ -6,6 +6,7 @@ from tender_model.tenders import (
     contract_value,
     is_usable,
     normalize_name,
+    notice_year,
     parse_usable,
     usable_reason,
 )
@@ -38,6 +39,12 @@ def test_usable_base_case():
     assert t["winner"] == "peab sverige"
     assert t["n_bidders"] == 3
     assert t["value"] == 10000000.0
+
+
+def test_notice_year_handles_recovered_lots():
+    assert notice_year("3594-2025") == "2025"
+    assert notice_year("3594-2025#LOT-1") == "2025"
+    assert notice_year("98875-2024#LOT-12") == "2024"
 
 
 def test_rejects_framework_multilot_and_bad_winner():

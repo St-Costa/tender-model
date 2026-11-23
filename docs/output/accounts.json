@@ -1,208 +1,293 @@
 [
   {
-    "firm": "peab sverige",
-    "bids": 151,
-    "wins": 26,
-    "expected": 26.4,
-    "strength": "+0.34±0.27 (post.)",
-    "below20": 106,
-    "below20_won": 11,
-    "avoidable_base": 71606922,
-    "sensitivity": {
-      "c=0.01,M=0.02": 227024612,
-      "c=0.006,M=0.03": 71606922,
-      "c=0.004,M=0.04": 10859979
-    },
-    "competitors": [
-      [
-        "skanska sverige",
-        52
-      ],
-      [
-        "ncc sverige",
-        44
-      ],
-      [
-        "bygg dialog",
-        24
-      ],
-      [
-        "rekab entreprenad",
-        23
-      ],
-      [
-        "jsb construction",
-        16
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 35,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 106,
-        "wins_lost": 11
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 132,
-        "wins_lost": 17
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 147,
-        "wins_lost": 24
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.038647216971399244,
-        "id": "277721-2025",
-        "buyer": "Ale kommun",
-        "n": 15,
-        "value": 400000000.0,
-        "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
-      },
-      {
-        "p": 0.038647216971399244,
-        "id": "283850-2025",
-        "buyer": "Ale kommun",
-        "n": 15,
-        "value": 40000000.0,
-        "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
-      },
-      {
-        "p": 0.05899750753738077,
-        "id": "538020-2025",
-        "buyer": "Akademiska Hus Aktiebolag",
-        "n": 11,
-        "value": 950000000.0,
-        "url": "https://ted.europa.eu/en/notice/538020-2025/xml"
-      }
-    ]
-  },
-  {
     "firm": "ncc sverige",
-    "bids": 130,
-    "wins": 29,
-    "expected": 29.04,
+    "bids": 167,
+    "wins": 35,
+    "expected": 35.25,
     "strength": "+0.52±0.25 (post.)",
-    "below20": 67,
-    "below20_won": 4,
-    "avoidable_base": 62000487,
+    "below20": 92,
+    "below20_won": 6,
+    "avoidable_base": 90762011,
     "sensitivity": {
-      "c=0.01,M=0.02": 310875581,
-      "c=0.006,M=0.03": 62000487,
-      "c=0.004,M=0.04": 2178374
+      "c=0.01,M=0.02": 420785538,
+      "c=0.006,M=0.03": 90762011,
+      "c=0.004,M=0.04": 10402997
     },
     "competitors": [
       [
         "skanska sverige",
-        52
+        61
       ],
       [
         "peab sverige",
-        44
+        57
       ],
       [
         "bygg dialog",
-        25
+        34
       ],
       [
         "peab anläggning",
-        22
-      ],
-      [
-        "byggpartner i dalarna",
-        15
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 16,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 67,
-        "wins_lost": 4
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 101,
-        "wins_lost": 15
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 126,
-        "wins_lost": 28
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.06175061609023891,
-        "id": "277721-2025",
-        "buyer": "Ale kommun",
-        "n": 15,
-        "value": 400000000.0,
-        "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
-      },
-      {
-        "p": 0.06175061609023891,
-        "id": "283850-2025",
-        "buyer": "Ale kommun",
-        "n": 15,
-        "value": 40000000.0,
-        "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
-      },
-      {
-        "p": 0.07522694410688187,
-        "id": "538020-2025",
-        "buyer": "Akademiska Hus Aktiebolag",
-        "n": 11,
-        "value": 950000000.0,
-        "url": "https://ted.europa.eu/en/notice/538020-2025/xml"
-      }
-    ]
-  },
-  {
-    "firm": "bygg dialog",
-    "bids": 53,
-    "wins": 15,
-    "expected": 14.23,
-    "strength": "+0.85±0.33 (post.)",
-    "below20": 22,
-    "below20_won": 3,
-    "avoidable_base": 40952550,
-    "sensitivity": {
-      "c=0.01,M=0.02": 221673204,
-      "c=0.006,M=0.03": 40952550,
-      "c=0.004,M=0.04": 308057
-    },
-    "competitors": [
-      [
-        "skanska sverige",
-        29
-      ],
-      [
-        "ncc sverige",
-        25
-      ],
-      [
-        "peab sverige",
         24
       ],
       [
         "byggpartner i dalarna",
         18
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 26,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 92,
+        "wins_lost": 6
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 130,
+        "wins_lost": 22
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 160,
+        "wins_lost": 31
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.05126114359175373,
+        "id": "277721-2025",
+        "buyer": "Ale kommun",
+        "n": 15,
+        "value": 400000000.0,
+        "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
+      },
+      {
+        "p": 0.05126114359175373,
+        "id": "283850-2025",
+        "buyer": "Ale kommun",
+        "n": 15,
+        "value": 40000000.0,
+        "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
+      },
+      {
+        "p": 0.06760292663088016,
+        "id": "165243-2026",
+        "buyer": "Grums kommun",
+        "n": 7,
+        "value": 185130.0,
+        "url": "https://ted.europa.eu/en/notice/165243-2026/xml"
+      }
+    ]
+  },
+  {
+    "firm": "peab sverige",
+    "bids": 187,
+    "wins": 36,
+    "expected": 36.03,
+    "strength": "+0.34±0.27 (post.)",
+    "below20": 127,
+    "below20_won": 13,
+    "avoidable_base": 68856188,
+    "sensitivity": {
+      "c=0.01,M=0.02": 339411715,
+      "c=0.006,M=0.03": 68856188,
+      "c=0.004,M=0.04": 5310018
+    },
+    "competitors": [
+      [
+        "skanska sverige",
+        59
       ],
       [
-        "rune adielsson byggnads",
+        "ncc sverige",
+        57
+      ],
+      [
+        "bygg dialog",
+        29
+      ],
+      [
+        "rekab entreprenad",
+        27
+      ],
+      [
+        "floden byggnads",
+        20
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 23,
+        "wins_lost": 1
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 127,
+        "wins_lost": 13
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 155,
+        "wins_lost": 21
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 182,
+        "wins_lost": 34
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.043810299735607586,
+        "id": "277721-2025",
+        "buyer": "Ale kommun",
+        "n": 15,
+        "value": 400000000.0,
+        "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
+      },
+      {
+        "p": 0.043810299735607586,
+        "id": "283850-2025",
+        "buyer": "Ale kommun",
+        "n": 15,
+        "value": 40000000.0,
+        "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
+      },
+      {
+        "p": 0.05898455035708767,
+        "id": "102849-2026#LOT-1",
+        "buyer": "Laholmshem AB",
+        "n": 12,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/102849-2026#LOT-1/xml"
+      }
+    ]
+  },
+  {
+    "firm": "nåiden bygg",
+    "bids": 23,
+    "wins": 1,
+    "expected": 2.57,
+    "strength": "+0.15±0.53 (post.)",
+    "below20": 21,
+    "below20_won": 1,
+    "avoidable_base": 58930282,
+    "sensitivity": {
+      "c=0.01,M=0.02": 190308728,
+      "c=0.006,M=0.03": 58930282,
+      "c=0.004,M=0.04": 1989454
+    },
+    "competitors": [
+      [
+        "peab sverige",
+        16
+      ],
+      [
+        "rekab entreprenad",
+        15
+      ],
+      [
+        "ncc sverige",
+        9
+      ],
+      [
+        "skanska sverige",
         7
+      ],
+      [
+        "nyab sverige",
+        7
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 13,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 21,
+        "wins_lost": 1
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 21,
+        "wins_lost": 1
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 23,
+        "wins_lost": 1
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.04157633105856419,
+        "id": "272867-2026",
+        "buyer": "Bostaden i Umeå AB",
+        "n": 6,
+        "value": 113800000.0,
+        "url": "https://ted.europa.eu/en/notice/272867-2026/xml"
+      },
+      {
+        "p": 0.04286164389253511,
+        "id": "194303-2025",
+        "buyer": "Umeå kommun",
+        "n": 6,
+        "value": 192924000.0,
+        "url": "https://ted.europa.eu/en/notice/194303-2025/xml"
+      },
+      {
+        "p": 0.04340431840491021,
+        "id": "751252-2025",
+        "buyer": "Umeå kommun",
+        "n": 6,
+        "value": 123948000.0,
+        "url": "https://ted.europa.eu/en/notice/751252-2025/xml"
+      }
+    ]
+  },
+  {
+    "firm": "bygg dialog",
+    "bids": 67,
+    "wins": 19,
+    "expected": 18.22,
+    "strength": "+0.85±0.33 (post.)",
+    "below20": 25,
+    "below20_won": 3,
+    "avoidable_base": 46998974,
+    "sensitivity": {
+      "c=0.01,M=0.02": 245245310,
+      "c=0.006,M=0.03": 46998974,
+      "c=0.004,M=0.04": 245719
+    },
+    "competitors": [
+      [
+        "ncc sverige",
+        34
+      ],
+      [
+        "skanska sverige",
+        32
+      ],
+      [
+        "peab sverige",
+        29
+      ],
+      [
+        "byggpartner i dalarna",
+        21
+      ],
+      [
+        "t3 hus 2",
+        9
       ]
     ],
     "curve": [
@@ -213,23 +298,23 @@
       },
       {
         "threshold": 0.2,
-        "bids_saved": 22,
+        "bids_saved": 25,
         "wins_lost": 3
       },
       {
         "threshold": 0.3,
-        "bids_saved": 34,
-        "wins_lost": 4
+        "bids_saved": 45,
+        "wins_lost": 7
       },
       {
         "threshold": 0.5,
-        "bids_saved": 49,
-        "wins_lost": 11
+        "bids_saved": 62,
+        "wins_lost": 14
       }
     ],
     "examples": [
       {
-        "p": 0.08249676339221196,
+        "p": 0.08603868819073544,
         "id": "277721-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -237,7 +322,7 @@
         "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
       },
       {
-        "p": 0.08249676339221196,
+        "p": 0.08603868819073544,
         "id": "283850-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -245,76 +330,161 @@
         "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
       },
       {
-        "p": 0.11911812658995038,
-        "id": "403616-2024",
-        "buyer": "AB Ängelholmslokaler",
+        "p": 0.11346736958305287,
+        "id": "165243-2026",
+        "buyer": "Grums kommun",
+        "n": 7,
+        "value": 185130.0,
+        "url": "https://ted.europa.eu/en/notice/165243-2026/xml"
+      }
+    ]
+  },
+  {
+    "firm": "ssea svensk samverkansentreprenadaktiebolag",
+    "bids": 16,
+    "wins": 4,
+    "expected": 3.72,
+    "strength": "+0.81±0.47 (post.)",
+    "below20": 8,
+    "below20_won": 2,
+    "avoidable_base": 42842673,
+    "sensitivity": {
+      "c=0.01,M=0.02": 147514298,
+      "c=0.006,M=0.03": 42842673,
+      "c=0.004,M=0.04": 42096
+    },
+    "competitors": [
+      [
+        "ncc sverige",
+        11
+      ],
+      [
+        "skanska sverige",
+        9
+      ],
+      [
+        "bygg dialog",
+        8
+      ],
+      [
+        "byggpartner i dalarna",
+        5
+      ],
+      [
+        "peab sverige",
+        4
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 2,
+        "wins_lost": 1
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 8,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 10,
+        "wins_lost": 3
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 15,
+        "wins_lost": 3
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.09487808951052663,
+        "id": "475019-2026",
+        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+        "n": 9,
+        "value": 200000000.0,
+        "url": "https://ted.europa.eu/en/notice/475019-2026/xml"
+      },
+      {
+        "p": 0.09937016059054767,
+        "id": "296221-2026",
+        "buyer": "Karlshamnsbostäder AB",
+        "n": 9,
+        "value": 44467500.0,
+        "url": "https://ted.europa.eu/en/notice/296221-2026/xml"
+      },
+      {
+        "p": 0.10172692325150567,
+        "id": "614884-2024#LOT-1",
+        "buyer": "Huddinge Samhällsfastigheter AB",
         "n": 8,
-        "value": 180000000.0,
-        "url": "https://ted.europa.eu/en/notice/403616-2024/xml"
+        "value": 400000000.0,
+        "url": "https://ted.europa.eu/en/notice/614884-2024#LOT-1/xml"
       }
     ]
   },
   {
     "firm": "byggpartner i dalarna",
-    "bids": 41,
+    "bids": 44,
     "wins": 6,
     "expected": 6.55,
     "strength": "+0.31±0.35 (post.)",
-    "below20": 32,
+    "below20": 35,
     "below20_won": 0,
-    "avoidable_base": 35486931,
+    "avoidable_base": 40155726,
     "sensitivity": {
-      "c=0.01,M=0.02": 114056199,
-      "c=0.006,M=0.03": 35486931,
-      "c=0.004,M=0.04": 1294505
+      "c=0.01,M=0.02": 124444054,
+      "c=0.006,M=0.03": 40155726,
+      "c=0.004,M=0.04": 3376928
     },
     "competitors": [
       [
         "bygg dialog",
-        18
+        21
       ],
       [
         "ncc sverige",
-        15
+        18
+      ],
+      [
+        "skanska sverige",
+        16
       ],
       [
         "peab sverige",
         14
       ],
       [
-        "skanska sverige",
-        13
-      ],
-      [
-        "hmb construction",
-        10
+        "in3prenör",
+        12
       ]
     ],
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 12,
+        "bids_saved": 17,
         "wins_lost": 0
       },
       {
         "threshold": 0.2,
-        "bids_saved": 32,
+        "bids_saved": 35,
         "wins_lost": 0
       },
       {
         "threshold": 0.3,
-        "bids_saved": 38,
+        "bids_saved": 41,
         "wins_lost": 4
       },
       {
         "threshold": 0.5,
-        "bids_saved": 40,
+        "bids_saved": 43,
         "wins_lost": 5
       }
     ],
     "examples": [
       {
-        "p": 0.047866780114312335,
+        "p": 0.0432892663194229,
         "id": "299629-2024",
         "buyer": "Uppsala Kommun Skolfastigheter AB",
         "n": 12,
@@ -322,7 +492,7 @@
         "url": "https://ted.europa.eu/en/notice/299629-2024/xml"
       },
       {
-        "p": 0.05259120354980451,
+        "p": 0.047752460422165285,
         "id": "405677-2026",
         "buyer": "Fortifikationsverket",
         "n": 14,
@@ -330,7 +500,7 @@
         "url": "https://ted.europa.eu/en/notice/405677-2026/xml"
       },
       {
-        "p": 0.07245251000223803,
+        "p": 0.06164359331550622,
         "id": "210783-2025",
         "buyer": "AB Väsbyhem",
         "n": 9,
@@ -343,15 +513,15 @@
     "firm": "ssea",
     "bids": 6,
     "wins": 0,
-    "expected": 0.58,
+    "expected": 0.56,
     "strength": "+0.28±0.54 (post.)",
     "below20": 6,
     "below20_won": 0,
-    "avoidable_base": 33378894,
+    "avoidable_base": 33991877,
     "sensitivity": {
-      "c=0.01,M=0.02": 74002596,
-      "c=0.006,M=0.03": 33378894,
-      "c=0.004,M=0.04": 10706311
+      "c=0.01,M=0.02": 74411252,
+      "c=0.006,M=0.03": 33991877,
+      "c=0.004,M=0.04": 11493494
     },
     "competitors": [
       [
@@ -399,7 +569,7 @@
     ],
     "examples": [
       {
-        "p": 0.060329334532816144,
+        "p": 0.058092447353837964,
         "id": "186058-2025",
         "buyer": "Lejonfastigheter AB",
         "n": 11,
@@ -407,7 +577,7 @@
         "url": "https://ted.europa.eu/en/notice/186058-2025/xml"
       },
       {
-        "p": 0.06557079712921221,
+        "p": 0.06324410732236571,
         "id": "398097-2026",
         "buyer": "Upphandlingscenter Falun Borlänge-regionen",
         "n": 9,
@@ -415,7 +585,7 @@
         "url": "https://ted.europa.eu/en/notice/398097-2026/xml"
       },
       {
-        "p": 0.08842591120396924,
+        "p": 0.07471820782037586,
         "id": "425156-2026",
         "buyer": "MKB Fastighets Aktiebolag",
         "n": 8,
@@ -428,15 +598,15 @@
     "firm": "österling bygg",
     "bids": 6,
     "wins": 0,
-    "expected": 1.03,
+    "expected": 1.04,
     "strength": "+0.20±0.50 (post.)",
     "below20": 2,
     "below20_won": 0,
-    "avoidable_base": 30586105,
+    "avoidable_base": 29974031,
     "sensitivity": {
-      "c=0.01,M=0.02": 71862456,
-      "c=0.006,M=0.03": 30586105,
-      "c=0.004,M=0.04": 7981473
+      "c=0.01,M=0.02": 71421014,
+      "c=0.006,M=0.03": 29974031,
+      "c=0.004,M=0.04": 7165375
     },
     "competitors": [
       [
@@ -484,7 +654,7 @@
     ],
     "examples": [
       {
-        "p": 0.0748123744073171,
+        "p": 0.07732780402868879,
         "id": "398097-2026",
         "buyer": "Upphandlingscenter Falun Borlänge-regionen",
         "n": 9,
@@ -492,7 +662,7 @@
         "url": "https://ted.europa.eu/en/notice/398097-2026/xml"
       },
       {
-        "p": 0.08481480779186808,
+        "p": 0.08701013338468154,
         "id": "764054-2025",
         "buyer": "Upphandlingscenter Falun Borlänge-regionen",
         "n": 8,
@@ -502,188 +672,18 @@
     ]
   },
   {
-    "firm": "skanska sverige",
-    "bids": 151,
-    "wins": 43,
-    "expected": 42.21,
-    "strength": "+0.89±0.23 (post.)",
-    "below20": 53,
-    "below20_won": 8,
-    "avoidable_base": 21489458,
-    "sensitivity": {
-      "c=0.01,M=0.02": 270021787,
-      "c=0.006,M=0.03": 21489458,
-      "c=0.004,M=0.04": 113972
-    },
-    "competitors": [
-      [
-        "peab sverige",
-        52
-      ],
-      [
-        "ncc sverige",
-        52
-      ],
-      [
-        "peab anläggning",
-        30
-      ],
-      [
-        "bygg dialog",
-        29
-      ],
-      [
-        "veidekke entreprenad",
-        18
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 2,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 53,
-        "wins_lost": 8
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 98,
-        "wins_lost": 20
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 140,
-        "wins_lost": 38
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.09352433944905665,
-        "id": "277721-2025",
-        "buyer": "Ale kommun",
-        "n": 15,
-        "value": 400000000.0,
-        "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
-      },
-      {
-        "p": 0.09352433944905665,
-        "id": "283850-2025",
-        "buyer": "Ale kommun",
-        "n": 15,
-        "value": 40000000.0,
-        "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
-      },
-      {
-        "p": 0.11816825805195436,
-        "id": "771861-2026",
-        "buyer": "Fortifikationsverket",
-        "n": 13,
-        "value": 44500666.0,
-        "url": "https://ted.europa.eu/en/notice/771861-2026/xml"
-      }
-    ]
-  },
-  {
-    "firm": "ssea svensk samverkansentreprenadaktiebolag",
-    "bids": 11,
-    "wins": 4,
-    "expected": 3.19,
-    "strength": "+0.81±0.47 (post.)",
-    "below20": 5,
-    "below20_won": 2,
-    "avoidable_base": 20699505,
-    "sensitivity": {
-      "c=0.01,M=0.02": 116806195,
-      "c=0.006,M=0.03": 20699505,
-      "c=0.004,M=0.04": 0
-    },
-    "competitors": [
-      [
-        "ncc sverige",
-        6
-      ],
-      [
-        "bygg dialog",
-        5
-      ],
-      [
-        "peab sverige",
-        4
-      ],
-      [
-        "skanska sverige",
-        4
-      ],
-      [
-        "jsb construction",
-        2
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 0,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 5,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 7,
-        "wins_lost": 3
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 10,
-        "wins_lost": 3
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.12482821516211984,
-        "id": "475019-2026",
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "n": 9,
-        "value": 200000000.0,
-        "url": "https://ted.europa.eu/en/notice/475019-2026/xml"
-      },
-      {
-        "p": 0.13392148986842942,
-        "id": "296221-2026",
-        "buyer": "Karlshamnsbostäder AB",
-        "n": 9,
-        "value": 44467500.0,
-        "url": "https://ted.europa.eu/en/notice/296221-2026/xml"
-      },
-      {
-        "p": 0.13658156021024917,
-        "id": "544856-2025",
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "n": 9,
-        "value": 9000000.0,
-        "url": "https://ted.europa.eu/en/notice/544856-2025/xml"
-      }
-    ]
-  },
-  {
     "firm": "jsb construction",
-    "bids": 40,
+    "bids": 43,
     "wins": 3,
-    "expected": 4.12,
+    "expected": 4.09,
     "strength": "+0.03±0.41 (post.)",
-    "below20": 36,
+    "below20": 39,
     "below20_won": 2,
-    "avoidable_base": 17170345,
+    "avoidable_base": 18776325,
     "sensitivity": {
-      "c=0.01,M=0.02": 43967873,
-      "c=0.006,M=0.03": 17170345,
-      "c=0.004,M=0.04": 5679823
+      "c=0.01,M=0.02": 46228090,
+      "c=0.006,M=0.03": 18776325,
+      "c=0.004,M=0.04": 6565921
     },
     "competitors": [
       [
@@ -691,47 +691,55 @@
         16
       ],
       [
+        "thage i skåne",
+        7
+      ],
+      [
+        "byggmästar´n i skåne",
+        6
+      ],
+      [
         "skanska sverige",
         6
       ],
       [
-        "thage i skåne",
-        6
-      ],
-      [
-        "boetten bygg",
-        6
-      ],
-      [
-        "ncc sverige",
+        "treano bygg",
         6
       ]
     ],
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 23,
+        "bids_saved": 26,
         "wins_lost": 0
       },
       {
         "threshold": 0.2,
-        "bids_saved": 36,
+        "bids_saved": 39,
         "wins_lost": 2
       },
       {
         "threshold": 0.3,
-        "bids_saved": 40,
+        "bids_saved": 43,
         "wins_lost": 3
       },
       {
         "threshold": 0.5,
-        "bids_saved": 40,
+        "bids_saved": 43,
         "wins_lost": 3
       }
     ],
     "examples": [
       {
-        "p": 0.036052681250072285,
+        "p": 0.03205346808338819,
+        "id": "247089-2026#LOT-1",
+        "buyer": "Höörs Fastighetsaktiebolag",
+        "n": 15,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/247089-2026#LOT-1/xml"
+      },
+      {
+        "p": 0.03308454817441383,
         "id": "299629-2024",
         "buyer": "Uppsala Kommun Skolfastigheter AB",
         "n": 12,
@@ -739,36 +747,28 @@
         "url": "https://ted.europa.eu/en/notice/299629-2024/xml"
       },
       {
-        "p": 0.0403352146691769,
+        "p": 0.03728130786648491,
         "id": "399580-2026",
         "buyer": "Region Skåne, Regionfastigheter",
         "n": 11,
         "value": 250000000.0,
         "url": "https://ted.europa.eu/en/notice/399580-2026/xml"
-      },
-      {
-        "p": 0.04609007836218978,
-        "id": "437405-2025",
-        "buyer": "Karlstads kommun",
-        "n": 7,
-        "value": 229333000.0,
-        "url": "https://ted.europa.eu/en/notice/437405-2025/xml"
       }
     ]
   },
   {
     "firm": "peab anläggning",
-    "bids": 144,
+    "bids": 160,
     "wins": 32,
-    "expected": 32.64,
+    "expected": 32.67,
     "strength": "+0.39±0.26 (post.)",
-    "below20": 76,
+    "below20": 91,
     "below20_won": 12,
-    "avoidable_base": 16124853,
+    "avoidable_base": 17108525,
     "sensitivity": {
-      "c=0.01,M=0.02": 149889340,
-      "c=0.006,M=0.03": 16124853,
-      "c=0.004,M=0.04": 716472
+      "c=0.01,M=0.02": 157935541,
+      "c=0.006,M=0.03": 17108525,
+      "c=0.004,M=0.04": 1197630
     },
     "competitors": [
       [
@@ -785,7 +785,7 @@
       ],
       [
         "ncc sverige",
-        22
+        24
       ],
       [
         "grk sverige",
@@ -795,49 +795,49 @@
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 15,
-        "wins_lost": 0
+        "bids_saved": 27,
+        "wins_lost": 2
       },
       {
         "threshold": 0.2,
-        "bids_saved": 76,
+        "bids_saved": 91,
         "wins_lost": 12
       },
       {
         "threshold": 0.3,
-        "bids_saved": 105,
-        "wins_lost": 18
+        "bids_saved": 131,
+        "wins_lost": 19
       },
       {
         "threshold": 0.5,
-        "bids_saved": 138,
+        "bids_saved": 154,
         "wins_lost": 29
       }
     ],
     "examples": [
       {
-        "p": 0.046310802822395324,
+        "p": 0.04209649004538316,
+        "id": "750726-2026#LOT-1",
+        "buyer": "Göteborgs Begravningssamfällighet",
+        "n": 13,
+        "value": 9521680.0,
+        "url": "https://ted.europa.eu/en/notice/750726-2026#LOT-1/xml"
+      },
+      {
+        "p": 0.04209649004538316,
+        "id": "750726-2026#LOT-2",
+        "buyer": "Göteborgs Begravningssamfällighet",
+        "n": 13,
+        "value": 9521680.0,
+        "url": "https://ted.europa.eu/en/notice/750726-2026#LOT-2/xml"
+      },
+      {
+        "p": 0.04318696878598729,
         "id": "771861-2026",
         "buyer": "Fortifikationsverket",
         "n": 13,
         "value": 44500666.0,
         "url": "https://ted.europa.eu/en/notice/771861-2026/xml"
-      },
-      {
-        "p": 0.052793766016075876,
-        "id": "739273-2024",
-        "buyer": "Umeå kommun",
-        "n": 12,
-        "value": 82000000.0,
-        "url": "https://ted.europa.eu/en/notice/739273-2024/xml"
-      },
-      {
-        "p": 0.068283107218412,
-        "id": "687333-2024",
-        "buyer": "Markaryds kommun",
-        "n": 10,
-        "value": 100000000.0,
-        "url": "https://ted.europa.eu/en/notice/687333-2024/xml"
       }
     ]
   },
@@ -845,14 +845,14 @@
     "firm": "ncc construction sverige",
     "bids": 8,
     "wins": 3,
-    "expected": 2.5,
+    "expected": 2.44,
     "strength": "+0.71±0.53 (post.)",
     "below20": 3,
     "below20_won": 1,
-    "avoidable_base": 14599881,
+    "avoidable_base": 15681926,
     "sensitivity": {
-      "c=0.01,M=0.02": 61287956,
-      "c=0.006,M=0.03": 14599881,
+      "c=0.01,M=0.02": 63078196,
+      "c=0.006,M=0.03": 15681926,
       "c=0.004,M=0.04": 0
     },
     "competitors": [
@@ -901,7 +901,7 @@
     ],
     "examples": [
       {
-        "p": 0.13998335614058371,
+        "p": 0.13649301460793112,
         "id": "398097-2026",
         "buyer": "Upphandlingscenter Falun Borlänge-regionen",
         "n": 9,
@@ -909,49 +909,49 @@
         "url": "https://ted.europa.eu/en/notice/398097-2026/xml"
       },
       {
-        "p": 0.15869916627005234,
-        "id": "764054-2025",
-        "buyer": "Upphandlingscenter Falun Borlänge-regionen",
-        "n": 8,
-        "value": 700000000.0,
-        "url": "https://ted.europa.eu/en/notice/764054-2025/xml"
-      },
-      {
-        "p": 0.16949080377487885,
+        "p": 0.1442522590568551,
         "id": "417861-2026",
         "buyer": "HAGFORS KOMMUN",
         "n": 7,
         "value": 250000000.0,
         "url": "https://ted.europa.eu/en/notice/417861-2026/xml"
+      },
+      {
+        "p": 0.153583507979966,
+        "id": "764054-2025",
+        "buyer": "Upphandlingscenter Falun Borlänge-regionen",
+        "n": 8,
+        "value": 700000000.0,
+        "url": "https://ted.europa.eu/en/notice/764054-2025/xml"
       }
     ]
   },
   {
     "firm": "veidekke entreprenad",
-    "bids": 51,
+    "bids": 53,
     "wins": 11,
-    "expected": 11.02,
+    "expected": 11.05,
     "strength": "+0.53±0.35 (post.)",
-    "below20": 29,
+    "below20": 31,
     "below20_won": 2,
-    "avoidable_base": 12699010,
+    "avoidable_base": 15351511,
     "sensitivity": {
-      "c=0.01,M=0.02": 70066133,
-      "c=0.006,M=0.03": 12699010,
-      "c=0.004,M=0.04": 2094719
+      "c=0.01,M=0.02": 80765528,
+      "c=0.006,M=0.03": 15351511,
+      "c=0.004,M=0.04": 2397876
     },
     "competitors": [
       [
         "skanska sverige",
-        18
+        20
       ],
       [
         "peab sverige",
-        13
+        15
       ],
       [
         "ncc sverige",
-        12
+        14
       ],
       [
         "peab anläggning",
@@ -970,23 +970,31 @@
       },
       {
         "threshold": 0.2,
-        "bids_saved": 29,
+        "bids_saved": 31,
         "wins_lost": 2
       },
       {
         "threshold": 0.3,
-        "bids_saved": 38,
-        "wins_lost": 6
+        "bids_saved": 42,
+        "wins_lost": 7
       },
       {
         "threshold": 0.5,
-        "bids_saved": 51,
+        "bids_saved": 53,
         "wins_lost": 11
       }
     ],
     "examples": [
       {
-        "p": 0.06215885777348807,
+        "p": 0.05560295936455137,
+        "id": "739273-2024",
+        "buyer": "Umeå kommun",
+        "n": 12,
+        "value": 82000000.0,
+        "url": "https://ted.europa.eu/en/notice/739273-2024/xml"
+      },
+      {
+        "p": 0.0630643073860229,
         "id": "277721-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -994,7 +1002,84 @@
         "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
       },
       {
-        "p": 0.06215885777348807,
+        "p": 0.0630643073860229,
+        "id": "283850-2025",
+        "buyer": "Ale kommun",
+        "n": 15,
+        "value": 40000000.0,
+        "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
+      }
+    ]
+  },
+  {
+    "firm": "skanska sverige",
+    "bids": 174,
+    "wins": 49,
+    "expected": 48.13,
+    "strength": "+0.89±0.23 (post.)",
+    "below20": 65,
+    "below20_won": 10,
+    "avoidable_base": 13627315,
+    "sensitivity": {
+      "c=0.01,M=0.02": 332987102,
+      "c=0.006,M=0.03": 13627315,
+      "c=0.004,M=0.04": 412234
+    },
+    "competitors": [
+      [
+        "ncc sverige",
+        61
+      ],
+      [
+        "peab sverige",
+        59
+      ],
+      [
+        "bygg dialog",
+        32
+      ],
+      [
+        "peab anläggning",
+        30
+      ],
+      [
+        "veidekke entreprenad",
+        20
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 2,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 65,
+        "wins_lost": 10
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 112,
+        "wins_lost": 24
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 159,
+        "wins_lost": 43
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.07657760170227271,
+        "id": "277721-2025",
+        "buyer": "Ale kommun",
+        "n": 15,
+        "value": 400000000.0,
+        "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
+      },
+      {
+        "p": 0.07657760170227271,
         "id": "283850-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1002,28 +1087,28 @@
         "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
       },
       {
-        "p": 0.06643337402564367,
-        "id": "739273-2024",
-        "buyer": "Umeå kommun",
-        "n": 12,
-        "value": 82000000.0,
-        "url": "https://ted.europa.eu/en/notice/739273-2024/xml"
+        "p": 0.10654826066281958,
+        "id": "165243-2026",
+        "buyer": "Grums kommun",
+        "n": 7,
+        "value": 185130.0,
+        "url": "https://ted.europa.eu/en/notice/165243-2026/xml"
       }
     ]
   },
   {
     "firm": "serneke sverige",
-    "bids": 19,
+    "bids": 23,
     "wins": 2,
-    "expected": 2.59,
+    "expected": 2.78,
     "strength": "+0.21±0.45 (post.)",
-    "below20": 15,
+    "below20": 18,
     "below20_won": 2,
-    "avoidable_base": 8614490,
+    "avoidable_base": 12499734,
     "sensitivity": {
-      "c=0.01,M=0.02": 30174326,
-      "c=0.006,M=0.03": 8614490,
-      "c=0.004,M=0.04": 931077
+      "c=0.01,M=0.02": 37001011,
+      "c=0.006,M=0.03": 12499734,
+      "c=0.004,M=0.04": 2743970
     },
     "competitors": [
       [
@@ -1035,85 +1120,170 @@
         7
       ],
       [
+        "henrik anderssons byggnads",
+        7
+      ],
+      [
         "wästbygg entreprenad",
         6
       ],
       [
         "betbygg sverige",
         6
-      ],
-      [
-        "henrik anderssons byggnads",
-        5
       ]
     ],
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 6,
+        "bids_saved": 11,
         "wins_lost": 1
       },
       {
         "threshold": 0.2,
-        "bids_saved": 16,
+        "bids_saved": 19,
         "wins_lost": 2
       },
       {
         "threshold": 0.3,
-        "bids_saved": 18,
+        "bids_saved": 22,
         "wins_lost": 2
       },
       {
         "threshold": 0.5,
-        "bids_saved": 19,
+        "bids_saved": 23,
         "wins_lost": 2
       }
     ],
     "examples": [
       {
-        "p": 0.06840464958511532,
+        "p": 0.04194504972459631,
+        "id": "536793-2024#LOT-1",
+        "buyer": "Laholmshem AB",
+        "n": 11,
+        "value": 220000000.0,
+        "url": "https://ted.europa.eu/en/notice/536793-2024#LOT-1/xml"
+      },
+      {
+        "p": 0.04194504972459631,
+        "id": "536793-2024#LOT-2",
+        "buyer": "Laholmshem AB",
+        "n": 11,
+        "value": 220000000.0,
+        "url": "https://ted.europa.eu/en/notice/536793-2024#LOT-2/xml"
+      },
+      {
+        "p": 0.0597117833834244,
         "id": "298770-2024",
         "buyer": "Marks kommun",
         "n": 8,
         "value": 150000000.0,
         "url": "https://ted.europa.eu/en/notice/298770-2024/xml"
+      }
+    ]
+  },
+  {
+    "firm": "bravida sverige",
+    "bids": 23,
+    "wins": 3,
+    "expected": 3.62,
+    "strength": "+0.43±0.44 (post.)",
+    "below20": 19,
+    "below20_won": 1,
+    "avoidable_base": 12449532,
+    "sensitivity": {
+      "c=0.01,M=0.02": 67163594,
+      "c=0.006,M=0.03": 12449532,
+      "c=0.004,M=0.04": 2928179
+    },
+    "competitors": [
+      [
+        "assemblin el",
+        4
+      ],
+      [
+        "elajo el & energiteknik",
+        4
+      ],
+      [
+        "assemblin vs",
+        3
+      ],
+      [
+        "arka energy",
+        3
+      ],
+      [
+        "energilagret nordic group",
+        3
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 3,
+        "wins_lost": 0
       },
       {
-        "p": 0.06935723967541103,
-        "id": "399580-2026",
-        "buyer": "Region Skåne, Regionfastigheter",
+        "threshold": 0.2,
+        "bids_saved": 19,
+        "wins_lost": 1
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 22,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 22,
+        "wins_lost": 2
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.05119701507121382,
+        "id": "151151-2024#LOT-1",
+        "buyer": "Halmstads Energi och Miljö AB",
         "n": 11,
-        "value": 250000000.0,
-        "url": "https://ted.europa.eu/en/notice/399580-2026/xml"
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/151151-2024#LOT-1/xml"
       },
       {
-        "p": 0.07517665690206421,
-        "id": "96022-2025",
-        "buyer": "UDDEVALLAHEM, BOSTADSSTIFTELSEN",
-        "n": 8,
-        "value": 132000000.0,
-        "url": "https://ted.europa.eu/en/notice/96022-2025/xml"
+        "p": 0.05119701507121382,
+        "id": "151151-2024#LOT-2",
+        "buyer": "Halmstads Energi och Miljö AB",
+        "n": 11,
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/151151-2024#LOT-2/xml"
+      },
+      {
+        "p": 0.05119701507121382,
+        "id": "151151-2024#LOT-3",
+        "buyer": "Halmstads Energi och Miljö AB",
+        "n": 11,
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/151151-2024#LOT-3/xml"
       }
     ]
   },
   {
     "firm": "betbygg sverige",
-    "bids": 16,
+    "bids": 18,
     "wins": 1,
-    "expected": 2.03,
+    "expected": 2.02,
     "strength": "+0.13±0.45 (post.)",
-    "below20": 12,
+    "below20": 14,
     "below20_won": 0,
-    "avoidable_base": 8167784,
+    "avoidable_base": 9383593,
     "sensitivity": {
-      "c=0.01,M=0.02": 23568635,
-      "c=0.006,M=0.03": 8167784,
-      "c=0.004,M=0.04": 2332810
+      "c=0.01,M=0.02": 25668244,
+      "c=0.006,M=0.03": 9383593,
+      "c=0.004,M=0.04": 3142540
     },
     "competitors": [
       [
         "peab sverige",
-        8
+        10
       ],
       [
         "serneke sverige",
@@ -1135,49 +1305,219 @@
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 9,
+        "bids_saved": 11,
         "wins_lost": 0
       },
       {
         "threshold": 0.2,
-        "bids_saved": 13,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.3,
         "bids_saved": 15,
         "wins_lost": 0
       },
       {
+        "threshold": 0.3,
+        "bids_saved": 17,
+        "wins_lost": 0
+      },
+      {
         "threshold": 0.5,
-        "bids_saved": 16,
+        "bids_saved": 18,
         "wins_lost": 1
       }
     ],
     "examples": [
       {
-        "p": 0.04086821197092889,
+        "p": 0.030250583875363442,
+        "id": "102849-2026#LOT-1",
+        "buyer": "Laholmshem AB",
+        "n": 12,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/102849-2026#LOT-1/xml"
+      },
+      {
+        "p": 0.030250583875363442,
+        "id": "102849-2026#LOT-2",
+        "buyer": "Laholmshem AB",
+        "n": 12,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/102849-2026#LOT-2/xml"
+      },
+      {
+        "p": 0.03941155741171372,
         "id": "74097-2025",
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
         "n": 14,
         "value": 250000000.0,
         "url": "https://ted.europa.eu/en/notice/74097-2025/xml"
+      }
+    ]
+  },
+  {
+    "firm": "svevia",
+    "bids": 171,
+    "wins": 43,
+    "expected": 43.78,
+    "strength": "+0.53±0.27 (post.)",
+    "below20": 75,
+    "below20_won": 8,
+    "avoidable_base": 8960402,
+    "sensitivity": {
+      "c=0.01,M=0.02": 93283130,
+      "c=0.006,M=0.03": 8960402,
+      "c=0.004,M=0.04": 599394
+    },
+    "competitors": [
+      [
+        "peab anläggning",
+        48
+      ],
+      [
+        "terranor",
+        46
+      ],
+      [
+        "peab asfalt",
+        41
+      ],
+      [
+        "ncc industry",
+        33
+      ],
+      [
+        "skanska industrial solutions",
+        20
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 18,
+        "wins_lost": 0
       },
       {
-        "p": 0.04808394799224472,
-        "id": "437405-2025",
-        "buyer": "Karlstads kommun",
-        "n": 7,
-        "value": 229333000.0,
-        "url": "https://ted.europa.eu/en/notice/437405-2025/xml"
+        "threshold": 0.2,
+        "bids_saved": 75,
+        "wins_lost": 8
       },
       {
-        "p": 0.053595033857262706,
-        "id": "186058-2025",
-        "buyer": "Lejonfastigheter AB",
-        "n": 11,
-        "value": 200000000.0,
-        "url": "https://ted.europa.eu/en/notice/186058-2025/xml"
+        "threshold": 0.3,
+        "bids_saved": 108,
+        "wins_lost": 18
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 162,
+        "wins_lost": 37
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.05391772249020296,
+        "id": "806589-2026",
+        "buyer": "Kretslopp och vatten",
+        "n": 9,
+        "value": 96000000.0,
+        "url": "https://ted.europa.eu/en/notice/806589-2026/xml"
+      },
+      {
+        "p": 0.06853548173559477,
+        "id": "831473-2025",
+        "buyer": "Västerås stad",
+        "n": 9,
+        "value": 72537066.0,
+        "url": "https://ted.europa.eu/en/notice/831473-2025/xml"
+      },
+      {
+        "p": 0.0704957505498678,
+        "id": "709981-2025",
+        "buyer": "Fortifikationsverket",
+        "n": 9,
+        "value": 62194000.0,
+        "url": "https://ted.europa.eu/en/notice/709981-2025/xml"
+      }
+    ]
+  },
+  {
+    "firm": "zengun",
+    "bids": 8,
+    "wins": 2,
+    "expected": 1.56,
+    "strength": "+0.79±0.53 (post.)",
+    "below20": 6,
+    "below20_won": 0,
+    "avoidable_base": 8621099,
+    "sensitivity": {
+      "c=0.01,M=0.02": 103190300,
+      "c=0.006,M=0.03": 8621099,
+      "c=0.004,M=0.04": 0
+    },
+    "competitors": [
+      [
+        "in3prenör",
+        7
+      ],
+      [
+        "oljibe",
+        4
+      ],
+      [
+        "bygg dialog",
+        3
+      ],
+      [
+        "skanska sverige",
+        3
+      ],
+      [
+        "sh bygg sten & anläggning",
+        3
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 0,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 6,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 8,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 8,
+        "wins_lost": 2
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.16107921614164786,
+        "id": "735194-2025",
+        "buyer": "Fortifikationsverket",
+        "n": 5,
+        "value": 330000000.0,
+        "url": "https://ted.europa.eu/en/notice/735194-2025/xml"
+      },
+      {
+        "p": 0.17156781328451806,
+        "id": "105219-2026",
+        "buyer": "Fastighetskontoret",
+        "n": 4,
+        "value": 114000000.0,
+        "url": "https://ted.europa.eu/en/notice/105219-2026/xml"
+      },
+      {
+        "p": 0.18216096029387707,
+        "id": "78881-2025",
+        "buyer": "Stockholms Konstnärliga Högskola",
+        "n": 6,
+        "value": 15000000000.0,
+        "url": "https://ted.europa.eu/en/notice/78881-2025/xml"
       }
     ]
   },
@@ -1185,15 +1525,15 @@
     "firm": "presis vägdrift",
     "bids": 12,
     "wins": 0,
-    "expected": 1.42,
+    "expected": 1.39,
     "strength": "-0.04±0.51 (post.)",
     "below20": 12,
     "below20_won": 0,
-    "avoidable_base": 8004479,
+    "avoidable_base": 8070439,
     "sensitivity": {
-      "c=0.01,M=0.02": 25829028,
-      "c=0.006,M=0.03": 8004479,
-      "c=0.004,M=0.04": 358437
+      "c=0.01,M=0.02": 25873002,
+      "c=0.006,M=0.03": 8070439,
+      "c=0.004,M=0.04": 443468
     },
     "competitors": [
       [
@@ -1220,7 +1560,7 @@
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 3,
+        "bids_saved": 4,
         "wins_lost": 0
       },
       {
@@ -1241,7 +1581,7 @@
     ],
     "examples": [
       {
-        "p": 0.0668615679525757,
+        "p": 0.04960176619221134,
         "id": "162437-2026",
         "buyer": "Trafikverket Myndighet",
         "n": 6,
@@ -1249,7 +1589,7 @@
         "url": "https://ted.europa.eu/en/notice/162437-2026/xml"
       },
       {
-        "p": 0.08809024437364506,
+        "p": 0.08707986571580294,
         "id": "441746-2026",
         "buyer": "Trafikverket Myndighet",
         "n": 6,
@@ -1257,7 +1597,7 @@
         "url": "https://ted.europa.eu/en/notice/441746-2026/xml"
       },
       {
-        "p": 0.09170797900835509,
+        "p": 0.09203902560609886,
         "id": "297204-2026",
         "buyer": "Trafikverket Myndighet",
         "n": 5,
@@ -1270,15 +1610,15 @@
     "firm": "wästbygg entreprenad",
     "bids": 13,
     "wins": 1,
-    "expected": 1.43,
+    "expected": 1.4,
     "strength": "+0.35±0.49 (post.)",
     "below20": 13,
     "below20_won": 1,
-    "avoidable_base": 7711475,
+    "avoidable_base": 7835768,
     "sensitivity": {
-      "c=0.01,M=0.02": 21650247,
-      "c=0.006,M=0.03": 7711475,
-      "c=0.004,M=0.04": 984814
+      "c=0.01,M=0.02": 21733109,
+      "c=0.006,M=0.03": 7835768,
+      "c=0.004,M=0.04": 1200091
     },
     "competitors": [
       [
@@ -1326,7 +1666,7 @@
     ],
     "examples": [
       {
-        "p": 0.055144866654810894,
+        "p": 0.05369315537598373,
         "id": "74097-2025",
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
         "n": 14,
@@ -1334,7 +1674,7 @@
         "url": "https://ted.europa.eu/en/notice/74097-2025/xml"
       },
       {
-        "p": 0.07408199096453488,
+        "p": 0.07229862819517398,
         "id": "298770-2024",
         "buyer": "Marks kommun",
         "n": 8,
@@ -1342,12 +1682,97 @@
         "url": "https://ted.europa.eu/en/notice/298770-2024/xml"
       },
       {
-        "p": 0.07511364262696149,
+        "p": 0.0763704475018845,
         "id": "399580-2026",
         "buyer": "Region Skåne, Regionfastigheter",
         "n": 11,
         "value": 250000000.0,
         "url": "https://ted.europa.eu/en/notice/399580-2026/xml"
+      }
+    ]
+  },
+  {
+    "firm": "henrik anderssons byggnads",
+    "bids": 18,
+    "wins": 2,
+    "expected": 2.2,
+    "strength": "+0.20±0.51 (post.)",
+    "below20": 16,
+    "below20_won": 2,
+    "avoidable_base": 7361669,
+    "sensitivity": {
+      "c=0.01,M=0.02": 21295070,
+      "c=0.006,M=0.03": 7361669,
+      "c=0.004,M=0.04": 1271430
+    },
+    "competitors": [
+      [
+        "peab sverige",
+        12
+      ],
+      [
+        "floden byggnads",
+        8
+      ],
+      [
+        "peterson & hansson bygg",
+        8
+      ],
+      [
+        "serneke sverige",
+        7
+      ],
+      [
+        "mvb syd",
+        7
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 5,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 16,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 18,
+        "wins_lost": 2
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 18,
+        "wins_lost": 2
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.06773528266035367,
+        "id": "490993-2024",
+        "buyer": "Aktiebolaget Kristianstadsbyggen",
+        "n": 11,
+        "value": 60000000.0,
+        "url": "https://ted.europa.eu/en/notice/490993-2024/xml"
+      },
+      {
+        "p": 0.06865864772305287,
+        "id": "329665-2024",
+        "buyer": "Lunds Kommuns Fastighets AB",
+        "n": 10,
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/329665-2024/xml"
+      },
+      {
+        "p": 0.07335640802620433,
+        "id": "536793-2024#LOT-1",
+        "buyer": "Laholmshem AB",
+        "n": 11,
+        "value": 220000000.0,
+        "url": "https://ted.europa.eu/en/notice/536793-2024#LOT-1/xml"
       }
     ]
   },
@@ -1359,11 +1784,11 @@
     "strength": "+0.38±0.54 (post.)",
     "below20": 6,
     "below20_won": 0,
-    "avoidable_base": 6877315,
+    "avoidable_base": 6933023,
     "sensitivity": {
-      "c=0.01,M=0.02": 15606217,
-      "c=0.006,M=0.03": 6877315,
-      "c=0.004,M=0.04": 2302101
+      "c=0.01,M=0.02": 15643355,
+      "c=0.006,M=0.03": 6933023,
+      "c=0.004,M=0.04": 2379225
     },
     "competitors": [
       [
@@ -1411,7 +1836,7 @@
     ],
     "examples": [
       {
-        "p": 0.043510616450711956,
+        "p": 0.04506754621843756,
         "id": "277721-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1419,7 +1844,7 @@
         "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
       },
       {
-        "p": 0.043510616450711956,
+        "p": 0.04506754621843756,
         "id": "283850-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1427,7 +1852,7 @@
         "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
       },
       {
-        "p": 0.06642180532447334,
+        "p": 0.06380358531297944,
         "id": "538020-2025",
         "buyer": "Akademiska Hus Aktiebolag",
         "n": 11,
@@ -1444,11 +1869,11 @@
     "strength": "+0.25±0.38 (post.)",
     "below20": 25,
     "below20_won": 2,
-    "avoidable_base": 6822653,
+    "avoidable_base": 6758001,
     "sensitivity": {
-      "c=0.01,M=0.02": 23397975,
-      "c=0.006,M=0.03": 6822653,
-      "c=0.004,M=0.04": 1467919
+      "c=0.01,M=0.02": 23350443,
+      "c=0.006,M=0.03": 6758001,
+      "c=0.004,M=0.04": 1293542
     },
     "competitors": [
       [
@@ -1496,7 +1921,7 @@
     ],
     "examples": [
       {
-        "p": 0.03897809277602297,
+        "p": 0.04033620057756292,
         "id": "277721-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1504,7 +1929,7 @@
         "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
       },
       {
-        "p": 0.03897809277602297,
+        "p": 0.04033620057756292,
         "id": "283850-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1512,182 +1937,97 @@
         "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
       },
       {
-        "p": 0.08331803498609729,
-        "id": "96022-2025",
-        "buyer": "UDDEVALLAHEM, BOSTADSSTIFTELSEN",
+        "p": 0.08870838991386801,
+        "id": "438535-2026",
+        "buyer": "Mölndals stad",
         "n": 8,
-        "value": 132000000.0,
-        "url": "https://ted.europa.eu/en/notice/96022-2025/xml"
+        "value": 76000000.0,
+        "url": "https://ted.europa.eu/en/notice/438535-2026/xml"
       }
     ]
   },
   {
-    "firm": "arcona",
-    "bids": 26,
-    "wins": 4,
-    "expected": 4.89,
-    "strength": "+0.26±0.36 (post.)",
-    "below20": 18,
-    "below20_won": 2,
-    "avoidable_base": 6415415,
-    "sensitivity": {
-      "c=0.01,M=0.02": 31656314,
-      "c=0.006,M=0.03": 6415415,
-      "c=0.004,M=0.04": 912497
-    },
-    "competitors": [
-      [
-        "in3prenör",
-        7
-      ],
-      [
-        "winge byggnadsaktiebolag",
-        6
-      ],
-      [
-        "boetten bygg",
-        5
-      ],
-      [
-        "peab sverige",
-        5
-      ],
-      [
-        "mvb öst",
-        5
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 4,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 18,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 23,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 25,
-        "wins_lost": 3
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.0592917428561985,
-        "id": "320590-2026",
-        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-        "n": 8,
-        "value": 250000000.0,
-        "url": "https://ted.europa.eu/en/notice/320590-2026/xml"
-      },
-      {
-        "p": 0.059577778832982695,
-        "id": "76434-2026",
-        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-        "n": 8,
-        "value": 60000000.0,
-        "url": "https://ted.europa.eu/en/notice/76434-2026/xml"
-      },
-      {
-        "p": 0.06439250010979054,
-        "id": "80297-2026",
-        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-        "n": 6,
-        "value": 90000000.0,
-        "url": "https://ted.europa.eu/en/notice/80297-2026/xml"
-      }
-    ]
-  },
-  {
-    "firm": "svevia",
-    "bids": 145,
-    "wins": 39,
-    "expected": 39.82,
-    "strength": "+0.53±0.27 (post.)",
-    "below20": 40,
+    "firm": "skanska industrial solutions",
+    "bids": 38,
+    "wins": 5,
+    "expected": 6.09,
+    "strength": "+0.15±0.46 (post.)",
+    "below20": 31,
     "below20_won": 3,
-    "avoidable_base": 6413115,
+    "avoidable_base": 6544082,
     "sensitivity": {
-      "c=0.01,M=0.02": 81999950,
-      "c=0.006,M=0.03": 6413115,
-      "c=0.004,M=0.04": 464532
+      "c=0.01,M=0.02": 31713310,
+      "c=0.006,M=0.03": 6544082,
+      "c=0.004,M=0.04": 121792
     },
     "competitors": [
-      [
-        "peab anläggning",
-        48
-      ],
-      [
-        "terranor",
-        46
-      ],
       [
         "peab asfalt",
-        29
+        32
       ],
       [
         "ncc industry",
-        23
+        28
       ],
       [
-        "nyab infrastruktur",
-        16
+        "svevia",
+        20
+      ],
+      [
+        "peab anläggning",
+        3
+      ],
+      [
+        "sandahls grus & asfalt",
+        3
       ]
     ],
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 9,
+        "bids_saved": 1,
         "wins_lost": 0
       },
       {
         "threshold": 0.2,
-        "bids_saved": 40,
+        "bids_saved": 31,
         "wins_lost": 3
       },
       {
         "threshold": 0.3,
-        "bids_saved": 87,
-        "wins_lost": 17
+        "bids_saved": 37,
+        "wins_lost": 5
       },
       {
         "threshold": 0.5,
-        "bids_saved": 136,
-        "wins_lost": 33
+        "bids_saved": 38,
+        "wins_lost": 5
       }
     ],
     "examples": [
       {
-        "p": 0.055933586577490674,
-        "id": "806589-2026",
-        "buyer": "Kretslopp och vatten",
-        "n": 9,
-        "value": 96000000.0,
-        "url": "https://ted.europa.eu/en/notice/806589-2026/xml"
+        "p": 0.060632514393549664,
+        "id": "168086-2026",
+        "buyer": "Trafikverket Myndighet",
+        "n": 5,
+        "value": 77343000.0,
+        "url": "https://ted.europa.eu/en/notice/168086-2026/xml"
       },
       {
-        "p": 0.0730406960136402,
-        "id": "831473-2025",
-        "buyer": "Västerås stad",
-        "n": 9,
-        "value": 72537066.0,
-        "url": "https://ted.europa.eu/en/notice/831473-2025/xml"
+        "p": 0.1022313038361215,
+        "id": "250326-2026",
+        "buyer": "Trafikverket Myndighet",
+        "n": 5,
+        "value": 48000000.0,
+        "url": "https://ted.europa.eu/en/notice/250326-2026/xml"
       },
       {
-        "p": 0.07578501020150642,
-        "id": "709981-2025",
-        "buyer": "Fortifikationsverket",
-        "n": 9,
-        "value": 62194000.0,
-        "url": "https://ted.europa.eu/en/notice/709981-2025/xml"
+        "p": 0.11151347511090166,
+        "id": "210106-2024#LOT-2",
+        "buyer": "Trafikverket Myndighet",
+        "n": 5,
+        "value": 89000000.0,
+        "url": "https://ted.europa.eu/en/notice/210106-2024#LOT-2/xml"
       }
     ]
   },
@@ -1695,15 +2035,15 @@
     "firm": "rune adielsson byggnads",
     "bids": 27,
     "wins": 3,
-    "expected": 3.87,
+    "expected": 3.91,
     "strength": "+0.18±0.41 (post.)",
     "below20": 23,
     "below20_won": 0,
-    "avoidable_base": 6227384,
+    "avoidable_base": 6187233,
     "sensitivity": {
-      "c=0.01,M=0.02": 17878567,
-      "c=0.006,M=0.03": 6227384,
-      "c=0.004,M=0.04": 1429926
+      "c=0.01,M=0.02": 17797994,
+      "c=0.006,M=0.03": 6187233,
+      "c=0.004,M=0.04": 1388991
     },
     "competitors": [
       [
@@ -1740,8 +2080,8 @@
       },
       {
         "threshold": 0.3,
-        "bids_saved": 24,
-        "wins_lost": 0
+        "bids_saved": 25,
+        "wins_lost": 1
       },
       {
         "threshold": 0.5,
@@ -1751,7 +2091,7 @@
     ],
     "examples": [
       {
-        "p": 0.040781463615342455,
+        "p": 0.04114839180773583,
         "id": "277721-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1759,7 +2099,7 @@
         "url": "https://ted.europa.eu/en/notice/277721-2025/xml"
       },
       {
-        "p": 0.040781463615342455,
+        "p": 0.04114839180773583,
         "id": "283850-2025",
         "buyer": "Ale kommun",
         "n": 15,
@@ -1767,7 +2107,7 @@
         "url": "https://ted.europa.eu/en/notice/283850-2025/xml"
       },
       {
-        "p": 0.055739903653191876,
+        "p": 0.04373949154732324,
         "id": "165243-2026",
         "buyer": "Grums kommun",
         "n": 7,
@@ -1777,645 +2117,151 @@
     ]
   },
   {
-    "firm": "terranor",
-    "bids": 57,
-    "wins": 11,
-    "expected": 12.06,
-    "strength": "+0.17±0.35 (post.)",
-    "below20": 32,
-    "below20_won": 2,
-    "avoidable_base": 6058467,
-    "sensitivity": {
-      "c=0.01,M=0.02": 64768564,
-      "c=0.006,M=0.03": 6058467,
-      "c=0.004,M=0.04": 94785
-    },
-    "competitors": [
-      [
-        "svevia",
-        46
-      ],
-      [
-        "peab anläggning",
-        37
-      ],
-      [
-        "presis vägdrift",
-        12
-      ],
-      [
-        "nyab infrastruktur",
-        8
-      ],
-      [
-        "baltazar agro",
-        7
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 6,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 32,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 48,
-        "wins_lost": 5
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 57,
-        "wins_lost": 11
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.040964546380629706,
-        "id": "363369-2026",
-        "buyer": "Jönköping Energi AB",
-        "n": 14,
-        "value": 1533000.0,
-        "url": "https://ted.europa.eu/en/notice/363369-2026/xml"
-      },
-      {
-        "p": 0.08109041154857352,
-        "id": "126003-2025",
-        "buyer": "Älmhults kommun",
-        "n": 6,
-        "value": 29000000.0,
-        "url": "https://ted.europa.eu/en/notice/126003-2025/xml"
-      },
-      {
-        "p": 0.09086852441874034,
-        "id": "81444-2025",
-        "buyer": "Linköpings kommun",
-        "n": 5,
-        "value": 50000000.0,
-        "url": "https://ted.europa.eu/en/notice/81444-2025/xml"
-      }
-    ]
-  },
-  {
-    "firm": "sjötorpshus",
-    "bids": 13,
-    "wins": 1,
-    "expected": 1.57,
-    "strength": "+0.31±0.48 (post.)",
-    "below20": 11,
-    "below20_won": 0,
-    "avoidable_base": 5387589,
-    "sensitivity": {
-      "c=0.01,M=0.02": 14816519,
-      "c=0.006,M=0.03": 5387589,
-      "c=0.004,M=0.04": 984722
-    },
-    "competitors": [
-      [
-        "peab sverige",
-        7
-      ],
-      [
-        "jsb construction",
-        5
-      ],
-      [
-        "skanska sverige",
-        4
-      ],
-      [
-        "betbygg sverige",
-        3
-      ],
-      [
-        "ed bygg sverige",
-        3
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 6,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 11,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 13,
-        "wins_lost": 1
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 13,
-        "wins_lost": 1
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.0571759782286684,
-        "id": "74097-2025",
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "n": 14,
-        "value": 250000000.0,
-        "url": "https://ted.europa.eu/en/notice/74097-2025/xml"
-      },
-      {
-        "p": 0.060468840617383994,
-        "id": "437405-2025",
-        "buyer": "Karlstads kommun",
-        "n": 7,
-        "value": 229333000.0,
-        "url": "https://ted.europa.eu/en/notice/437405-2025/xml"
-      },
-      {
-        "p": 0.07883786214956882,
-        "id": "854097-2025",
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "n": 8,
-        "value": 36970000.0,
-        "url": "https://ted.europa.eu/en/notice/854097-2025/xml"
-      }
-    ]
-  },
-  {
-    "firm": "hmb construction",
-    "bids": 24,
-    "wins": 4,
-    "expected": 4.04,
-    "strength": "+0.50±0.43 (post.)",
-    "below20": 16,
-    "below20_won": 2,
-    "avoidable_base": 5195445,
-    "sensitivity": {
-      "c=0.01,M=0.02": 24654645,
-      "c=0.006,M=0.03": 5195445,
-      "c=0.004,M=0.04": 509486
-    },
-    "competitors": [
-      [
-        "byggpartner i dalarna",
-        10
-      ],
-      [
-        "peab sverige",
-        10
-      ],
-      [
-        "ncc sverige",
-        9
-      ],
-      [
-        "byggmäster i mälardalen",
-        7
-      ],
-      [
-        "tuna entreprenad",
-        5
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 5,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 16,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 20,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 24,
-        "wins_lost": 4
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.0591527221145541,
-        "id": "405677-2026",
-        "buyer": "Fortifikationsverket",
-        "n": 14,
-        "value": 93920000.0,
-        "url": "https://ted.europa.eu/en/notice/405677-2026/xml"
-      },
-      {
-        "p": 0.06157755777296681,
-        "id": "299629-2024",
-        "buyer": "Uppsala Kommun Skolfastigheter AB",
-        "n": 12,
-        "value": 82000000.0,
-        "url": "https://ted.europa.eu/en/notice/299629-2024/xml"
-      },
-      {
-        "p": 0.08175085117872044,
-        "id": "409282-2026",
-        "buyer": "Svenska Kraftnät",
-        "n": 10,
-        "value": 106970000.0,
-        "url": "https://ted.europa.eu/en/notice/409282-2026/xml"
-      }
-    ]
-  },
-  {
-    "firm": "scandinavian roadconstruction",
-    "bids": 12,
-    "wins": 0,
-    "expected": 1.12,
-    "strength": "+0.07±0.52 (post.)",
+    "firm": "mvb öst",
+    "bids": 16,
+    "wins": 2,
+    "expected": 2.67,
+    "strength": "+0.31±0.45 (post.)",
     "below20": 12,
     "below20_won": 0,
-    "avoidable_base": 5058942,
+    "avoidable_base": 6125733,
     "sensitivity": {
-      "c=0.01,M=0.02": 15638858,
-      "c=0.006,M=0.03": 5058942,
-      "c=0.004,M=0.04": 895660
+      "c=0.01,M=0.02": 28535096,
+      "c=0.006,M=0.03": 6125733,
+      "c=0.004,M=0.04": 972137
     },
     "competitors": [
-      [
-        "peab anläggning",
-        8
-      ],
-      [
-        "skanska sverige",
-        7
-      ],
-      [
-        "salboheds bygg och anläggningstjänst",
-        6
-      ],
-      [
-        "nyab mälardalen",
-        5
-      ],
-      [
-        "bro & väg mälardalen",
-        5
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 8,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 12,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 12,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 12,
-        "wins_lost": 0
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.03265656758901386,
-        "id": "771861-2026",
-        "buyer": "Fortifikationsverket",
-        "n": 13,
-        "value": 44500666.0,
-        "url": "https://ted.europa.eu/en/notice/771861-2026/xml"
-      },
-      {
-        "p": 0.04692358663228844,
-        "id": "783421-2025",
-        "buyer": "Trafikverket Myndighet",
-        "n": 7,
-        "value": 187700000.0,
-        "url": "https://ted.europa.eu/en/notice/783421-2025/xml"
-      },
-      {
-        "p": 0.073878975285489,
-        "id": "606747-2024",
-        "buyer": "Västerås stad",
-        "n": 8,
-        "value": 68171210.0,
-        "url": "https://ted.europa.eu/en/notice/606747-2024/xml"
-      }
-    ]
-  },
-  {
-    "firm": "sh bygg, sten och anläggning",
-    "bids": 20,
-    "wins": 2,
-    "expected": 2.84,
-    "strength": "+0.19±0.41 (post.)",
-    "below20": 17,
-    "below20_won": 2,
-    "avoidable_base": 5054646,
-    "sensitivity": {
-      "c=0.01,M=0.02": 19074700,
-      "c=0.006,M=0.03": 5054646,
-      "c=0.004,M=0.04": 518852
-    },
-    "competitors": [
-      [
-        "peab anläggning",
-        8
-      ],
-      [
-        "salboheds bygg och anläggningstjänst",
-        4
-      ],
       [
         "arcona",
-        3
-      ],
-      [
-        "byggmästargruppen stockholm bmg",
-        3
-      ],
-      [
-        "winge byggnadsaktiebolag",
-        3
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 5,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 17,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 19,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 20,
-        "wins_lost": 2
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.051856966372697225,
-        "id": "90876-2026",
-        "buyer": "Trafikverket Myndighet",
-        "n": 9,
-        "value": 136241000.0,
-        "url": "https://ted.europa.eu/en/notice/90876-2026/xml"
-      },
-      {
-        "p": 0.07162187621963653,
-        "id": "831473-2025",
-        "buyer": "Västerås stad",
-        "n": 9,
-        "value": 72537066.0,
-        "url": "https://ted.europa.eu/en/notice/831473-2025/xml"
-      },
-      {
-        "p": 0.0758392076229348,
-        "id": "600498-2025",
-        "buyer": "Sandviken Energi AB",
-        "n": 8,
-        "value": 7000000.0,
-        "url": "https://ted.europa.eu/en/notice/600498-2025/xml"
-      }
-    ]
-  },
-  {
-    "firm": "zengun",
-    "bids": 5,
-    "wins": 2,
-    "expected": 1.16,
-    "strength": "+0.79±0.53 (post.)",
-    "below20": 1,
-    "below20_won": 0,
-    "avoidable_base": 5031485,
-    "sensitivity": {
-      "c=0.01,M=0.02": 98179866,
-      "c=0.006,M=0.03": 5031485,
-      "c=0.004,M=0.04": 0
-    },
-    "competitors": [
-      [
-        "in3prenör",
-        4
+        8
       ],
       [
         "bygg dialog",
-        3
-      ],
-      [
-        "skanska sverige",
-        3
-      ],
-      [
-        "byggpartner i dalarna",
-        2
-      ],
-      [
-        "ssea",
-        2
-      ]
-    ],
-    "curve": [
-      {
-        "threshold": 0.1,
-        "bids_saved": 0,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.2,
-        "bids_saved": 1,
-        "wins_lost": 0
-      },
-      {
-        "threshold": 0.3,
-        "bids_saved": 5,
-        "wins_lost": 2
-      },
-      {
-        "threshold": 0.5,
-        "bids_saved": 5,
-        "wins_lost": 2
-      }
-    ],
-    "examples": [
-      {
-        "p": 0.1888189221523797,
-        "id": "78881-2025",
-        "buyer": "Stockholms Konstnärliga Högskola",
-        "n": 6,
-        "value": 15000000000.0,
-        "url": "https://ted.europa.eu/en/notice/78881-2025/xml"
-      }
-    ]
-  },
-  {
-    "firm": "nåiden bygg",
-    "bids": 15,
-    "wins": 1,
-    "expected": 1.95,
-    "strength": "+0.15±0.53 (post.)",
-    "below20": 13,
-    "below20_won": 1,
-    "avoidable_base": 4887854,
-    "sensitivity": {
-      "c=0.01,M=0.02": 12980137,
-      "c=0.006,M=0.03": 4887854,
-      "c=0.004,M=0.04": 1099090
-    },
-    "competitors": [
-      [
-        "rekab entreprenad",
-        11
-      ],
-      [
-        "peab sverige",
-        10
-      ],
-      [
-        "skanska sverige",
-        5
+        6
       ],
       [
         "ncc sverige",
-        5
+        6
       ],
       [
-        "of bygg",
-        4
+        "skanska sverige",
+        6
+      ],
+      [
+        "byggpartner i dalarna",
+        5
       ]
     ],
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 8,
+        "bids_saved": 6,
         "wins_lost": 0
       },
       {
         "threshold": 0.2,
-        "bids_saved": 13,
-        "wins_lost": 1
+        "bids_saved": 12,
+        "wins_lost": 0
       },
       {
         "threshold": 0.3,
-        "bids_saved": 13,
+        "bids_saved": 15,
         "wins_lost": 1
       },
       {
         "threshold": 0.5,
-        "bids_saved": 15,
-        "wins_lost": 1
+        "bids_saved": 16,
+        "wins_lost": 2
       }
     ],
     "examples": [
       {
-        "p": 0.05001732905901383,
-        "id": "510057-2025",
-        "buyer": "Fortifikationsverket",
-        "n": 11,
-        "value": 80185000.0,
-        "url": "https://ted.europa.eu/en/notice/510057-2025/xml"
+        "p": 0.06281421343102335,
+        "id": "415943-2026",
+        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+        "n": 8,
+        "value": 55000000.0,
+        "url": "https://ted.europa.eu/en/notice/415943-2026/xml"
       },
       {
-        "p": 0.05001732905901383,
-        "id": "510601-2025",
-        "buyer": "Fortifikationsverket",
-        "n": 11,
-        "value": 80016000.0,
-        "url": "https://ted.europa.eu/en/notice/510601-2025/xml"
+        "p": 0.06550752288597016,
+        "id": "544856-2025",
+        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+        "n": 9,
+        "value": 9000000.0,
+        "url": "https://ted.europa.eu/en/notice/544856-2025/xml"
       },
       {
-        "p": 0.05744832421870025,
-        "id": "272867-2026",
-        "buyer": "Bostaden i Umeå AB",
-        "n": 6,
-        "value": 113800000.0,
-        "url": "https://ted.europa.eu/en/notice/272867-2026/xml"
+        "p": 0.07973853822810542,
+        "id": "509430-2024",
+        "buyer": "Fastighetskontoret",
+        "n": 8,
+        "value": 60000000.0,
+        "url": "https://ted.europa.eu/en/notice/509430-2024/xml"
       }
     ]
   },
   {
     "firm": "tage & söner i varberg",
-    "bids": 11,
+    "bids": 13,
     "wins": 2,
-    "expected": 2.14,
+    "expected": 2.11,
     "strength": "+0.45±0.48 (post.)",
-    "below20": 8,
+    "below20": 10,
     "below20_won": 2,
-    "avoidable_base": 4677549,
+    "avoidable_base": 6088832,
     "sensitivity": {
-      "c=0.01,M=0.02": 15899088,
-      "c=0.006,M=0.03": 4677549,
-      "c=0.004,M=0.04": 761092
+      "c=0.01,M=0.02": 18187253,
+      "c=0.006,M=0.03": 6088832,
+      "c=0.004,M=0.04": 1867825
     },
     "competitors": [
       [
         "peab sverige",
-        6
+        8
       ],
       [
         "floden byggnads",
-        5
+        7
       ],
       [
         "hedin construction",
-        3
+        5
       ],
       [
         "lagans byggnads",
-        3
+        5
       ],
       [
-        "brixly",
-        3
+        "peterson & hansson bygg",
+        4
       ]
     ],
     "curve": [
       {
         "threshold": 0.1,
-        "bids_saved": 1,
+        "bids_saved": 4,
         "wins_lost": 0
       },
       {
         "threshold": 0.2,
-        "bids_saved": 8,
+        "bids_saved": 10,
         "wins_lost": 2
       },
       {
         "threshold": 0.3,
-        "bids_saved": 9,
+        "bids_saved": 11,
         "wins_lost": 2
       },
       {
         "threshold": 0.5,
-        "bids_saved": 11,
+        "bids_saved": 13,
         "wins_lost": 2
       }
     ],
     "examples": [
       {
-        "p": 0.0799712584163461,
+        "p": 0.05946995019150846,
         "id": "538020-2025",
         "buyer": "Akademiska Hus Aktiebolag",
         "n": 11,
@@ -2423,56 +2269,226 @@
         "url": "https://ted.europa.eu/en/notice/538020-2025/xml"
       },
       {
-        "p": 0.10839048583387048,
-        "id": "114727-2026",
-        "buyer": "Akademiska Hus Aktiebolag",
-        "n": 8,
-        "value": 80000000.0,
-        "url": "https://ted.europa.eu/en/notice/114727-2026/xml"
+        "p": 0.06229057514521385,
+        "id": "102849-2026#LOT-1",
+        "buyer": "Laholmshem AB",
+        "n": 12,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/102849-2026#LOT-1/xml"
       },
       {
-        "p": 0.12507258579816535,
-        "id": "577993-2025",
-        "buyer": "Värnamo kommun",
-        "n": 7,
-        "value": 40936000.0,
-        "url": "https://ted.europa.eu/en/notice/577993-2025/xml"
+        "p": 0.06229057514521385,
+        "id": "102849-2026#LOT-2",
+        "buyer": "Laholmshem AB",
+        "n": 12,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/102849-2026#LOT-2/xml"
       }
     ]
   },
   {
-    "firm": "tl bygg",
-    "bids": 14,
-    "wins": 1,
-    "expected": 1.71,
-    "strength": "+0.26±0.46 (post.)",
-    "below20": 13,
-    "below20_won": 1,
-    "avoidable_base": 4621257,
+    "firm": "bab bygg",
+    "bids": 11,
+    "wins": 0,
+    "expected": 0.86,
+    "strength": "+0.26±0.54 (post.)",
+    "below20": 11,
+    "below20_won": 0,
+    "avoidable_base": 5969779,
     "sensitivity": {
-      "c=0.01,M=0.02": 16009052,
-      "c=0.006,M=0.03": 4621257,
-      "c=0.004,M=0.04": 345991
+      "c=0.01,M=0.02": 13053479,
+      "c=0.006,M=0.03": 5969779,
+      "c=0.004,M=0.04": 2177769
     },
     "competitors": [
       [
-        "byggconstruct",
-        7
-      ],
-      [
-        "byggpartner i dalarna",
-        7
-      ],
-      [
-        "in3prenör",
+        "byggmästar´n i skåne",
         6
       ],
       [
-        "arcona",
+        "treano bygg",
+        5
+      ],
+      [
+        "lagans byggnads",
         4
       ],
       [
-        "sh bygg sten & anläggning",
+        "mta bygg o anläggning i halland",
+        4
+      ],
+      [
+        "peterson & hansson bygg",
+        4
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 9,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 11,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 11,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 11,
+        "wins_lost": 0
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.04583890278668474,
+        "id": "536793-2024#LOT-1",
+        "buyer": "Laholmshem AB",
+        "n": 11,
+        "value": 220000000.0,
+        "url": "https://ted.europa.eu/en/notice/536793-2024#LOT-1/xml"
+      },
+      {
+        "p": 0.04583890278668474,
+        "id": "536793-2024#LOT-2",
+        "buyer": "Laholmshem AB",
+        "n": 11,
+        "value": 220000000.0,
+        "url": "https://ted.europa.eu/en/notice/536793-2024#LOT-2/xml"
+      },
+      {
+        "p": 0.04717096214549017,
+        "id": "247089-2026#LOT-1",
+        "buyer": "Höörs Fastighetsaktiebolag",
+        "n": 15,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/247089-2026#LOT-1/xml"
+      }
+    ]
+  },
+  {
+    "firm": "arcona",
+    "bids": 29,
+    "wins": 7,
+    "expected": 6.97,
+    "strength": "+0.26±0.36 (post.)",
+    "below20": 12,
+    "below20_won": 3,
+    "avoidable_base": 5500113,
+    "sensitivity": {
+      "c=0.01,M=0.02": 34125494,
+      "c=0.006,M=0.03": 5500113,
+      "c=0.004,M=0.04": 42523
+    },
+    "competitors": [
+      [
+        "in3prenör",
+        10
+      ],
+      [
+        "mvb öst",
+        8
+      ],
+      [
+        "ncc sverige",
+        7
+      ],
+      [
+        "skanska sverige",
+        7
+      ],
+      [
+        "winge byggnadsaktiebolag",
+        6
+      ]
+    ],
+    "curve": [
+      {
+        "threshold": 0.1,
+        "bids_saved": 3,
+        "wins_lost": 0
+      },
+      {
+        "threshold": 0.2,
+        "bids_saved": 12,
+        "wins_lost": 3
+      },
+      {
+        "threshold": 0.3,
+        "bids_saved": 22,
+        "wins_lost": 5
+      },
+      {
+        "threshold": 0.5,
+        "bids_saved": 28,
+        "wins_lost": 6
+      }
+    ],
+    "examples": [
+      {
+        "p": 0.09339407282107118,
+        "id": "76434-2026",
+        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+        "n": 8,
+        "value": 60000000.0,
+        "url": "https://ted.europa.eu/en/notice/76434-2026/xml"
+      },
+      {
+        "p": 0.0978369405566225,
+        "id": "320590-2026",
+        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+        "n": 8,
+        "value": 250000000.0,
+        "url": "https://ted.europa.eu/en/notice/320590-2026/xml"
+      },
+      {
+        "p": 0.09860053224516493,
+        "id": "80297-2026",
+        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+        "n": 6,
+        "value": 90000000.0,
+        "url": "https://ted.europa.eu/en/notice/80297-2026/xml"
+      }
+    ]
+  },
+  {
+    "firm": "elajo el & energiteknik",
+    "bids": 7,
+    "wins": 1,
+    "expected": 1.1,
+    "strength": "n/a (<3 bids)",
+    "below20": 5,
+    "below20_won": 0,
+    "avoidable_base": 5489665,
+    "sensitivity": {
+      "c=0.01,M=0.02": 13156894,
+      "c=0.006,M=0.03": 5489665,
+      "c=0.004,M=0.04": 1318617
+    },
+    "competitors": [
+      [
+        "bravida sverige",
+        4
+      ],
+      [
+        "arka energy",
+        3
+      ],
+      [
+        "energilagret nordic group",
+        3
+      ],
+      [
+        "fyrstads entek",
+        3
+      ],
+      [
+        "laxviks el & solpanel",
         3
       ]
     ],
@@ -2484,44 +2500,44 @@
       },
       {
         "threshold": 0.2,
-        "bids_saved": 13,
-        "wins_lost": 1
+        "bids_saved": 5,
+        "wins_lost": 0
       },
       {
         "threshold": 0.3,
-        "bids_saved": 14,
+        "bids_saved": 7,
         "wins_lost": 1
       },
       {
         "threshold": 0.5,
-        "bids_saved": 14,
+        "bids_saved": 7,
         "wins_lost": 1
       }
     ],
     "examples": [
       {
-        "p": 0.05250730351209482,
-        "id": "299629-2024",
-        "buyer": "Uppsala Kommun Skolfastigheter AB",
-        "n": 12,
-        "value": 82000000.0,
-        "url": "https://ted.europa.eu/en/notice/299629-2024/xml"
+        "p": 0.07802305045190631,
+        "id": "151151-2024#LOT-1",
+        "buyer": "Halmstads Energi och Miljö AB",
+        "n": 11,
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/151151-2024#LOT-1/xml"
       },
       {
-        "p": 0.0840226104205562,
-        "id": "320590-2026",
-        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-        "n": 8,
-        "value": 250000000.0,
-        "url": "https://ted.europa.eu/en/notice/320590-2026/xml"
+        "p": 0.07802305045190631,
+        "id": "151151-2024#LOT-2",
+        "buyer": "Halmstads Energi och Miljö AB",
+        "n": 11,
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/151151-2024#LOT-2/xml"
       },
       {
-        "p": 0.08591705425020643,
-        "id": "660536-2026",
-        "buyer": "Solna stad",
-        "n": 9,
-        "value": 54039300.0,
-        "url": "https://ted.europa.eu/en/notice/660536-2026/xml"
+        "p": 0.07802305045190631,
+        "id": "151151-2024#LOT-3",
+        "buyer": "Halmstads Energi och Miljö AB",
+        "n": 11,
+        "value": 500000000.0,
+        "url": "https://ted.europa.eu/en/notice/151151-2024#LOT-3/xml"
       }
     ]
   }

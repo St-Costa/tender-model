@@ -54,6 +54,15 @@ up only in the account list. Bankruptcy gate: not yet enforced — source
 chosen (Bolagsverket valuable datasets + SCB cross-check, see research notes);
 until wired, briefs carry the explicit limit.
 
+## Multi-lot recovery (run after the build)
+
+`uv run python scripts/recover_multilot.py` fetches missing eForms XML into
+`data/raw/xml/` (1.5 s pause, same etiquette), parses per-lot bidder sets
+(`src/tender_model/multilot.py`, tested) and inserts unambiguous lots as
+`{pub}#{lot}`. Never re-run `build_dataset.py --skip-download` afterwards:
+it rebuilds `tenders`/`bids` from raw JSON and would wipe the recovered
+lots (raw JSON has no per-lot bidders).
+
 ## Reproducibility
 
 `download_summary.json` records per-file notice counts; `build_summary.json`

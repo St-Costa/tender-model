@@ -6,7 +6,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- TED pipeline: sequential client with 429 backoff + raw cache, usable-tender filter, org-number/name linking, DuckDB store, build script + pipeline doc (Day 1: 1,153 usable tenders, 4,791 bids, 1,217 firms)
+- TED pipeline: sequential client with 429 backoff + raw cache, usable-tender filter, org-number/name linking, DuckDB store, build script + pipeline doc (Day 1: 1,508 usable tenders after multi-lot recovery)
+- Primary 3-feature spec with ablation (cpv/home/buyer kept; size_fit, firm_size, temperature rejected with evidence), slope CIs, τ² sensitivity grid, decision-date recency, posterior intervals in briefs
 - Bid-win model: conditional logit + MAP, 3-feature spec (cpv/home/buyer), NumPyro hierarchical fit with intervals, temperature attempted and rejected, out-of-sample gate vs 1/n and history (Day 2: gate fails, reported)
 - Europe dispersion: winner-discount slope with 95% CIs (pooled −0.092 [−0.155,−0.028]) + range-based σ̂ medians (Day 3)
 - Sourced c/M scenarios (base 0.6%/3% → p*=20%) and Bolagsverket/SCB company-status gate doc
@@ -17,8 +18,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Fixed
 
 - Removed dead propensity stub, SWE-2025 double download, numeric-prefix recency proxy (now decision date); rejected size_fit, firm_size and temperature scaling with documented evidence
-### Changed
+- Multi-lot recovery via eForms XML: per-lot bidder chains (TPA→ORG→name+companyID), winner only on unambiguous org/name match (445 notices → 355 usable lots, +31%; 1,084 ambiguous dropped with documented selection bias), tested parser + fixture
 
-### Fixed
+### Changed
 
 ### Removed

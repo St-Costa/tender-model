@@ -22,6 +22,7 @@ import numpy as np
 from tender_model import features as F
 from tender_model import model as M
 from tender_model import participation as P
+from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
@@ -42,7 +43,7 @@ def load(year: str) -> list[dict]:
     ).fetchall()
     recs = []
     for pub, winner, cpv, nuts, buyer, value, crit, ddate in rows:
-        if pub.rsplit("-", 1)[-1] != year:
+        if T.notice_year(pub) != year:
             continue
         bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
         tenderers = [b[0] for b in bids]

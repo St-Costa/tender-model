@@ -5,18 +5,18 @@
 > bankruptcy gate is unchecked (see docs/data/company-status.md).
 > Avoidable cost is a lower bound (TED covers above-threshold tenders only).
 
-- Bids 130, wins 29, expected 29.04.
+- Bids 167, wins 35, expected 35.25.
 - Strength (hierarchical posterior): +0.52±0.25 (post.).
-- Bids with p < 20% (won): 67 (4).
-- Avoidable cost (base c=0.6%, M=3%): 62.0 MSEK.
-- Sensitivity: {'c=0.01,M=0.02': 310875581, 'c=0.006,M=0.03': 62000487, 'c=0.004,M=0.04': 2178374}.
-- Usually against: skanska sverige (52), peab sverige (44), bygg dialog (25), peab anläggning (22), byggpartner i dalarna (15).
-- Selectivity: [{'threshold': 0.1, 'bids_saved': 16, 'wins_lost': 2}, {'threshold': 0.2, 'bids_saved': 67, 'wins_lost': 4}, {'threshold': 0.3, 'bids_saved': 101, 'wins_lost': 15}, {'threshold': 0.5, 'bids_saved': 126, 'wins_lost': 28}].
+- Bids with p < 20% (won): 92 (6).
+- Avoidable cost (base c=0.6%, M=3%): 90.8 MSEK.
+- Sensitivity: {'c=0.01,M=0.02': 420785538, 'c=0.006,M=0.03': 90762011, 'c=0.004,M=0.04': 10402997}.
+- Usually against: skanska sverige (61), peab sverige (57), bygg dialog (34), peab anläggning (24), byggpartner i dalarna (18).
+- Selectivity: [{'threshold': 0.1, 'bids_saved': 26, 'wins_lost': 2}, {'threshold': 0.2, 'bids_saved': 92, 'wins_lost': 6}, {'threshold': 0.3, 'bids_saved': 130, 'wins_lost': 22}, {'threshold': 0.5, 'bids_saved': 160, 'wins_lost': 31}].
 
 ## Low-probability tenders
-- p=6% 277721-2025 Ale kommun 15 bidders 400 MSEK
+- p=5% 277721-2025 Ale kommun 15 bidders 400 MSEK
   https://ted.europa.eu/en/notice/277721-2025/xml
-- p=6% 283850-2025 Ale kommun 15 bidders 40 MSEK
+- p=5% 283850-2025 Ale kommun 15 bidders 40 MSEK
   https://ted.europa.eu/en/notice/283850-2025/xml
-- p=8% 538020-2025 Akademiska Hus Aktiebolag 11 bidders 950 MSEK
-  https://ted.europa.eu/en/notice/538020-2025/xml
+- p=7% 165243-2026 Grums kommun 7 bidders 0 MSEK
+  https://ted.europa.eu/en/notice/165243-2026/xml

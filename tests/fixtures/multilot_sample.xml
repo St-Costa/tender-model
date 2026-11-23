@@ -1,0 +1,22 @@
+<ContractAwardNotice xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+<efac:EformsExtension><efac:NoticeResult>
+<efac:TenderingParty><cbc:ID schemeName="tendering-party">TPA-1</cbc:ID>
+<efac:Tenderer><cbc:ID schemeName="organization">ORG-1</cbc:ID></efac:Tenderer></efac:TenderingParty>
+<efac:TenderingParty><cbc:ID schemeName="tendering-party">TPA-2</cbc:ID>
+<efac:Tenderer><cbc:ID schemeName="organization">ORG-2</cbc:ID></efac:Tenderer></efac:TenderingParty>
+<efac:Organizations>
+<efac:Organization><efac:Company><cbc:PartyIdentification><cbc:ID schemeName="organization">ORG-1</cbc:ID></cbc:PartyIdentification>
+<cbc:PartyName><cbc:Name>Alpha AB</cbc:Name></cbc:PartyName>
+<cbc:PartyLegalEntity><cbc:CompanyID>5560000001</cbc:CompanyID></cbc:PartyLegalEntity></efac:Company></efac:Organization>
+<efac:Organization><efac:Company><cbc:PartyIdentification><cbc:ID schemeName="organization">ORG-2</cbc:ID></cbc:PartyIdentification>
+<cbc:PartyName><cbc:Name>Beta AB</cbc:Name></cbc:PartyName>
+<cbc:PartyLegalEntity><cbc:CompanyID>556000-0002</cbc:CompanyID></cbc:PartyLegalEntity></efac:Company></efac:Organization>
+</efac:Organizations>
+</efac:NoticeResult></efac:EformsExtension>
+<efac:LotTender><cbc:ID schemeName="tender">TEN-1</cbc:ID>
+<efac:TenderingParty><cbc:ID schemeName="tendering-party">TPA-1</cbc:ID></efac:TenderingParty>
+<efac:TenderLot><cbc:ID schemeName="Lot">LOT-0001</cbc:ID></efac:TenderLot></efac:LotTender>
+<efac:LotTender><cbc:ID schemeName="tender">TEN-2</cbc:ID>
+<efac:TenderingParty><cbc:ID schemeName="tendering-party">TPA-2</cbc:ID></efac:TenderingParty>
+<efac:TenderLot><cbc:ID schemeName="Lot">LOT-0001</cbc:ID></efac:TenderLot></efac:LotTender>
+</ContractAwardNotice>

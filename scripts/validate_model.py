@@ -26,6 +26,7 @@ import numpy as np
 
 from tender_model import features as F
 from tender_model import model as M
+from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
@@ -40,7 +41,7 @@ def load_records(con: duckdb.DuckDBPyConnection, years: list[str]) -> list[dict]
     wanted = {str(y) for y in years}
     records = []
     for pub, winner, cpv, nuts, buyer, value in rows:
-        if pub.rsplit("-", 1)[-1] not in wanted:
+        if T.notice_year(pub) not in wanted:
             continue
         bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
         tenderers = [b[0] for b in bids]
@@ -157,6 +158,14 @@ def main() -> None:
     s_uni, s_hist = M.score(uni, test), M.score(hist, test)
     names3 = ["cpv_fit", "home_nuts3", "buyer_hist"]
     names4 = [F.FEATURE_NAMES[i] for i in FOUR]
+    # Prior sensitivity: refit the primary spec at several tau2 (train only).
+    tau_grid = {}
+    for tau2 in [0.25, 0.5, 1.0, 2.0]:
+        th_t, be_t = M.fit_map_with_features(train, Xtr3, tau2=tau2)
+        tb_t = {f: th_t[train.index[f]] for f in train.firms}
+        pr_t = M.predict_with_features(th_t, be_t, test, Xte3, theta_by_firm=tb_t)
+        sc = M.score(pr_t, test)
+        tau_grid[str(tau2)] = {"logloss": sc["logloss"], "brier": sc["brier"]}
     result = {
         "train_tenders": len(train.tenders),
         "train_firms": len(train.firms),
@@ -175,6 +184,7 @@ def main() -> None:
         "beta_full6": {name: float(v) for name, v in zip(F.FEATURE_NAMES, beta, strict=False)},
         "temperature_on_4feat": temp,
         "temperature": temp,
+        "tau2_sensitivity": tau_grid,
         "reliability": reliability(probs_3, test),
         "passes_gate": bool(
             s_3["logloss"] < s_uni["logloss"] and s_3["logloss"] < s_hist["logloss"]

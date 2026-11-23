@@ -23,7 +23,8 @@ RAW = ROOT / "data" / "raw"
 DB_PATH = ROOT / "data" / "ted.duckdb"
 
 SE_YEARS = [2023, 2024, 2025, 2026]
-EU_2025 = ["SWE", "BEL", "NLD", "POL", "ESP", "FRA", "DEU"]
+EU_2025 = ["BEL", "NLD", "POL", "ESP", "FRA", "DEU"]  # SWE covered by SE files
+EU_SWE_FILE = "SWE-awards-2025"  # reused for the Europe corpus, no second download
 MODIF_2025 = [("DEU", "20250101", "20251231")]
 
 
@@ -120,9 +121,10 @@ def build_db() -> dict:
             store.insert_tender(con, tender, org_ids=org)
             stats["usable"] += 1
 
-    # Europe dispersion corpus: 2025 awards for 7 countries.
-    for country in EU_2025:
-        path = raw_name(f"{country}-awards-2025")
+    # Europe dispersion corpus: 2025 awards for 7 countries
+    # (SWE rows come from the SE file above, not a second download).
+    for country in EU_2025 + ["SWE"]:
+        path = raw_name(f"{country}-awards-2025" if country != "SWE" else EU_SWE_FILE)
         if not path.exists():
             continue
         for notice in api.load_raw(path):

@@ -39,6 +39,12 @@ def normalize_org_id(value: str | None) -> str | None:
     return s or None
 
 
+def notice_year(publication_number: str) -> str:
+    """TED year of a notice or recovered lot ({pub}#{lot} -> year of pub)."""
+    base = publication_number.split("#")[0]
+    return base.rsplit("-", 1)[-1]
+
+
 def tender_count(notice: dict) -> int | None:
     """Reported number of tenders received (BT-759/760), or None if missing."""
     codes = vals(notice, "received-submissions-type-code")

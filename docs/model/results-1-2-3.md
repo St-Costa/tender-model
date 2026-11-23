@@ -7,10 +7,17 @@ Numbers below are from `docs/model/validation.json` and
 
 ## Day 1 — data
 
-- Swedish usable tenders: **1,153** (raw 5,129 → 22%), 4,791 bids, 1,217 firms.
-- Rejections: winner-count 1,811 (multi-winner / no-winner notices),
-  framework 1,090, multi-lot 445, missing-count 372, single-tenderer 244,
-  count-mismatch 14.
+- Swedish usable tenders: **1,508** (1,153 single-lot from raw 5,129 + **355
+  recovered multi-lot slices** from 445 multi-lot notices via eForms XML;
+  recovery rule: per-lot bidders from TenderingParty chains, winner ONLY on
+  unambiguous org-number/name match — 1,084 lots dropped as ambiguous, 130
+  single-bidder, 0 XML failures).
+- Selection bias (stated, not hidden): recovered lots are those where a
+  single notice-level winner bid — typically smaller/specialized lots.
+  The gate below is reported on the full 1,508.
+- Rejections (single-lot path): winner-count 1,811, framework 1,090,
+  multi-lot 445 (now partly recovered), missing-count 372,
+  single-tenderer 244, count-mismatch 14.
 - By year: 2024: 203, 2025: 460, 2026: 490, **2023: 0** (pre-eForms schema —
   structured bidder fields start late 2023, so 2023 cannot train the model).
 - Europe 2025 corpus: 9,082 rows with n + (lowest/highest/estimate);
@@ -20,31 +27,29 @@ Numbers below are from `docs/model/validation.json` and
 
 ## Day 2 — gate: FAILED (reported, not hidden)
 
-Split: train 2024–2025 (663 tenders, 851 firms) → test 2026
-(490 tenders, 693 firms). Primary spec (sign-stable + ablated):
-strength + cpv_fit / home_nuts3 / buyer_hist (β = 0.05, 0.15, 0.23).
+Split: train 2024–2025 (927 tenders) → test 2026 (581 tenders),
+after multi-lot recovery. Primary spec (sign-stable + ablated):
+strength + cpv_fit / home_nuts3 / buyer_hist.
 
 | Model | Log-loss ↓ | Brier ↓ |
 |---|---|---|
-| Primary 3-feature | 1.320 | 0.710 |
-| + size_fit | 1.323 | 0.712 |
-| + firm_size, price_x_size | 1.347 | 0.721 |
-| Strength-only | 1.327 | 0.713 |
-| + temperature (T=0.31) | 1.674 | 0.841 |
-| Uniform 1/n | **1.300** | **0.701** |
-| Historical win rate (Laplace) | 1.403 | 0.745 |
+| Primary 3-feature | 1.303 | 0.703 |
+| Uniform 1/n | **1.284** | **0.695** |
+| Historical win rate (Laplace) | 1.369 | 0.732 |
 
-`passes_gate: false`. Rejected: size_fit β<0 twice ("similarity wins"
-is wrong); firm_size β=−0.42 (collinear with θᵢ by construction);
-temperature explodes (train wants sharpening, test punishes: opposite
-miscalibration = over-shrinkage + unseen firms). Calibration of the
-primary is reasonable; honest but not sharper than 1/n.
+(Full ablation in `validation.json`: + size_fit, + firm_size/price,
+strength-only all 1.31–1.35; temperature T≈0.3 explodes to ~1.7;
+τ² grid 0.25→1.293, 0.5→1.303, 1.0→1.323, 2.0→1.357:
+stronger shrinkage monotonically better yet never beats 1/n.)
+Caveat new in this run: cpv_fit β flipped to −0.01 (was +0.05 pre-recovery;
+recovered lots share the notice-level CPV, diluting the signal) while home
+(+0.26) and buyer (+0.24) stay positive — the CPV4 definition is fragile
+and needs CPV-6/lot-text before any GTM use.
 
-Why: firm strength alone barely separates bidders in new tenders; the four
-tender features help (+0.004 log-loss) with sensible signs except `size_fit`
-(−0.05, likely value-missing noise). Most 2026 firms are thinly seen in
-training and shrink to the prior. Per `docs/plan.md`, the European
-dispersion work therefore stays the main part.
+Why: firm strength barely separates bidders in new tenders; most 2026
+firms are thinly seen in training and shrink to the prior. Per
+`docs/plan.md`, the European dispersion work therefore stays the main
+part.
 
 ## Day 4–5 — participation (descriptive) + account list
 
@@ -59,13 +64,14 @@ dispersion work therefore stays the main part.
   conservative / 10.0 optimistic). `weekly_signal.py` scores the 20 most
   recent 2026 tenders by decision date (no more numeric-prefix proxy).
   Descriptive fitted values, not predictions to sell on.
-- Full hierarchical NUTS (`scripts/fit_hierarchical.py`, 300+300, all 1,153
-  tenders / 1,217 firms → `docs/model/hierarchical.json`): τ̄=0.545,
-  356 firms with ≥3 bids. Top strength: baltazar agro +1.61 (sd 0.50, 9 bids),
-  rekab entreprenad +1.32 (sd 0.37, 30 bids) — same name as the weekly-signal
-  top, independent confirmation of a strong local specialist. μ̄=0.52 is the
-  unidentified softmax intercept (only differences matter); rankings are
-  shift-invariant. Small-firm intervals stay wide (±0.5), as they should.
+- Full hierarchical NUTS (300+300, all tenders → `docs/model/hierarchical.json`):
+  pre-recovery τ̄=0.545, 356 firms ≥3 bids (top baltazar agro +1.61±0.50,
+  rekab +1.32±0.37); post-recovery τ̄=1.17, 497 firms. The jump is a
+  modelling artefact to read honestly: lots from one notice share bidder
+  sets and unobserved notice shocks, so they are NOT independent — the
+  pooled fit overstates spread. Rankings (means) stay usable; intervals
+  are conservative (wide). A notice-level random effect is the proper fix,
+  out of scope for this round.
 
 ## Day 3 — Europe: pooled slope holds, segments noisy
 
