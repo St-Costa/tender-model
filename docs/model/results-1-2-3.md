@@ -18,14 +18,15 @@ Numbers below are from `docs/model/validation.json` and
 - Note: `SWE-awards-2025` was downloaded twice (once in the SE loop, once
   in the EU loop); harmless cache duplication, deduped at DB build.
 
-## Day 2 — bid-win gate: FAILED (reported, not hidden)
+## Day 2 — gate: FAILED (reported, not hidden)
 
 Split: train 2024–2025 (663 tenders, 851 firms) → test 2026
-(490 tenders, 693 firms). Strength-only MAP, prior Normal(0, 0.5).
+(490 tenders, 693 firms).
 
 | Model | Log-loss ↓ | Brier ↓ |
 |---|---|---|
-| Conditional logit (strength only) | 1.327 | 0.713 |
+| Strength-only MAP | 1.327 | 0.713 |
+| Strength + features MAP (`cpv_fit`, `home_nuts3`, `buyer_hist`, `size_fit`; β = 0.07, 0.17, 0.22, −0.05) | 1.323 | 0.712 |
 | Uniform 1/n | **1.300** | **0.701** |
 | Historical win rate (Laplace-smoothed) | 1.403 | 0.745 |
 
@@ -33,11 +34,24 @@ Split: train 2024–2025 (663 tenders, 851 firms) → test 2026
 predicted 0.208 vs empirical 0.210; top bin overconfident 0.636 vs 0.50
 on n=56), so the model is honest but not sharper than 1/n out of sample.
 
-Why: firm strength alone cannot separate bidders in new tenders; most
-2026 firms are thinly seen in training and shrink to the prior; no tender
-features yet (CPV fit, region, buyer history, price-vs-quality). Per
-`docs/plan.md`, the European dispersion work therefore becomes the main
-part; layers 1+3 need features + full hierarchical fit (Day 4–5 scope).
+Why: firm strength alone barely separates bidders in new tenders; the four
+tender features help (+0.004 log-loss) with sensible signs except `size_fit`
+(−0.05, likely value-missing noise). Most 2026 firms are thinly seen in
+training and shrink to the prior. Per `docs/plan.md`, the European
+dispersion work therefore stays the main part.
+
+## Day 4–5 — participation (descriptive) + account list
+
+- Count model (Poisson on log value / price / Stockholm) and cell-backed
+  propensity (NUTS2 x CPV2 x criterion with global backoff) are implemented
+  and tested on synthetic data (`src/tender_model/participation.py`);
+  ex-ante Monte Carlo is available but not yet wired to the weekly signal.
+- `scripts/build_accounts.py` ranks firms with ≥5 bids by avoidable cost at
+  base (c=0.6%, M=3%, p*=20%) with the 3-scenario sensitivity grid. Top:
+  peab sverige (151 bids, 26 wins, 26.4 expected, 70.9 MSEK base; 226.4
+  conservative / 10.0 optimistic). Every brief in `docs/output/briefs/`
+  carries the no-edge + unchecked-bankruptcy limits. Descriptive fitted
+  values, not predictions to sell on.
 
 ## Day 3 — Europe: pooled slope holds, segments noisy
 

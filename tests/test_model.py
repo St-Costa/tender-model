@@ -58,3 +58,26 @@ def test_expected_wins_sums_to_n_tenders():
     data = tiny_data()
     exp = M.expected_wins(M.fit_map(data), data)
     assert abs(exp.sum() - len(data.tenders)) < 1e-9
+
+
+def test_features_improve_when_signal_exists():
+    # Feature 0 marks the winner in every tender: beta must go positive
+    # and the model must beat uniform out of sample (same data here).
+    rng = np.random.default_rng(1)
+    firms = [f"f{i}" for i in range(6)]
+    records, feats = [], []
+    for _ in range(40):
+        bidders = sorted(rng.choice(firms, size=3, replace=False).tolist())
+        winner = rng.choice(bidders)
+        records.append({"tenderers": bidders, "winner": winner})
+        X = np.zeros((3, 1))
+        X[bidders.index(winner), 0] = 1.0
+        feats.append(X)
+    data = M.build_choice_data(records)
+    theta, beta = M.fit_map_with_features(data, feats)
+    assert beta[0] > 0.5
+    probs = M.predict_with_features(theta, beta, data, feats)
+    assert (
+        M.score(probs, data)["logloss"]
+        < M.score(M.baseline_probs(data, "uniform"), data)["logloss"]
+    )

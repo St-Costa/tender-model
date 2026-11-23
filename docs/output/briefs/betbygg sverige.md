@@ -1,0 +1,21 @@
+# betbygg sverige
+
+> Descriptive brief (in-sample fitted probs). The win model has no
+> out-of-sample edge yet (see docs/model/results-1-2-3.md) and the
+> bankruptcy gate is unchecked (see docs/data/company-status.md).
+> Avoidable cost is a lower bound (TED covers above-threshold tenders only).
+
+- Bids 16, wins 1, expected 2.03.
+- Bids with p < 20% (won): 12 (0).
+- Avoidable cost (base c=0.6%, M=3%): 8.2 MSEK.
+- Sensitivity: {'c=0.01,M=0.02': 23679017, 'c=0.006,M=0.03': 8188972, 'c=0.004,M=0.04': 2346154}.
+- Usually against: peab sverige (8), serneke sverige (6), henrik anderssons byggnads (5), jsb construction (4), byggmästar´n i skåne (3).
+- Selectivity: [{'threshold': 0.1, 'bids_saved': 9, 'wins_lost': 0}, {'threshold': 0.2, 'bids_saved': 13, 'wins_lost': 0}, {'threshold': 0.3, 'bids_saved': 15, 'wins_lost': 0}, {'threshold': 0.5, 'bids_saved': 16, 'wins_lost': 1}].
+
+## Low-probability tenders
+- p=4% 74097-2025 Eskilstuna Kommunfastigheter Aktiebolag 14 bidders 250 MSEK
+  https://ted.europa.eu/en/notice/74097-2025/xml
+- p=5% 437405-2025 Karlstads kommun 7 bidders 229 MSEK
+  https://ted.europa.eu/en/notice/437405-2025/xml
+- p=5% 186058-2025 Lejonfastigheter AB 11 bidders 200 MSEK
+  https://ted.europa.eu/en/notice/186058-2025/xml

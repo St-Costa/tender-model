@@ -1,12 +1,14 @@
 """Out-of-sample validation for the bid-win model (Day-2 gate).
 
-Fit on 2023-2024, score on 2025-2026. Compares the MAP conditional logit
-against two naive baselines ("1 in n" and train historical win rate) on
-log-loss and Brier score, plus a reliability (calibration) table.
+Train 2024-2025, test 2026 (2023 is pre-eForms: 0 usable tenders).
+Compares three predictors on log-loss and Brier score:
+strength-only MAP, strength + tender features MAP, and two naive
+baselines ("1 in n", Laplace-smoothed historical win rate).
+Also writes a reliability (calibration) table for the feature model.
 
 Pass criterion from docs/plan.md: the model must beat both baselines
-out of sample. If it does not, that is reported as the result and the
-European dispersion work becomes the main part.
+out of sample. If it does not, that is reported and the European
+dispersion work stays the main part.
 
 Usage:
     uv run python scripts/validate_model.py
@@ -20,7 +22,9 @@ import json
 from pathlib import Path
 
 import duckdb
+import numpy as np
 
+from tender_model import features as F
 from tender_model import model as M
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,30 +33,41 @@ OUT = ROOT / "docs" / "model" / "validation.json"
 
 
 def load_records(con: duckdb.DuckDBPyConnection, years: list[str]) -> list[dict]:
-    """Load parsed tenders whose publication number ends in -YEAR.
-
-    Publication numbers are like "123456-2024": the suffix is the TED
-    publication year, a usable time split for out-of-sample validation.
-    """
-    rows = con.execute("SELECT publication_number, winner FROM tenders").fetchall()
+    """Load tenders with metadata; publication suffix -YEAR is the time split."""
+    rows = con.execute(
+        "SELECT publication_number, winner, cpv, nuts, buyer, value FROM tenders"
+    ).fetchall()
     wanted = {str(y) for y in years}
-    by_id = {r[0]: r[1] for r in rows}
     records = []
-    for pub, winner in by_id.items():
-        year = pub.rsplit("-", 1)[-1]
-        if year not in wanted:
+    for pub, winner, cpv, nuts, buyer, value in rows:
+        if pub.rsplit("-", 1)[-1] not in wanted:
             continue
         bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
         tenderers = [b[0] for b in bids]
         if winner not in tenderers or len(tenderers) < 2:
             continue
-        records.append({"tenderers": tenderers, "winner": winner})
+        records.append(
+            {
+                "tenderers": tenderers,
+                "winner": winner,
+                "cpv": cpv,
+                "nuts": nuts,
+                "buyer": buyer,
+                "value": value,
+            }
+        )
     return records
 
 
-def reliability(probs: list, data: M.ChoiceData, bins: int = 5) -> list[dict]:
-    import numpy as np
+def feat_arrays(records: list[dict], data: M.ChoiceData, profiles: dict) -> list[np.ndarray]:
+    out = []
+    for r in records:
+        X = np.array([F.featurize(r, f, profiles) for f in r["tenderers"]])
+        out.append(X)
+    return out
 
+
+def reliability(probs: list, data: M.ChoiceData, bins: int = 5) -> list[dict]:
     all_p, all_y = [], []
     for p, t in zip(probs, data.tenders, strict=False):
         w = t["bidders"].index(t["winner"])
@@ -86,24 +101,31 @@ def main() -> None:
     con.close()
     train = M.build_choice_data(train_rec)
     test = M.build_choice_data(test_rec)
-    # Align test firms to the train index; unseen firms get theta = mu (0-ish).
-    # For the MAP gate this is theta = 0 (prior mean).
+    profiles = F.build_profiles(train_rec)
+    X_train = feat_arrays(train_rec, train, profiles)
+    X_test = feat_arrays(test_rec, test, profiles)
+
+    # Strength-only MAP (original gate).
     theta = M.fit_map(train)
     theta_by_firm = {f: theta[train.index[f]] for f in train.firms}
-    theta_test = __import__("numpy").array([theta_by_firm.get(f, 0.0) for f in test.firms])
-    _, probs = M.loglik_and_probs(theta_test, test)
-    uni = M.baseline_probs(test, "uniform")
-    # Historical baseline on test bidder sets using train win rates:
-    import numpy as np
+    theta_test = np.array([theta_by_firm.get(f, 0.0) for f in test.firms])
+    _, probs_plain = M.loglik_and_probs(theta_test, test)
 
+    # Strength + features MAP.
+    theta_f, beta = M.fit_map_with_features(train, X_train)
+    theta_f_by_firm = {f: theta_f[train.index[f]] for f in train.firms}
+    probs_feat = M.predict_with_features(
+        theta_f, beta, test, X_test, theta_by_firm=theta_f_by_firm
+    )
+
+    uni = M.baseline_probs(test, "uniform")
     wins = np.zeros(len(train.firms))
     bids = np.zeros(len(train.firms))
     for t in train.tenders:
         for b in t["bidders"]:
             bids[b] += 1
         wins[t["winner"]] += 1
-    # Laplace smoothing: unseen or winless firms get a small but nonzero rate,
-    # so the baseline never predicts p = 0 (which would mean infinite log-loss).
+    # Laplace smoothing so the baseline never predicts p = 0.
     rate = (wins + 0.5) / (bids + 1.0)
     hist = []
     for t in test.tenders:
@@ -112,18 +134,22 @@ def main() -> None:
         r = np.maximum(r, 1e-6)
         hist.append(r / r.sum())
 
+    s_plain, s_feat = M.score(probs_plain, test), M.score(probs_feat, test)
+    s_uni, s_hist = M.score(uni, test), M.score(hist, test)
     result = {
         "train_tenders": len(train.tenders),
         "train_firms": len(train.firms),
         "test_tenders": len(test.tenders),
         "test_firms": len(test.firms),
-        "model": M.score(probs, test),
-        "uniform": M.score(uni, test),
-        "history": M.score(hist, test),
-        "reliability": reliability(probs, test),
+        "model_strength_only": s_plain,
+        "model_with_features": s_feat,
+        "model": s_feat,
+        "uniform": s_uni,
+        "history": s_hist,
+        "beta": {name: float(v) for name, v in zip(F.FEATURE_NAMES, beta, strict=False)},
+        "reliability": reliability(probs_feat, test),
         "passes_gate": bool(
-            M.score(probs, test)["logloss"] < M.score(uni, test)["logloss"]
-            and M.score(probs, test)["logloss"] < M.score(hist, test)["logloss"]
+            s_feat["logloss"] < s_uni["logloss"] and s_feat["logloss"] < s_hist["logloss"]
         ),
     }
     OUT.write_text(json.dumps(result, indent=2))

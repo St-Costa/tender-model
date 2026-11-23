@@ -3,14 +3,13 @@
 P(i wins a) = exp(theta_ia) / sum_{j in S(a)} exp(theta_ja),
 theta_ia = theta_i + beta . x_ia (firm strength + tender features).
 
-Layer 1 here ships firm strengths only (no x features yet); features land
-with the Day-4 participation work. Layer 3 is the hierarchical prior
-theta_i ~ Normal(mu, tau) fitted with NumPyro/NUTS; every strength comes
-with a credible interval instead of a point guess.
+Features x_ia come from tender_model.features (firm x tender, ex-ante).
+Layer 3 is the hierarchical prior theta_i ~ Normal(mu, tau) fitted with
+NumPyro/NUTS; every strength comes with a credible interval.
 
-Justifiability: fit on 2023-2024, scored out of sample on 2025-2026
-against two naive baselines ("1 in n" and historical win rate) on log-loss
-and Brier score. If the model does not beat both, that is reported.
+Justifiability: fit on 2024-2025, scored out of sample on 2026 against
+two naive baselines ("1 in n" and historical win rate) on log-loss and
+Brier score. If the model does not beat both, that is reported.
 """
 
 from __future__ import annotations
@@ -159,3 +158,59 @@ def baseline_probs(data: ChoiceData, method: str = "uniform") -> list[np.ndarray
             out.append(r / r.sum() if r.sum() > 0 else np.full(len(r), 1.0 / len(r)))
         return out
     raise ValueError(f"unknown baseline {method}")
+
+
+def fit_map_with_features(
+    data: ChoiceData,
+    feat_arrays: list[np.ndarray],
+    tau2: float = 0.5,
+    beta_var: float = 4.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Joint MAP for (theta, beta) with Normal priors.
+
+    feat_arrays[a] is (n_bidders_a x n_features), aligned with data.tenders.
+    Returns (theta[n_firms], beta[n_features]).
+    """
+    n_features = feat_arrays[0].shape[1] if feat_arrays else 0
+
+    def nll(w: np.ndarray):
+        theta, beta = w[: len(data.firms)], w[len(data.firms) :]
+        loss = float((theta**2).sum() / (2 * tau2) + (beta**2).sum() / (2 * beta_var))
+        grad_theta = theta / tau2
+        grad_beta = beta / beta_var
+        for t, X in zip(data.tenders, feat_arrays, strict=False):
+            z = theta[t["bidders"]] + X @ beta
+            m = z.max()
+            e = np.exp(z - m)
+            p = e / e.sum()
+            wpos = t["bidders"].index(t["winner"])
+            loss -= float(z[wpos] - m - np.log(e.sum()))
+            contrib = p.copy()
+            contrib[wpos] -= 1.0
+            np.add.at(grad_theta, t["bidders"], contrib)
+            grad_beta = grad_beta + X.T @ contrib
+        return loss, np.concatenate([grad_theta, grad_beta])
+
+    w0 = np.zeros(len(data.firms) + n_features)
+    res = minimize(nll, w0, jac=True, method="L-BFGS-B")
+    w = np.asarray(res.x)
+    return w[: len(data.firms)], w[len(data.firms) :]
+
+
+def predict_with_features(
+    theta: np.ndarray,
+    beta: np.ndarray,
+    data: ChoiceData,
+    feat_arrays: list[np.ndarray],
+    theta_by_firm: dict[str, float] | None = None,
+    default_theta: float = 0.0,
+) -> list[np.ndarray]:
+    """Win probabilities with features; unseen firms fall back to default_theta."""
+    if theta_by_firm is not None:
+        theta = np.array([theta_by_firm.get(f, default_theta) for f in data.firms])
+    probs = []
+    for t, X in zip(data.tenders, feat_arrays, strict=False):
+        z = theta[t["bidders"]] + X @ beta
+        e = np.exp(z - z.max())
+        probs.append(e / e.sum())
+    return probs
