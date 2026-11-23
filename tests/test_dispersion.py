@@ -35,3 +35,19 @@ def test_winner_discount_slope_recovers_minus_s():
     out = winner_discount_slope(np.array(ns), np.array(ratios), np.ones(len(ratios)))
     assert abs(out["slope"] + s) < 0.02
     assert out["n"] == len(ratios)
+
+
+def test_median_slope_by_group_ignores_outliers():
+    import numpy as np
+
+    from tender_model.dispersion import median_slope_by_group
+
+    rng = np.random.default_rng(0)
+    x = np.log(rng.integers(2, 20, 600).astype(float))
+    g = np.array(["A", "B", "C"] * 200)
+    shift = {"A": 0.1, "B": -0.2, "C": 0.0}
+    y = -0.15 * x + np.array([shift[k] for k in g]) + rng.laplace(0, 0.05, 600)
+    y[:30] -= 4.0  # gross errors, as with an estimate in the wrong unit
+    slope, intercepts = median_slope_by_group(x, y, g)
+    assert abs(slope + 0.15) < 0.02
+    assert abs(intercepts["B"] - (-0.2)) < 0.03

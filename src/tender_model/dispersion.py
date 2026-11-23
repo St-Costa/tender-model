@@ -109,3 +109,34 @@ def winner_discount_slope(
         "se": se,
         "ci95": [float(slope - 1.96 * se), float(slope + 1.96 * se)] if sxx > 0 else None,
     }
+
+
+def median_slope_by_group(
+    x: np.ndarray, y: np.ndarray, groups: np.ndarray
+) -> tuple[float, dict[str, float]]:
+    """Median (least absolute deviation) regression y ~ slope * x + group intercept.
+
+    Robust to the heavy tails of log(winner / estimate): a few notices with an
+    estimate in the wrong unit, or a framework ceiling as estimate, move an
+    OLS fit but not a median fit. Solved exactly as a linear programme.
+    Returns (slope, {group: intercept}).
+    """
+    from scipy.optimize import linprog
+
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+    labels = sorted(set(groups.tolist()))
+    n, k = len(y), len(labels) + 1
+    design = np.zeros((n, k))
+    design[:, 0] = x
+    for j, g in enumerate(labels):
+        design[groups == g, j + 1] = 1.0
+    # Variables: beta (free, k), u+ (n), u- (n); minimise sum(u+ + u-).
+    cost = np.concatenate([np.zeros(k), np.ones(2 * n)])
+    a_eq = np.hstack([design, np.eye(n), -np.eye(n)])
+    bounds = [(None, None)] * k + [(0, None)] * (2 * n)
+    res = linprog(cost, A_eq=a_eq, b_eq=y, bounds=bounds, method="highs")
+    if not res.success:
+        raise RuntimeError(res.message)
+    beta = res.x[:k]
+    return float(beta[0]), {g: float(beta[j + 1]) for j, g in enumerate(labels)}
