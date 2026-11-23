@@ -80,8 +80,9 @@ def reliability(probs: list, data: M.ChoiceData, bins: int = 5) -> list[dict]:
 
 def main() -> None:
     con = duckdb.connect(str(DB), read_only=True)
-    train_rec = load_records(con, ["2023", "2024"])
-    test_rec = load_records(con, ["2025", "2026"])
+    # 2023 is pre-eForms (0 usable tenders): train on 2024-2025, test on 2026.
+    train_rec = load_records(con, ["2024", "2025"])
+    test_rec = load_records(con, ["2026"])
     con.close()
     train = M.build_choice_data(train_rec)
     test = M.build_choice_data(test_rec)
@@ -101,12 +102,15 @@ def main() -> None:
         for b in t["bidders"]:
             bids[b] += 1
         wins[t["winner"]] += 1
-    rate = wins / np.maximum(bids, 1)
+    # Laplace smoothing: unseen or winless firms get a small but nonzero rate,
+    # so the baseline never predicts p = 0 (which would mean infinite log-loss).
+    rate = (wins + 0.5) / (bids + 1.0)
     hist = []
     for t in test.tenders:
         firms = [test.firms[b] for b in t["bidders"]]
-        r = np.array([rate[train.index[f]] if f in train.index else 0.0 for f in firms])
-        hist.append(r / r.sum() if r.sum() > 0 else np.full(len(r), 1.0 / len(r)))
+        r = np.array([rate[train.index[f]] if f in train.index else 0.5 for f in firms])
+        r = np.maximum(r, 1e-6)
+        hist.append(r / r.sum())
 
     result = {
         "train_tenders": len(train.tenders),
