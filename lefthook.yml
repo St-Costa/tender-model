@@ -1,0 +1,26 @@
+# Git hooks manager (single Go binary, no runtime dependency): https://lefthook.dev
+# Install: `mise install` (lefthook is pinned in .mise.toml) or `npx lefthook`.
+# Activate once per clone: `lefthook install` (or `npx --yes lefthook install`)
+#
+# This is the safety net behind CLAUDE.md's "commit automatically" policy —
+# it catches secrets, formatting, and lint issues before they ever enter
+# history, regardless of who or what is committing.
+
+pre-commit:
+  parallel: true
+  commands:
+    gitleaks:
+      run: gitleaks protect --staged --verbose
+    # Python lint + format check — kept in sync with the Makefile and CLAUDE.md.
+    # Check-only on purpose: a hook that rewrites files would leave them unstaged.
+    lint:
+      glob: "*.py"
+      run: make lint
+    audit:
+      glob: "{pyproject.toml,uv.lock}"
+      run: make audit
+
+commit-msg:
+  commands:
+    commitlint:
+      run: npx --yes -p @commitlint/cli -p @commitlint/config-conventional commitlint --edit {1}
