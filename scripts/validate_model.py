@@ -25,6 +25,7 @@ import duckdb
 import numpy as np
 
 from tender_model import award_xml as AX
+from tender_model import crowding as C
 from tender_model import features as F
 from tender_model import model as M
 from tender_model import tenders as T
@@ -49,9 +50,12 @@ def load_records(con: duckdb.DuckDBPyConnection, years: list[str]) -> list[dict]
         tenderers = [b[0] for b in bids]
         if winner not in tenderers or len(tenderers) < 2:
             continue
-        crit = (con.execute(
-            "SELECT criterion FROM tenders WHERE publication_number = ?", [pub]
-        ).fetchone() or [None])[0]
+        crit = (
+            con.execute(
+                "SELECT criterion FROM tenders WHERE publication_number = ?", [pub]
+            ).fetchone()
+            or [None]
+        )[0]
         records.append(
             {
                 "tenderers": tenderers,
@@ -98,6 +102,50 @@ def reliability(probs: list, data: M.ChoiceData, bins: int = 5) -> list[dict]:
             }
         )
     return out
+
+
+def per_tender_logloss(probs: list, data: M.ChoiceData) -> np.ndarray:
+    return np.array(
+        [
+            -np.log(max(float(p[t["bidders"].index(t["winner"])]), 1e-12))
+            for p, t in zip(probs, data.tenders, strict=True)
+        ]
+    )
+
+
+def surplus_z(records: list[dict]) -> dict[str, float]:
+    """Per firm: (wins - expected under 1/n) / sd under 1/n, firms with >= 5 bids."""
+    acc: dict[str, list[float]] = {}
+    for r in records:
+        p = 1.0 / len(r["tenderers"])
+        for f in r["tenderers"]:
+            a = acc.setdefault(f, [0.0, 0.0, 0.0, 0])
+            a[0] += float(f == r["winner"])
+            a[1] += p
+            a[2] += p * (1 - p)
+            a[3] += 1
+    return {f: (w - e) / np.sqrt(v) for f, (w, e, v, n) in acc.items() if n >= 5 and v > 0}
+
+
+def persistence(a: list[dict], b: list[dict], seed: int = 0) -> dict:
+    """Correlation of firms' win surplus vs 1/n between two periods (bootstrap CI)."""
+    za, zb = surplus_z(a), surplus_z(b)
+    firms = sorted(set(za) & set(zb))
+    x = np.array([za[f] for f in firms])
+    y = np.array([zb[f] for f in firms])
+    rng = np.random.default_rng(seed)
+    boots = []
+    for _ in range(2000):
+        i = rng.integers(0, len(firms), len(firms))
+        if x[i].std() > 0 and y[i].std() > 0:
+            boots.append(float(np.corrcoef(x[i], y[i])[0, 1]))
+    return {
+        "firms": len(firms),
+        "correlation": float(np.corrcoef(x, y)[0, 1]),
+        "ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))],
+        "variance_ratio_first": float(np.var(x)),
+        "variance_ratio_second": float(np.var(y)),
+    }
 
 
 def main() -> None:
@@ -161,26 +209,48 @@ def main() -> None:
         pr_t = M.predict_with_features(th_t, be_t, test, X_test, theta_by_firm=tb_t)
         sc = M.score(pr_t, test)
         tau_grid[str(tau2)] = {"logloss": sc["logloss"], "brier": sc["brier"]}
+    ll_uni = per_tender_logloss(uni, test)
+    vs_uniform = {}
+    for name, probs in (("primary", probs_v2), ("primary_temperature", probs_cal)):
+        d = per_tender_logloss(probs, test) - ll_uni
+        vs_uniform[name] = {
+            "logloss_difference": float(d.mean()),
+            "ci95": C.paired_bootstrap(d, resamples=2000, seed=0),
+        }
     result = {
-        "fit_tenders": len(fit.tenders),
-        "fit_firms": len(fit.firms),
-        "cal_tenders": len(cal.tenders),
-        "test_tenders": len(test.tenders),
-        "test_firms": len(test.firms),
-        "train_tenders": len(fit.tenders) + len(cal.tenders),
-        "model_strength_only": s_plain,
-        "model_with_features": s_v2,
-        "model_calibrated": s_cal,
-        "model": s_v2,
-        "uniform": s_uni,
-        "history": s_hist,
+        "note": (
+            "Fit 2024, temperature on 2025, test 2026. The 2026 test set was used "
+            "several times during development (see docs/model/preregistration.md); "
+            "read these numbers as a robust null, not as a clean single test."
+        ),
+        "tenders": {
+            "fit": len(fit.tenders),
+            "calibration": len(cal.tenders),
+            "test": len(test.tenders),
+        },
+        "firms": {"fit": len(fit.firms), "test": len(test.firms)},
+        "logloss": {
+            "uniform_1_in_n": s_uni["logloss"],
+            "historical_win_rate": s_hist["logloss"],
+            "strength_only": s_plain["logloss"],
+            "primary": s_v2["logloss"],
+            "primary_temperature": s_cal["logloss"],
+        },
+        "brier": {
+            "uniform_1_in_n": s_uni["brier"],
+            "historical_win_rate": s_hist["brier"],
+            "strength_only": s_plain["brier"],
+            "primary": s_v2["brier"],
+            "primary_temperature": s_cal["brier"],
+        },
+        "vs_uniform": vs_uniform,
         "beta": {n: float(v) for n, v in zip(F.FEATURE_NAMES, beta_v2, strict=False)},
-        "temperature_heldout": temp,
         "temperature": temp,
         "tau2_sensitivity": tau_grid,
-        "reliability": reliability(probs_v2, test),
+        "reliability": reliability(probs_cal, test),
+        "persistence_2025_2026": persistence(cal_rec, test_rec),
         "passes_gate": bool(
-            s_v2["logloss"] < s_uni["logloss"] and s_v2["logloss"] < s_hist["logloss"]
+            s_cal["logloss"] < s_uni["logloss"] and s_cal["logloss"] < s_hist["logloss"]
         ),
     }
     OUT.write_text(json.dumps(result, indent=2))

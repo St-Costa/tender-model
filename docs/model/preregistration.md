@@ -65,12 +65,16 @@ script):
 
 - **A, minimal:** conditional logit with no firm strength and one feature,
   the firm's previous bids with the same buyer, log(1 + count).
-- **B, primary:** the current primary specification (firm strength with
-  hierarchical prior, plus five firm × tender features; see
-  [results.md](results.md)).
+- **B, primary:** the current primary specification: firm strength with a
+  Normal(0, 0.5) prior, plus four firm × tender features (work-type fit,
+  NUTS distance, history with the buyer, size of the opponents; see
+  [results.md](results.md)). Fitted on 2024–2025; temperature fitted on
+  2026.
 
-Both are fitted on all usable Swedish tenders published up to and
-including 23 Nov 2026.
+A is fitted on all usable Swedish tenders published up to and including
+23 Nov 2026. The script is
+[scripts/forward_test.py](../../scripts/forward_test.py); its output, with
+the frozen coefficients, is [forward_test.json](forward_test.json).
 
 **Test set.** Usable Swedish award notices (same filter as the model)
 published **after 23 Nov 2026**.
@@ -82,4 +86,8 @@ test tenders; decision at 300 (about seven months at the 2026 rate).
 
 ## Deviations
 
-None yet.
+- **Specification B, before the forward test started:** the feature
+  "Trafikverket × non-price criterion" was removed. It has the same value
+  for every bidder in a tender, so it cancels in the softmax and its
+  coefficient is not identified (it was estimated as exactly 0). Predictions
+  are identical with and without it (checked to 1e-10 in log-loss).

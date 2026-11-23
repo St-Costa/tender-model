@@ -36,7 +36,7 @@ FLAGS = AX.load_flags(ROOT / "data" / "raw")
 
 BASE_C, BASE_M = 0.006, 0.03
 SCENARIOS = [(0.01, 0.02), (0.006, 0.03), (0.004, 0.04)]
-# Primary v2 spec: all 5 featurize outputs (cpv, dist, buyer, mervarde, opp_size).
+# Primary spec: all featurize outputs (cpv_fit, dist_nuts, buyer_hist, opp_size).
 
 
 def load_all(con) -> list[dict]:

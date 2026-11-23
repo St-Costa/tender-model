@@ -71,7 +71,7 @@ def load(year: str) -> list[dict]:
     return recs
 
 
-KEEP = None  # v2 spec uses all 5 featurize outputs; ex_ante slices nothing.
+KEEP = None  # primary spec uses all featurize outputs
 
 
 def main() -> None:

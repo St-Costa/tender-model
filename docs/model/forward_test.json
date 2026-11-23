@@ -1,0 +1,20 @@
+{
+  "spec": "docs/model/preregistration.md (Test 2)",
+  "freeze_date": "2026-11-23",
+  "scored_on": "2026-11-23",
+  "new_award_notices": 0,
+  "test_tenders": 0,
+  "first_reading_at": 150,
+  "decision_at": 300,
+  "frozen": {
+    "A_beta_buyer_hist": 0.13518492748759395,
+    "B_beta": {
+      "cpv_fit": 0.058327022793592316,
+      "dist_nuts": -0.0928877487168764,
+      "buyer_hist": 0.2485066253470718,
+      "opp_size": 0.11898527270656806
+    },
+    "B_temperature": 3.648950180781612
+  },
+  "status": "waiting: 0 of 150 tenders for a first reading"
+}

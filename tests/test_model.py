@@ -91,3 +91,38 @@ def test_features_improve_when_signal_exists():
         M.score(probs, data)["logloss"]
         < M.score(M.baseline_probs(data, "uniform"), data)["logloss"]
     )
+
+
+def test_fit_features_only_is_uniform_without_signal():
+    import numpy as np
+
+    from tender_model.model import build_choice_data, fit_features_only, predict_with_features
+
+    records = [
+        {"tenderers": ["a", "b"], "winner": "a"},
+        {"tenderers": ["a", "b"], "winner": "b"},
+        {"tenderers": ["a", "b", "c"], "winner": "c"},
+    ]
+    data = build_choice_data(records)
+    X = [np.zeros((len(r["tenderers"]), 1)) for r in records]
+    beta = fit_features_only(data, X)
+    probs = predict_with_features(np.zeros(len(data.firms)), beta, data, X)
+    assert np.allclose(probs[2], 1 / 3)
+
+
+def test_fit_features_only_learns_a_real_signal():
+    import numpy as np
+
+    from tender_model.model import build_choice_data, fit_features_only
+
+    rng = np.random.default_rng(0)
+    records, X = [], []
+    for a in range(400):
+        x = rng.normal(size=4)
+        p = np.exp(1.0 * x) / np.exp(1.0 * x).sum()
+        w = int(rng.choice(4, p=p))
+        names = [f"f{a}_{i}" for i in range(4)]
+        records.append({"tenderers": names, "winner": names[w]})
+        X.append(x[:, None])
+    beta = fit_features_only(build_choice_data(records), X)
+    assert 0.7 < beta[0] < 1.3

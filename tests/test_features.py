@@ -55,8 +55,7 @@ def test_profiles_and_featurize():
         "criterion": "quality",
     }
     f = featurize(t, "alpha", profs)
-    assert len(f) == len(FEATURE_NAMES) == 5
+    assert len(f) == len(FEATURE_NAMES) == 4
     assert f[0] == 1.0 and f[1] == 0.0 and f[2] > 0
-    assert f[3] == 1.0  # Trafikverket x quality
-    assert f[4] == profs["beta"].size_z  # only other bidder
+    assert f[3] == profs["beta"].size_z  # only other bidder
     assert featurize(t, "nobody", profs)[0] == 0.0

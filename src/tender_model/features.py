@@ -8,9 +8,10 @@ v2 changes (evidence-driven, see docs/model/results.md):
   missing -> 2). Proxy for SCB-workplace distance until the SCB +
   Lantmäteriet APIs are wired (needs keys, documented in research notes).
 - size_fit and firm_size dropped: rejected by sign/collinearity.
-- mervarde: Trafikverket x non-price criterion. Trafikverket awards quality
-  as absolute monetary deductions ("mervärden", up to ~50%), not weighted
-  scores, so price-only interactions model the wrong mechanism.
+- mervarde (Trafikverket x non-price criterion) removed: it takes the same
+  value for every bidder in a tender, so it cancels in the softmax and is
+  not identified. Only features that vary across bidders of one tender can
+  enter a conditional logit.
 - opp_size: mean size_z of the other bidders (Maskin–Riley: weak bidders
   shade less against strong opponents; size_z proxies strength ex-ante).
 
@@ -90,15 +91,11 @@ def featurize(tender: dict, firm: str, profiles: dict[str, FirmProfile]) -> list
     buyer = 0.0
     if p and tender.get("buyer"):
         buyer = math.log1p(p.buyer_counts.get(tender["buyer"], 0))
-    merv = 0.0
-    if "trafikverket" in str(tender.get("buyer") or "").lower():
-        if tender.get("criterion") in ("quality", "cost"):
-            merv = 1.0
     opp = 0.0
     others = [f for f in tender.get("tenderers", []) if f != firm]
     if others:
         opp = sum(profiles[f].size_z if f in profiles else 0.0 for f in others) / len(others)
-    return [cpv_hit, dist, buyer, merv, opp]
+    return [cpv_hit, dist, buyer, opp]
 
 
-FEATURE_NAMES = ["cpv_fit", "dist_nuts", "buyer_hist", "mervarde", "opp_size"]
+FEATURE_NAMES = ["cpv_fit", "dist_nuts", "buyer_hist", "opp_size"]

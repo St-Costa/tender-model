@@ -254,3 +254,32 @@ def fit_temperature(
         return -ll
 
     return float(np.exp(minimize_scalar(nll, bounds=(-2.0, 2.0), method="bounded").x))
+
+
+def fit_features_only(
+    data: ChoiceData, feat_arrays: list[np.ndarray], beta_var: float = 4.0
+) -> np.ndarray:
+    """MAP for beta with no firm strength: P(i wins) = softmax(beta . x_ia).
+
+    With all features zero this is exactly "1 in n", so any gain over the
+    uniform baseline comes from the features alone.
+    """
+    n_features = feat_arrays[0].shape[1] if feat_arrays else 0
+
+    def nll(beta: np.ndarray):
+        loss = float((beta**2).sum() / (2 * beta_var))
+        grad = beta / beta_var
+        for t, X in zip(data.tenders, feat_arrays, strict=True):
+            z = X @ beta
+            m = z.max()
+            e = np.exp(z - m)
+            p = e / e.sum()
+            w = t["bidders"].index(t["winner"])
+            loss -= float(z[w] - m - np.log(e.sum()))
+            contrib = p.copy()
+            contrib[w] -= 1.0
+            grad = grad + X.T @ contrib
+        return loss, grad
+
+    res = minimize(nll, np.zeros(n_features), jac=True, method="L-BFGS-B")
+    return np.asarray(res.x)
