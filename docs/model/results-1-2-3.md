@@ -52,6 +52,13 @@ dispersion work therefore stays the main part.
   conservative / 10.0 optimistic). Every brief in `docs/output/briefs/`
   carries the no-edge + unchecked-bankruptcy limits. Descriptive fitted
   values, not predictions to sell on.
+- Full hierarchical NUTS (`scripts/fit_hierarchical.py`, 300+300, all 1,153
+  tenders / 1,217 firms → `docs/model/hierarchical.json`): τ̄=0.545,
+  356 firms with ≥3 bids. Top strength: baltazar agro +1.61 (sd 0.50, 9 bids),
+  rekab entreprenad +1.32 (sd 0.37, 30 bids) — same name as the weekly-signal
+  top, independent confirmation of a strong local specialist. μ̄=0.52 is the
+  unidentified softmax intercept (only differences matter); rankings are
+  shift-invariant. Small-firm intervals stay wide (±0.5), as they should.
 
 ## Day 3 — Europe: pooled slope holds, segments noisy
 

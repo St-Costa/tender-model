@@ -1,0 +1,2145 @@
+{
+  "warmup": 300,
+  "samples": 300,
+  "seed": 0,
+  "mu_mean": 0.52,
+  "tau_mean": 0.545,
+  "firms": [
+    {
+      "firm": "baltazar agro",
+      "bids": 9,
+      "mean": 1.607,
+      "sd": 0.499
+    },
+    {
+      "firm": "kvarnverket",
+      "bids": 8,
+      "mean": 1.44,
+      "sd": 0.503
+    },
+    {
+      "firm": "karlssons schakt & transport",
+      "bids": 6,
+      "mean": 1.372,
+      "sd": 0.507
+    },
+    {
+      "firm": "n&s group",
+      "bids": 6,
+      "mean": 1.358,
+      "sd": 0.477
+    },
+    {
+      "firm": "contractor bygg i skellefteå",
+      "bids": 7,
+      "mean": 1.351,
+      "sd": 0.521
+    },
+    {
+      "firm": "westcon entreprenad",
+      "bids": 8,
+      "mean": 1.332,
+      "sd": 0.467
+    },
+    {
+      "firm": "rekab entreprenad",
+      "bids": 30,
+      "mean": 1.319,
+      "sd": 0.374
+    },
+    {
+      "firm": "s m entreprenad",
+      "bids": 4,
+      "mean": 1.26,
+      "sd": 0.558
+    },
+    {
+      "firm": "energisparkonsult paul albertsson",
+      "bids": 16,
+      "mean": 1.258,
+      "sd": 0.42
+    },
+    {
+      "firm": "grundtuben",
+      "bids": 16,
+      "mean": 1.184,
+      "sd": 0.407
+    },
+    {
+      "firm": "goodway entreprenad",
+      "bids": 14,
+      "mean": 1.158,
+      "sd": 0.457
+    },
+    {
+      "firm": "vestia construction group",
+      "bids": 5,
+      "mean": 1.146,
+      "sd": 0.548
+    },
+    {
+      "firm": "mvb syd",
+      "bids": 10,
+      "mean": 1.132,
+      "sd": 0.48
+    },
+    {
+      "firm": "byggconstruct",
+      "bids": 8,
+      "mean": 1.1,
+      "sd": 0.524
+    },
+    {
+      "firm": "adapteo",
+      "bids": 7,
+      "mean": 1.093,
+      "sd": 0.484
+    },
+    {
+      "firm": "eitech engineering",
+      "bids": 6,
+      "mean": 1.062,
+      "sd": 0.499
+    },
+    {
+      "firm": "tuna entreprenad",
+      "bids": 11,
+      "mean": 1.039,
+      "sd": 0.455
+    },
+    {
+      "firm": "peab asfalt",
+      "bids": 37,
+      "mean": 1.032,
+      "sd": 0.333
+    },
+    {
+      "firm": "vägsäk",
+      "bids": 5,
+      "mean": 0.986,
+      "sd": 0.524
+    },
+    {
+      "firm": "werkab entreprenad",
+      "bids": 10,
+      "mean": 0.984,
+      "sd": 0.501
+    },
+    {
+      "firm": "furuviks grävtjänst",
+      "bids": 11,
+      "mean": 0.981,
+      "sd": 0.424
+    },
+    {
+      "firm": "sweco sverige",
+      "bids": 6,
+      "mean": 0.98,
+      "sd": 0.528
+    },
+    {
+      "firm": "cobab sverige",
+      "bids": 7,
+      "mean": 0.968,
+      "sd": 0.481
+    },
+    {
+      "firm": "geoserve",
+      "bids": 5,
+      "mean": 0.963,
+      "sd": 0.573
+    },
+    {
+      "firm": "assemblin el",
+      "bids": 4,
+      "mean": 0.959,
+      "sd": 0.508
+    },
+    {
+      "firm": "el kraftteknik & konsult i sala",
+      "bids": 3,
+      "mean": 0.954,
+      "sd": 0.527
+    },
+    {
+      "firm": "nåiden infra",
+      "bids": 8,
+      "mean": 0.941,
+      "sd": 0.511
+    },
+    {
+      "firm": "oddes",
+      "bids": 6,
+      "mean": 0.936,
+      "sd": 0.56
+    },
+    {
+      "firm": "gbj bygg väst",
+      "bids": 8,
+      "mean": 0.933,
+      "sd": 0.494
+    },
+    {
+      "firm": "green östergötland",
+      "bids": 6,
+      "mean": 0.933,
+      "sd": 0.578
+    },
+    {
+      "firm": "bdx rail",
+      "bids": 8,
+      "mean": 0.917,
+      "sd": 0.468
+    },
+    {
+      "firm": "hot mix oy finland",
+      "bids": 9,
+      "mean": 0.916,
+      "sd": 0.468
+    },
+    {
+      "firm": "rrc rail",
+      "bids": 6,
+      "mean": 0.916,
+      "sd": 0.519
+    },
+    {
+      "firm": "jm entreprenad",
+      "bids": 11,
+      "mean": 0.906,
+      "sd": 0.394
+    },
+    {
+      "firm": "söderby entreprenad",
+      "bids": 3,
+      "mean": 0.902,
+      "sd": 0.537
+    },
+    {
+      "firm": "lagans byggnads",
+      "bids": 9,
+      "mean": 0.892,
+      "sd": 0.496
+    },
+    {
+      "firm": "skanska sverige",
+      "bids": 151,
+      "mean": 0.892,
+      "sd": 0.229
+    },
+    {
+      "firm": "nyab mälardalen",
+      "bids": 39,
+      "mean": 0.878,
+      "sd": 0.334
+    },
+    {
+      "firm": "wilzéns mark",
+      "bids": 4,
+      "mean": 0.875,
+      "sd": 0.505
+    },
+    {
+      "firm": "oljibe",
+      "bids": 4,
+      "mean": 0.874,
+      "sd": 0.557
+    },
+    {
+      "firm": "m3 bygg",
+      "bids": 11,
+      "mean": 0.873,
+      "sd": 0.44
+    },
+    {
+      "firm": "winge byggnadsaktiebolag",
+      "bids": 13,
+      "mean": 0.873,
+      "sd": 0.468
+    },
+    {
+      "firm": "infrakraft mälardalen",
+      "bids": 7,
+      "mean": 0.872,
+      "sd": 0.48
+    },
+    {
+      "firm": "anläggningsbolaget öst",
+      "bids": 4,
+      "mean": 0.871,
+      "sd": 0.535
+    },
+    {
+      "firm": "sortera materials",
+      "bids": 3,
+      "mean": 0.865,
+      "sd": 0.499
+    },
+    {
+      "firm": "in3prenör",
+      "bids": 20,
+      "mean": 0.863,
+      "sd": 0.396
+    },
+    {
+      "firm": "we construction malmö",
+      "bids": 4,
+      "mean": 0.86,
+      "sd": 0.565
+    },
+    {
+      "firm": "byggkompaniet i nässjö",
+      "bids": 3,
+      "mean": 0.857,
+      "sd": 0.572
+    },
+    {
+      "firm": "bygg dialog",
+      "bids": 53,
+      "mean": 0.854,
+      "sd": 0.333
+    },
+    {
+      "firm": "craftor",
+      "bids": 19,
+      "mean": 0.844,
+      "sd": 0.41
+    },
+    {
+      "firm": "infrakraft sverige",
+      "bids": 55,
+      "mean": 0.844,
+      "sd": 0.315
+    },
+    {
+      "firm": "skeppsviken bygg i göteborg",
+      "bids": 4,
+      "mean": 0.843,
+      "sd": 0.584
+    },
+    {
+      "firm": "selbergs entreprenad i umeå",
+      "bids": 5,
+      "mean": 0.834,
+      "sd": 0.548
+    },
+    {
+      "firm": "na bygg",
+      "bids": 4,
+      "mean": 0.832,
+      "sd": 0.504
+    },
+    {
+      "firm": "byggdialog",
+      "bids": 7,
+      "mean": 0.822,
+      "sd": 0.512
+    },
+    {
+      "firm": "nyab infrastruktur",
+      "bids": 36,
+      "mean": 0.821,
+      "sd": 0.359
+    },
+    {
+      "firm": "network solutions infra sverige",
+      "bids": 4,
+      "mean": 0.82,
+      "sd": 0.543
+    },
+    {
+      "firm": "tuna förvaltning & entreprenad",
+      "bids": 5,
+      "mean": 0.818,
+      "sd": 0.525
+    },
+    {
+      "firm": "ssea svensk samverkansentreprenadaktiebolag",
+      "bids": 11,
+      "mean": 0.809,
+      "sd": 0.473
+    },
+    {
+      "firm": "westcon nord",
+      "bids": 5,
+      "mean": 0.807,
+      "sd": 0.525
+    },
+    {
+      "firm": "veconia",
+      "bids": 5,
+      "mean": 0.806,
+      "sd": 0.571
+    },
+    {
+      "firm": "trafiksystem väst",
+      "bids": 5,
+      "mean": 0.803,
+      "sd": 0.497
+    },
+    {
+      "firm": "primärvärme i stockholm",
+      "bids": 14,
+      "mean": 0.802,
+      "sd": 0.496
+    },
+    {
+      "firm": "infrakraft sundsvall",
+      "bids": 8,
+      "mean": 0.797,
+      "sd": 0.51
+    },
+    {
+      "firm": "garol utemiljö",
+      "bids": 3,
+      "mean": 0.796,
+      "sd": 0.609
+    },
+    {
+      "firm": "zafe care systems",
+      "bids": 4,
+      "mean": 0.793,
+      "sd": 0.555
+    },
+    {
+      "firm": "zengun",
+      "bids": 5,
+      "mean": 0.792,
+      "sd": 0.53
+    },
+    {
+      "firm": "eskilstuna byggtjänst o lie",
+      "bids": 3,
+      "mean": 0.787,
+      "sd": 0.562
+    },
+    {
+      "firm": "stockholms vattenentreprenader",
+      "bids": 4,
+      "mean": 0.78,
+      "sd": 0.491
+    },
+    {
+      "firm": "rasent maskiner",
+      "bids": 4,
+      "mean": 0.779,
+      "sd": 0.574
+    },
+    {
+      "firm": "vattenfall services nordic",
+      "bids": 23,
+      "mean": 0.779,
+      "sd": 0.376
+    },
+    {
+      "firm": "idola professionals",
+      "bids": 5,
+      "mean": 0.778,
+      "sd": 0.544
+    },
+    {
+      "firm": "älmby entreprenad",
+      "bids": 5,
+      "mean": 0.769,
+      "sd": 0.485
+    },
+    {
+      "firm": "gbj bygg",
+      "bids": 7,
+      "mean": 0.768,
+      "sd": 0.53
+    },
+    {
+      "firm": "obk sverige",
+      "bids": 7,
+      "mean": 0.763,
+      "sd": 0.545
+    },
+    {
+      "firm": "bygg r1",
+      "bids": 9,
+      "mean": 0.759,
+      "sd": 0.439
+    },
+    {
+      "firm": "infrakraft kristianstad",
+      "bids": 5,
+      "mean": 0.754,
+      "sd": 0.561
+    },
+    {
+      "firm": "t-byggen sverige",
+      "bids": 3,
+      "mean": 0.749,
+      "sd": 0.561
+    },
+    {
+      "firm": "vtg entreprenad",
+      "bids": 6,
+      "mean": 0.743,
+      "sd": 0.502
+    },
+    {
+      "firm": "fidior bygg",
+      "bids": 4,
+      "mean": 0.731,
+      "sd": 0.483
+    },
+    {
+      "firm": "consto",
+      "bids": 11,
+      "mean": 0.73,
+      "sd": 0.497
+    },
+    {
+      "firm": "infrakraft malmö",
+      "bids": 4,
+      "mean": 0.726,
+      "sd": 0.509
+    },
+    {
+      "firm": "byggmäster i mälardalen",
+      "bids": 8,
+      "mean": 0.724,
+      "sd": 0.442
+    },
+    {
+      "firm": "hansson & söner entreprenad",
+      "bids": 3,
+      "mean": 0.717,
+      "sd": 0.586
+    },
+    {
+      "firm": "infranord",
+      "bids": 29,
+      "mean": 0.717,
+      "sd": 0.393
+    },
+    {
+      "firm": "ncc construction sverige",
+      "bids": 8,
+      "mean": 0.714,
+      "sd": 0.528
+    },
+    {
+      "firm": "grk sverige",
+      "bids": 44,
+      "mean": 0.713,
+      "sd": 0.352
+    },
+    {
+      "firm": "serneke construction west",
+      "bids": 3,
+      "mean": 0.7,
+      "sd": 0.522
+    },
+    {
+      "firm": "bro underhåll & service bus",
+      "bids": 3,
+      "mean": 0.697,
+      "sd": 0.513
+    },
+    {
+      "firm": "koncar – engineering ltd",
+      "bids": 3,
+      "mean": 0.697,
+      "sd": 0.511
+    },
+    {
+      "firm": "tomkar-fönsterbyte",
+      "bids": 4,
+      "mean": 0.697,
+      "sd": 0.552
+    },
+    {
+      "firm": "elektrosignal infra sthlm",
+      "bids": 5,
+      "mean": 0.696,
+      "sd": 0.548
+    },
+    {
+      "firm": "vaner",
+      "bids": 4,
+      "mean": 0.696,
+      "sd": 0.59
+    },
+    {
+      "firm": "tk-bygg",
+      "bids": 5,
+      "mean": 0.692,
+      "sd": 0.465
+    },
+    {
+      "firm": "åhlin &amp; ekeroth byggnads",
+      "bids": 3,
+      "mean": 0.689,
+      "sd": 0.51
+    },
+    {
+      "firm": "civil works nordic",
+      "bids": 7,
+      "mean": 0.688,
+      "sd": 0.522
+    },
+    {
+      "firm": "kmab",
+      "bids": 4,
+      "mean": 0.688,
+      "sd": 0.543
+    },
+    {
+      "firm": "selectric sverige",
+      "bids": 3,
+      "mean": 0.688,
+      "sd": 0.518
+    },
+    {
+      "firm": "heimdall entreprenad i härnösand",
+      "bids": 3,
+      "mean": 0.684,
+      "sd": 0.498
+    },
+    {
+      "firm": "infrakraft halmstad",
+      "bids": 6,
+      "mean": 0.682,
+      "sd": 0.53
+    },
+    {
+      "firm": "ellfolk bygg",
+      "bids": 3,
+      "mean": 0.68,
+      "sd": 0.57
+    },
+    {
+      "firm": "nbi bygg",
+      "bids": 4,
+      "mean": 0.675,
+      "sd": 0.564
+    },
+    {
+      "firm": "nyab sverige",
+      "bids": 22,
+      "mean": 0.674,
+      "sd": 0.415
+    },
+    {
+      "firm": "granitor systems",
+      "bids": 5,
+      "mean": 0.673,
+      "sd": 0.488
+    },
+    {
+      "firm": "active vvs",
+      "bids": 6,
+      "mean": 0.663,
+      "sd": 0.513
+    },
+    {
+      "firm": "jek gruppen i norrbotten",
+      "bids": 3,
+      "mean": 0.663,
+      "sd": 0.555
+    },
+    {
+      "firm": "hedin construction",
+      "bids": 8,
+      "mean": 0.66,
+      "sd": 0.512
+    },
+    {
+      "firm": "anläggningsbolaget väst",
+      "bids": 4,
+      "mean": 0.648,
+      "sd": 0.5
+    },
+    {
+      "firm": "gräsmiljö sverige",
+      "bids": 5,
+      "mean": 0.648,
+      "sd": 0.536
+    },
+    {
+      "firm": "sh bygg sten & anläggning",
+      "bids": 14,
+      "mean": 0.646,
+      "sd": 0.527
+    },
+    {
+      "firm": "torbjörn sundström entreprenad",
+      "bids": 3,
+      "mean": 0.643,
+      "sd": 0.564
+    },
+    {
+      "firm": "erik larssons byggnads",
+      "bids": 3,
+      "mean": 0.642,
+      "sd": 0.508
+    },
+    {
+      "firm": "asplunds bygg i mellansverige",
+      "bids": 13,
+      "mean": 0.64,
+      "sd": 0.477
+    },
+    {
+      "firm": "dc wäst",
+      "bids": 13,
+      "mean": 0.64,
+      "sd": 0.468
+    },
+    {
+      "firm": "loxia rail",
+      "bids": 3,
+      "mean": 0.638,
+      "sd": 0.562
+    },
+    {
+      "firm": "af bygg syd",
+      "bids": 3,
+      "mean": 0.637,
+      "sd": 0.528
+    },
+    {
+      "firm": "t3 hus 2",
+      "bids": 13,
+      "mean": 0.635,
+      "sd": 0.464
+    },
+    {
+      "firm": "holst entreprenad",
+      "bids": 3,
+      "mean": 0.632,
+      "sd": 0.501
+    },
+    {
+      "firm": "upplands projektbygg",
+      "bids": 10,
+      "mean": 0.632,
+      "sd": 0.444
+    },
+    {
+      "firm": "aarsleff pipe technologies",
+      "bids": 5,
+      "mean": 0.625,
+      "sd": 0.526
+    },
+    {
+      "firm": "jonab anläggnings",
+      "bids": 8,
+      "mean": 0.625,
+      "sd": 0.455
+    },
+    {
+      "firm": "anläggning & kabel entreprenad i malmö",
+      "bids": 35,
+      "mean": 0.622,
+      "sd": 0.354
+    },
+    {
+      "firm": "elvbygg",
+      "bids": 3,
+      "mean": 0.619,
+      "sd": 0.562
+    },
+    {
+      "firm": "gatu och väg väst",
+      "bids": 6,
+      "mean": 0.619,
+      "sd": 0.504
+    },
+    {
+      "firm": "af bygg öst",
+      "bids": 7,
+      "mean": 0.618,
+      "sd": 0.476
+    },
+    {
+      "firm": "harmoni care",
+      "bids": 3,
+      "mean": 0.618,
+      "sd": 0.535
+    },
+    {
+      "firm": "projektfönster ml",
+      "bids": 17,
+      "mean": 0.617,
+      "sd": 0.469
+    },
+    {
+      "firm": "våtrumsteknik i skandinavien",
+      "bids": 3,
+      "mean": 0.615,
+      "sd": 0.558
+    },
+    {
+      "firm": "victor energy",
+      "bids": 3,
+      "mean": 0.612,
+      "sd": 0.496
+    },
+    {
+      "firm": "peab byggservice",
+      "bids": 3,
+      "mean": 0.61,
+      "sd": 0.526
+    },
+    {
+      "firm": "järfälla va- & byggentreprenad",
+      "bids": 18,
+      "mean": 0.607,
+      "sd": 0.426
+    },
+    {
+      "firm": "byggmästar´n i skåne",
+      "bids": 13,
+      "mean": 0.602,
+      "sd": 0.506
+    },
+    {
+      "firm": "indus sverige",
+      "bids": 3,
+      "mean": 0.599,
+      "sd": 0.534
+    },
+    {
+      "firm": "install fiber i västernorrland",
+      "bids": 3,
+      "mean": 0.598,
+      "sd": 0.478
+    },
+    {
+      "firm": "veako",
+      "bids": 3,
+      "mean": 0.596,
+      "sd": 0.54
+    },
+    {
+      "firm": "k 21 entreprenad",
+      "bids": 7,
+      "mean": 0.591,
+      "sd": 0.472
+    },
+    {
+      "firm": "linjemontage i grästorp",
+      "bids": 24,
+      "mean": 0.591,
+      "sd": 0.391
+    },
+    {
+      "firm": "arka energy",
+      "bids": 7,
+      "mean": 0.59,
+      "sd": 0.529
+    },
+    {
+      "firm": "lars jönsson byggtjänst",
+      "bids": 5,
+      "mean": 0.585,
+      "sd": 0.495
+    },
+    {
+      "firm": "muniak sverige",
+      "bids": 3,
+      "mean": 0.585,
+      "sd": 0.565
+    },
+    {
+      "firm": "ed bygg sverige",
+      "bids": 15,
+      "mean": 0.584,
+      "sd": 0.415
+    },
+    {
+      "firm": "bc linköping",
+      "bids": 6,
+      "mean": 0.581,
+      "sd": 0.505
+    },
+    {
+      "firm": "ro-gruppen östergötland",
+      "bids": 5,
+      "mean": 0.58,
+      "sd": 0.513
+    },
+    {
+      "firm": "tuna förvaltning och entreprenad",
+      "bids": 4,
+      "mean": 0.579,
+      "sd": 0.536
+    },
+    {
+      "firm": "byggmästargruppen stockholm bmg",
+      "bids": 7,
+      "mean": 0.576,
+      "sd": 0.475
+    },
+    {
+      "firm": "bäckström anläggning",
+      "bids": 4,
+      "mean": 0.574,
+      "sd": 0.517
+    },
+    {
+      "firm": "bida entreprenad",
+      "bids": 3,
+      "mean": 0.57,
+      "sd": 0.505
+    },
+    {
+      "firm": "rover infraestructuras s.a",
+      "bids": 3,
+      "mean": 0.559,
+      "sd": 0.56
+    },
+    {
+      "firm": "vallskoga bygg & plåt i tierp",
+      "bids": 4,
+      "mean": 0.556,
+      "sd": 0.532
+    },
+    {
+      "firm": "bygg i mark ac",
+      "bids": 4,
+      "mean": 0.555,
+      "sd": 0.466
+    },
+    {
+      "firm": "nordic arena service",
+      "bids": 3,
+      "mean": 0.555,
+      "sd": 0.505
+    },
+    {
+      "firm": "lestra entreprenad sverige",
+      "bids": 8,
+      "mean": 0.554,
+      "sd": 0.518
+    },
+    {
+      "firm": "nimab entreprenad",
+      "bids": 6,
+      "mean": 0.554,
+      "sd": 0.5
+    },
+    {
+      "firm": "hellströms bygg",
+      "bids": 4,
+      "mean": 0.551,
+      "sd": 0.509
+    },
+    {
+      "firm": "ncc industry",
+      "bids": 42,
+      "mean": 0.548,
+      "sd": 0.356
+    },
+    {
+      "firm": "floden byggnads",
+      "bids": 19,
+      "mean": 0.546,
+      "sd": 0.431
+    },
+    {
+      "firm": "mvb väst",
+      "bids": 9,
+      "mean": 0.54,
+      "sd": 0.462
+    },
+    {
+      "firm": "dynacon construction kalmar",
+      "bids": 5,
+      "mean": 0.535,
+      "sd": 0.544
+    },
+    {
+      "firm": "ockelbo kabelteknik",
+      "bids": 4,
+      "mean": 0.533,
+      "sd": 0.557
+    },
+    {
+      "firm": "veidekke entreprenad",
+      "bids": 51,
+      "mean": 0.53,
+      "sd": 0.354
+    },
+    {
+      "firm": "svevia",
+      "bids": 145,
+      "mean": 0.527,
+      "sd": 0.271
+    },
+    {
+      "firm": "sundström , oy entreprenad",
+      "bids": 5,
+      "mean": 0.525,
+      "sd": 0.533
+    },
+    {
+      "firm": "arctic infra",
+      "bids": 10,
+      "mean": 0.524,
+      "sd": 0.474
+    },
+    {
+      "firm": "saferoad services",
+      "bids": 9,
+      "mean": 0.523,
+      "sd": 0.461
+    },
+    {
+      "firm": "valbo fönsterteknik",
+      "bids": 7,
+      "mean": 0.523,
+      "sd": 0.441
+    },
+    {
+      "firm": "arriba byggnads",
+      "bids": 3,
+      "mean": 0.517,
+      "sd": 0.559
+    },
+    {
+      "firm": "ncc sverige",
+      "bids": 130,
+      "mean": 0.517,
+      "sd": 0.254
+    },
+    {
+      "firm": "adriansson mark & anläggning",
+      "bids": 6,
+      "mean": 0.516,
+      "sd": 0.524
+    },
+    {
+      "firm": "avarn security systems",
+      "bids": 5,
+      "mean": 0.516,
+      "sd": 0.455
+    },
+    {
+      "firm": "axeda entreprenad",
+      "bids": 3,
+      "mean": 0.514,
+      "sd": 0.541
+    },
+    {
+      "firm": "blue wall construction",
+      "bids": 5,
+      "mean": 0.513,
+      "sd": 0.493
+    },
+    {
+      "firm": "contractor bygg i umeå",
+      "bids": 8,
+      "mean": 0.512,
+      "sd": 0.515
+    },
+    {
+      "firm": "montage installation och konsult i hudiksvall",
+      "bids": 3,
+      "mean": 0.512,
+      "sd": 0.545
+    },
+    {
+      "firm": "mark & energibyggarna i göteborg",
+      "bids": 20,
+      "mean": 0.509,
+      "sd": 0.399
+    },
+    {
+      "firm": "sundström infra sverige",
+      "bids": 6,
+      "mean": 0.509,
+      "sd": 0.475
+    },
+    {
+      "firm": "nybergs entreprenad",
+      "bids": 3,
+      "mean": 0.508,
+      "sd": 0.561
+    },
+    {
+      "firm": "lbs, lule building system",
+      "bids": 5,
+      "mean": 0.505,
+      "sd": 0.52
+    },
+    {
+      "firm": "hmb construction",
+      "bids": 24,
+      "mean": 0.502,
+      "sd": 0.432
+    },
+    {
+      "firm": "total entreprenad i motala",
+      "bids": 8,
+      "mean": 0.5,
+      "sd": 0.503
+    },
+    {
+      "firm": "habitek byggentreprenad",
+      "bids": 5,
+      "mean": 0.497,
+      "sd": 0.49
+    },
+    {
+      "firm": "xylem water solutions sweden",
+      "bids": 3,
+      "mean": 0.489,
+      "sd": 0.541
+    },
+    {
+      "firm": "hansa bygg",
+      "bids": 3,
+      "mean": 0.487,
+      "sd": 0.483
+    },
+    {
+      "firm": "marbit",
+      "bids": 8,
+      "mean": 0.477,
+      "sd": 0.477
+    },
+    {
+      "firm": "infracon sverige",
+      "bids": 11,
+      "mean": 0.476,
+      "sd": 0.504
+    },
+    {
+      "firm": "undeko",
+      "bids": 3,
+      "mean": 0.475,
+      "sd": 0.496
+    },
+    {
+      "firm": "eltel networks infranet",
+      "bids": 4,
+      "mean": 0.473,
+      "sd": 0.475
+    },
+    {
+      "firm": "granitor electro",
+      "bids": 6,
+      "mean": 0.473,
+      "sd": 0.492
+    },
+    {
+      "firm": "install fiber i norr",
+      "bids": 5,
+      "mean": 0.471,
+      "sd": 0.532
+    },
+    {
+      "firm": "nordic house construction",
+      "bids": 42,
+      "mean": 0.47,
+      "sd": 0.391
+    },
+    {
+      "firm": "malmberg water",
+      "bids": 3,
+      "mean": 0.468,
+      "sd": 0.534
+    },
+    {
+      "firm": "infrakraft drift & underhåll sverige",
+      "bids": 5,
+      "mean": 0.464,
+      "sd": 0.417
+    },
+    {
+      "firm": "optivia",
+      "bids": 4,
+      "mean": 0.464,
+      "sd": 0.592
+    },
+    {
+      "firm": "cd bygg",
+      "bids": 3,
+      "mean": 0.462,
+      "sd": 0.511
+    },
+    {
+      "firm": "mesako",
+      "bids": 4,
+      "mean": 0.461,
+      "sd": 0.588
+    },
+    {
+      "firm": "t3 anläggning 2",
+      "bids": 4,
+      "mean": 0.461,
+      "sd": 0.536
+    },
+    {
+      "firm": "nordic railway construction group sverige",
+      "bids": 29,
+      "mean": 0.454,
+      "sd": 0.416
+    },
+    {
+      "firm": "tage & söner i varberg",
+      "bids": 11,
+      "mean": 0.452,
+      "sd": 0.48
+    },
+    {
+      "firm": "flodén byggnadsaktiebolag",
+      "bids": 3,
+      "mean": 0.449,
+      "sd": 0.494
+    },
+    {
+      "firm": "jiben",
+      "bids": 7,
+      "mean": 0.447,
+      "sd": 0.503
+    },
+    {
+      "firm": "markax",
+      "bids": 19,
+      "mean": 0.444,
+      "sd": 0.434
+    },
+    {
+      "firm": "pollex",
+      "bids": 5,
+      "mean": 0.444,
+      "sd": 0.53
+    },
+    {
+      "firm": "of bygg",
+      "bids": 10,
+      "mean": 0.443,
+      "sd": 0.567
+    },
+    {
+      "firm": "bravida sverige",
+      "bids": 14,
+      "mean": 0.435,
+      "sd": 0.439
+    },
+    {
+      "firm": "idola solkraft",
+      "bids": 3,
+      "mean": 0.431,
+      "sd": 0.552
+    },
+    {
+      "firm": "gscc entreprenad",
+      "bids": 5,
+      "mean": 0.427,
+      "sd": 0.523
+    },
+    {
+      "firm": "tranås anläggnings service",
+      "bids": 3,
+      "mean": 0.425,
+      "sd": 0.528
+    },
+    {
+      "firm": "boetten bygg",
+      "bids": 14,
+      "mean": 0.424,
+      "sd": 0.459
+    },
+    {
+      "firm": "aw elteam",
+      "bids": 3,
+      "mean": 0.42,
+      "sd": 0.573
+    },
+    {
+      "firm": "strukton rail",
+      "bids": 14,
+      "mean": 0.419,
+      "sd": 0.439
+    },
+    {
+      "firm": "hansson och söner entreprenad",
+      "bids": 5,
+      "mean": 0.418,
+      "sd": 0.524
+    },
+    {
+      "firm": "stockholms rörexpress",
+      "bids": 3,
+      "mean": 0.417,
+      "sd": 0.588
+    },
+    {
+      "firm": "ama",
+      "bids": 3,
+      "mean": 0.415,
+      "sd": 0.597
+    },
+    {
+      "firm": "brogrund mark",
+      "bids": 3,
+      "mean": 0.41,
+      "sd": 0.548
+    },
+    {
+      "firm": "eaab, ekman & angerstig",
+      "bids": 4,
+      "mean": 0.409,
+      "sd": 0.537
+    },
+    {
+      "firm": "häv och gräv i östergötland",
+      "bids": 7,
+      "mean": 0.409,
+      "sd": 0.478
+    },
+    {
+      "firm": "sensio care",
+      "bids": 5,
+      "mean": 0.407,
+      "sd": 0.503
+    },
+    {
+      "firm": "last & planering rail lpr",
+      "bids": 3,
+      "mean": 0.404,
+      "sd": 0.594
+    },
+    {
+      "firm": "ncc sverige (mark-anläggning)",
+      "bids": 4,
+      "mean": 0.403,
+      "sd": 0.513
+    },
+    {
+      "firm": "storstadens entreprenad",
+      "bids": 7,
+      "mean": 0.403,
+      "sd": 0.541
+    },
+    {
+      "firm": "tommy allström byggproduktion",
+      "bids": 3,
+      "mean": 0.402,
+      "sd": 0.54
+    },
+    {
+      "firm": "ept fönster & fasad",
+      "bids": 12,
+      "mean": 0.401,
+      "sd": 0.45
+    },
+    {
+      "firm": "implenia sverige",
+      "bids": 8,
+      "mean": 0.401,
+      "sd": 0.434
+    },
+    {
+      "firm": "nordiska byggkoncept",
+      "bids": 4,
+      "mean": 0.399,
+      "sd": 0.507
+    },
+    {
+      "firm": "åhlin & ekeroth byggnads",
+      "bids": 7,
+      "mean": 0.398,
+      "sd": 0.569
+    },
+    {
+      "firm": "stc gräv och grund i sverige",
+      "bids": 3,
+      "mean": 0.395,
+      "sd": 0.53
+    },
+    {
+      "firm": "enwell",
+      "bids": 7,
+      "mean": 0.391,
+      "sd": 0.512
+    },
+    {
+      "firm": "jansson entreprenad i linköping",
+      "bids": 3,
+      "mean": 0.389,
+      "sd": 0.52
+    },
+    {
+      "firm": "peab anläggning",
+      "bids": 144,
+      "mean": 0.389,
+      "sd": 0.255
+    },
+    {
+      "firm": "gärahovs bygg",
+      "bids": 4,
+      "mean": 0.388,
+      "sd": 0.601
+    },
+    {
+      "firm": "spectra sverige",
+      "bids": 17,
+      "mean": 0.386,
+      "sd": 0.441
+    },
+    {
+      "firm": "ylab larssons bygg",
+      "bids": 6,
+      "mean": 0.385,
+      "sd": 0.479
+    },
+    {
+      "firm": "kaj johanssons åkeri",
+      "bids": 3,
+      "mean": 0.381,
+      "sd": 0.463
+    },
+    {
+      "firm": "täta tak energi sverige",
+      "bids": 3,
+      "mean": 0.38,
+      "sd": 0.491
+    },
+    {
+      "firm": "arctic rail management",
+      "bids": 3,
+      "mean": 0.379,
+      "sd": 0.499
+    },
+    {
+      "firm": "ro-gruppen göteborg",
+      "bids": 6,
+      "mean": 0.378,
+      "sd": 0.541
+    },
+    {
+      "firm": "torp gård lantbruk",
+      "bids": 3,
+      "mean": 0.376,
+      "sd": 0.531
+    },
+    {
+      "firm": "rec indovent",
+      "bids": 8,
+      "mean": 0.375,
+      "sd": 0.456
+    },
+    {
+      "firm": "svisab",
+      "bids": 3,
+      "mean": 0.374,
+      "sd": 0.556
+    },
+    {
+      "firm": "byggmästarn i skåne",
+      "bids": 3,
+      "mean": 0.373,
+      "sd": 0.6
+    },
+    {
+      "firm": "ramboll sweden",
+      "bids": 3,
+      "mean": 0.373,
+      "sd": 0.569
+    },
+    {
+      "firm": "sveab järnväg",
+      "bids": 3,
+      "mean": 0.373,
+      "sd": 0.588
+    },
+    {
+      "firm": "bygga gwg",
+      "bids": 3,
+      "mean": 0.369,
+      "sd": 0.539
+    },
+    {
+      "firm": "sh bygg sten o anläggning",
+      "bids": 5,
+      "mean": 0.366,
+      "sd": 0.491
+    },
+    {
+      "firm": "exclusive construction sweden",
+      "bids": 5,
+      "mean": 0.365,
+      "sd": 0.577
+    },
+    {
+      "firm": "elms byggnadsfirma",
+      "bids": 6,
+      "mean": 0.364,
+      "sd": 0.438
+    },
+    {
+      "firm": "jpr entreprenad",
+      "bids": 3,
+      "mean": 0.363,
+      "sd": 0.517
+    },
+    {
+      "firm": "bo ahlquist maskin",
+      "bids": 4,
+      "mean": 0.361,
+      "sd": 0.589
+    },
+    {
+      "firm": "certego",
+      "bids": 3,
+      "mean": 0.361,
+      "sd": 0.585
+    },
+    {
+      "firm": "tepes anläggningar",
+      "bids": 5,
+      "mean": 0.36,
+      "sd": 0.523
+    },
+    {
+      "firm": "asplunds bygg i örebro",
+      "bids": 5,
+      "mean": 0.359,
+      "sd": 0.629
+    },
+    {
+      "firm": "sveab anläggning",
+      "bids": 25,
+      "mean": 0.359,
+      "sd": 0.379
+    },
+    {
+      "firm": "sehed bygg gävleborg",
+      "bids": 3,
+      "mean": 0.357,
+      "sd": 0.578
+    },
+    {
+      "firm": "wästbygg entreprenad",
+      "bids": 13,
+      "mean": 0.354,
+      "sd": 0.488
+    },
+    {
+      "firm": "byggnadsfirma g insulander",
+      "bids": 3,
+      "mean": 0.35,
+      "sd": 0.577
+    },
+    {
+      "firm": "mvb skellefteå",
+      "bids": 4,
+      "mean": 0.349,
+      "sd": 0.492
+    },
+    {
+      "firm": "future conduct",
+      "bids": 4,
+      "mean": 0.345,
+      "sd": 0.554
+    },
+    {
+      "firm": "mobil bygg",
+      "bids": 4,
+      "mean": 0.345,
+      "sd": 0.619
+    },
+    {
+      "firm": "sundfrakt",
+      "bids": 3,
+      "mean": 0.345,
+      "sd": 0.518
+    },
+    {
+      "firm": "prador infra",
+      "bids": 3,
+      "mean": 0.344,
+      "sd": 0.612
+    },
+    {
+      "firm": "metrolit byggnads",
+      "bids": 17,
+      "mean": 0.34,
+      "sd": 0.432
+    },
+    {
+      "firm": "umeå entrepranad",
+      "bids": 3,
+      "mean": 0.34,
+      "sd": 0.523
+    },
+    {
+      "firm": "moelven byggmodul",
+      "bids": 6,
+      "mean": 0.339,
+      "sd": 0.537
+    },
+    {
+      "firm": "peab sverige",
+      "bids": 151,
+      "mean": 0.337,
+      "sd": 0.265
+    },
+    {
+      "firm": "treano bygg",
+      "bids": 9,
+      "mean": 0.337,
+      "sd": 0.527
+    },
+    {
+      "firm": "cleanosol",
+      "bids": 9,
+      "mean": 0.33,
+      "sd": 0.482
+    },
+    {
+      "firm": "envidan",
+      "bids": 3,
+      "mean": 0.33,
+      "sd": 0.468
+    },
+    {
+      "firm": "frentab entreprenad & söner",
+      "bids": 4,
+      "mean": 0.328,
+      "sd": 0.539
+    },
+    {
+      "firm": "infratek sverige",
+      "bids": 8,
+      "mean": 0.327,
+      "sd": 0.446
+    },
+    {
+      "firm": "bdx företagen",
+      "bids": 3,
+      "mean": 0.324,
+      "sd": 0.524
+    },
+    {
+      "firm": "edekyl & värme",
+      "bids": 7,
+      "mean": 0.324,
+      "sd": 0.491
+    },
+    {
+      "firm": "sunne byggnads",
+      "bids": 3,
+      "mean": 0.324,
+      "sd": 0.523
+    },
+    {
+      "firm": "caverion sverige",
+      "bids": 3,
+      "mean": 0.318,
+      "sd": 0.561
+    },
+    {
+      "firm": "hö allbygg",
+      "bids": 9,
+      "mean": 0.318,
+      "sd": 0.397
+    },
+    {
+      "firm": "skeppsviken bygg i skövde",
+      "bids": 4,
+      "mean": 0.317,
+      "sd": 0.563
+    },
+    {
+      "firm": "mj contractor",
+      "bids": 5,
+      "mean": 0.314,
+      "sd": 0.477
+    },
+    {
+      "firm": "skandinaviska markgruppen",
+      "bids": 7,
+      "mean": 0.313,
+      "sd": 0.52
+    },
+    {
+      "firm": "assemblin vs",
+      "bids": 3,
+      "mean": 0.311,
+      "sd": 0.558
+    },
+    {
+      "firm": "byggpartner i dalarna",
+      "bids": 41,
+      "mean": 0.31,
+      "sd": 0.354
+    },
+    {
+      "firm": "mvb öst",
+      "bids": 13,
+      "mean": 0.309,
+      "sd": 0.452
+    },
+    {
+      "firm": "kanadevia inova denmark a/s",
+      "bids": 3,
+      "mean": 0.308,
+      "sd": 0.57
+    },
+    {
+      "firm": "john svensson byggnadsfirma",
+      "bids": 4,
+      "mean": 0.307,
+      "sd": 0.535
+    },
+    {
+      "firm": "sjötorpshus",
+      "bids": 13,
+      "mean": 0.307,
+      "sd": 0.478
+    },
+    {
+      "firm": "jmw bygg och fastighets",
+      "bids": 4,
+      "mean": 0.306,
+      "sd": 0.546
+    },
+    {
+      "firm": "ylab",
+      "bids": 6,
+      "mean": 0.304,
+      "sd": 0.532
+    },
+    {
+      "firm": "infralink i sverige",
+      "bids": 3,
+      "mean": 0.302,
+      "sd": 0.532
+    },
+    {
+      "firm": "vnb byggproduktion",
+      "bids": 6,
+      "mean": 0.301,
+      "sd": 0.517
+    },
+    {
+      "firm": "greens anläggnings",
+      "bids": 4,
+      "mean": 0.3,
+      "sd": 0.54
+    },
+    {
+      "firm": "ltm i gävle",
+      "bids": 3,
+      "mean": 0.3,
+      "sd": 0.567
+    },
+    {
+      "firm": "aarsleff rail",
+      "bids": 4,
+      "mean": 0.298,
+      "sd": 0.519
+    },
+    {
+      "firm": "sofia rör",
+      "bids": 4,
+      "mean": 0.297,
+      "sd": 0.488
+    },
+    {
+      "firm": "zerowatt group",
+      "bids": 3,
+      "mean": 0.297,
+      "sd": 0.478
+    },
+    {
+      "firm": "siljan schakt entreprenad",
+      "bids": 3,
+      "mean": 0.29,
+      "sd": 0.526
+    },
+    {
+      "firm": "žilinskis ir co uab",
+      "bids": 7,
+      "mean": 0.288,
+      "sd": 0.519
+    },
+    {
+      "firm": "ssea",
+      "bids": 6,
+      "mean": 0.285,
+      "sd": 0.535
+    },
+    {
+      "firm": "netel",
+      "bids": 7,
+      "mean": 0.284,
+      "sd": 0.48
+    },
+    {
+      "firm": "j lundin",
+      "bids": 6,
+      "mean": 0.283,
+      "sd": 0.483
+    },
+    {
+      "firm": "ncc sverige (husbyggnad)",
+      "bids": 5,
+      "mean": 0.283,
+      "sd": 0.5
+    },
+    {
+      "firm": "kanonaden entreprenad",
+      "bids": 6,
+      "mean": 0.277,
+      "sd": 0.535
+    },
+    {
+      "firm": "afry infrastructure",
+      "bids": 5,
+      "mean": 0.276,
+      "sd": 0.541
+    },
+    {
+      "firm": "hz bygg",
+      "bids": 4,
+      "mean": 0.275,
+      "sd": 0.483
+    },
+    {
+      "firm": "linxon sweden",
+      "bids": 3,
+      "mean": 0.275,
+      "sd": 0.54
+    },
+    {
+      "firm": "af bygg väst",
+      "bids": 14,
+      "mean": 0.271,
+      "sd": 0.429
+    },
+    {
+      "firm": "eleda manten",
+      "bids": 4,
+      "mean": 0.27,
+      "sd": 0.524
+    },
+    {
+      "firm": "arcona",
+      "bids": 26,
+      "mean": 0.263,
+      "sd": 0.363
+    },
+    {
+      "firm": "abeka",
+      "bids": 4,
+      "mean": 0.262,
+      "sd": 0.499
+    },
+    {
+      "firm": "bab bygg",
+      "bids": 6,
+      "mean": 0.26,
+      "sd": 0.539
+    },
+    {
+      "firm": "rörobjekt i storstockholm",
+      "bids": 8,
+      "mean": 0.26,
+      "sd": 0.524
+    },
+    {
+      "firm": "stenmarks bygg skaraborg",
+      "bids": 5,
+      "mean": 0.26,
+      "sd": 0.528
+    },
+    {
+      "firm": "thage i skåne",
+      "bids": 12,
+      "mean": 0.26,
+      "sd": 0.468
+    },
+    {
+      "firm": "tl bygg",
+      "bids": 14,
+      "mean": 0.259,
+      "sd": 0.46
+    },
+    {
+      "firm": "elecnor s.a",
+      "bids": 3,
+      "mean": 0.255,
+      "sd": 0.501
+    },
+    {
+      "firm": "dab group",
+      "bids": 3,
+      "mean": 0.254,
+      "sd": 0.535
+    },
+    {
+      "firm": "skanska direkt",
+      "bids": 15,
+      "mean": 0.251,
+      "sd": 0.398
+    },
+    {
+      "firm": "skelleftebygg",
+      "bids": 5,
+      "mean": 0.249,
+      "sd": 0.514
+    },
+    {
+      "firm": "assemblin ventilation",
+      "bids": 3,
+      "mean": 0.246,
+      "sd": 0.555
+    },
+    {
+      "firm": "brixly",
+      "bids": 34,
+      "mean": 0.246,
+      "sd": 0.377
+    },
+    {
+      "firm": "tk elevator sweden",
+      "bids": 3,
+      "mean": 0.244,
+      "sd": 0.521
+    },
+    {
+      "firm": "markfokus i örebro",
+      "bids": 5,
+      "mean": 0.239,
+      "sd": 0.517
+    },
+    {
+      "firm": "gröndals elinstallationer",
+      "bids": 4,
+      "mean": 0.228,
+      "sd": 0.554
+    },
+    {
+      "firm": "salboheds bygg och anläggningstjänst",
+      "bids": 14,
+      "mean": 0.227,
+      "sd": 0.47
+    },
+    {
+      "firm": "tumba byggtjänst",
+      "bids": 4,
+      "mean": 0.219,
+      "sd": 0.55
+    },
+    {
+      "firm": "per aarsleff a/s",
+      "bids": 4,
+      "mean": 0.218,
+      "sd": 0.497
+    },
+    {
+      "firm": "markentreprenader i östersund",
+      "bids": 8,
+      "mean": 0.217,
+      "sd": 0.517
+    },
+    {
+      "firm": "gästrike trafikmålning",
+      "bids": 7,
+      "mean": 0.213,
+      "sd": 0.506
+    },
+    {
+      "firm": "serneke sverige",
+      "bids": 19,
+      "mean": 0.213,
+      "sd": 0.451
+    },
+    {
+      "firm": "byggnadsingenjör nils skoglund",
+      "bids": 7,
+      "mean": 0.212,
+      "sd": 0.423
+    },
+    {
+      "firm": "rosenqvist entreprenad",
+      "bids": 6,
+      "mean": 0.211,
+      "sd": 0.511
+    },
+    {
+      "firm": "loadex",
+      "bids": 3,
+      "mean": 0.21,
+      "sd": 0.552
+    },
+    {
+      "firm": "norrland va",
+      "bids": 6,
+      "mean": 0.208,
+      "sd": 0.538
+    },
+    {
+      "firm": "henrik anderssons byggnads",
+      "bids": 8,
+      "mean": 0.2,
+      "sd": 0.508
+    },
+    {
+      "firm": "österling bygg",
+      "bids": 6,
+      "mean": 0.2,
+      "sd": 0.5
+    },
+    {
+      "firm": "securitas technology sverige",
+      "bids": 3,
+      "mean": 0.197,
+      "sd": 0.558
+    },
+    {
+      "firm": "heving & hägglund",
+      "bids": 13,
+      "mean": 0.194,
+      "sd": 0.525
+    },
+    {
+      "firm": "sh bygg, sten och anläggning",
+      "bids": 20,
+      "mean": 0.193,
+      "sd": 0.414
+    },
+    {
+      "firm": "lindbäcks bygg",
+      "bids": 5,
+      "mean": 0.189,
+      "sd": 0.513
+    },
+    {
+      "firm": "rune adielsson byggnads",
+      "bids": 27,
+      "mean": 0.183,
+      "sd": 0.405
+    },
+    {
+      "firm": "install infra i norr",
+      "bids": 11,
+      "mean": 0.182,
+      "sd": 0.548
+    },
+    {
+      "firm": "terranor",
+      "bids": 57,
+      "mean": 0.172,
+      "sd": 0.353
+    },
+    {
+      "firm": "skanska industrial solutions",
+      "bids": 18,
+      "mean": 0.154,
+      "sd": 0.462
+    },
+    {
+      "firm": "nåiden bygg",
+      "bids": 15,
+      "mean": 0.153,
+      "sd": 0.533
+    },
+    {
+      "firm": "abl i boden",
+      "bids": 7,
+      "mean": 0.143,
+      "sd": 0.528
+    },
+    {
+      "firm": "ekman & angerstig",
+      "bids": 7,
+      "mean": 0.14,
+      "sd": 0.539
+    },
+    {
+      "firm": "betbygg sverige",
+      "bids": 16,
+      "mean": 0.127,
+      "sd": 0.445
+    },
+    {
+      "firm": "jordankartjänst i göteborg",
+      "bids": 16,
+      "mean": 0.112,
+      "sd": 0.439
+    },
+    {
+      "firm": "swarco sverige",
+      "bids": 5,
+      "mean": 0.091,
+      "sd": 0.479
+    },
+    {
+      "firm": "aktiebolaget frijo",
+      "bids": 18,
+      "mean": 0.09,
+      "sd": 0.45
+    },
+    {
+      "firm": "metrosyd",
+      "bids": 6,
+      "mean": 0.082,
+      "sd": 0.575
+    },
+    {
+      "firm": "scandinavian roadconstruction",
+      "bids": 12,
+      "mean": 0.075,
+      "sd": 0.524
+    },
+    {
+      "firm": "vic energy",
+      "bids": 9,
+      "mean": 0.063,
+      "sd": 0.503
+    },
+    {
+      "firm": "bj markbyggnads",
+      "bids": 19,
+      "mean": 0.052,
+      "sd": 0.467
+    },
+    {
+      "firm": "one nordic",
+      "bids": 16,
+      "mean": 0.033,
+      "sd": 0.433
+    },
+    {
+      "firm": "jsb construction",
+      "bids": 40,
+      "mean": 0.028,
+      "sd": 0.413
+    },
+    {
+      "firm": "rocmore",
+      "bids": 14,
+      "mean": -0.001,
+      "sd": 0.471
+    },
+    {
+      "firm": "expandia moduler",
+      "bids": 8,
+      "mean": -0.004,
+      "sd": 0.521
+    },
+    {
+      "firm": "presis vägdrift",
+      "bids": 12,
+      "mean": -0.035,
+      "sd": 0.512
+    },
+    {
+      "firm": "bro & väg mälardalen",
+      "bids": 18,
+      "mean": -0.044,
+      "sd": 0.49
+    }
+  ]
+}
