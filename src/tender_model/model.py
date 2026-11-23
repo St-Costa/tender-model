@@ -82,46 +82,73 @@ def fit_map(data: ChoiceData, tau2: float = 0.5) -> np.ndarray:
     return np.asarray(res.x)
 
 
-def _numpyro_model(n_firms: int, ptr: list[int], bidder_idx: jnp.ndarray, winners: list[int]):
+def _numpyro_model(
+    n_firms: int,
+    n_tenders: int,
+    bidder_idx: jnp.ndarray,
+    segment: jnp.ndarray,
+    winner_pos: jnp.ndarray,
+):
+    import jax
     import numpyro
-    from jax.scipy.special import logsumexp
 
-    # Non-centered (funnel-safe with sparse firms) + sum-to-zero (identified:
-    # only strength differences matter, mu is dropped).
+    # Non-centred (funnel-safe with sparse firms) + sum-to-zero (identified:
+    # only strength differences matter, so the mean is dropped).
+    #
+    # No tender-level random effect: a term shared by every bidder of a tender
+    # cancels in the softmax and is not identified.
     tau = npy_sample("tau", HalfNormal(0.7))
     z = npy_sample("z", Normal(0.0, 1.0).expand([n_firms]))
     theta = tau * z
     theta = theta - theta.mean()
-    # Auction-level random effect (Krasnokutskaya: ~1/3 of cost variation is
-    # unobserved heterogeneity); integrated out at prediction time.
-    sigma_eta = npy_sample("sigma_eta", HalfNormal(0.5))
-    eta = npy_sample("eta", Normal(0.0, sigma_eta).expand([len(ptr) - 1]))
-    # One factor per tender: categorical log-prob of the observed winner.
-    # ptr / winners are plain Python ints (static data); only theta/eta traced.
-    for a in range(len(ptr) - 1):
-        s, e = ptr[a], ptr[a + 1]
-        logits = theta[bidder_idx[s:e]] + eta[a]
-        numpyro.factor(f"ll_{a}", logits[winners[a]] - logsumexp(logits))
+    logits = theta[bidder_idx]
+    top = jax.ops.segment_max(logits, segment, num_segments=n_tenders)
+    lse = top + jnp.log(
+        jax.ops.segment_sum(jnp.exp(logits - top[segment]), segment, num_segments=n_tenders)
+    )
+    numpyro.factor("loglik", (logits[winner_pos] - lse).sum())
 
 
 def fit_hierarchical(
-    data: ChoiceData, num_warmup: int = 500, num_samples: int = 500, seed: int = 0
+    data: ChoiceData,
+    num_warmup: int = 500,
+    num_samples: int = 500,
+    seed: int = 0,
+    num_chains: int = 1,
 ) -> dict[str, np.ndarray]:
-    """Full hierarchical fit (layer 3). Returns posterior samples of theta/tau/sigma_eta."""
-    ptr = [0]
+    """Full hierarchical fit (layer 3): posterior samples of theta and tau.
+
+    The likelihood is vectorised: one segment per tender, the winner's
+    position in the flat bidder array picks its logit.
+    """
     flat: list[int] = []
-    for t in data.tenders:
+    seg: list[int] = []
+    win: list[int] = []
+    for a, t in enumerate(data.tenders):
+        win.append(len(flat) + t["bidders"].index(t["winner"]))
         flat.extend(t["bidders"])
-        ptr.append(len(flat))
-    bidder_idx = jnp.asarray(flat, dtype=jnp.int32)
-    winners = [t["bidders"].index(t["winner"]) for t in data.tenders]
+        seg.extend([a] * len(t["bidders"]))
     mcmc = MCMC(
-        NUTS(_numpyro_model), num_warmup=num_warmup, num_samples=num_samples, progress_bar=False
+        NUTS(_numpyro_model),
+        num_warmup=num_warmup,
+        num_samples=num_samples,
+        num_chains=num_chains,
+        chain_method="sequential",
+        progress_bar=False,
     )
-    mcmc.run(random.PRNGKey(seed), len(data.firms), ptr, bidder_idx, winners)
-    post = {k: np.asarray(v) for k, v in mcmc.get_samples().items()}
+    mcmc.run(
+        random.PRNGKey(seed),
+        len(data.firms),
+        len(data.tenders),
+        jnp.asarray(flat, dtype=jnp.int32),
+        jnp.asarray(seg, dtype=jnp.int32),
+        jnp.asarray(win, dtype=jnp.int32),
+    )
+    grouped = {k: np.asarray(v) for k, v in mcmc.get_samples(group_by_chain=True).items()}
+    post = {k: v.reshape((-1,) + v.shape[2:]) for k, v in grouped.items()}
     theta = post["tau"][:, None] * post["z"]
     post["theta"] = theta - theta.mean(axis=1, keepdims=True)
+    post["_by_chain"] = grouped
     return post
 
 
