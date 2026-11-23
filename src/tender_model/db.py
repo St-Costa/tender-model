@@ -109,8 +109,26 @@ def insert_tender(
     )
 
 
-def _clean_display(name: str) -> str:
-    return " ".join(html.unescape(name).split())
+def clean_display(name: str) -> str:
+    """Readable company name: decode entities, drop "(publ)", soften ALL CAPS.
+
+    "JSB CONSTRUCTION AB" -> "JSB Construction AB"; words of up to three
+    letters stay upper case (AB, JSB, NCC).
+    """
+    s = " ".join(html.unescape(name).replace("(publ)", " ").split())
+    if s.isupper():
+        words = []
+        for i, w in enumerate(s.split()):
+            if i and w.lower() in _LOWER_WORDS:
+                words.append(w.lower())
+            else:
+                words.append(w if len(w) <= 3 else w.capitalize())
+        s = " ".join(words)
+    return s
+
+
+# Swedish words written in lower case inside names ("Hagfors kommun").
+_LOWER_WORDS = {"i", "och", "kommun", "region", "län", "stad"}
 
 
 def resolve_firms(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
@@ -206,7 +224,7 @@ def resolve_firms(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
     org_of: dict[str, Counter] = {}
     stats: dict[str, list[int]] = {}
     for firm, name_raw, org, won in raw:
-        spellings.setdefault(firm, Counter())[_clean_display(name_raw or firm)] += 1
+        spellings.setdefault(firm, Counter())[clean_display(name_raw or firm)] += 1
         key = canonical_org_id(org)
         if key:
             org_of.setdefault(firm, Counter())[key] += 1

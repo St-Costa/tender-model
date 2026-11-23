@@ -1,45 +1,69 @@
-"""Decision layer 5: bid iff p > c/M; avoidable cost; selectivity curve.
+"""Decision layer: when is a bid a long shot, and what do long shots cost?
 
-Per firm: avoidable bid cost = sum over bids made with p < p* of
-(c - p*M) * value. With c = 0.5% and M = 5% the threshold is p* = 10%;
-the report always shows the sourced scenarios from docs/model/thresholds.md
-(base 0.6%/3% -> 20%) as a sensitivity table, never a single ratio.
+Bidding pays if p * M > c: win probability times margin (as a share of
+contract value) exceeds the cost of preparing the bid (same unit). The
+threshold is p* = c / M.
+
+The bid-win model shows that, once the competitors are known, p is close
+to 1/n (docs/model/results.md). The rule then needs no model at all:
+
+    a bid is a long shot when 1/n < c / M, i.e. when n > M / c.
+
+With the base scenario (c = 0.6%, M = 3%, docs/model/thresholds.md) that is
+six or more bidders. The expected loss of a long shot, net of the expected
+margin, is (c - M / n) * value.
 """
 
 from __future__ import annotations
 
-
-def avoidable_cost(
-    probs: list[float], values: list[float | None], c: float, m: float
-) -> tuple[float, int, int]:
-    """Returns (cost, n_below, n_below_won_placeholder).
-
-    Wins are counted by the caller (it knows the winner); this helper only
-    sums the cost term over bids with p < c/m and published value.
-    """
-    pstar = c / m
-    cost, n_below = 0.0, 0
-    for p, v in zip(probs, values, strict=False):
-        if p < pstar and v and v > 0:
-            cost += (c - p * m) * v
-            n_below += 1
-    return cost, n_below, 0
+from collections import Counter
+from dataclasses import dataclass
 
 
-def selectivity_curve(probs: list[float], won: list[bool], thresholds: list[float]) -> list[dict]:
-    """Bids saved vs wins lost as the threshold moves (for the account brief)."""
-    out = []
-    for t in thresholds:
-        saved = sum(1 for p in probs if p < t)
-        lost = sum(1 for p, w in zip(probs, won, strict=False) if p < t and w)
-        out.append({"threshold": t, "bids_saved": saved, "wins_lost": lost})
-    return out
+@dataclass(frozen=True)
+class Scenario:
+    name: str
+    c: float  # bid preparation cost, share of contract value
+    m: float  # operating margin if won, share of contract value
+
+    @property
+    def threshold(self) -> float:
+        return self.c / self.m
+
+    def is_long_shot(self, n: int) -> bool:
+        return 1.0 / n < self.threshold
+
+    def min_bidders(self) -> int:
+        """Smallest number of bidders that makes a bid a long shot."""
+        n = 2
+        while not self.is_long_shot(n):
+            n += 1
+        return n
+
+    def expected_loss(self, n: int, value: float | None) -> float:
+        """(c - M/n) * value for a long shot, else 0. Missing value gives 0."""
+        if not value or value <= 0 or not self.is_long_shot(n):
+            return 0.0
+        return (self.c - self.m / n) * value
+
+
+BASE = Scenario("base", 0.006, 0.03)
+OPTIMISTIC = Scenario("optimistic", 0.004, 0.04)
+CONSERVATIVE = Scenario("conservative", 0.010, 0.02)
+SCENARIOS = (OPTIMISTIC, BASE, CONSERVATIVE)
+
+BANDS = ((2, 3), (4, 5), (6, 9), (10, None))
+
+
+def band_of(n: int) -> str:
+    for lo, hi in BANDS:
+        if n >= lo and (hi is None or n <= hi):
+            return f"{lo}+" if hi is None else f"{lo}-{hi}"
+    raise ValueError(f"no band for n={n}")
 
 
 def usual_competitors(firm: str, records: list[dict], top: int = 5) -> list[tuple[str, int]]:
     """Firms most often met in the same tenders (co-bidding counts)."""
-    from collections import Counter
-
     c: Counter = Counter()
     for r in records:
         if firm in r["tenderers"]:

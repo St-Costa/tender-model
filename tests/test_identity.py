@@ -101,3 +101,12 @@ def test_resolve_firms_is_idempotent(tmp_path):
     first = db.resolve_firms(con)
     second = db.resolve_firms(con)
     assert first == second
+
+
+def test_clean_display():
+    assert db.clean_display("JSB CONSTRUCTION AB") == "JSB Construction AB"
+    assert db.clean_display("Svevia AB (publ)") == "Svevia AB"
+    assert db.clean_display("Järfälla VA &amp; Bygg AB") == "Järfälla VA & Bygg AB"
+    assert db.clean_display("Peab Sverige AB") == "Peab Sverige AB"
+    assert db.clean_display("HAGFORS KOMMUN") == "Hagfors kommun"
+    assert db.clean_display("BYGG I DALARNA AB") == "Bygg i Dalarna AB"

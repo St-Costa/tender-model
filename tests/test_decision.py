@@ -1,19 +1,45 @@
-"""Tests for decision layer 5."""
+"""Decision layer: long-shot rule under 1/n and its expected loss."""
 
-from tender_model.decision import avoidable_cost, selectivity_curve, usual_competitors
+import pytest
 
-
-def test_avoidable_cost_only_below_threshold():
-    cost, n, _ = avoidable_cost([0.05, 0.5], [10_000_000.0, 10_000_000.0], c=0.006, m=0.03)
-    # p* = 20%: only the 5% bid counts: (0.006 - 0.05*0.03) * 10M = 45k.
-    assert n == 1
-    assert abs(cost - 45_000.0) < 1.0
+from tender_model.decision import BASE, CONSERVATIVE, OPTIMISTIC, band_of, usual_competitors
 
 
-def test_selectivity_and_competitors():
-    curve = selectivity_curve([0.05, 0.3, 0.8], [False, True, True], [0.1, 0.5])
-    assert curve[0] == {"threshold": 0.1, "bids_saved": 1, "wins_lost": 0}
-    assert curve[1]["bids_saved"] == 2 and curve[1]["wins_lost"] == 1
+def test_thresholds_match_thresholds_doc():
+    assert BASE.threshold == pytest.approx(0.20)
+    assert OPTIMISTIC.threshold == pytest.approx(0.10)
+    assert CONSERVATIVE.threshold == pytest.approx(0.50)
+
+
+def test_min_bidders():
+    assert BASE.min_bidders() == 6  # 1/5 = 20% is not below 20%
+    assert OPTIMISTIC.min_bidders() == 11
+    assert CONSERVATIVE.min_bidders() == 3
+
+
+def test_expected_loss():
+    # 10 bidders, 10 MSEK: (0.006 - 0.03/10) * 10M = 30k.
+    assert BASE.expected_loss(10, 10_000_000.0) == pytest.approx(30_000.0)
+    assert BASE.expected_loss(5, 10_000_000.0) == 0.0
+    assert BASE.expected_loss(10, None) == 0.0
+
+
+def test_bands():
+    assert [band_of(n) for n in (2, 3, 4, 5, 6, 9, 10, 40)] == [
+        "2-3",
+        "2-3",
+        "4-5",
+        "4-5",
+        "6-9",
+        "6-9",
+        "10+",
+        "10+",
+    ]
+    with pytest.raises(ValueError):
+        band_of(1)
+
+
+def test_usual_competitors():
     recs = [
         {"tenderers": ["a", "b", "c"]},
         {"tenderers": ["a", "b"]},

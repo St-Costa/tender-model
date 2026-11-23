@@ -1,170 +1,273 @@
-"""Account list + one-page briefs (Day 5, layer 5).
+"""Account list and one-page briefs: who bids on long shots, and what it costs.
 
-Descriptive (in-sample) build: feature model trained on all usable
-tenders; per-bid win probs are the model's fitted values, NOT
-out-of-sample predictions (the gate in validation.json failed — every
-brief carries that limit plus the bankruptcy unchecked limit).
+Built on the main finding (docs/model/results.md): once the bidders are
+known, the chance of winning is close to 1/n. So no fitted model is needed
+here, only the rule in tender_model.decision: a bid is a long shot when
+1/n < c/M (six or more bidders at the base scenario).
 
-Ranks firms by avoidable bid cost at the base scenario (c=0.6%, M=3%,
-p*=20%) with the full sensitivity grid from docs/model/thresholds.md.
+Descriptive, on every usable Swedish tender from 2024 to 23 Nov 2026. Firms
+with at least MIN_BIDS bids are ranked by the expected loss of their long
+shots at the base scenario, among firms with at least MIN_LONG_SHOTS long
+shots (a habit, not one very large tender). National groups are listed apart from regional
+and mid-size firms, because they are a different sale.
 
 Usage:
-    uv run python scripts/build_accounts.py --top 30
-Writes docs/output/accounts.json and docs/output/briefs/*.md (git-tracked).
+    uv run python scripts/build_accounts.py
+Writes docs/output/accounts.json and docs/output/briefs/*.md.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
+import re
+import unicodedata
+from collections import Counter
 from pathlib import Path
 
 import duckdb
-import numpy as np
 
-from tender_model import award_xml as AX
+from tender_model import db as store
 from tender_model import decision as D
-from tender_model import features as F
-from tender_model import model as M
+from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
 OUT_DIR = ROOT / "docs" / "output"
 BRIEFS = OUT_DIR / "briefs"
-HIER = ROOT / "docs" / "model" / "hierarchical.json"
-FLAGS = AX.load_flags(ROOT / "data" / "raw")
 
-BASE_C, BASE_M = 0.006, 0.03
-SCENARIOS = [(0.01, 0.02), (0.006, 0.03), (0.004, 0.04)]
-# Primary spec: all featurize outputs (cpv_fit, dist_nuts, buyer_hist, opp_size).
+MIN_BIDS = 5
+# Listed only with a habit of long shots, not one: a single very large tender
+# would otherwise put a firm with one long shot near the top.
+MIN_LONG_SHOTS = 5
+TOP_REGIONAL = 20
+TOP_GROUPS = 6
+# Construction groups with national coverage, listed apart: a group-level sale.
+NATIONAL_GROUPS = ("skanska", "ncc", "peab", "veidekke", "jm", "svevia")
+PERIOD = "January 2024 – 23 November 2026"
 
 
-def load_all(con) -> list[dict]:
+def ted_url(publication_number: str) -> str:
+    return f"https://ted.europa.eu/en/notice/-/detail/{publication_number.split('#')[0]}"
+
+
+def slug(name: str) -> str:
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def msek(x: float) -> str:
+    return f"{x / 1e6:,.1f}"
+
+
+def load(con) -> tuple[list[dict], dict[str, dict]]:
+    firms = {
+        f: {"display": d, "org_id": o}
+        for f, d, o in con.execute("SELECT firm, display_name, org_id FROM firms").fetchall()
+    }
+    bids: dict[str, list[str]] = {}
+    for tid, firm in con.execute("SELECT tender_id, firm FROM bids").fetchall():
+        bids.setdefault(tid, []).append(firm)
     rows = con.execute(
-        "SELECT publication_number, winner, cpv, nuts, buyer, value, criterion FROM tenders"
+        "SELECT publication_number, winner, buyer, value, decision_date FROM tenders"
     ).fetchall()
-    recs = []
-    for pub, winner, cpv, nuts, buyer, value, crit in rows:
-        bids = con.execute("SELECT firm FROM bids WHERE tender_id = ?", [pub]).fetchall()
-        tenderers = [b[0] for b in bids]
-        if winner in tenderers:
-            recs.append(
-                {
-                    "id": pub,
-                    "tenderers": tenderers,
-                    "winner": winner,
-                    "cpv": cpv,
-                    "nuts": nuts,
-                    "buyer": buyer,
-                    "value": value,
-                    "criterion": AX.lot_criterion(FLAGS, pub, crit),
-                }
-            )
-    return recs
+    records = [
+        {
+            "id": pub,
+            "tenderers": sorted(bids[pub]),
+            "winner": winner,
+            "buyer": store.clean_display(buyer) if buyer else None,
+            "value": value,
+            "date": (ddate or "")[:10] or None,
+            "year": T.notice_year(pub),
+        }
+        for pub, winner, buyer, value, ddate in rows
+    ]
+    return records, firms
+
+
+def segment(firm: str) -> str:
+    return "national group" if T.group_key(firm) in NATIONAL_GROUPS else "regional / mid-size"
+
+
+def account(firm: str, records: list[dict], firms: dict[str, dict]) -> dict:
+    mine = [r for r in records if firm in r["tenderers"]]
+    bands = {
+        band: {"bids": 0, "wins": 0, "expected": 0.0} for band in map(D.band_of, (2, 4, 6, 10))
+    }
+    long_shots = []
+    for r in mine:
+        n = len(r["tenderers"])
+        b = bands[D.band_of(n)]
+        b["bids"] += 1
+        b["wins"] += int(r["winner"] == firm)
+        b["expected"] += 1 / n
+        if D.BASE.is_long_shot(n):
+            long_shots.append(r)
+    cost = {
+        s.name: sum(s.expected_loss(len(r["tenderers"]), r["value"]) for r in mine)
+        for s in D.SCENARIOS
+    }
+    buyers = Counter(r["buyer"] for r in mine if r["buyer"])
+    buyer_wins = Counter(r["buyer"] for r in mine if r["buyer"] and r["winner"] == firm)
+    recent = sorted(long_shots, key=lambda r: (r["date"] or "", r["id"]), reverse=True)[:3]
+    return {
+        "firm": firm,
+        "name": firms[firm]["display"],
+        "org_id": firms[firm]["org_id"],
+        "segment": segment(firm),
+        "slug": slug(firms[firm]["display"]),
+        "bids": len(mine),
+        "wins": sum(r["winner"] == firm for r in mine),
+        "expected_wins": round(sum(1 / len(r["tenderers"]) for r in mine), 1),
+        "bands": {k: v | {"expected": round(v["expected"], 1)} for k, v in bands.items()},
+        "long_shots": {
+            "bids": len(long_shots),
+            "wins": sum(r["winner"] == firm for r in long_shots),
+            "expected_wins": round(sum(1 / len(r["tenderers"]) for r in long_shots), 1),
+            "with_value": sum(1 for r in long_shots if r["value"]),
+        },
+        "expected_loss_sek": {k: round(v) for k, v in cost.items()},
+        "top_buyers": [
+            {"buyer": b, "bids": k, "wins": buyer_wins[b]} for b, k in buyers.most_common(3)
+        ],
+        "competitors": [
+            {"name": firms[c]["display"], "times": k}
+            for c, k in D.usual_competitors(firm, records, top=5)
+        ],
+        "recent_long_shots": [
+            {
+                "id": r["id"].split("#")[0],
+                "lot": r["id"].split("#")[1] if "#" in r["id"] else None,
+                "date": r["date"],
+                "buyer": r["buyer"],
+                "bidders": len(r["tenderers"]),
+                "value_sek": r["value"],
+                "won": r["winner"] == firm,
+                "url": ted_url(r["id"]),
+            }
+            for r in recent
+        ],
+    }
+
+
+def brief_md(a: dict) -> str:
+    ls = a["long_shots"]
+    loss = a["expected_loss_sek"]
+    org = f"org. nr {a['org_id']} · " if a["org_id"] else ""
+    lines = [
+        f"# {a['name']}",
+        "",
+        f"{org}{a['segment']} · public construction tenders above the EU threshold, {PERIOD}",
+        "",
+        f"**{a['name']} entered {a['bids']} tenders and won {a['wins']}.** "
+        f"If every bidder had the same chance (1 in n) it would have won "
+        f"{a['expected_wins']}.",
+        "",
+        f"**{ls['bids']} of those bids were long shots** "
+        f"(six or more bidders, so a win chance of about 1 in 6 or less). "
+        f"It won {ls['wins']} of them ({ls['expected_wins']} expected).",
+        "",
+        f"At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost "
+        f"about **{msek(loss['base'])} MSEK** more than the margin they could be expected "
+        f"to bring. Under the optimistic and conservative assumptions the figure is "
+        f"{msek(loss['optimistic'])} and {msek(loss['conservative'])} MSEK.",
+        "",
+        "## By number of bidders",
+        "",
+        "| Bidders | Bids | Wins | Expected at 1 in n |",
+        "|---|---:|---:|---:|",
+    ]
+    for band, b in a["bands"].items():
+        if b["bids"]:
+            lines.append(f"| {band} | {b['bids']} | {b['wins']} | {b['expected']} |")
+    lines += ["", "## Most frequent buyers", ""]
+    for b in a["top_buyers"]:
+        lines.append(f"- {b['buyer']}: {b['bids']} bids, {b['wins']} won")
+    lines += ["", "## Most frequent competitors", ""]
+    lines.append(", ".join(f"{c['name']} ({c['times']})" for c in a["competitors"]) + ".")
+    lines += ["", "## Most recent long shots", ""]
+    for e in a["recent_long_shots"]:
+        value = f"{msek(e['value_sek'])} MSEK" if e["value_sek"] else "value not published"
+        outcome = "won" if e["won"] else "lost"
+        lot = f", lot {e['lot']}" if e["lot"] else ""
+        when = f"{e['date']}, " if e["date"] else ""
+        lines.append(
+            f"- {when}{e['buyer']}: {e['bidders']} bidders, {value}, {outcome} "
+            f"([notice {e['id']}{lot}]({e['url']}))"
+        )
+    lines += [
+        "",
+        "---",
+        "",
+        "Source: TED award notices; every bidder is published in Swedish notices. "
+        "Below-threshold tenders are not in TED, so the costs are a lower bound. "
+        "Company status (bankruptcy, reorganisation) is not checked. Assumptions: "
+        "[thresholds](../../model/thresholds.md). Method: "
+        "[results](../../model/results.md).",
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--top", type=int, default=30)
-    args = ap.parse_args()
-
     con = duckdb.connect(str(DB), read_only=True)
-    recs = load_all(con)
+    records, firms = load(con)
     con.close()
-    data = M.build_choice_data(recs)
-    profiles = F.build_profiles(recs)
-    X = [np.array([F.featurize(r, f, profiles) for f in r["tenderers"]]) for r in recs]
-    theta, beta = M.fit_map_with_features(data, X)
-    hier = json.loads(HIER.read_text()) if HIER.exists() else {"firms": []}
-    hier_by_firm = {r["firm"]: r for r in hier.get("firms", [])}
-    probs_all = M.predict_with_features(theta, beta, data, X)
 
-    per_firm: dict[str, dict] = {}
-    for r, p in zip(recs, probs_all, strict=False):
-        for f, pi in zip(r["tenderers"], p, strict=False):
-            d = per_firm.setdefault(
-                f,
-                {"bids": 0, "wins": 0, "exp": 0.0, "probs": [], "values": [], "won": [], "ex": []},
-            )
-            d["bids"] += 1
-            d["wins"] += int(f == r["winner"])
-            d["exp"] += float(pi)
-            d["probs"].append(float(pi))
-            d["values"].append(r["value"])
-            d["won"].append(f == r["winner"])
-            if pi < BASE_C / BASE_M:
-                d["ex"].append(
-                    {
-                        "p": float(pi),
-                        "id": r["id"],
-                        "buyer": r["buyer"],
-                        "n": len(r["tenderers"]),
-                        "value": r["value"],
-                        "url": f"https://ted.europa.eu/en/notice/{r['id']}/xml",
-                    }
+    counts = Counter(f for r in records for f in r["tenderers"])
+    accounts = [account(f, records, firms) for f, k in counts.items() if k >= MIN_BIDS]
+    accounts.sort(key=lambda a: -a["expected_loss_sek"]["base"])
+    listed = [a for a in accounts if a["long_shots"]["bids"] >= MIN_LONG_SHOTS]
+    regional = [a for a in listed if a["segment"] == "regional / mid-size"][:TOP_REGIONAL]
+    groups = [a for a in listed if a["segment"] == "national group"][:TOP_GROUPS]
+
+    all_bids = sum(len(r["tenderers"]) for r in records)
+    ls_records = [r for r in records if D.BASE.is_long_shot(len(r["tenderers"]))]
+    market = {
+        "period": PERIOD,
+        "tenders": len(records),
+        "bids": all_bids,
+        "firms": len(counts),
+        "long_shot_tenders": len(ls_records),
+        "long_shot_bids": sum(len(r["tenderers"]) for r in ls_records),
+        "expected_loss_sek": {
+            s.name: round(
+                sum(
+                    s.expected_loss(len(r["tenderers"]), r["value"]) * len(r["tenderers"])
+                    for r in records
                 )
-
-    rows = []
-    for firm, d in per_firm.items():
-        if d["bids"] < 5:
-            continue
-        cost, n_low, _ = D.avoidable_cost(d["probs"], d["values"], BASE_C, BASE_M)
-        pstar = BASE_C / BASE_M
-        low_wins = sum(1 for p, w in zip(d["probs"], d["won"], strict=False) if p < pstar and w)
-        h = hier_by_firm.get(firm)
-        strength = f"{h['mean']:+.2f}±{h['sd']:.2f} (post.)" if h else "n/a (<3 bids)"
-        sens = {
-            f"c={c},M={m}": D.avoidable_cost(d["probs"], d["values"], c, m)[0] for c, m in SCENARIOS
-        }
-        rows.append(
-            {
-                "firm": firm,
-                "bids": d["bids"],
-                "wins": d["wins"],
-                "expected": round(d["exp"], 2),
-                "strength": strength,
-                "below20": n_low,
-                "below20_won": low_wins,
-                "avoidable_base": round(cost),
-                "sensitivity": {k: round(v) for k, v in sens.items()},
-                "competitors": D.usual_competitors(firm, recs),
-                "curve": D.selectivity_curve(d["probs"], d["won"], [0.1, 0.2, 0.3, 0.5]),
-                "examples": sorted(d["ex"], key=lambda e: e["p"])[:3],
-            }
-        )
-    rows.sort(key=lambda r: -r["avoidable_base"])
-    top = rows[: args.top]
-
+            )
+            for s in D.SCENARIOS
+        },
+        "firms_with_min_bids": len(accounts),
+    }
+    scatter = [
+        {"name": a["name"], "bids": a["bids"], "wins": a["wins"], "expected": a["expected_wins"]}
+        for a in accounts
+        if a["bids"] >= 20
+    ]
+    payload = {
+        "market": market,
+        "scenarios": {
+            s.name: {"c": s.c, "m": s.m, "threshold": s.threshold, "min_bidders": s.min_bidders()}
+            for s in D.SCENARIOS
+        },
+        "regional": regional,
+        "groups": groups,
+        "wins_vs_expected": scatter,
+    }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    (OUT_DIR / "accounts.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    for old in BRIEFS.glob("*.md"):
+        old.unlink()
     BRIEFS.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "accounts.json").write_text(json.dumps(top, indent=2, ensure_ascii=False))
-    for r in top:
-        lines = [
-            f"# {r['firm']}",
-            "",
-            "> Descriptive brief (in-sample fitted probs). The win model has no",
-            "> out-of-sample edge yet (see docs/model/results.md) and the",
-            "> bankruptcy gate is unchecked (see docs/data/company-status.md).",
-            "> Avoidable cost is a lower bound (TED covers above-threshold tenders only).",
-            "",
-            f"- Bids {r['bids']}, wins {r['wins']}, expected {r['expected']}.",
-            f"- Strength (hierarchical posterior): {r['strength']}.",
-            f"- Bids with p < 20% (won): {r['below20']} ({r['below20_won']}).",
-            f"- Avoidable cost (base c=0.6%, M=3%): {r['avoidable_base'] / 1e6:.1f} MSEK.",
-            f"- Sensitivity: {r['sensitivity']}.",
-            f"- Usually against: {', '.join(f'{n} ({c})' for n, c in r['competitors'])}.",
-            f"- Selectivity: {r['curve']}.",
-            "",
-            "## Low-probability tenders",
-        ]
-        for e in r["examples"]:
-            v = f"{e['value'] / 1e6:.0f} MSEK" if e["value"] else "value n/a"
-            lines.append(f"- p={e['p']:.0%} {e['id']} {e['buyer']} {e['n']} bidders {v}")
-            lines.append(f"  {e['url']}")
-        (BRIEFS / f"{r['firm'][:60]}.md").write_text("\n".join(lines), encoding="utf-8")
-    top0 = top[0]
-    msg = f"wrote {len(top)} accounts; top: {top0['firm']} {top0['avoidable_base'] / 1e6:.1f} MSEK"
-    print(msg)
+    for a in regional + groups:
+        (BRIEFS / f"{a['slug']}.md").write_text(brief_md(a), encoding="utf-8")
+    print(json.dumps(market, indent=2))
+    print(
+        "top regional:", [(a["name"], msek(a["expected_loss_sek"]["base"])) for a in regional[:8]]
+    )
+    print("groups:", [(a["name"], msek(a["expected_loss_sek"]["base"])) for a in groups])
 
 
 if __name__ == "__main__":
