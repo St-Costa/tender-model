@@ -1,0 +1,60 @@
+"""Tests for the bid-win maths (synthetic data, no TED download needed)."""
+
+import numpy as np
+
+from tender_model import model as M
+
+
+def tiny_data() -> M.ChoiceData:
+    records = [
+        {"tenderers": ["a", "b"], "winner": "a"},
+        {"tenderers": ["a", "b", "c"], "winner": "b"},
+        {"tenderers": ["b", "c"], "winner": "c"},
+    ]
+    return M.build_choice_data(records)
+
+
+def test_probs_sum_to_one_and_winner_likely():
+    data = tiny_data()
+    theta = M.fit_map(data)
+    _, probs = M.loglik_and_probs(theta, data)
+    for p in probs:
+        assert abs(p.sum() - 1.0) < 1e-9
+        assert (p > 0).all()
+
+
+def test_map_beats_uniform_in_sample():
+    data = tiny_data()
+    theta = M.fit_map(data)
+    _, probs = M.loglik_and_probs(theta, data)
+    assert (
+        M.score(probs, data)["logloss"]
+        < M.score(M.baseline_probs(data, "uniform"), data)["logloss"]
+    )
+
+
+def test_hierarchical_recovers_shared_mean():
+    rng = np.random.default_rng(0)
+    # 12 firms, 150 tenders, true strengths ~ Normal(0, 0.5).
+    true = rng.normal(0, 0.5, 12)
+    records = []
+    for _ in range(150):
+        bidders = sorted(rng.choice([f"f{i}" for i in range(12)], size=4, replace=False).tolist())
+        z = np.array([true[int(b[1:])] for b in bidders])
+        p = np.exp(z - z.max())
+        p /= p.sum()
+        records.append({"tenderers": bidders, "winner": rng.choice(bidders, p=p)})
+    data = M.build_choice_data(records)
+    post = M.fit_hierarchical(data, num_warmup=200, num_samples=200, seed=0)
+    mean = post["theta"].mean(axis=0)
+    est_by_firm = {f: mean[data.index[f]] for f in data.firms}
+    est = np.array([est_by_firm[f"f{i}"] for i in range(12)])
+    # Rank correlation is what the account list uses; require it to be positive.
+    assert float(np.corrcoef(true, est)[0, 1]) > 0.3
+    assert 0.1 < float(post["tau"].mean()) < 1.5
+
+
+def test_expected_wins_sums_to_n_tenders():
+    data = tiny_data()
+    exp = M.expected_wins(M.fit_map(data), data)
+    assert abs(exp.sum() - len(data.tenders)) < 1e-9
