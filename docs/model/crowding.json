@@ -1,0 +1,90 @@
+{
+  "spec": "docs/model/preregistration.md#test-1-how-many-firms-will-bid-crowding-model",
+  "train_notices": 1359,
+  "test_notices": 1020,
+  "train_mean_n": 4.596762325239147,
+  "test_mean_n": 4.591176470588235,
+  "primary": {
+    "model_mean_log_score": -2.382361402701196,
+    "baseline_mean_log_score": -2.4436779276352274,
+    "difference": 0.06131652493403193,
+    "difference_ci95": [
+      0.02624834142933064,
+      0.0936085798423557
+    ],
+    "passes": true
+  },
+  "secondary": {
+    "mae_model": 2.332909555162394,
+    "mae_baseline": 2.4903205581870385,
+    "brier_n_ge_6_model": 0.1818377935555834,
+    "brier_n_ge_6_baseline": 0.19812697750150954,
+    "calibration_by_decile": [
+      {
+        "predicted_mean": 2.4656873636035312,
+        "observed_mean": 3.0392156862745097,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 3.04358988988968,
+        "observed_mean": 3.343137254901961,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 3.608833229750769,
+        "observed_mean": 4.0,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 4.047783865359068,
+        "observed_mean": 3.627450980392157,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 4.352183023058377,
+        "observed_mean": 4.254901960784314,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 4.714373542837329,
+        "observed_mean": 4.745098039215686,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 5.0984982666088845,
+        "observed_mean": 4.754901960784314,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 5.509451298394047,
+        "observed_mean": 4.509803921568627,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 6.00980552453711,
+        "observed_mean": 6.009803921568627,
+        "n_notices": 102
+      },
+      {
+        "predicted_mean": 6.9461332731778525,
+        "observed_mean": 7.627450980392157,
+        "n_notices": 102
+      }
+    ]
+  },
+  "coefficients": {
+    "intercept": 0.17408817244277577,
+    "log_estimate": 0.057241647864397255,
+    "estimate_missing": 0.5156529288724944,
+    "price_only": -0.07208725756206037,
+    "open_procedure": 0.31994403862193,
+    "framework": 0.3219903430875945,
+    "stockholm": 0.003018623424472979,
+    "cpv_buildings": 0.10794552439833022,
+    "cpv_engineering": -0.46677679376596143,
+    "cpv_roads_rail": -0.052742450385097873,
+    "cpv_installation": -0.0884540625604092
+  },
+  "alpha": 0.22016394893605976,
+  "median_log_estimate": 17.98989782785991
+}
