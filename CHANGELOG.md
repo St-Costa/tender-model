@@ -6,20 +6,26 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- TED pipeline: sequential client with 429 backoff + raw cache, usable-tender filter, org-number/name linking, DuckDB store, build script + pipeline doc (Day 1: 1,508 usable tenders after multi-lot recovery)
-- Primary 3-feature spec with ablation (cpv/home/buyer kept; size_fit, firm_size, temperature rejected with evidence), slope CIs, τ² sensitivity grid, decision-date recency, posterior intervals in briefs
-- Bid-win model: conditional logit + MAP, 3-feature spec (cpv/home/buyer), NumPyro hierarchical fit with intervals, temperature attempted and rejected, out-of-sample gate vs 1/n and history (Day 2: gate fails, reported)
-- Europe dispersion: winner-discount slope with 95% CIs (pooled −0.092 [−0.155,−0.028]) + range-based σ̂ medians (Day 3)
-- Sourced c/M scenarios (base 0.6%/3% → p*=20%) and Bolagsverket/SCB company-status gate doc
-- Participation model + ex-ante Monte Carlo, weekly signal on newest 2026 tenders by decision date, account list + 30 briefs with posterior intervals (Day 4-5)
-- German variant radar demo: 7,597 mods, cause taxonomy, keyword subtags, buyer/contractor tables + 2 briefs (Day 6)
-- Static page (`docs/output/index.html`, no-dep SVG) + regenerate/hosting README (Day 7), technical note (Day 8)
+- TED pipeline: sequential client with 429 backoff and raw cache, usable-tender filter, DuckDB store, multi-lot recovery from eForms XML (+355 lots)
+- Company identity resolved by organisation number: 1,418 spellings → 1,320 companies, readable display names, `firms` table
+- Bid-win model: conditional logit with firm strength and four firm × tender features, hierarchical NumPyro fit (four chains, R-hat and ESS reported), out-of-sample validation against 1 in n and historical win rate, bootstrap interval of the difference, year-to-year persistence
+- Pre-registered tests (`docs/model/preregistration.md`): crowding model (negative binomial on publication-day fields, passed on 2026) and a forward test of the frozen win model on awards published after 23 Nov 2026
+- Europe: winner's discount against ln(n) by median regression with country intercepts and bootstrap interval, OLS for comparison, range-based dispersion by country
+- Account list and briefs from the long-shot rule (p ≈ 1/n), national groups listed apart
+- Weekly signal on new competition notices, with a stored forecast registry
+- German contract modifications by declared reason (appendix)
+- Static page built from the generated JSON; technical note; ADR 0004
 
 ### Fixed
 
-- Removed dead propensity stub, SWE-2025 double download, numeric-prefix recency proxy (now decision date); rejected size_fit, firm_size and temperature scaling with documented evidence
-- Multi-lot recovery via eForms XML: per-lot bidder chains (TPA→ORG→name+companyID), winner only on unambiguous org/name match (445 notices → 355 usable lots, +31%; 1,084 ambiguous dropped with documented selection bias), tested parser + fixture
-
-### Changed
+- Page printed "None" for missing inputs; the build now fails if an input is missing
+- Duplicate companies in the account list (same organisation number under several names, `&amp;` not decoded)
+- Two non-identified terms removed from the bid-win model (a tender-level feature and a tender-level random effect)
+- European slope biased towards zero by estimates copied from the winning bid; excluded, both versions reported
+- TED links pointed to raw XML and broke on lot suffixes; they now point to the readable notice page
+- `make lint` did not cover `scripts/`
 
 ### Removed
+
+- Participation model (replaced by the crowding model) and an unused iXBRL parser
+- Keyword sub-tags and unverified values from the change-order analysis

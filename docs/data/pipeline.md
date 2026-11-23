@@ -1,70 +1,105 @@
-# Data pipeline: TED → `data/` → DuckDB
+# Data pipeline: TED → `data/` → DuckDB → outputs
 
-Regenerable end to end. Raw TED responses are cached so analysis never
-re-downloads; derived tables are rebuilt from the cache.
+Regenerable end to end. Raw TED responses are cached, so the analysis never
+downloads the same thing twice; derived tables and every published figure
+are rebuilt from the cache.
 
-## Commands
+## Run everything
 
 ```bash
-uv run python scripts/build_dataset.py --all            # download + build
-uv run python scripts/build_dataset.py --skip-download  # rebuild DB from data/raw/
-uv run python scripts/build_dataset.py --download-only  # only refresh data/raw/
+uv run python scripts/build_dataset.py --download-only   # award + modification notices → data/raw/
+uv run python scripts/recover_multilot.py                # XML of multi-lot notices → data/raw/xml/
+uv run python scripts/build_dataset.py --skip-download   # → data/ted.duckdb
+uv run python scripts/validate_model.py                  # → docs/model/validation.json
+uv run python scripts/run_crowding_test.py               # → docs/model/crowding.json
+uv run python scripts/forward_test.py                    # → docs/model/forward_test.json
+uv run python scripts/fit_hierarchical.py                # → docs/model/hierarchical.json (≈ minutes)
+uv run python scripts/europe_dispersion.py               # → docs/model/europe.json (≈ 5 min, bootstrap)
+uv run python scripts/build_accounts.py                  # → docs/output/accounts.json, briefs/
+uv run python scripts/build_radar.py                     # → docs/output/radar.json
+uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
+uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
+
+Only the first two steps, the forward test and the weekly signal touch the
+network. Everything else reads `data/`.
 
 ## Layout
 
-- `data/raw/SWE-awards-{2023,2024,2025,2026}.json` — Swedish construction
-  awards, one file per year (2026 frozen at 23 Nov 2026, the feasibility date).
-- `data/raw/{SWE,BEL,NLD,POL,ESP,FRA,DEU}-awards-2025.json` — 7-country
-  2025 corpus for the Europe dispersion work (Day 3).
-- `data/raw/DEU-modif-2025.json` — German 2025 contract modifications (Day 6 demo).
-- `data/raw/download_summary.json`, `build_summary.json` — lineage: what was
-  downloaded when, filter counts.
-- `data/ted.duckdb` — derived tables (gitignored):
-  - `tenders`, `bids` — usable Swedish tenders only (filter below).
-  - `europe` — one row per 2025 notice with n bidders + lowest/highest/
-    estimate/winner value when present.
+- `data/raw/SWE-awards-{2023..2026}.json`: Swedish construction award notices
+  (CPV 45), one file per year; 2026 frozen at 23 Nov 2026.
+- `data/raw/{BEL,NLD,POL,ESP,FRA,DEU}-awards-2025.json`: the European corpus
+  (Sweden's 2025 file is reused, not downloaded twice).
+- `data/raw/DEU-modif-2025.json`: German contract modifications.
+- `data/raw/xml/{publication-number}.xml`: full eForms XML of the 445
+  multi-lot Swedish notices.
+- `data/raw/SWE-awards-forward-*.json`, `SWE-cn-*.json`: awards published
+  after the freeze (forward test) and competition notices (weekly signal).
+- `data/raw/download_summary.json`, `build_summary.json`: lineage, filter
+  counts, identity resolution counts.
+- `data/ted.duckdb` (gitignored):
 
-## TED etiquette
+| Table | One row per | Used by |
+|---|---|---|
+| `tenders` | usable Swedish tender (or recovered lot `{pub}#{lot}`) | bid-win model, accounts |
+| `bids` | bidder in a usable tender: resolved firm, normalised name, published spelling, organisation number | bid-win model, accounts |
+| `firms` | resolved company: display name, organisation number, bids, wins | every output that shows a name |
+| `notices_se` | Swedish award notice, any kind, with ex-ante fields and the number of tenders received | crowding model |
+| `europe` | 2025 award notice in seven countries: bidders, lowest/highest/winning bid, estimate | Europe |
 
-Sequential requests, 1.5 s pause between pages, exponential backoff on 429
-(see `src/tender_model/ted_api.py`). Max 250 notices per page, ITERATION mode.
-
-## Usable-tender filter (Sweden bid-win)
+## Usable-tender filter (Swedish bid-win model)
 
 Implemented in `src/tender_model/tenders.py`, tested in
-`tests/test_tenders.py`. A notice is usable iff all hold:
+`tests/test_tenders.py`. A single-lot notice is usable if all hold:
 
-1. single lot (`result-lot-identifier` has ≤1 distinct value; multi-lot
-   notices need per-lot XML — excluded for now, counted in `build_summary.json`),
-2. not a framework agreement,
-3. exactly one winner and the winner is among the tenderers,
-4. ≥2 tenderers,
-5. reported tender count present and within ±1 of the name list
-   (the ±1 absorbs split/merged name spellings).
+1. not a framework agreement;
+2. exactly one winner, and the winner is among the tenderers;
+3. at least two tenderers;
+4. the reported number of tenders is present and within ±1 of the number of
+   tenderer names (the ±1 absorbs one name spelled two ways).
 
-Placeholders (0, 0.01) are treated as missing values.
+Multi-lot notices: per-lot bidder sets come from the XML
+(`src/tender_model/multilot.py`, tested). A lot is kept only if its winner
+is unambiguous: exactly one bidder shares an organisation number with the
+notice's winners, or, failing that, exactly one bidder's name matches. This
+keeps 355 lots from 445 notices and drops 1,084 ambiguous ones. The kept
+lots lean towards smaller, specialised lots where one firm won; that
+selection is stated wherever recovered lots are used.
 
 ## Company identity
 
-Key: Swedish organisation number when published; fallback: normalised name
-(lower-case, strip AB/Aktiebolag/(publ), collapse spaces). Group companies
-(Peab Sverige, Peab Anläggning, …) stay separate in the model and are rolled
-up only in the account list. Bankruptcy gate: not yet enforced — source
-chosen (Bolagsverket valuable datasets + SCB cross-check, see research notes);
-until wired, briefs carry the explicit limit.
+Done once, after every bid is loaded (`resolve_firms` in
+`src/tender_model/db.py`, tested in `tests/test_identity.py`):
 
-## Multi-lot recovery (run after the build)
+1. Names are normalised: HTML entities decoded, lower case, apostrophes and
+   the suffixes AB / Aktiebolag / (publ) removed.
+2. Organisation numbers are canonicalised to `NNNNNN-NNNN` (notices write
+   them with or without hyphen, or as a VAT number `SE…01`).
+3. Every spelling that shares an organisation number is one company, keyed
+   by its most frequent normalised name. A name without a number joins a
+   numbered company only if that name belongs to exactly one.
+4. Two bids by the same company in one tender become one; the tender's
+   bidder count and winner are updated.
+5. The display name is the most frequent published spelling, with ALL CAPS
+   softened ("JSB CONSTRUCTION AB" → "JSB Construction AB").
 
-`uv run python scripts/recover_multilot.py` fetches missing eForms XML into
-`data/raw/xml/` (1.5 s pause, same etiquette), parses per-lot bidder sets
-(`src/tender_model/multilot.py`, tested) and inserts unambiguous lots as
-`{pub}#{lot}`. Never re-run `build_dataset.py --skip-download` afterwards:
-it rebuilds `tenders`/`bids` from raw JSON and would wipe the recovered
-lots (raw JSON has no per-lot bidders).
+Result: 1,418 spellings → 1,320 companies. Examples: NCC Sverige appeared
+under five spellings; SSEA Svensk Samverkansentreprenadaktiebolag and Hent
+Sverige share one number.
 
-## Reproducibility
+Companies of the same group with different numbers (Peab Sverige, Peab
+Anläggning, Peab Asfalt) stay separate: they are different legal entities
+and bid differently. The account list puts national groups in their own
+table.
 
-`download_summary.json` records per-file notice counts; `build_summary.json`
-records raw → usable conversion and rejection reasons. Every figure in later
-docs must be traceable to these two files plus the frozen raw cache.
+## Company status
+
+Bankruptcy and reorganisation are not checked yet. The source is chosen
+(Bolagsverket high-value datasets, SCB as cross-check):
+[company-status.md](company-status.md). Until it is wired, every brief says so.
+
+## TED etiquette
+
+Sequential requests, 1.5 s pause between pages, exponential backoff on HTTP
+429 (`src/tender_model/ted_api.py`). At most 250 notices per page, ITERATION
+pagination.

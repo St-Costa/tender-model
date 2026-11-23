@@ -27,4 +27,3 @@ The "First: check whether this repo is still an unadapted template" section shou
 
 For larger projects, nested `CLAUDE.md` files in subdirectories (e.g. `apps/api/CLAUDE.md`) can hold context specific to that area — agents pick up the nearest one plus the root. Only split it out once the root file is genuinely crowded; don't do it preemptively.
 
-See [examples/nested-claude-md-example/CLAUDE.md](examples/nested-claude-md-example/CLAUDE.md) for a worked example of what a good nested file looks like — short, additive, and non-repeating of the root.

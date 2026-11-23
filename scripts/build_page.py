@@ -268,8 +268,8 @@ th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertic
 th{font-weight:600;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
 table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
 svg{width:100%;height:auto;display:block;margin:12px 0}
-svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:12px}
-svg .axis{fill:var(--muted);font-size:13px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
+svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:14px}
+svg .axis{fill:var(--muted);font-size:15px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
 svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.75}
 svg .bar-a{fill:var(--accent2)}svg .bar-b{fill:var(--accent)}
 .legend{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
@@ -380,7 +380,8 @@ estimate each time the number of bidders doubles.</li>
 
 <h2>1. Who wins</h2>
 <p>Each dot is a company with at least 20 bids. If winning were a lottery among the bidders,
-dots would sit on the dashed line. They do, within the noise.</p>
+dots would sit on the dashed line. They mostly do: the spread around the line is only a
+little wider than chance alone would produce.</p>
 {scatter_wins(acc["wins_vs_expected"])}
 <p>The bid-win model (a conditional logit with a prior on firm strength, fitted in NumPyro)
 was trained on 2024, recalibrated on 2025 and scored on {val["tenders"]["test"]} tenders from

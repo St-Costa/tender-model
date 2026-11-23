@@ -23,7 +23,7 @@ Before considering a task done, run through this. It consolidates checks that ar
 ## Quality gates
 
 - [ ] Lint, format, and type-check commands from `CLAUDE.md` run clean
-- [ ] Pre-commit hooks (if configured, see [.pre-commit-config.yaml](../../.pre-commit-config.yaml) / [lefthook.yml](../../lefthook.yml)) pass
+- [ ] Git hooks in [lefthook.yml](../../lefthook.yml) pass (gitleaks, lint, audit, commitlint)
 
 ## Documentation
 

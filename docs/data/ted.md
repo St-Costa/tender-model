@@ -54,32 +54,37 @@ Share of notices with the field filled (DE and FR on a 2,500-notice sample):
 
 **What this enables:**
 
-- **Sweden: complete participation.** Every bidder is listed with its organisation number (88%) and the place of performance (100%). Win probability can be modelled on who actually competed, not guessed. About 570 usable tenders per year, ~2,000 over 2023-2026.
+- **Sweden: complete participation.** Every bidder is listed with its organisation number (88%) and the place of performance (100%). Win probability can be modelled on who actually competed, not guessed. 1,508 usable tenders from 2024 to 23 Nov 2026 (2023 notices predate eForms).
 - **Rest of Europe (BE, ES, DE; NL and PL thinner): bid count + lowest and highest bid + estimate.** Enough to estimate bid dispersion per segment.
 - **Germany: contract modifications are public.** 7,597 works modifications in 2025 (ES 626, BE 72, SE 1). On a 250-notice sample, description, reason, justification (79% `add-wss` additional works, 19% `mod-cir` unforeseen circumstances), value and link to the original award are all 100% filled.
 
 ## Pitfalls
 
-- **Arrays are per notice, not aligned per lot.** About 15% of notices have several lots: use the XML for those, or restrict to single-lot notices first.
-- Text fields are dicts keyed by language (`{"swe": [...]}`).
+- **Arrays are per notice, not aligned per lot.** About 15% of notices have several lots: per-lot bidders come from the XML ([pipeline.md](pipeline.md)).
+- Text fields are dicts keyed by language (`{"swe": [...]}`); names can carry HTML entities (`&amp;`).
 - **Losing bid prices are not usable.** The Swedish XML has one `LotTender` per bid, but losing amounts are 0 (redacted).
-- **Framework agreements** have several winners and an estimate equal to the framework ceiling. Exclude them (`framework-agreement-lot` ≠ `none`) from the bid-win model.
-- **Modification notices have no winner.** Follow `modification-previous-notice-identifier` to the original award to get the contractor. Some values are placeholders (0.01): filter them.
+- **Framework agreements** have several winners and an estimate equal to the framework ceiling. Excluded from the bid-win model; kept, with a flag, in the crowding model.
+- **An "estimate" equal to the winning bid is not an estimate.** In 43% of Dutch and 27% of Swedish award notices with both values, the estimated value is exactly the winning value: the contract value copied after the award. Excluded from the winner's-discount analysis (it would pull every slope to zero).
+- **Heavy tails in winner / estimate.** 5% of notices have a winning bid below an eighth of the estimate (estimates in another unit, framework ceilings). Medians and median regression, not means and OLS.
+- **The search matches secondary CPV codes.** `classification-cpv=45*` returns notices whose main code is furniture or event services if a secondary code is construction. Filter on the first code where it matters.
+- **Competition notices carry fewer fields in search.** Award criteria are filled in 25% of Swedish construction competition notices in the search API (87% in award notices).
+- **Modification notices have no winner.** Follow `modification-previous-notice-identifier` to the original award to get the contractor. Whether their value field is the change or the new contract total is not verified; values are not used.
 - Cross-border winners are rare by registered country (16-28 per country per year): foreign groups bid through local subsidiaries. Group structure needs an external source (for example GLEIF).
 
 ## Usable tender (Swedish bid-win model)
 
-Single lot; not a framework agreement; number of tenderer names = number of tenders ± 1; exactly one winner, and the winner is among the tenderers; at least 2 tenderers. 2025: 460 tenders, 662 companies.
+Not a framework agreement; exactly one winner, and the winner is among the tenderers; at least 2 tenderers; number of tenderer names = number of tenders ± 1. Single-lot notices from the API fields, multi-lot notices per lot from the XML. 2024 to 23 Nov 2026: 1,508 tenders (350 / 577 / 581 by year; 2023 has none, its notices predate eForms), 6,253 bids, 1,320 companies.
 
 ## Company identity
 
-- Key: organisation number (`organisation-identifier-tenderer`, `winner-identifier`, format `556xxx-xxxx`). Fallback: normalised name (lower case, strip "AB", "Aktiebolag", "(publ)", collapse spaces).
-- Companies of the same group (Peab Sverige, Peab Anläggning, Peab Asfalt) stay separate in the model because they compete differently, and are grouped in the account list.
-- Before listing a company, check that it is not bankrupt or in reorganisation (source to be chosen).
+Organisation number first (canonical `NNNNNN-NNNN`), normalised name as fallback; every spelling sharing a number is one company. Rules and examples in [pipeline.md](pipeline.md#company-identity).
 
 ## Reference numbers (to check nothing broke)
 
-- Winning / estimated value vs n bidders, 7 countries, 1,315 tenders: median 0.99 (n = 2), 0.98 (3), 0.91 (4-5), 0.81 (6-8), 0.80 (9-15), 0.76 (> 15). Least-squares slope on ln(n) ≈ −0.10 (ES −0.06, SE −0.09, NL −0.11, DE −0.15, PL −0.16).
-- Bid dispersion from the range, σ̂/μ median: BE 8.5%, ES 6.3%, NL 11.6%, PL 12.8%, SE 15.0%, DE 15.9%.
-- Sweden 2025: 3.8 bidders per tender on average, average win rate 29%. Variance of standardised win surplus vs "1 in n" = 1.73 (1 would mean no difference between firms).
-- Peab Anläggning 2025: 63 bids, 11 wins, 19.2 expected under "1 in n".
+Generated, not typed: rerun the pipeline and compare.
+
+- Swedish usable tenders 1,508; bids 6,253; companies 1,320 (`data/raw/build_summary.json`).
+- Sweden: 37% of bids go to tenders with six or more bidders (`docs/output/accounts.json`).
+- Crowding test on 2026: log-score difference +0.061, 95% interval [0.026, 0.094] (`docs/model/crowding.json`).
+- Bid-win model vs 1 in n on 2026: +0.005 log-loss, 95% interval [−0.006, +0.015] (`docs/model/validation.json`).
+- Europe: winner's-discount slope and dispersion by country in `docs/model/europe.json`.

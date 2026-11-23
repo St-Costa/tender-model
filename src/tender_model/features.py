@@ -6,7 +6,7 @@ before bidding); pure tender-level constants cancel in the softmax.
 v2 changes (evidence-driven, see docs/model/results.md):
 - home_nuts3 (binary) -> dist_nuts (ordered 0/1/2/3 on the NUTS hierarchy;
   missing -> 2). Proxy for SCB-workplace distance until the SCB +
-  Lantmäteriet APIs are wired (needs keys, documented in research notes).
+  Lantmäteriet APIs are wired (they need API keys).
 - size_fit and firm_size dropped: rejected by sign/collinearity.
 - mervarde (Trafikverket x non-price criterion) removed: it takes the same
   value for every bidder in a tender, so it cancels in the softmax and is

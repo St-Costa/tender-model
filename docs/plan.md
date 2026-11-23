@@ -4,39 +4,45 @@
 
 **In:**
 
-- Sweden: bid-win model, account list, account briefs, weekly signal on newly published tenders
-- Europe (BE, ES, DE; NL and PL if data allows): winner's discount vs ln(n), dispersion map, top winners in the most dispersed segments
-- Germany (demo): variant radar on contract modifications
+- Sweden: bid-win model, crowding model, account list, briefs, weekly signal on newly published tenders
+- Europe (seven countries): winner's discount against the number of bidders, bid dispersion by country
+- Germany (appendix): contract modifications by declared reason
 
-**Out:** the UK (not in TED), losing bid prices, below-threshold tenders, bid pricing advice, likelihood-to-buy scoring (needs CRM outcomes).
+**Out:** the UK (not in TED), losing bid prices (redacted), below-threshold tenders, bid pricing advice, likelihood-to-buy scoring (needs CRM outcomes).
 
-**Rule:** nothing is presented as finished unless it runs on real data. Unfinished parts are called "demo" and say what is missing.
+**Rule:** nothing is presented as a finding unless it runs on real data and has been tested against a baseline. A model that does not beat its baseline is reported as such.
 
-## Eight days
+## What was built, and what changed on the way
 
-| Day | Work | Output | Check |
-|---|---|---|---|
-| 1 | **Data.** SE 2023-2026 awards with all bidders; BE/ES/DE/NL/PL awards (n tenders, lowest/highest, estimate, winner); DE 2025 contract modifications. Multi-lot notices from XML; companies linked by organisation number; clean tables in DuckDB | Clean dataset, repeatable download | Share of tenders with a complete bidder list; residual duplicate companies |
-| 2 | **Bid-win model** (layers 1 + 3) with tender features, hierarchical prior, NumPyro | Win probability per bid, strength with interval | **Gate:** out of sample it must beat "1 in n" and the historical win rate |
-| 3 | **Auction and Europe** (layers 2, 2b): ln(n) slope, s by country × work type, range-based dispersion, strength in % cost | Europe chart and dispersion map | The two estimates of s agree |
-| 4 | **Participation** (layer 4): how many and who bid; ex-ante win probability; hook to newly published tenders | Weekly signal | Predicted participants on 2026 |
-| 5 | **Decision and briefs** (layer 5): avoidable cost, selectivity curve, c/M sensitivity, usual competitors, bankruptcy filter | Account list + ~30 briefs | 3 briefs reviewed by hand |
-| 6 | **Variant radar (demo):** modifications linked to awards and contractors, fixed cause taxonomy (LLM as classifier, hand-checked sample), contract growth by buyer and contractor | Table + 2 example briefs | LLM vs manual agreement on the sample |
-| 7 | **Static page:** list, briefs, Europe chart, radar, signal of the week; weekly refresh | The thing that is shown | Runs unattended |
-| 8 | Two-page technical note, five-minute walkthrough, rehearsal | Ready | Explained in five minutes to someone new |
-
-If the day-2 gate fails, the European dispersion work (day 3) becomes the main part.
+| Step | Planned | Outcome |
+|---|---|---|
+| Data | Swedish awards with all bidders; European awards; German modifications | Done. Multi-lot notices recovered from the XML (+355 lots); company identity resolved by organisation number |
+| Bid-win model | Must beat 1 in n out of sample (the gate) | **Did not.** Firm strength does not predict; reported as the main finding |
+| Consequence | If the gate fails, Europe becomes the main part | Instead: the null itself gives a simpler rule (p ≈ 1/n), and the number of bidders becomes the thing to forecast |
+| Crowding model | Not in the original plan | Pre-registered, tested on 2026, **passed** |
+| Europe | Winner's discount vs ln n, dispersion by country | Done, with a robust estimator and a new data rule (copied estimates) |
+| Decision and briefs | Account list ranked by avoidable bid cost | Done, from the 1/n rule rather than a fitted model |
+| Variant radar | Demo with contractor-level briefs | Reduced to an appendix: only 1.3% of 2025 modifications link to 2025 awards |
+| Page | Static page refreshed weekly | Done |
 
 ## Five-minute walkthrough
 
 | Time | Content |
 |---|---|
-| 0:30 | The problem: what a wrong bid/no-bid decision costs, firm by firm, from public data |
-| 3:00 | Sweden: the account list, one brief, the calibration plot |
-| 1:00 | Europe: winner's discount vs ln(n) in 7 countries with the predicted curve |
-| 0:30 | Variant radar: German change orders are public; first briefs |
+| 1:00 | Who wins: the scatter of wins against 1 in n, and the out-of-sample table. "The model tells us what not to model." |
+| 1:30 | Crowding: the pre-registered test, the calibration chart, this week's tenders |
+| 1:30 | Who to call: the account list and one brief, read as a call script: their own tenders, by number of bidders |
+| 0:30 | Europe: the chart, and where the model does not explain everything |
+| 0:30 | How it was kept honest: tests fixed in advance, forward test running |
+
+## Next
+
+- Score the forward test (first reading at 150 new awards) and the stored crowding forecasts.
+- Wire the company-status check ([company-status.md](data/company-status.md)).
+- Download German awards from 2023–2024 so change orders can be attributed to contractors.
+- Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
 
 ## Open questions
 
-- Sources for the range of c (bid preparation cost) and M (margin) in Swedish and European construction
-- Source for company status (bankruptcy, reorganisation)
+- Swedish sources for the bid cost c by type of work (the one Swedish source is a 2015 interview study).
+- Whether the value field of a modification notice is the change or the new contract total.

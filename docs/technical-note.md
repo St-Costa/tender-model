@@ -1,53 +1,94 @@
-# Technical note: who loses effort on public tenders, and when to call
+# Technical note: who wins public construction tenders, and what it means for whom to call
 
-## 1. Problem
+## Question
 
-A wrong bid/no-bid decision costs `c` (bid preparation) for a gain of
-`p·M` (win probability × margin). Bid iff `p > c/M`. With sourced
-scenarios (base c=0.6%, M=3%) the threshold is p*=20%; sensitivity grid in
-`docs/model/thresholds.md`. The model estimates `p` from public TED data;
-the account list ranks firms by avoidable bid cost Σ(c−p·M)·value.
+Construction firms spend a share of every contract's value preparing bids
+they mostly lose. Which firms spend most on bids they were unlikely to win,
+and when is the right moment to talk to them? The answer should come from
+public data and survive an out-of-sample test.
 
-## 2. Data
+## Data
 
-5,129 Swedish construction awards (2023–2026) → 1,508 usable tenders
-(1,153 single-lot + 355 recovered multi-lot slices via eForms XML, winner
-only on unambiguous org/name match; 1,084 ambiguous lots dropped), ~5,900
-bids. 2023 contributes 0 usable (pre-eForms schema). Europe 2025: 9,082
-rows across 7 countries; 7,597 German modifications. Lineage in
-`data/raw/*_summary.json`; filters tested in `tests/test_tenders.py`,
-XML parser tested in `tests/test_multilot.py`.
+TED, the EU procurement journal, via its public search API and the full
+eForms XML. Of seven countries checked, only Sweden routinely lists every
+bidder (72% of construction award notices, 8% or less elsewhere). From
+5,129 Swedish award notices (2023 to 23 Nov 2026): 1,508 usable tenders,
+6,253 bids, 1,320 companies after merging 1,418 spellings by organisation
+number. Multi-lot notices are split per lot from the XML. Europe: 2025
+awards in seven countries. Pipeline and filters:
+[pipeline.md](data/pipeline.md); pitfalls found on the way:
+[ted.md](data/ted.md#pitfalls).
 
-## 3. Model
+## Model
 
-Conditional logit P(i wins)=exp(θᵢₐ)/Σexp(θⱼₐ), θᵢₐ=θᵢ+β·xᵢₐ with three
-firm×tender features (CPV fit — fragile, home region, buyer history).
-Hierarchical prior θᵢ~Normal(μ,τ), NUTS: τ̄≈0.5, top strengths with ±0.4–0.5
-intervals. Auction reading: winner's discount slope on ln(n) −0.092, 95% CI
-[−0.155,−0.028] pooled (n=4,067; DEU and FRA significant per-country),
-range-based σ̂ 6–16% by country — the two s estimates agree.
+A first-price auction with Gumbel bid noise of scale s. Read through
+McFadden's random-utility result it gives a conditional logit for who wins,
+with strength = cost advantage / s. Read through order statistics it
+predicts that the winning bid falls below the estimate linearly in ln n with
+slope −s. Firm strengths get a hierarchical prior (NumPyro, NUTS). Full
+derivation: [model/README.md](model/README.md).
 
-## 4. Validation (honest)
+## Findings
 
-Train 2024–25 → test 2026: primary model 1.303 vs 1/n 1.284 vs history
-1.369. The gate fails: the model is calibrated but not sharper than
-uniform out of sample (τ² grid confirms: more shrinkage always better,
-never beating uniform). Per plan, Europe is the main part; briefs are
-labelled descriptive in-sample fits with unchecked bankruptcy status and
-lower-bound costs.
+1. **Who wins is close to 1 in n.** On 581 tenders from 2026 the best
+   version of the model is indistinguishable from 1 in n (log-loss
+   difference +0.005, 95% interval [−0.006, +0.015]). Firms' win surplus
+   does not persist from 2025 to 2026 (correlation 0.12 over 63 firms,
+   interval [−0.17, 0.39]). In hindsight firms look different (τ = 1.13);
+   that difference does not predict.
+2. **Crowding is predictable.** A negative binomial model of the number of
+   bidders, specified and committed before it was run, beats the average on
+   1,020 tenders from 2026: +0.061 log score per tender, interval
+   [0.026, 0.094]; least crowded tenth 3.0 bidders, most crowded 7.6.
+3. **More bidders, lower winning bids.** Across seven countries the median
+   winning bid falls from −12% of the estimate with two bidders to −36%
+   with sixteen or more; slope −0.165 [−0.187, −0.144]. Clear in Germany,
+   France and Spain. The slope is steeper than bid ranges alone imply
+   (s 0.17 vs 0.05–0.12): the model gets the shape, not the whole size.
 
-## 5. Outputs
+## From findings to a rule
 
-Ranked account list + 30 one-page briefs (`docs/output/`), Europe chart
-and dispersion map, weekly ex-ante signal (Poisson count + cell propensity
-+ Monte Carlo), German variant radar demo (5,561 additional works / 1,933
-unforeseen; DB Netz AG 3,336 mods), all in one static page rebuilt by
-`scripts/build_page.py`.
+If p ≈ 1/n, bidding pays when n < M/c. With a bid cost of 0.6% and a margin
+of 3% (sourced in [thresholds.md](model/thresholds.md)) that is fewer than
+six bidders. 37% of Swedish bids go to tenders with six or more. Their cost
+beyond the expected margin is 790 MSEK over the period at the base
+scenario, 35 MSEK to 5.5 BSEK across scenarios: the rule is robust, the
+size depends on assumptions, and the page shows all three.
 
-## 6. Limits and next
+## Outputs
 
-No losing prices (redacted), no below-threshold tenders, no buy-likelihood
-(CRM outcomes needed), modifications linkable at 1.3% (pre-2025 originals),
-recovered lots carry selection bias (single distinguishable winner only).
-Next: finer CPV-6/lot-text features, wired bankruptcy gate (Bolagsverket
-HVD), LLM cause classifier with hand-check.
+- **Account list and briefs:** firms with at least five long shots, ranked
+  by their cost; national groups apart. Each brief shows the firm's own
+  tenders by number of bidders, frequent buyers and competitors, recent
+  long shots with links.
+- **Weekly signal:** new Swedish construction tenders with expected
+  bidders, chance of six or more, and who usually bids for that buyer and
+  that work in that region. Every forecast is stored to be scored later.
+- **Europe:** chart and table by country.
+- **Appendix:** German change orders by declared reason.
+
+One static page ([output/index.html](output/index.html)) rebuilt from the
+pipeline; no number is typed by hand.
+
+## How the analysis was kept honest
+
+- Two tests written down and committed before being run
+  ([preregistration.md](model/preregistration.md)); the forward test of the
+  win model runs on awards that did not exist at the freeze.
+- The reused 2026 test set is declared as reused.
+- Choices made after seeing data are labelled as such, with the
+  alternative reported (the copied-estimate rule in Europe).
+- Two non-identified terms (a tender-level feature and a tender-level
+  random effect) were found and removed; both cancel in the softmax.
+
+## Limits
+
+Only tenders above the EU threshold; losing prices redacted in Sweden;
+company status not yet checked; costs depend on bid cost and margin;
+nothing here measures whether a firm would buy software.
+
+## Next
+
+Score the forward test and the stored crowding forecasts as awards arrive;
+wire the company-status check (Bolagsverket); download older German awards
+so change orders can be attributed to contractors.
