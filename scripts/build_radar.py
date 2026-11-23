@@ -64,9 +64,8 @@ def main() -> None:
             linked += 1
             for c in contractors:
                 by_contractor[c] += 1
-        if len(examples) < 500:
-            desc = text_of(m, "modification-description")[:400]
-            examples.append(
+        desc = text_of(m, "modification-description")[:400]
+        examples.append(
                 {
                     "id": m.get("publication-number"),
                     "buyer": buyer,
