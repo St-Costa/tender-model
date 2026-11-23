@@ -1,6 +1,6 @@
 """Tests for the variant-radar taxonomy (no network)."""
 
-from tender_model.radar import cause_of, mod_value, prev_links, subtags
+from tender_model.radar import cause_of, mod_value, prev_links
 
 
 def test_cause_mapping():
@@ -21,9 +21,3 @@ def test_prev_links_normalizes_shapes():
     assert prev_links(["a", "b"]) == ["a", "b"]
     assert prev_links({"deu": ["a"]}) == ["a"]
     assert prev_links(None) == []
-
-
-def test_german_subtags():
-    assert "time" in subtags("Bauzeitverlängerung um 3 Monate")
-    assert "cost" in subtags("Nachtrag Mehrkosten 50 TEUR")
-    assert subtags("routine Abnahme ohne Folgen") == []

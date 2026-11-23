@@ -1,9 +1,7 @@
-"""Variant radar (Germany, demo): contract modifications taxonomy + linking.
+"""Change orders (Germany): contract modifications by declared cause.
 
-Cause taxonomy is the buyer's own justification code (authoritative, no LLM
-needed for the top level). A keyword v0 tags German free text with sub-causes
-(time / cost / defect / design); the planned LLM classifier would refine
-these tags — the hand-check sample in the report is the hook for it.
+The cause is the buyer's own justification code, published in every
+modification notice, so no text classification is needed for it.
 
 Linking: modification -> original award via
 modification-previous-notice-identifier. Most 2025 modifications point at
@@ -12,8 +10,6 @@ reported, not hidden; contractor names exist only for linked rows.
 """
 
 from __future__ import annotations
-
-import re
 
 # Buyer-declared justification codes (eForms BT): code -> (label, explanation).
 CAUSES = {
@@ -25,13 +21,6 @@ CAUSES = {
     "mod-rev": ("review_clause", "modification provided for in a review clause"),
 }
 
-SUBTAGS = {
-    "time": re.compile(r"bauzeit|frist|verzöger|termin", re.I),
-    "cost": re.compile(r"mehrkosten|nachtrag|mehrvergüt|zusatzvergüt", re.I),
-    "defect": re.compile(r"mangel|mängel|gewährleist|schaden", re.I),
-    "design": re.compile(r"planung|planänderung|umplanung|ausführungsänderung", re.I),
-}
-
 
 def cause_of(justifications: list[str]) -> tuple[str, bool]:
     """Map justification codes to the primary cause; True if multi-coded."""
@@ -39,10 +28,6 @@ def cause_of(justifications: list[str]) -> tuple[str, bool]:
         if j in CAUSES:
             return CAUSES[j][0], len(justifications) > 1
     return "unknown", len(justifications) > 1
-
-
-def subtags(text: str) -> list[str]:
-    return sorted(tag for tag, rx in SUBTAGS.items() if rx.search(text or ""))
 
 
 def mod_value(raw) -> float | None:

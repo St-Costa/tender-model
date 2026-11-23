@@ -1,140 +1,72 @@
 {
+  "year": 2025,
   "modifications": 7597,
-  "linked_to_2025": 97,
-  "with_value": 2157,
-  "median_value": 72394.19,
-  "by_cause": {
-    "additional_works": 5561,
-    "unforeseen": 1933,
-    "replacement": 25,
-    "de_minimis": 13,
-    "non_substantial": 58,
-    "review_clause": 7
-  },
-  "top_buyers_count": [
-    [
-      "DB Netz AG (Bukr 16)",
-      3336
-    ],
-    [
-      "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-      832
-    ],
-    [
-      "DB Station&Service AG (Bukr 11)",
-      450
-    ],
-    [
-      "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
-      422
-    ],
-    [
-      "DB Netz AG",
-      145
-    ],
-    [
-      "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11)",
-      115
-    ],
-    [
-      "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
-      113
-    ],
-    [
-      "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe",
-      103
-    ],
-    [
-      "Kreis Recklinghausen, der Landrat",
-      102
-    ],
-    [
-      "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2",
-      93
-    ]
+  "linked_to_2025_award": 97,
+  "deutsche_bahn": 5515,
+  "causes": [
+    {
+      "cause": "additional_works",
+      "description": "additional works/services by the same contractor",
+      "count": 5561
+    },
+    {
+      "cause": "unforeseen",
+      "description": "need from circumstances a diligent authority could not foresee",
+      "count": 1933
+    },
+    {
+      "cause": "non_substantial",
+      "description": "non-substantial modification",
+      "count": 58
+    },
+    {
+      "cause": "replacement",
+      "description": "replacement of the contractor",
+      "count": 25
+    },
+    {
+      "cause": "de_minimis",
+      "description": "modification below the thresholds",
+      "count": 13
+    },
+    {
+      "cause": "review_clause",
+      "description": "modification provided for in a review clause",
+      "count": 7
+    }
   ],
-  "top_buyers_value": [
-    [
-      "DB Netz AG (Bukr 16)",
-      1095132094.69
-    ],
-    [
-      "Land Berlin – Sondervermögen Immobilien des Landes Berlin (SILB) c/o BIM Berliner Immobilienmanagement GmbH",
-      637326619.6700001
-    ],
-    [
-      "Wasserstraßen- und Schifffahrtsamt Mittellandkanal / Elbe-Seitenkanal",
-      238456728.54
-    ],
-    [
-      "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
-      145800226.67
-    ],
-    [
-      "Kreis Recklinghausen, der Landrat",
-      109026957.27
-    ],
-    [
-      "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe",
-      101482247.15999998
-    ],
-    [
-      "Bau- und Liegenschaftsbetrieb NRW Dortmund",
-      61332449.510000005
-    ],
-    [
-      "DB Netz AG",
-      59972271.45000001
-    ],
-    [
-      "Land Brandenburg, vertreten durch das Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz (MLEUV), dieses vertreten durch die Ministerin, diese wiederum vertreten durch das Landesamt für Umwelt (LfU)",
-      51967339.92
-    ],
-    [
-      "Stadt Bad Segeberg",
-      50788423.07999999
-    ]
-  ],
-  "top_contractors_linked": [
-    [
-      "Caverion Deutschland GmbH",
-      8
-    ],
-    [
-      "Stellmach GmbH",
-      5
-    ],
-    [
-      "Andic GmbH",
-      4
-    ],
-    [
-      "Popp & Lausser GmbH",
-      4
-    ],
-    [
-      "HEITKAMP Erd- und Straßenbau GmbH",
-      4
-    ],
-    [
-      "Helmut Kallage Bauunternehmen GmbH",
-      3
-    ],
-    [
-      "Heinrich Schmid GmbH & Co. KG Braunschweig",
-      3
-    ],
-    [
-      "Zesec Solution GmbH",
-      3
-    ],
-    [
-      "Böttinger Garten- und Landschaftsbau GmbH",
-      2
-    ],
-    [
-      "Ferro Metallbau e.K.",
-      2
-    ]
+  "top_buyers": [
+    {
+      "buyer": "DB Netz AG (Bukr 16)",
+      "count": 3336
+    },
+    {
+      "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+      "count": 832
+    },
+    {
+      "buyer": "DB Station&Service AG (Bukr 11)",
+      "count": 450
+    },
+    {
+      "buyer": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
+      "count": 422
+    },
+    {
+      "buyer": "DB Netz AG",
+      "count": 145
+    },
+    {
+      "buyer": "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11)",
+      "count": 115
+    },
+    {
+      "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
+      "count": 113
+    },
+    {
+      "buyer": "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe",
+      "count": 103
+    }
   ]
 }

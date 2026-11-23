@@ -1,13 +1,20 @@
-"""Build the German variant radar (demo).
+"""Change orders in Germany: who modifies construction contracts, and why.
 
-Reads data/raw/DEU-modif-2025.json + DEU-awards-2025.json, classifies each
-modification by buyer-declared cause, links to the original award when the
-original is in the 2025 corpus (contractor = award winner), aggregates by
-buyer and contractor, and writes docs/output/radar.json + radar.md with
-two example briefs.
+Germany publishes contract modifications on TED (7,597 construction
+modifications in 2025). Each carries the buyer's declared justification and
+a link to the original award. This script counts them by cause and by
+buyer, and reports how many can be linked to a 2025 award (most originals
+are older, outside the downloaded corpus).
 
-Honest demo limits (also printed in radar.md): link rate to the 2025
-corpus only; keyword subtags are v0 (LLM classifier + hand-check pending).
+Values are not reported: it is not verified whether the value field of a
+modification notice is the change or the new contract total.
+
+An appendix to the project, not a finished output: contractor-level figures
+need the older awards to be downloaded first (docs/plan.md).
+
+Usage:
+    uv run python scripts/build_radar.py
+Writes docs/output/radar.json.
 """
 
 from __future__ import annotations
@@ -21,98 +28,42 @@ from tender_model import ted_api as api
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
-OUT_JSON = ROOT / "docs" / "output" / "radar.json"
-OUT_MD = ROOT / "docs" / "output" / "radar.md"
-
-
-def text_of(notice: dict, key: str) -> str:
-    return " ".join(str(x) for x in api.vals(notice, key))
+OUT = ROOT / "docs" / "output" / "radar.json"
+TOP = 8
 
 
 def main() -> None:
-    mods = json.loads((RAW / "DEU-modif-2025.json").read_text())
-    awards = json.loads((RAW / "DEU-awards-2025.json").read_text())
-    winners = {}
-    for a in awards:
-        pub = a.get("publication-number")
-        w = api.vals(a, "winner-name")
-        if pub and w:
-            winners[pub] = w[0]
+    mods = api.load_raw(RAW / "DEU-modif-2025.json")
+    awards = {a.get("publication-number") for a in api.load_raw(RAW / "DEU-awards-2025.json")}
 
     by_cause: Counter = Counter()
     by_buyer: Counter = Counter()
-    buyer_value: dict[str, float] = {}
-    by_contractor: Counter = Counter()
-    linked, values = 0, []
-    examples = []
+    linked = 0
     for m in mods:
-        just = [j for j in api.vals(m, "modification-justification") if j]
-        cause, _multi = R.cause_of(just)
+        cause, _ = R.cause_of([j for j in api.vals(m, "modification-justification") if j])
         by_cause[cause] += 1
-        buyer = (api.vals(m, "buyer-name") or ["?"])[0]
+        buyer = (api.vals(m, "buyer-name") or ["not stated"])[0]
         by_buyer[buyer] += 1
-        raw_vals = api.vals(m, "tender-value")
-        v = R.mod_value(raw_vals[0]) if raw_vals else None
-        if v:
-            values.append(v)
-            buyer_value[buyer] = buyer_value.get(buyer, 0.0) + v
-        contractors = set()
-        for prev in R.prev_links(m.get("modification-previous-notice-identifier")):
-            if prev in winners:
-                contractors.add(winners[prev])
-        if contractors:
+        if any(p in awards for p in R.prev_links(m.get("modification-previous-notice-identifier"))):
             linked += 1
-            for c in contractors:
-                by_contractor[c] += 1
-        desc = text_of(m, "modification-description")[:400]
-        examples.append(
-                {
-                    "id": m.get("publication-number"),
-                    "buyer": buyer,
-                    "cause": cause,
-                    "sub": R.subtags(desc + " " + text_of(m, "modification-reason-description")),
-                    "value": v,
-                    "contractors": sorted(contractors),
-                    "desc": desc,
-                }
-            )
 
-    values_sorted = sorted(values)
+    labels = {code[0]: code[1] for code in R.CAUSES.values()}
     payload = {
+        "year": 2025,
         "modifications": len(mods),
-        "linked_to_2025": linked,
-        "with_value": len(values),
-        "median_value": values_sorted[len(values_sorted) // 2] if values_sorted else None,
-        "by_cause": dict(by_cause),
-        "top_buyers_count": by_buyer.most_common(10),
-        "top_buyers_value": sorted(buyer_value.items(), key=lambda kv: -kv[1])[:10],
-        "top_contractors_linked": by_contractor.most_common(10),
+        "linked_to_2025_award": linked,
+        # Deutsche Bahn group companies publish as "DB <company> ...".
+        "deutsche_bahn": sum(
+            k for b, k in by_buyer.items() if b.startswith("DB ") or "Deutsche Bahn" in b
+        ),
+        "causes": [
+            {"cause": c, "description": labels.get(c, "not stated"), "count": k}
+            for c, k in by_cause.most_common()
+        ],
+        "top_buyers": [{"buyer": b, "count": k} for b, k in by_buyer.most_common(TOP)],
     }
-    OUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
-    top_b, top_b_n = by_buyer.most_common(1)[0]
-    top_c = by_contractor.most_common(1)[0] if by_contractor else ("?", 0)
-    b_ex = next((e for e in examples if e["buyer"] == top_b and e["value"]), None)
-    c_ex = next((e for e in examples if top_c[0] in e["contractors"]), None)
-    lines = [
-        "# Variant radar (Germany 2025, demo)",
-        "",
-        f"- {len(mods)} modifications; {linked} linked to a 2025 award "
-        f"({linked/len(mods):.1%}); {len(values)} with usable value.",
-        f"- Median modification value: "
-        f"{payload['median_value']/1e6:.2f} MEUR." if payload["median_value"] else "- n/a",
-        f"- Causes (buyer-declared): {dict(by_cause)}.",
-        "- Limits: most originals are pre-2025 (outside the corpus); subtags are",
-        "  keyword v0 — LLM classifier + hand-check sample pending.",
-        "",
-        f"## Example: top buyer by count — {top_b} ({top_b_n})",
-        f"- {b_ex['desc'][:300]}…" if b_ex else "- no valued example",
-        "",
-        f"## Example: top linked contractor — {top_c[0]} ({top_c[1]})",
-        f"- {c_ex['desc'][:300]}…" if c_ex else "- no example",
-    ]
-    OUT_MD.write_text("\n".join(lines), encoding="utf-8")
-    short = {k: v for k, v in payload.items() if k != "top_buyers_count"}
-    print(json.dumps(short, indent=2)[:1500])
+    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    print(json.dumps(payload, indent=2, ensure_ascii=False)[:1500])
 
 
 if __name__ == "__main__":
