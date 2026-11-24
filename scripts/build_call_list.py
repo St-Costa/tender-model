@@ -30,6 +30,7 @@ import duckdb
 from tender_model import calls as K
 from tender_model import crowding as C
 from tender_model import db as store
+from tender_model import decision as D
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
@@ -76,6 +77,8 @@ def hooks(firm: str, tenders: list[dict], by_buyer, by_cell) -> list[dict]:
                 "p_six_or_more": t["p_six_or_more"],
                 "reason": reason,
                 "strength": strength,
+                "work_type": t["work_type"],
+                "region": t["region"],
                 "earlier_bids": earlier,
             }
         )
@@ -83,9 +86,46 @@ def hooks(firm: str, tenders: list[dict], by_buyer, by_cell) -> list[dict]:
     return out[:3]
 
 
-def entry(a: dict, tenders, by_buyer, by_cell) -> dict:
+def bid_cost(con) -> dict[str, float]:
+    """Per firm: preparation cost of its bids with six or more bidders, SEK.
+
+    Bid cost = c x contract value per bid (base scenario, c = 0.6%).
+    """
+    rows = con.execute(
+        "SELECT b.firm, t.value, t.n_bidders FROM bids b"
+        " JOIN tenders t ON t.publication_number = b.tender_id"
+    ).fetchall()
+    out: dict[str, float] = {}
+    for firm, value, n in rows:
+        if value and D.BASE.is_long_shot(n):
+            out[firm] = out.get(firm, 0.0) + D.BASE.c * value
+    return out
+
+
+def short_date(iso: str) -> str:
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    _, m, d = iso.split("-")
+    return f"{int(d)} {months[int(m) - 1]}"
+
+
+def now_text(h: dict) -> str:
+    """The "why now" sentence, in English, without the tender's Swedish title."""
+    deadline = f" Deadline {short_date(h['deadline'])}." if h["deadline"] else ""
+    if h["strength"] == 2:
+        return (
+            f"New tender from {h['buyer']}; they bid on {h['earlier_bids']} of its "
+            f"tenders before.{deadline}"
+        )
+    return (
+        f"New {h['work_type'].replace('other construction', 'construction')} tender in "
+        f"{h['region']}; they bid on {h['earlier_bids']} like it before.{deadline}"
+    )
+
+
+def entry(a: dict, tenders, by_buyer, by_cell, costs) -> dict:
     ls = a["long_shots"]
     msek = a["expected_loss_sek"]["base"] / 1e6
+    a_hooks = hooks(a["firm"], tenders, by_buyer, by_cell)
     return {
         "name": a["name"],
         "slug": a["slug"],
@@ -97,12 +137,17 @@ def entry(a: dict, tenders, by_buyer, by_cell) -> dict:
             f"and won {ls['wins']}."
         ),
         "contrast": K.contrast(a["bands"]),
+        "class": K.lead_class(a_hooks[0]["strength"] if a_hooks else None),
+        "why_text": K.why_text(a["bands"]),
+        "now_text": now_text(a_hooks[0]) if a_hooks else None,
+        "now_url": a_hooks[0]["url"] if a_hooks else None,
+        "bid_cost_msek": round(costs.get(a["firm"], 0.0) / 1e6, 1),
         "cost_msek": round(msek, 1),
         "bids": a["bids"],
         "wins": a["wins"],
         "long_shots": ls["bids"],
         "long_shot_wins": ls["wins"],
-        "this_week": hooks(a["firm"], tenders, by_buyer, by_cell),
+        "this_week": a_hooks,
         "opener": (
             f"You have bid on {ls['bids']} public tenders with six or more competitors "
             f"since 2024 and won {ls['wins']}. How do you decide which tenders are worth "
@@ -117,13 +162,20 @@ def main() -> None:
     signal = json.loads((OUT / "weekly_signal.json").read_text())
     con = duckdb.connect(str(DB), read_only=True)
     by_buyer, by_cell = history(con)
+    costs = bid_cost(con)
     con.close()
 
     tenders = signal["tenders"]
-    regional = [entry(a, tenders, by_buyer, by_cell) for a in accounts["regional"]]
-    groups = [entry(a, tenders, by_buyer, by_cell) for a in accounts["groups"]]
-    # Companies with a reason to call this week first, then by cost.
-    regional.sort(key=lambda e: (not e["this_week"], -e["cost_msek"]))
+    # A lead is listed only when its own record fits the reason to call.
+    regional = [
+        entry(a, tenders, by_buyer, by_cell, costs)
+        for a in accounts["regional"]
+        if K.story_holds(a["bands"])
+    ]
+    groups = [entry(a, tenders, by_buyer, by_cell, costs) for a in accounts["groups"]]
+    # HOT first, then WARM, then COLD; within a class, by what the long shots cost.
+    order = {"hot": 0, "warm": 1, "cold": 2}
+    regional.sort(key=lambda e: (order[e["class"]], -e["cost_msek"]))
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(tenders)},
         "status_date": accounts["status_date"],

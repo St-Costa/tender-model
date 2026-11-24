@@ -32,3 +32,30 @@ def test_match_reason_prefers_buyer():
     )
     assert match_reason(1, 3, "buildings", "Stockholm")[1] == 1
     assert match_reason(1, 2, "buildings", "Stockholm") is None
+
+
+def test_lead_class():
+    from tender_model.calls import lead_class
+
+    assert [lead_class(2), lead_class(1), lead_class(None)] == ["hot", "warm", "cold"]
+
+
+def test_why_text():
+    from tender_model.calls import why_text
+
+    assert why_text(bands(4, 10, 2, 15, 0, 15, 0, 6)) == (
+        "Lost all 21 bids against 6+ competitors, vs 24% with fewer"
+    )
+    assert why_text(bands(10, 30, 7, 16, 4, 20, 1, 8)) == (
+        "Won 18% of 28 bids against 6+ competitors, vs 37% with fewer"
+    )
+    assert why_text(bands(1, 2, 0, 1, 1, 10, 0, 5)) == "Won 7% of 15 bids against 6+ competitors"
+
+
+def test_story_holds():
+    from tender_model.calls import story_holds
+
+    assert story_holds(bands(4, 10, 2, 15, 0, 15, 0, 6))  # 24% with fewer, 0% with 6+
+    assert not story_holds(bands(1, 10, 2, 9, 3, 7, 1, 3))  # 16% with fewer, 40% with 6+
+    assert not story_holds(bands(1, 2, 0, 1, 6, 10, 0, 4))  # 43% with 6+, little else
+    assert story_holds(bands(1, 2, 0, 1, 1, 10, 0, 3))  # 8% with 6+, below 1 in 6

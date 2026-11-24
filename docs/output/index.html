@@ -3,404 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tender Model</title>
+<title>Lead Classification</title>
 <meta name="description" content="What Swedish and European public construction tenders say about who wins, how crowded a tender will be, and which firms spend most on long shots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7fb;--fg:#14171f;--muted:#5a6172;--line:#e1e4ec;--card:#ffffff;
---brand:#1d4ed8;--brand-ink:#ffffff;--hero1:#1e3a8a;--hero2:#1d4ed8;
---warm:#b45309;--warm-bg:#fff7ed;--warm-line:#fed7aa;--ok:#15803d;--ok-bg:#dcfce7;
---accent:#1d4ed8;--accent2:#ea580c;--good:#15803d;--grid:#e8ebf2;--quote:#eef2ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--fg:#e8eaf0;
---muted:#9aa3b5;--line:#262c3a;--card:#161b26;--brand:#7aa2ff;--brand-ink:#0e1117;
---hero1:#172554;--hero2:#1e3a8a;--warm:#fdba74;--warm-bg:#2a1a0c;--warm-line:#7c2d12;
---ok:#86efac;--ok-bg:#14301f;--accent:#7aa2ff;--accent2:#fb923c;--good:#86efac;--grid:#222836;
---quote:#1a2140}}
-:root[data-theme="dark"]{--bg:#0e1117;--fg:#e8eaf0;--muted:#9aa3b5;--line:#262c3a;
---card:#161b26;--brand:#7aa2ff;--brand-ink:#0e1117;--hero1:#172554;--hero2:#1e3a8a;
---warm:#fdba74;--warm-bg:#2a1a0c;--warm-line:#7c2d12;--ok:#86efac;--ok-bg:#14301f;
---accent:#7aa2ff;--accent2:#fb923c;--good:#86efac;--grid:#222836;--quote:#1a2140}
+:root{--bg:#fffaf0;--paper:#fffefa;--fg:#262626;--muted:#616161;--quiet:#9b9691;
+--line:#d7d2c8;--navy:#0a142d;--red:#ff1e00;--blue:#0099ff;--cream:#f5f0e6;
+--card:#fffefa;--brand:#0a142d;--accent:#0099ff;--accent2:#ff1e00;--good:#0a7a4f;
+--grid:#e6e1d7;--warm:#ff1e00;--quote:#f5f0e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a142d;--paper:#0e1a38;
+--fg:#f5f0e6;--muted:#c8c3b9;--quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;
+--brand:#f5f0e6;--accent:#4db8ff;--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}}
+:root[data-theme="dark"]{--bg:#0a142d;--paper:#0e1a38;--fg:#f5f0e6;--muted:#c8c3b9;
+--quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
+--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
-"Segoe UI",sans-serif}
-.wrap,main{max-width:920px;margin:0 auto;padding:0 16px}
-main{padding-bottom:64px}
-.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:48px 0 40px}
-.hero .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;opacity:.85;margin:0}
-.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:10px 0 14px}
-.hero .sub{font-size:1.12rem;max-width:680px;opacity:.95;margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-border-radius:999px;padding:4px 12px;font-size:.88rem}
-.steps{list-style:none;padding:0;margin:-22px 0 8px;display:grid;gap:10px;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
-box-shadow:0 4px 14px rgba(15,23,42,.06);counter-increment:s}
-.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;
-border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.85rem;
-margin-right:8px}
-.steps b{font-size:1rem}.steps span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
-h1{font-size:1.9rem;line-height:1.2;margin:0 0 12px}
-h2{font-size:1.45rem;margin:56px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-h2.first{border-top:0;margin-top:36px;padding-top:0}
-h3{font-size:1.08rem;margin:26px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
-p{margin:8px 0}a{color:var(--brand)}.muted{color:var(--muted);font-size:.9rem}
-.lead{font-size:1.08rem}
-.calls{display:grid;gap:14px}
-.call{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-box-shadow:0 2px 10px rgba(15,23,42,.05)}
-.call header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.call h3{margin:0;font-size:1.2rem;flex:1}
-.rank{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;
-background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.9rem}
-.chip{font-size:.78rem;border-radius:999px;padding:2px 10px;font-weight:600}
-.chip.ok{background:var(--ok-bg);color:var(--ok)}
-.call .why{font-size:1.08rem;font-weight:600;margin:12px 0 2px}
-.call .contrast{color:var(--muted);margin:0 0 6px}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.nums div{background:var(--bg);border-radius:10px;padding:8px 10px}
-.nums b{display:block;font-size:1.25rem}.nums span{color:var(--muted);font-size:.8rem;line-height:1.3;display:block}
-.hook{background:var(--warm-bg);border:1px solid var(--warm-line);border-left:4px solid var(--warm);
-border-radius:10px;padding:10px 14px;margin:10px 0}
-.hook p{margin:2px 0}.hook-why{color:var(--muted)}
-.hook-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--warm)}
-.hook-more{font-size:.82rem;color:var(--muted);margin-top:4px}
-.opener{margin:8px 0;font-style:italic}.opener .hook-label{color:var(--brand);font-style:normal;
-margin-right:6px}
-table.calltable th,table.calltable td{text-align:left;vertical-align:middle;padding:10px 8px}
-table.calltable th.num,table.calltable td.num{text-align:right;white-space:nowrap}
-table.calltable thead th:nth-child(3),table.calltable thead th:nth-child(4){text-align:right;white-space:nowrap}
-.calltable td.n{color:var(--muted);width:28px}
-.calltable .co{font-weight:700;font-size:1.02rem;text-decoration:none}
-.calltable td.num b{font-size:1.1rem}
-.calltable .due{display:block;color:var(--warm);font-size:.82rem;font-weight:600}
-.calltable tbody tr:hover{background:var(--quote)}
-@media (max-width:640px){.calltable thead{display:none}
-.calltable tr{display:grid;grid-template-columns:28px 1fr 1fr;gap:2px 10px;padding:12px 0;
-border-bottom:1px solid var(--line)}
-.calltable td{border:0;padding:2px 0}.calltable td.n{grid-row:span 3}
-.calltable td:nth-child(2){grid-column:2/4}
-table.calltable td.num{text-align:left}.calltable td.num::before,.calltable td.now::before{
-content:attr(data-label);display:block;color:var(--muted);font-size:.72rem;font-weight:600}
-.calltable td.now{grid-column:2/4}}
-.more{font-size:.9rem;font-weight:600;text-decoration:none}
-details.more-calls{margin:14px 0}
-details.more-calls>summary{cursor:pointer;font-weight:600;color:var(--brand);padding:10px 0}
-.findings{display:grid;gap:12px;margin:20px 0;padding:0;list-style:none}
-.findings li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
-border-radius:10px;padding:14px 16px}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,.bar,.badge,th,.legend{font-family:Tektur,Geist,system-ui,sans-serif}
+a{color:var(--fg);text-decoration-color:var(--red);text-underline-offset:3px}
+.frame{max-width:1120px;margin:0 auto;border-left:1px solid var(--line);
+border-right:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);
+font-size:.95rem}
+.bar .mark{width:14px;height:14px;background:var(--red);transform:skewY(-20deg)}
+.bar .week{margin-left:auto;color:var(--muted)}
+.title{padding:40px 24px 28px;border-bottom:1px solid var(--line)}
+.title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 14px;font-weight:600;
+letter-spacing:-.01em}
+.title p{margin:0;max-width:640px;font-size:1.08rem;color:var(--muted)}
+.list{padding:8px 24px 28px}
+table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
+table-layout:fixed}
+table.leads .c-lead{width:25%}table.leads .c-class{width:9%}table.leads .c-why{width:30%}
+table.leads .c-now{width:36%}
+table.leads td b{font-weight:600}
+table.leads th{font-weight:500;font-size:.85rem;color:var(--muted);text-align:left;
+padding:12px 10px;border-bottom:1px solid var(--fg)}
+table.leads td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;
+text-align:left}
+table.leads td.lead{font-family:Tektur,Geist,sans-serif;font-weight:600;font-size:1.02rem;
+overflow-wrap:anywhere;padding-right:16px}
+table.leads td.lead a{text-decoration:none}
+table.leads td.lead a:hover{color:var(--red)}
+table.leads tr.cold td{color:var(--muted)}
+.quiet{color:var(--quiet)}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;
+text-transform:uppercase;padding:3px 8px;border-radius:3px;line-height:1.3}
+.badge.hot{background:var(--red);color:#fff}
+.badge.warm{background:var(--navy);color:var(--bg)}
+.badge.cold{border:1px solid var(--quiet);color:var(--quiet)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;
+color:var(--muted);margin:6px 0}
+.legend .badge{margin-left:8px}.legend .badge:first-child{margin-left:0}
+.note{font-size:.82rem;color:var(--quiet);max-width:760px;margin:8px 0 0}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
+border-right:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:600;margin:0 -24px 10px;padding:28px 24px 0;
+border-top:1px solid var(--line)}
+h3{font-size:1.1rem;font-weight:600;margin:26px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
+p{margin:8px 0}.muted{color:var(--muted);font-size:.9rem}
+.lead{font-size:1.05rem}
+.findings{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.findings li{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);
+padding:14px 16px}
 .findings b{display:block;margin-bottom:2px}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
+th{font-weight:500;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
 table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
 svg{width:100%;height:auto;display:block;margin:12px 0}
 svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:14px}
 svg .axis{fill:var(--muted);font-size:15px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
-svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.75}
+svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.8}
 svg .bar-a{fill:var(--accent2)}svg .bar-b{fill:var(--accent)}
-.legend{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
-details.brief{background:var(--card);border:1px solid var(--line);border-radius:10px;
-margin:8px 0;padding:0 14px}
+details.brief{background:var(--paper);border:1px solid var(--line);margin:8px 0;padding:0 14px}
 details.brief summary{cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;
-gap:12px;flex-wrap:wrap}
+gap:12px;flex-wrap:wrap;font-family:Tektur,Geist,sans-serif}
 details.brief[open]{padding-bottom:12px}
+details.brief:target{outline:2px solid var(--red)}
 .pass{color:var(--good);font-weight:600}
 footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-@media (max-width:560px){.nums{grid-template-columns:1fr 1fr 1fr}.nums b{font-size:1.05rem}
-.call{padding:14px}}
+@media (max-width:720px){table.leads thead{display:none}
+table.leads tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+table.leads td{display:block;border:0;padding:3px 0}
+table.leads{table-layout:auto}table.leads colgroup{display:none}
+table.leads td.lead{display:inline-block;margin-right:8px}
+table.leads td:nth-child(2){display:inline-block}
+table.leads td[data-label]::before{content:attr(data-label);display:block;font-family:Tektur,sans-serif;
+font-size:.72rem;color:var(--quiet);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+.title,.list,.bar{padding-left:16px;padding-right:16px}main{padding:0 16px 48px}
+h2{margin:0 -16px 10px;padding:24px 16px 0}}
 </style>
 </head>
 <body>
-<section class="hero"><div class="wrap">
-<p class="eyebrow">Prospecting from public tender data · Swedish construction</p>
-<h1>Who to call this week, and what to say</h1>
-<p class="sub">Construction firms that keep paying to bid on public tenders they are unlikely
-to win. For each one: the evidence from its own bids, a tender published this week that makes
-now the moment to call, and an opening question.</p>
-<div class="chips"><span>20 regional and mid-size firms</span>
-<span>18 with a reason to call this week</span>
-<span>Week of 16 Nov–23 Nov</span>
-<span>Bankruptcy-checked 23 Nov</span></div>
-</div></section>
+<div class="frame">
+<header class="bar"><span class="mark"></span><span>tender-model</span>
+<span class="week">Week of 16 Nov – 23 Nov</span></header>
+
+<section class="title">
+<h1>Lead classification</h1>
+<p>Swedish contractors that keep bidding on public tenders they are unlikely to win,
+and a reason to call them this week.</p>
+</section>
+
+<section class="list">
+<table class="leads"><colgroup><col class="c-lead"><col class="c-class"><col class="c-why"><col class="c-now"></colgroup><thead><tr><th>Lead</th><th>Class</th><th>Why this lead</th><th>Why now</th></tr></thead><tbody><tr class="hot"><td class="lead"><a href="#brief-bygg-dialog-ab">Bygg Dialog AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>18%</b> of 28 bids against 6+ competitors, vs <b>37%</b> with fewer</td><td data-label="Why now">New tender from Locum AB; they bid on 4 of its tenders before. Deadline 19 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/799685-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-ssea-svensk-samverkansentreprenadaktiebolag">SSEA Svensk Samverkansentreprenadaktiebolag</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>17%</b> of 12 bids against 6+ competitors, vs <b>23%</b> with fewer</td><td data-label="Why now">New tender from Fastighetskontoret; they bid on 3 of its tenders before. Deadline 29 Dec. <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-byggpartner-i-dalarna-ab">Byggpartner i Dalarna AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead"><b>Lost all 21</b> bids against 6+ competitors, vs <b>24%</b> with fewer</td><td data-label="Why now">New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 7 of its tenders before. Deadline 14 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-tuna-entreprenad-ab">Tuna Entreprenad AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>20%</b> of 15 bids against 6+ competitors, vs <b>80%</b> with fewer</td><td data-label="Why now">New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 8 of its tenders before. Deadline 14 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-in3prenor-ab">In3prenör AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>17%</b> of 12 bids against 6+ competitors, vs <b>41%</b> with fewer</td><td data-label="Why now">New tender from Fastighetskontoret; they bid on 4 of its tenders before. Deadline 29 Dec. <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-jsb-construction-ab">JSB Construction AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead"><b>Lost all 26</b> bids against 6+ competitors, vs <b>15%</b> with fewer</td><td data-label="Why now">New tender from Skolfastigheter i Stockholm Aktiebolag (SISAB); they bid on 3 of its tenders before. Deadline 22 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/795738-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-floden-byggnads-ab">Floden Byggnads AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>12%</b> of 24 bids against 6+ competitors, vs <b>36%</b> with fewer</td><td data-label="Why now">New tender from Västra Götalandsregionen; they bid on 2 of its tenders before. Deadline 13 Dec. <a href="https://ted.europa.eu/en/notice/-/detail/806139-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-bravida-sverige-ab">Bravida Sverige AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead"><b>Lost all 8</b> bids against 6+ competitors, vs <b>20%</b> with fewer</td><td data-label="Why now">New tender from Locum AB; they bid on 2 of its tenders before. Deadline 19 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/799685-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-sh-bygg-sten-anlaggning-ab">SH Bygg Sten &amp; Anläggning AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>8%</b> of 24 bids against 6+ competitors, vs <b>29%</b> with fewer</td><td data-label="Why now">New tender from Fastighetskontoret; they bid on 2 of its tenders before. Deadline 29 Dec. <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">View tender</a></td></tr><tr class="hot"><td class="lead"><a href="#brief-hmb-construction-ab">HMB Construction AB</a></td><td><span class="badge hot">Hot</span></td><td data-label="Why this lead">Won <b>14%</b> of 14 bids against 6+ competitors, vs <b>20%</b> with fewer</td><td data-label="Why now">New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 6 of its tenders before. Deadline 14 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">View tender</a></td></tr><tr class="warm"><td class="lead"><a href="#brief-wastbygg-entreprenad-ab">Wästbygg Entreprenad AB</a></td><td><span class="badge warm">Warm</span></td><td data-label="Why this lead">Won <b>8%</b> of 13 bids against 6+ competitors</td><td data-label="Why now">New buildings tender in South Sweden; they bid on 7 like it before. Deadline 11 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/796249-2026">View tender</a></td></tr><tr class="warm"><td class="lead"><a href="#brief-betbygg-sverige-ab">Betbygg Sverige AB</a></td><td><span class="badge warm">Warm</span></td><td data-label="Why this lead"><b>Lost all 13</b> bids against 6+ competitors, vs <b>20%</b> with fewer</td><td data-label="Why now">New buildings tender in South Sweden; they bid on 6 like it before. Deadline 11 Jan. <a href="https://ted.europa.eu/en/notice/-/detail/796249-2026">View tender</a></td></tr><tr class="warm"><td class="lead"><a href="#brief-tage-soner-i-varberg-ab">Tage &amp; Söner i Varberg AB</a></td><td><span class="badge warm">Warm</span></td><td data-label="Why this lead">Won <b>12%</b> of 8 bids against 6+ competitors, vs <b>20%</b> with fewer</td><td data-label="Why now">New construction tender in West Sweden; they bid on 4 like it before. Deadline 22 Dec. <a href="https://ted.europa.eu/en/notice/-/detail/810655-2026">View tender</a></td></tr><tr class="cold"><td class="lead"><a href="#brief-peterson-hansson-bygg-ab">Peterson &amp; Hansson Bygg AB</a></td><td><span class="badge cold">Cold</span></td><td data-label="Why this lead">Won <b>16%</b> of 19 bids against 6+ competitors</td><td data-label="Why now"><span class="quiet">No new tender this week.</span></td></tr><tr class="cold"><td class="lead"><a href="#brief-mta-bygg-anlaggning-ab">MTA Bygg &amp; Anläggning AB</a></td><td><span class="badge cold">Cold</span></td><td data-label="Why this lead">Won <b>16%</b> of 19 bids against 6+ competitors</td><td data-label="Why now"><span class="quiet">No new tender this week.</span></td></tr></tbody></table>
+<p class="legend"><span class="badge hot">Hot</span> new tender this week from a buyer they bid
+for before <span class="badge warm">Warm</span> new tender this week in their usual work and
+region <span class="badge cold">Cold</span> nothing new this week</p>
+<p class="note">Bids since January 2024 on Swedish public construction tenders above the EU
+threshold, where every bidder is published. "6+ competitors": tenders with six or more bids,
+where the chance of winning is about 1 in 6 or less. Companies checked against Bolagsverket
+for bankruptcy on 23 Nov.</p>
+</section>
+</div>
 
 <main>
-<ol class="steps">
-<li><b>Pick a company</b><span>Ranked by what crowded tenders cost it; those with a tender this week first.</span></li>
-<li><b>Read why</b><span>Its own record: how often it bids against six or more competitors, and how often it wins.</span></li>
-<li><b>Call about this week's tender</b><span>Use the tender as the reason to call now, and open with the question.</span></li>
-</ol>
-
-<h2 class="first">Call list</h2>
-<table class="calltable"><thead><tr><th></th><th>Company</th><th>Won against<br>6+ bidders</th><th>Bid cost<br>lost</th><th>Why now: their kind of tender, published this week</th></tr></thead><tbody><tr><td class="n">1</td><td><a class="co" href="#call-bygg-dialog-ab">Bygg Dialog AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>5</b> of 28</td><td class="num" data-label="Bid cost lost"><b>51</b> MSEK</td><td class="now" data-label="Why now"><b>Locum AB</b> · Ramavtal markentreprenad på Solna sjukhusområde<span class="due">deadline 19 Jan</span></td></tr><tr><td class="n">2</td><td><a class="co" href="#call-ssea-svensk-samverkansentreprenadaktiebolag">SSEA Svensk Samverkansentreprenadaktiebolag</a></td><td class="num" data-label="Won against 6+ bidders"><b>2</b> of 12</td><td class="num" data-label="Bid cost lost"><b>40</b> MSEK</td><td class="now" data-label="Why now"><b>Fastighetskontoret</b> · Nybyggnation multihall Enskede IP<span class="due">deadline 29 Dec</span></td></tr><tr><td class="n">3</td><td><a class="co" href="#call-byggpartner-i-dalarna-ab">Byggpartner i Dalarna AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>0</b> of 21</td><td class="num" data-label="Bid cost lost"><b>30</b> MSEK</td><td class="now" data-label="Why now"><b>Eskilstuna Kommunfastigheter Aktiebolag</b> · Ramavtal Byggarbeten<span class="due">deadline 14 Jan</span></td></tr><tr><td class="n">4</td><td><a class="co" href="#call-tuna-entreprenad-ab">Tuna Entreprenad AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>3</b> of 15</td><td class="num" data-label="Bid cost lost"><b>23</b> MSEK</td><td class="now" data-label="Why now"><b>Eskilstuna Kommunfastigheter Aktiebolag</b> · Ramavtal Byggarbeten<span class="due">deadline 14 Jan</span></td></tr><tr><td class="n">5</td><td><a class="co" href="#call-in3prenor-ab">In3prenör AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>2</b> of 12</td><td class="num" data-label="Bid cost lost"><b>21</b> MSEK</td><td class="now" data-label="Why now"><b>Fastighetskontoret</b> · Nybyggnation multihall Enskede IP<span class="due">deadline 29 Dec</span></td></tr><tr><td class="n">6</td><td><a class="co" href="#call-jsb-construction-ab">JSB Construction AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>0</b> of 26</td><td class="num" data-label="Bid cost lost"><b>9</b> MSEK</td><td class="now" data-label="Why now"><b>Skolfastigheter i Stockholm Aktiebolag (SISAB)</b> · Winquists väg 24, ny förskola<span class="due">deadline 22 Jan</span></td></tr><tr><td class="n">7</td><td><a class="co" href="#call-floden-byggnads-ab">Floden Byggnads AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>3</b> of 24</td><td class="num" data-label="Bid cost lost"><b>8</b> MSEK</td><td class="now" data-label="Why now"><b>Västra Götalandsregionen</b> · VF - Nybyggnation Tågdepå Sandbäck<span class="due">deadline 13 Dec</span></td></tr><tr><td class="n">8</td><td><a class="co" href="#call-byggmastar-n-i-skane-ab">Byggmästar´n i Skåne AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>4</b> of 20</td><td class="num" data-label="Bid cost lost"><b>7</b> MSEK</td><td class="now" data-label="Why now"><b>Serviceförvaltningen (SEF)</b> · Hammars Park förskola<span class="due">deadline 11 Jan</span></td></tr><tr><td class="n">9</td><td><a class="co" href="#call-bravida-sverige-ab">Bravida Sverige AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>0</b> of 8</td><td class="num" data-label="Bid cost lost"><b>7</b> MSEK</td><td class="now" data-label="Why now"><b>Locum AB</b> · Ramavtal markentreprenad på Solna sjukhusområde<span class="due">deadline 19 Jan</span></td></tr><tr><td class="n">10</td><td><a class="co" href="#call-wastbygg-entreprenad-ab">Wästbygg Entreprenad AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>1</b> of 13</td><td class="num" data-label="Bid cost lost"><b>6</b> MSEK</td><td class="now" data-label="Why now"><b>Serviceförvaltningen (SEF)</b> · Hammars Park förskola<span class="due">deadline 11 Jan</span></td></tr><tr><td class="n">11</td><td><a class="co" href="#call-betbygg-sverige-ab">Betbygg Sverige AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>0</b> of 13</td><td class="num" data-label="Bid cost lost"><b>6</b> MSEK</td><td class="now" data-label="Why now"><b>Serviceförvaltningen (SEF)</b> · Hammars Park förskola<span class="due">deadline 11 Jan</span></td></tr><tr><td class="n">12</td><td><a class="co" href="#call-arka-energy-ab">Arka Energy AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>1</b> of 6</td><td class="num" data-label="Bid cost lost"><b>5</b> MSEK</td><td class="now" data-label="Why now"><b>Oxelösunds kommun</b> · Samverkan Badhus &amp; Sporthall Oxelösund<span class="due">deadline 15 Dec</span></td></tr><tr><td class="n">13</td><td><a class="co" href="#call-arcona-aktiebolag">Arcona Aktiebolag</a></td><td class="num" data-label="Won against 6+ bidders"><b>4</b> of 10</td><td class="num" data-label="Bid cost lost"><b>5</b> MSEK</td><td class="now" data-label="Why now"><b>Fastighetskontoret</b> · Nybyggnation multihall Enskede IP<span class="due">deadline 29 Dec</span></td></tr><tr><td class="n">14</td><td><a class="co" href="#call-sh-bygg-sten-anlaggning-ab">SH Bygg Sten &amp; Anläggning AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>2</b> of 24</td><td class="num" data-label="Bid cost lost"><b>4</b> MSEK</td><td class="now" data-label="Why now"><b>Fastighetskontoret</b> · Nybyggnation multihall Enskede IP<span class="due">deadline 29 Dec</span></td></tr><tr><td class="n">15</td><td><a class="co" href="#call-tage-soner-i-varberg-ab">Tage &amp; Söner i Varberg AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>1</b> of 8</td><td class="num" data-label="Bid cost lost"><b>4</b> MSEK</td><td class="now" data-label="Why now"><b>Rambo AB</b> · Upphandling av entreprenadmaskiner inkl förare<span class="due">deadline 22 Dec</span></td></tr><tr><td class="n">16</td><td><a class="co" href="#call-hmb-construction-ab">HMB Construction AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>2</b> of 14</td><td class="num" data-label="Bid cost lost"><b>4</b> MSEK</td><td class="now" data-label="Why now"><b>Eskilstuna Kommunfastigheter Aktiebolag</b> · Ramavtal Byggarbeten<span class="due">deadline 14 Jan</span></td></tr><tr><td class="n">17</td><td><a class="co" href="#call-ed-bygg-sverige-ab">ED Bygg Sverige AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>2</b> of 10</td><td class="num" data-label="Bid cost lost"><b>4</b> MSEK</td><td class="now" data-label="Why now"><b>Eskilstuna Kommunfastigheter Aktiebolag</b> · Ramavtal Byggarbeten<span class="due">deadline 14 Jan</span></td></tr><tr><td class="n">18</td><td><a class="co" href="#call-lagans-byggnads-aktiebolag">Lagans Byggnads Aktiebolag</a></td><td class="num" data-label="Won against 6+ bidders"><b>6</b> of 14</td><td class="num" data-label="Bid cost lost"><b>4</b> MSEK</td><td class="now" data-label="Why now"><b>Serviceförvaltningen (SEF)</b> · Hammars Park förskola<span class="due">deadline 11 Jan</span></td></tr><tr><td class="n">19</td><td><a class="co" href="#call-peterson-hansson-bygg-ab">Peterson &amp; Hansson Bygg AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>3</b> of 19</td><td class="num" data-label="Bid cost lost"><b>5</b> MSEK</td><td class="now" data-label="Why now"><span class="muted">no matching tender this week</span></td></tr><tr><td class="n">20</td><td><a class="co" href="#call-mta-bygg-anlaggning-ab">MTA Bygg &amp; Anläggning AB</a></td><td class="num" data-label="Won against 6+ bidders"><b>3</b> of 19</td><td class="num" data-label="Bid cost lost"><b>5</b> MSEK</td><td class="now" data-label="Why now"><span class="muted">no matching tender this week</span></td></tr></tbody></table><p class="muted">Won against 6+ bidders: wins out of bids in tenders with six or more competitors since 2024. Bid cost lost: preparation cost of those bids beyond the margin they could be expected to bring (0.6% bid cost, 3% margin).</p>
-
-<h2>Call sheets</h2>
-<p class="muted">One per company: the evidence, the tender that makes this week the moment,
-and how to open.</p>
-<div class="calls"><article class="call" id="call-bygg-dialog-ab">
-<header><span class="rank">1</span><h3>Bygg Dialog AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 28 tenders with six or more competitors since 2024 and won 5.</p><p class="contrast">With up to five bidders it won 17 of 46; with six or more, 5 of 28.</p>
-<div class="nums"><div><b>28</b><span>bids with 6+ competitors</span></div>
-<div><b>5</b><span>of them won</span></div>
-<div><b>51 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Locum AB</b> published <a href="https://ted.europa.eu/en/notice/-/detail/799685-2026">Ramavtal markentreprenad på Solna sjukhusområde</a>.
-Deadline 19 Jan, about 6 bidders expected.
-<span class="hook-why">It has bid on 4 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 28 public tenders with six or more competitors since 2024 and won 5. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-bygg-dialog-ab">Full record ↓</a>
-</article><article class="call" id="call-ssea-svensk-samverkansentreprenadaktiebolag">
-<header><span class="rank">2</span><h3>SSEA Svensk Samverkansentreprenadaktiebolag</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 12 tenders with six or more competitors since 2024 and won 2.</p>
-<div class="nums"><div><b>12</b><span>bids with 6+ competitors</span></div>
-<div><b>2</b><span>of them won</span></div>
-<div><b>40 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Fastighetskontoret</b> published <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">Nybyggnation multihall Enskede IP</a>.
-Deadline 29 Dec, about 2 bidders expected.
-<span class="hook-why">It has bid on 3 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 12 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-ssea-svensk-samverkansentreprenadaktiebolag">Full record ↓</a>
-</article><article class="call" id="call-byggpartner-i-dalarna-ab">
-<header><span class="rank">3</span><h3>Byggpartner i Dalarna AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 21 tenders with six or more competitors since 2024 and won 0.</p><p class="contrast">With up to five bidders it won 6 of 25; with six or more, 0 of 21.</p>
-<div class="nums"><div><b>21</b><span>bids with 6+ competitors</span></div>
-<div><b>0</b><span>of them won</span></div>
-<div><b>30 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Eskilstuna Kommunfastigheter Aktiebolag</b> published <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">Ramavtal Byggarbeten</a>.
-Deadline 14 Jan, about 6 bidders expected.
-<span class="hook-why">It has bid on 7 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 21 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-byggpartner-i-dalarna-ab">Full record ↓</a>
-</article><article class="call" id="call-tuna-entreprenad-ab">
-<header><span class="rank">4</span><h3>Tuna Entreprenad AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 15 tenders with six or more competitors since 2024 and won 3.</p><p class="contrast">With up to five bidders it won 4 of 5; with six or more, 3 of 15.</p>
-<div class="nums"><div><b>15</b><span>bids with 6+ competitors</span></div>
-<div><b>3</b><span>of them won</span></div>
-<div><b>23 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Eskilstuna Kommunfastigheter Aktiebolag</b> published <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">Ramavtal Byggarbeten</a>.
-Deadline 14 Jan, about 6 bidders expected.
-<span class="hook-why">It has bid on 8 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 15 public tenders with six or more competitors since 2024 and won 3. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-tuna-entreprenad-ab">Full record ↓</a>
-</article><article class="call" id="call-in3prenor-ab">
-<header><span class="rank">5</span><h3>In3prenör AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 12 tenders with six or more competitors since 2024 and won 2.</p><p class="contrast">With up to five bidders it won 7 of 17; with six or more, 2 of 12.</p>
-<div class="nums"><div><b>12</b><span>bids with 6+ competitors</span></div>
-<div><b>2</b><span>of them won</span></div>
-<div><b>21 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Fastighetskontoret</b> published <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">Nybyggnation multihall Enskede IP</a>.
-Deadline 29 Dec, about 2 bidders expected.
-<span class="hook-why">It has bid on 4 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 12 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-in3prenor-ab">Full record ↓</a>
-</article><article class="call" id="call-jsb-construction-ab">
-<header><span class="rank">6</span><h3>JSB Construction AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 26 tenders with six or more competitors since 2024 and won 0.</p><p class="contrast">With up to five bidders it won 3 of 20; with six or more, 0 of 26.</p>
-<div class="nums"><div><b>26</b><span>bids with 6+ competitors</span></div>
-<div><b>0</b><span>of them won</span></div>
-<div><b>9 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Skolfastigheter i Stockholm Aktiebolag (SISAB)</b> published <a href="https://ted.europa.eu/en/notice/-/detail/795738-2026">Winquists väg 24, ny förskola</a>.
-Deadline 22 Jan, about 4 bidders expected.
-<span class="hook-why">It has bid on 3 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 26 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-jsb-construction-ab">Full record ↓</a>
-</article><article class="call" id="call-floden-byggnads-ab">
-<header><span class="rank">7</span><h3>Floden Byggnads AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 24 tenders with six or more competitors since 2024 and won 3.</p><p class="contrast">With up to five bidders it won 5 of 14; with six or more, 3 of 24.</p>
-<div class="nums"><div><b>24</b><span>bids with 6+ competitors</span></div>
-<div><b>3</b><span>of them won</span></div>
-<div><b>8 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Västra Götalandsregionen</b> published <a href="https://ted.europa.eu/en/notice/-/detail/806139-2026">VF - Nybyggnation Tågdepå Sandbäck</a>.
-Deadline 13 Dec, about 4 bidders expected.
-<span class="hook-why">It has bid on 2 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 24 public tenders with six or more competitors since 2024 and won 3. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-floden-byggnads-ab">Full record ↓</a>
-</article><article class="call" id="call-byggmastar-n-i-skane-ab">
-<header><span class="rank">8</span><h3>Byggmästar´n i Skåne AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 20 tenders with six or more competitors since 2024 and won 4.</p>
-<div class="nums"><div><b>20</b><span>bids with 6+ competitors</span></div>
-<div><b>4</b><span>of them won</span></div>
-<div><b>7 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Serviceförvaltningen (SEF)</b> published <a href="https://ted.europa.eu/en/notice/-/detail/796249-2026">Hammars Park förskola</a>.
-Deadline 11 Jan, about 5 bidders expected.
-<span class="hook-why">It has bid on 15 tenders for buildings in South Sweden.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 20 public tenders with six or more competitors since 2024 and won 4. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-byggmastar-n-i-skane-ab">Full record ↓</a>
-</article></div>
-<details class="more-calls"><summary>Show 12 more companies</summary>
-<div class="calls"><article class="call" id="call-bravida-sverige-ab">
-<header><span class="rank">9</span><h3>Bravida Sverige AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 8 tenders with six or more competitors since 2024 and won 0.</p><p class="contrast">With up to five bidders it won 3 of 15; with six or more, 0 of 8.</p>
-<div class="nums"><div><b>8</b><span>bids with 6+ competitors</span></div>
-<div><b>0</b><span>of them won</span></div>
-<div><b>7 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Locum AB</b> published <a href="https://ted.europa.eu/en/notice/-/detail/799685-2026">Ramavtal markentreprenad på Solna sjukhusområde</a>.
-Deadline 19 Jan, about 6 bidders expected.
-<span class="hook-why">It has bid on 2 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 8 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-bravida-sverige-ab">Full record ↓</a>
-</article><article class="call" id="call-wastbygg-entreprenad-ab">
-<header><span class="rank">10</span><h3>Wästbygg Entreprenad AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 13 tenders with six or more competitors since 2024 and won 1.</p>
-<div class="nums"><div><b>13</b><span>bids with 6+ competitors</span></div>
-<div><b>1</b><span>of them won</span></div>
-<div><b>6 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Serviceförvaltningen (SEF)</b> published <a href="https://ted.europa.eu/en/notice/-/detail/796249-2026">Hammars Park förskola</a>.
-Deadline 11 Jan, about 5 bidders expected.
-<span class="hook-why">It has bid on 7 tenders for buildings in South Sweden.</span></p></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 13 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-wastbygg-entreprenad-ab">Full record ↓</a>
-</article><article class="call" id="call-betbygg-sverige-ab">
-<header><span class="rank">11</span><h3>Betbygg Sverige AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 13 tenders with six or more competitors since 2024 and won 0.</p><p class="contrast">With up to five bidders it won 1 of 5; with six or more, 0 of 13.</p>
-<div class="nums"><div><b>13</b><span>bids with 6+ competitors</span></div>
-<div><b>0</b><span>of them won</span></div>
-<div><b>6 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Serviceförvaltningen (SEF)</b> published <a href="https://ted.europa.eu/en/notice/-/detail/796249-2026">Hammars Park förskola</a>.
-Deadline 11 Jan, about 5 bidders expected.
-<span class="hook-why">It has bid on 6 tenders for buildings in South Sweden.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 13 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-betbygg-sverige-ab">Full record ↓</a>
-</article><article class="call" id="call-arka-energy-ab">
-<header><span class="rank">12</span><h3>Arka Energy AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 6 tenders with six or more competitors since 2024 and won 1.</p>
-<div class="nums"><div><b>6</b><span>bids with 6+ competitors</span></div>
-<div><b>1</b><span>of them won</span></div>
-<div><b>5 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Oxelösunds kommun</b> published <a href="https://ted.europa.eu/en/notice/-/detail/796582-2026">Samverkan Badhus &amp; Sporthall Oxelösund</a>.
-Deadline 15 Dec, about 5 bidders expected.
-<span class="hook-why">It has bid on 3 tenders for other construction in East Middle Sweden.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 6 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-arka-energy-ab">Full record ↓</a>
-</article><article class="call" id="call-arcona-aktiebolag">
-<header><span class="rank">13</span><h3>Arcona Aktiebolag</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 10 tenders with six or more competitors since 2024 and won 4.</p>
-<div class="nums"><div><b>10</b><span>bids with 6+ competitors</span></div>
-<div><b>4</b><span>of them won</span></div>
-<div><b>5 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Fastighetskontoret</b> published <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">Nybyggnation multihall Enskede IP</a>.
-Deadline 29 Dec, about 2 bidders expected.
-<span class="hook-why">It has bid on 9 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 10 public tenders with six or more competitors since 2024 and won 4. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-arcona-aktiebolag">Full record ↓</a>
-</article><article class="call" id="call-sh-bygg-sten-anlaggning-ab">
-<header><span class="rank">14</span><h3>SH Bygg Sten &amp; Anläggning AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 24 tenders with six or more competitors since 2024 and won 2.</p><p class="contrast">With up to five bidders it won 6 of 21; with six or more, 2 of 24.</p>
-<div class="nums"><div><b>24</b><span>bids with 6+ competitors</span></div>
-<div><b>2</b><span>of them won</span></div>
-<div><b>4 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Fastighetskontoret</b> published <a href="https://ted.europa.eu/en/notice/-/detail/812503-2026">Nybyggnation multihall Enskede IP</a>.
-Deadline 29 Dec, about 2 bidders expected.
-<span class="hook-why">It has bid on 2 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 24 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-sh-bygg-sten-anlaggning-ab">Full record ↓</a>
-</article><article class="call" id="call-tage-soner-i-varberg-ab">
-<header><span class="rank">15</span><h3>Tage &amp; Söner i Varberg AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 8 tenders with six or more competitors since 2024 and won 1.</p><p class="contrast">With up to five bidders it won 1 of 5; with six or more, 1 of 8.</p>
-<div class="nums"><div><b>8</b><span>bids with 6+ competitors</span></div>
-<div><b>1</b><span>of them won</span></div>
-<div><b>4 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Rambo AB</b> published <a href="https://ted.europa.eu/en/notice/-/detail/810655-2026">Upphandling av entreprenadmaskiner inkl förare</a>.
-Deadline 22 Dec, about 6 bidders expected.
-<span class="hook-why">It has bid on 4 tenders for other construction in West Sweden.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 8 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-tage-soner-i-varberg-ab">Full record ↓</a>
-</article><article class="call" id="call-hmb-construction-ab">
-<header><span class="rank">16</span><h3>HMB Construction AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 14 tenders with six or more competitors since 2024 and won 2.</p>
-<div class="nums"><div><b>14</b><span>bids with 6+ competitors</span></div>
-<div><b>2</b><span>of them won</span></div>
-<div><b>4 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Eskilstuna Kommunfastigheter Aktiebolag</b> published <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">Ramavtal Byggarbeten</a>.
-Deadline 14 Jan, about 6 bidders expected.
-<span class="hook-why">It has bid on 6 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 14 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-hmb-construction-ab">Full record ↓</a>
-</article><article class="call" id="call-ed-bygg-sverige-ab">
-<header><span class="rank">17</span><h3>ED Bygg Sverige AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 10 tenders with six or more competitors since 2024 and won 2.</p>
-<div class="nums"><div><b>10</b><span>bids with 6+ competitors</span></div>
-<div><b>2</b><span>of them won</span></div>
-<div><b>4 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Eskilstuna Kommunfastigheter Aktiebolag</b> published <a href="https://ted.europa.eu/en/notice/-/detail/800606-2026">Ramavtal Byggarbeten</a>.
-Deadline 14 Jan, about 6 bidders expected.
-<span class="hook-why">It has bid on 3 earlier tenders from this buyer.</span></p><div class="hook-more">+2 more this week</div></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 10 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-ed-bygg-sverige-ab">Full record ↓</a>
-</article><article class="call" id="call-lagans-byggnads-aktiebolag">
-<header><span class="rank">18</span><h3>Lagans Byggnads Aktiebolag</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 14 tenders with six or more competitors since 2024 and won 6.</p>
-<div class="nums"><div><b>14</b><span>bids with 6+ competitors</span></div>
-<div><b>6</b><span>of them won</span></div>
-<div><b>4 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-<div class="hook"><div class="hook-label">Why now</div>
-<p><b>Serviceförvaltningen (SEF)</b> published <a href="https://ted.europa.eu/en/notice/-/detail/796249-2026">Hammars Park förskola</a>.
-Deadline 11 Jan, about 5 bidders expected.
-<span class="hook-why">It has bid on 3 tenders for buildings in South Sweden.</span></p></div>
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 14 public tenders with six or more competitors since 2024 and won 6. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-lagans-byggnads-aktiebolag">Full record ↓</a>
-</article><article class="call" id="call-peterson-hansson-bygg-ab">
-<header><span class="rank">19</span><h3>Peterson &amp; Hansson Bygg AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 19 tenders with six or more competitors since 2024 and won 3.</p>
-<div class="nums"><div><b>19</b><span>bids with 6+ competitors</span></div>
-<div><b>3</b><span>of them won</span></div>
-<div><b>5 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 19 public tenders with six or more competitors since 2024 and won 3. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-peterson-hansson-bygg-ab">Full record ↓</a>
-</article><article class="call" id="call-mta-bygg-anlaggning-ab">
-<header><span class="rank">20</span><h3>MTA Bygg &amp; Anläggning AB</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">Bid on 19 tenders with six or more competitors since 2024 and won 3.</p>
-<div class="nums"><div><b>19</b><span>bids with 6+ competitors</span></div>
-<div><b>3</b><span>of them won</span></div>
-<div><b>5 MSEK</b><span>bid cost beyond expected margin</span></div></div>
-
-<p class="opener"><span class="hook-label">Open with</span> “You have bid on 19 public tenders with six or more competitors since 2024 and won 3. How do you decide which tenders are worth the bid cost?”</p>
-<a class="more" href="#brief-mta-bygg-anlaggning-ab">Full record ↓</a>
-</article></div></details>
-
-<h3>National groups</h3>
-<p class="muted">Listed apart: a group-level sale, decided differently.</p>
-<div class="scroll"><table><thead><tr><th>Company</th><th>Bids with 6+</th><th>Won</th><th>MSEK</th><th>Tender this week from</th></tr></thead><tbody><tr><td>NCC Sverige AB</td><td>66</td><td>4</td><td>60</td><td>Specialfastigheter Sverige AB</td></tr><tr><td>Skanska Sverige AB</td><td>70</td><td>12</td><td>56</td><td>Trafikverket Myndighet</td></tr><tr><td>Peab Sverige AB</td><td>86</td><td>8</td><td>46</td><td>Eskilstuna Kommunfastigheter Aktiebolag</td></tr><tr><td>Veidekke Entreprenad AB</td><td>21</td><td>1</td><td>10</td><td>Trafikverket Myndighet</td></tr><tr><td>Peab Anläggning AB</td><td>44</td><td>6</td><td>6</td><td>Trafikverket Myndighet</td></tr><tr><td>Svevia AB</td><td>30</td><td>2</td><td>4</td><td>Trafikverket Myndighet</td></tr></tbody></table></div>
-<p class="muted">Checked against Bolagsverket's register of 2026-11-23; left out
-because they are not active: Serneke Sverige AB (bankruptcy, since 2025-01-07); Henrik Anderssons Byggnads AB (bankruptcy, since 2024-11-11); Tage &amp; Söner Byggnads AB (bankruptcy, since 2025-12-23); Install Infra I Norr AB (ongoing procedure (FUOL), since 2026-09-02); EMC SYD AB (deregistered after bankruptcy, since 2026-10-06).</p>
-
 <h2>Why these companies</h2>
 <p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
 every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
@@ -467,6 +188,11 @@ than 6 bidders. Companies with at least five long shots are listed,
 ranked by the cost column: what the long shots cost beyond the
 margin they could be expected to bring: a lower bound, because tenders below the EU
 threshold are not in the data.</p>
+<h3>National groups</h3>
+<p class="muted">Listed apart: a group-level sale, decided differently.</p>
+<div class="scroll"><table><thead><tr><th>Company</th><th>Bids with 6+</th><th>Won</th><th>MSEK</th><th>Tender this week from</th></tr></thead><tbody><tr><td>NCC Sverige AB</td><td>66</td><td>4</td><td>60</td><td>Specialfastigheter Sverige AB</td></tr><tr><td>Skanska Sverige AB</td><td>70</td><td>12</td><td>56</td><td>Trafikverket Myndighet</td></tr><tr><td>Peab Sverige AB</td><td>86</td><td>8</td><td>46</td><td>Eskilstuna Kommunfastigheter Aktiebolag</td></tr><tr><td>Veidekke Entreprenad AB</td><td>21</td><td>1</td><td>10</td><td>Trafikverket Myndighet</td></tr><tr><td>Peab Anläggning AB</td><td>44</td><td>6</td><td>6</td><td>Trafikverket Myndighet</td></tr><tr><td>Svevia AB</td><td>30</td><td>2</td><td>4</td><td>Trafikverket Myndighet</td></tr></tbody></table></div>
+<p class="muted">Left out because not active in Bolagsverket's register:
+Serneke Sverige AB (bankruptcy, since 2025-01-07); Henrik Anderssons Byggnads AB (bankruptcy, since 2024-11-11); Tage &amp; Söner Byggnads AB (bankruptcy, since 2025-12-23); Install Infra I Norr AB (ongoing procedure (FUOL), since 2026-09-02); EMC SYD AB (deregistered after bankruptcy, since 2026-10-06).</p>
 <h3>Full records</h3>
 <details class="brief" id="brief-bygg-dialog-ab"><summary><span>Bygg Dialog AB</span>
 <span class="muted">28 long shots · 51.0 MSEK</span></summary>

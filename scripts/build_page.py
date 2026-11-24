@@ -217,61 +217,38 @@ def short_date(iso: str | None) -> str:
     return f"{int(d)} {months[int(m) - 1]}"
 
 
-def call_card(c: dict, rank: int) -> str:
-    hook = ""
-    if c["this_week"]:
-        h = c["this_week"][0]
-        more = len(c["this_week"]) - 1
-        extra = f'<div class="hook-more">+{more} more this week</div>' if more > 0 else ""
-        hook = f"""<div class="hook"><div class="hook-label">Why now</div>
-<p><b>{e(h["buyer"])}</b> published <a href="{e(h["url"])}">{e(h["title"])}</a>.
-Deadline {e(short_date(h["deadline"]))}, about {h["expected_bidders"]:.0f} bidders expected.
-<span class="hook-why">{e(h["reason"][0].upper() + h["reason"][1:])}.</span></p>{extra}</div>"""
-    contrast = f'<p class="contrast">{e(c["contrast"])}</p>' if c["contrast"] else ""
-    return f"""<article class="call" id="call-{e(c["slug"])}">
-<header><span class="rank">{rank}</span><h3>{e(c["name"])}</h3>
-<span class="chip ok">Active</span></header>
-<p class="why">{e(c["why"])}</p>{contrast}
-<div class="nums"><div><b>{c["long_shots"]}</b><span>bids with 6+ competitors</span></div>
-<div><b>{c["long_shot_wins"]}</b><span>of them won</span></div>
-<div><b>{c["cost_msek"]:.0f} MSEK</b><span>bid cost beyond expected margin</span></div></div>
-{hook}
-<p class="opener"><span class="hook-label">Open with</span> “{e(c["opener"])}”</p>
-<a class="more" href="#brief-{e(c["slug"])}">Full record ↓</a>
-</article>"""
+CLASS_LABEL = {"hot": "Hot", "warm": "Warm", "cold": "Cold"}
 
 
-def clip(text: str, n: int) -> str:
-    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+def emphasise(text: str) -> str:
+    """Bold the figures a skimming reader needs: percentages and "lost all N"."""
+    import re
+
+    out = e(text)
+    out = re.sub(r"(Lost all \d+)", r"<b>\1</b>", out)
+    return re.sub(r"(\d+%)", r"<b>\1</b>", out)
 
 
-def call_table(rows: list[dict]) -> str:
+def lead_table(rows: list[dict]) -> str:
     body = []
-    for i, c in enumerate(rows, 1):
-        if c["this_week"]:
-            h = c["this_week"][0]
-            now = (
-                f"<b>{e(h['buyer'])}</b> · {e(clip(h['title'], 48))}"
-                f'<span class="due">deadline {e(short_date(h["deadline"]))}</span>'
-            )
-        else:
-            now = '<span class="muted">no matching tender this week</span>'
+    for c in rows:
+        now = (
+            f'{e(c["now_text"])} <a href="{e(c["now_url"])}">View tender</a>'
+            if c["now_text"]
+            else '<span class="quiet">No new tender this week.</span>'
+        )
         body.append(
-            f'<tr><td class="n">{i}</td>'
-            f'<td><a class="co" href="#call-{e(c["slug"])}">{e(c["name"])}</a></td>'
-            f'<td class="num" data-label="Won against 6+ bidders">'
-            f"<b>{c['long_shot_wins']}</b> of {c['long_shots']}</td>"
-            f'<td class="num" data-label="Bid cost lost"><b>{c["cost_msek"]:.0f}</b> MSEK</td>'
-            f'<td class="now" data-label="Why now">{now}</td></tr>'
+            f'<tr class="{c["class"]}">'
+            f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a></td>'
+            f'<td><span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
+            f'<td data-label="Why this lead">{emphasise(c["why_text"])}</td>'
+            f'<td data-label="Why now">{now}</td></tr>'
         )
     return (
-        '<table class="calltable"><thead><tr><th></th><th>Company</th>'
-        "<th>Won against<br>6+ bidders</th><th>Bid cost<br>lost</th>"
-        "<th>Why now: their kind of tender, published this week</th>"
-        f"</tr></thead><tbody>{''.join(body)}</tbody></table>"
-        '<p class="muted">Won against 6+ bidders: wins out of bids in tenders with six or more '
-        "competitors since 2024. Bid cost lost: preparation cost of those bids beyond the margin "
-        "they could be expected to bring (0.6% bid cost, 3% margin).</p>"
+        '<table class="leads"><colgroup><col class="c-lead"><col class="c-class">'
+        '<col class="c-why"><col class="c-now"></colgroup><thead><tr><th>Lead</th><th>Class</th>'
+        "<th>Why this lead</th><th>Why now</th></tr></thead>"
+        f"<tbody>{''.join(body)}</tbody></table>"
     )
 
 
@@ -315,109 +292,93 @@ def signal_table(tenders: list[dict], limit: int = 10) -> str:
 
 
 STYLE = """
-:root{--bg:#f6f7fb;--fg:#14171f;--muted:#5a6172;--line:#e1e4ec;--card:#ffffff;
---brand:#1d4ed8;--brand-ink:#ffffff;--hero1:#1e3a8a;--hero2:#1d4ed8;
---warm:#b45309;--warm-bg:#fff7ed;--warm-line:#fed7aa;--ok:#15803d;--ok-bg:#dcfce7;
---accent:#1d4ed8;--accent2:#ea580c;--good:#15803d;--grid:#e8ebf2;--quote:#eef2ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--fg:#e8eaf0;
---muted:#9aa3b5;--line:#262c3a;--card:#161b26;--brand:#7aa2ff;--brand-ink:#0e1117;
---hero1:#172554;--hero2:#1e3a8a;--warm:#fdba74;--warm-bg:#2a1a0c;--warm-line:#7c2d12;
---ok:#86efac;--ok-bg:#14301f;--accent:#7aa2ff;--accent2:#fb923c;--good:#86efac;--grid:#222836;
---quote:#1a2140}}
-:root[data-theme="dark"]{--bg:#0e1117;--fg:#e8eaf0;--muted:#9aa3b5;--line:#262c3a;
---card:#161b26;--brand:#7aa2ff;--brand-ink:#0e1117;--hero1:#172554;--hero2:#1e3a8a;
---warm:#fdba74;--warm-bg:#2a1a0c;--warm-line:#7c2d12;--ok:#86efac;--ok-bg:#14301f;
---accent:#7aa2ff;--accent2:#fb923c;--good:#86efac;--grid:#222836;--quote:#1a2140}
+:root{--bg:#fffaf0;--paper:#fffefa;--fg:#262626;--muted:#616161;--quiet:#9b9691;
+--line:#d7d2c8;--navy:#0a142d;--red:#ff1e00;--blue:#0099ff;--cream:#f5f0e6;
+--card:#fffefa;--brand:#0a142d;--accent:#0099ff;--accent2:#ff1e00;--good:#0a7a4f;
+--grid:#e6e1d7;--warm:#ff1e00;--quote:#f5f0e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a142d;--paper:#0e1a38;
+--fg:#f5f0e6;--muted:#c8c3b9;--quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;
+--brand:#f5f0e6;--accent:#4db8ff;--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}}
+:root[data-theme="dark"]{--bg:#0a142d;--paper:#0e1a38;--fg:#f5f0e6;--muted:#c8c3b9;
+--quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
+--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
-"Segoe UI",sans-serif}
-.wrap,main{max-width:920px;margin:0 auto;padding:0 16px}
-main{padding-bottom:64px}
-.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:48px 0 40px}
-.hero .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;opacity:.85;margin:0}
-.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:10px 0 14px}
-.hero .sub{font-size:1.12rem;max-width:680px;opacity:.95;margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-border-radius:999px;padding:4px 12px;font-size:.88rem}
-.steps{list-style:none;padding:0;margin:-22px 0 8px;display:grid;gap:10px;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
-box-shadow:0 4px 14px rgba(15,23,42,.06);counter-increment:s}
-.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;
-border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.85rem;
-margin-right:8px}
-.steps b{font-size:1rem}.steps span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
-h1{font-size:1.9rem;line-height:1.2;margin:0 0 12px}
-h2{font-size:1.45rem;margin:56px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-h2.first{border-top:0;margin-top:36px;padding-top:0}
-h3{font-size:1.08rem;margin:26px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
-p{margin:8px 0}a{color:var(--brand)}.muted{color:var(--muted);font-size:.9rem}
-.lead{font-size:1.08rem}
-.calls{display:grid;gap:14px}
-.call{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-box-shadow:0 2px 10px rgba(15,23,42,.05)}
-.call header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.call h3{margin:0;font-size:1.2rem;flex:1}
-.rank{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;
-background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.9rem}
-.chip{font-size:.78rem;border-radius:999px;padding:2px 10px;font-weight:600}
-.chip.ok{background:var(--ok-bg);color:var(--ok)}
-.call .why{font-size:1.08rem;font-weight:600;margin:12px 0 2px}
-.call .contrast{color:var(--muted);margin:0 0 6px}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.nums div{background:var(--bg);border-radius:10px;padding:8px 10px}
-.nums b{display:block;font-size:1.25rem}.nums span{color:var(--muted);font-size:.8rem;line-height:1.3;display:block}
-.hook{background:var(--warm-bg);border:1px solid var(--warm-line);border-left:4px solid var(--warm);
-border-radius:10px;padding:10px 14px;margin:10px 0}
-.hook p{margin:2px 0}.hook-why{color:var(--muted)}
-.hook-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--warm)}
-.hook-more{font-size:.82rem;color:var(--muted);margin-top:4px}
-.opener{margin:8px 0;font-style:italic}.opener .hook-label{color:var(--brand);font-style:normal;
-margin-right:6px}
-table.calltable th,table.calltable td{text-align:left;vertical-align:middle;padding:10px 8px}
-table.calltable th.num,table.calltable td.num{text-align:right;white-space:nowrap}
-table.calltable thead th:nth-child(3),table.calltable thead th:nth-child(4){text-align:right;white-space:nowrap}
-.calltable td.n{color:var(--muted);width:28px}
-.calltable .co{font-weight:700;font-size:1.02rem;text-decoration:none}
-.calltable td.num b{font-size:1.1rem}
-.calltable .due{display:block;color:var(--warm);font-size:.82rem;font-weight:600}
-.calltable tbody tr:hover{background:var(--quote)}
-@media (max-width:640px){.calltable thead{display:none}
-.calltable tr{display:grid;grid-template-columns:28px 1fr 1fr;gap:2px 10px;padding:12px 0;
-border-bottom:1px solid var(--line)}
-.calltable td{border:0;padding:2px 0}.calltable td.n{grid-row:span 3}
-.calltable td:nth-child(2){grid-column:2/4}
-table.calltable td.num{text-align:left}.calltable td.num::before,.calltable td.now::before{
-content:attr(data-label);display:block;color:var(--muted);font-size:.72rem;font-weight:600}
-.calltable td.now{grid-column:2/4}}
-.more{font-size:.9rem;font-weight:600;text-decoration:none}
-details.more-calls{margin:14px 0}
-details.more-calls>summary{cursor:pointer;font-weight:600;color:var(--brand);padding:10px 0}
-.findings{display:grid;gap:12px;margin:20px 0;padding:0;list-style:none}
-.findings li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
-border-radius:10px;padding:14px 16px}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,h4,.bar,.badge,th,.legend{font-family:Tektur,Geist,system-ui,sans-serif}
+a{color:var(--fg);text-decoration-color:var(--red);text-underline-offset:3px}
+.frame{max-width:1120px;margin:0 auto;border-left:1px solid var(--line);
+border-right:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);
+font-size:.95rem}
+.bar .mark{width:14px;height:14px;background:var(--red);transform:skewY(-20deg)}
+.bar .week{margin-left:auto;color:var(--muted)}
+.title{padding:40px 24px 28px;border-bottom:1px solid var(--line)}
+.title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 14px;font-weight:600;
+letter-spacing:-.01em}
+.title p{margin:0;max-width:640px;font-size:1.08rem;color:var(--muted)}
+.list{padding:8px 24px 28px}
+table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
+table-layout:fixed}
+table.leads .c-lead{width:25%}table.leads .c-class{width:9%}table.leads .c-why{width:30%}
+table.leads .c-now{width:36%}
+table.leads td b{font-weight:600}
+table.leads th{font-weight:500;font-size:.85rem;color:var(--muted);text-align:left;
+padding:12px 10px;border-bottom:1px solid var(--fg)}
+table.leads td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;
+text-align:left}
+table.leads td.lead{font-family:Tektur,Geist,sans-serif;font-weight:600;font-size:1.02rem;
+overflow-wrap:anywhere;padding-right:16px}
+table.leads td.lead a{text-decoration:none}
+table.leads td.lead a:hover{color:var(--red)}
+table.leads tr.cold td{color:var(--muted)}
+.quiet{color:var(--quiet)}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;
+text-transform:uppercase;padding:3px 8px;border-radius:3px;line-height:1.3}
+.badge.hot{background:var(--red);color:#fff}
+.badge.warm{background:var(--navy);color:var(--bg)}
+.badge.cold{border:1px solid var(--quiet);color:var(--quiet)}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;
+color:var(--muted);margin:6px 0}
+.legend .badge{margin-left:8px}.legend .badge:first-child{margin-left:0}
+.note{font-size:.82rem;color:var(--quiet);max-width:760px;margin:8px 0 0}
+main{max-width:1120px;margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
+border-right:1px solid var(--line)}
+h2{font-size:1.5rem;font-weight:600;margin:0 -24px 10px;padding:28px 24px 0;
+border-top:1px solid var(--line)}
+h3{font-size:1.1rem;font-weight:600;margin:26px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
+p{margin:8px 0}.muted{color:var(--muted);font-size:.9rem}
+.lead{font-size:1.05rem}
+.findings{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.findings li{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);
+padding:14px 16px}
 .findings b{display:block;margin-bottom:2px}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-th{font-weight:600;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
+th{font-weight:500;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
 table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
 svg{width:100%;height:auto;display:block;margin:12px 0}
 svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:14px}
 svg .axis{fill:var(--muted);font-size:15px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
-svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.75}
+svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.8}
 svg .bar-a{fill:var(--accent2)}svg .bar-b{fill:var(--accent)}
-.legend{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
-details.brief{background:var(--card);border:1px solid var(--line);border-radius:10px;
-margin:8px 0;padding:0 14px}
+details.brief{background:var(--paper);border:1px solid var(--line);margin:8px 0;padding:0 14px}
 details.brief summary{cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;
-gap:12px;flex-wrap:wrap}
+gap:12px;flex-wrap:wrap;font-family:Tektur,Geist,sans-serif}
 details.brief[open]{padding-bottom:12px}
+details.brief:target{outline:2px solid var(--red)}
 .pass{color:var(--good);font-weight:600}
 footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-@media (max-width:560px){.nums{grid-template-columns:1fr 1fr 1fr}.nums b{font-size:1.05rem}
-.call{padding:14px}}
+@media (max-width:720px){table.leads thead{display:none}
+table.leads tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+table.leads td{display:block;border:0;padding:3px 0}
+table.leads{table-layout:auto}table.leads colgroup{display:none}
+table.leads td.lead{display:inline-block;margin-right:8px}
+table.leads td:nth-child(2){display:inline-block}
+table.leads td[data-label]::before{content:attr(data-label);display:block;font-family:Tektur,sans-serif;
+font-size:.72rem;color:var(--quiet);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+.title,.list,.bar{padding-left:16px;padding-right:16px}main{padding:0 16px 48px}
+h2{margin:0 -16px 10px;padding:24px 16px 0}}
 """
 
 
@@ -475,56 +436,43 @@ def main() -> None:
     )
     tenders = signal["tenders"]
     regional = calls["regional"]
-    with_hook = sum(1 for c in regional if c["this_week"])
-    shown, rest = regional[:8], regional[8:]
-    cards = "".join(call_card(c, i + 1) for i, c in enumerate(shown))
-    more_cards = "".join(call_card(c, i + 9) for i, c in enumerate(rest))
 
     page = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tender Model</title>
+<title>Lead Classification</title>
 <meta name="description" content="What Swedish and European public construction tenders say about who wins, how crowded a tender will be, and which firms spend most on long shots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{STYLE}</style>
 </head>
 <body>
-<section class="hero"><div class="wrap">
-<p class="eyebrow">Prospecting from public tender data · Swedish construction</p>
-<h1>Who to call this week, and what to say</h1>
-<p class="sub">Construction firms that keep paying to bid on public tenders they are unlikely
-to win. For each one: the evidence from its own bids, a tender published this week that makes
-now the moment to call, and an opening question.</p>
-<div class="chips"><span>{len(regional)} regional and mid-size firms</span>
-<span>{with_hook} with a reason to call this week</span>
-<span>Week of {e(short_date(signal["from"]))}–{e(short_date(signal["to"]))}</span>
-<span>Bankruptcy-checked {e(short_date(calls["status_date"]))}</span></div>
-</div></section>
+<div class="frame">
+<header class="bar"><span class="mark"></span><span>tender-model</span>
+<span class="week">Week of {e(short_date(signal["from"]))} – {e(short_date(signal["to"]))}</span></header>
+
+<section class="title">
+<h1>Lead classification</h1>
+<p>Swedish contractors that keep bidding on public tenders they are unlikely to win,
+and a reason to call them this week.</p>
+</section>
+
+<section class="list">
+{lead_table(regional)}
+<p class="legend"><span class="badge hot">Hot</span> new tender this week from a buyer they bid
+for before <span class="badge warm">Warm</span> new tender this week in their usual work and
+region <span class="badge cold">Cold</span> nothing new this week</p>
+<p class="note">Bids since January 2024 on Swedish public construction tenders above the EU
+threshold, where every bidder is published. "6+ competitors": tenders with six or more bids,
+where the chance of winning is about 1 in 6 or less. Companies checked against Bolagsverket
+for bankruptcy on {e(short_date(calls["status_date"]))}.</p>
+</section>
+</div>
 
 <main>
-<ol class="steps">
-<li><b>Pick a company</b><span>Ranked by what crowded tenders cost it; those with a tender this week first.</span></li>
-<li><b>Read why</b><span>Its own record: how often it bids against six or more competitors, and how often it wins.</span></li>
-<li><b>Call about this week's tender</b><span>Use the tender as the reason to call now, and open with the question.</span></li>
-</ol>
-
-<h2 class="first">Call list</h2>
-{call_table(regional)}
-
-<h2>Call sheets</h2>
-<p class="muted">One per company: the evidence, the tender that makes this week the moment,
-and how to open.</p>
-<div class="calls">{cards}</div>
-<details class="more-calls"><summary>Show {len(rest)} more companies</summary>
-<div class="calls">{more_cards}</div></details>
-
-<h3>National groups</h3>
-<p class="muted">Listed apart: a group-level sale, decided differently.</p>
-{groups_table(calls["groups"])}
-<p class="muted">Checked against Bolagsverket's register of {e(acc["status_date"])}; left out
-because they are not active: {excluded_text(acc["excluded_not_active"])}.</p>
-
 <h2>Why these companies</h2>
 <p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
 every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
@@ -591,6 +539,11 @@ than {base["min_bidders"]} bidders. Companies with at least five long shots are 
 ranked by the cost column: what the long shots cost beyond the
 margin they could be expected to bring: a lower bound, because tenders below the EU
 threshold are not in the data.</p>
+<h3>National groups</h3>
+<p class="muted">Listed apart: a group-level sale, decided differently.</p>
+{groups_table(calls["groups"])}
+<p class="muted">Left out because not active in Bolagsverket's register:
+{excluded_text(acc["excluded_not_active"])}.</p>
 <h3>Full records</h3>
 {"".join(brief_html(a) for a in acc["regional"] + acc["groups"])}
 

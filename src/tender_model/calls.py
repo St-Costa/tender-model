@@ -40,3 +40,47 @@ def match_reason(
     if cell_bids >= MIN_CELL_BIDS:
         return f"it has bid on {cell_bids} tenders for {work_type} in {region}", 1, cell_bids
     return None
+
+
+def lead_class(strength: int | None) -> str:
+    """HOT: a new tender this week from a buyer the company bid for before.
+    WARM: a new tender this week of its usual work in its usual region.
+    COLD: nothing new this week."""
+    return {2: "hot", 1: "warm"}.get(strength or 0, "cold")
+
+
+def win_rates(bands: dict[str, dict]) -> tuple[int, int, int, int]:
+    """(wins, bids) with up to five bidders, then with six or more."""
+    few = (bands["2-3"]["wins"] + bands["4-5"]["wins"], bands["2-3"]["bids"] + bands["4-5"]["bids"])
+    many = (
+        bands["6-9"]["wins"] + bands["10+"]["wins"],
+        bands["6-9"]["bids"] + bands["10+"]["bids"],
+    )
+    return few[0], few[1], many[0], many[1]
+
+
+def why_text(bands: dict[str, dict]) -> str:
+    """One plain sentence on the company's record against six or more bidders."""
+    fw, fb, mw, mb = win_rates(bands)
+    if mw == 0:
+        head = f"Lost all {mb} bids against 6+ competitors"
+    else:
+        head = f"Won {mw / mb:.0%} of {mb} bids against 6+ competitors"
+    if fb >= 5:
+        return f"{head}, vs {fw / fb:.0%} with fewer"
+    return head
+
+
+def story_holds(bands: dict[str, dict]) -> bool:
+    """True when the company's own record fits the reason to call.
+
+    Its win rate against six or more bidders must be below its rate with
+    fewer bidders, or, with fewer than five bids against fewer bidders,
+    below 1 in 6 (the long-shot threshold).
+    """
+    fw, fb, mw, mb = win_rates(bands)
+    if mb == 0:
+        return False
+    if fb >= 5:
+        return mw / mb < fw / fb
+    return mw / mb < 1 / 6

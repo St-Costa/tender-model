@@ -14,6 +14,11 @@
       "status": "active",
       "why": "Bid on 28 tenders with six or more competitors since 2024 and won 5.",
       "contrast": "With up to five bidders it won 17 of 46; with six or more, 5 of 28.",
+      "class": "hot",
+      "why_text": "Won 18% of 28 bids against 6+ competitors, vs 37% with fewer",
+      "now_text": "New tender from Locum AB; they bid on 4 of its tenders before. Deadline 19 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/799685-2026",
+      "bid_cost_msek": 177.0,
       "cost_msek": 51.0,
       "bids": 74,
       "wins": 22,
@@ -29,6 +34,8 @@
           "p_six_or_more": 0.5,
           "reason": "it has bid on 4 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "roads and rail",
+          "region": "Stockholm",
           "earlier_bids": 4
         },
         {
@@ -40,6 +47,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 4 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 4
         },
         {
@@ -51,6 +60,8 @@
           "p_six_or_more": 0.38,
           "reason": "it has bid on 11 tenders for other construction in East Middle Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 11
         }
       ],
@@ -65,6 +76,11 @@
       "status": "active",
       "why": "Bid on 12 tenders with six or more competitors since 2024 and won 2.",
       "contrast": null,
+      "class": "hot",
+      "why_text": "Won 17% of 12 bids against 6+ competitors, vs 23% with fewer",
+      "now_text": "New tender from Fastighetskontoret; they bid on 3 of its tenders before. Deadline 29 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+      "bid_cost_msek": 149.2,
       "cost_msek": 40.1,
       "bids": 25,
       "wins": 5,
@@ -80,6 +96,8 @@
           "p_six_or_more": 0.03,
           "reason": "it has bid on 3 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 3
         },
         {
@@ -91,6 +109,8 @@
           "p_six_or_more": 0.5,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "roads and rail",
+          "region": "Stockholm",
           "earlier_bids": 2
         },
         {
@@ -102,6 +122,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 2
         }
       ],
@@ -116,6 +138,11 @@
       "status": "active",
       "why": "Bid on 21 tenders with six or more competitors since 2024 and won 0.",
       "contrast": "With up to five bidders it won 6 of 25; with six or more, 0 of 21.",
+      "class": "hot",
+      "why_text": "Lost all 21 bids against 6+ competitors, vs 24% with fewer",
+      "now_text": "New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 7 of its tenders before. Deadline 14 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+      "bid_cost_msek": 71.6,
       "cost_msek": 29.6,
       "bids": 46,
       "wins": 6,
@@ -131,6 +158,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 7 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 7
         },
         {
@@ -142,6 +171,8 @@
           "p_six_or_more": 0.5,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "roads and rail",
+          "region": "Stockholm",
           "earlier_bids": 2
         },
         {
@@ -153,6 +184,8 @@
           "p_six_or_more": 0.37,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 2
         }
       ],
@@ -167,6 +200,11 @@
       "status": "active",
       "why": "Bid on 15 tenders with six or more competitors since 2024 and won 3.",
       "contrast": "With up to five bidders it won 4 of 5; with six or more, 3 of 15.",
+      "class": "hot",
+      "why_text": "Won 20% of 15 bids against 6+ competitors, vs 80% with fewer",
+      "now_text": "New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 8 of its tenders before. Deadline 14 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+      "bid_cost_msek": 53.5,
       "cost_msek": 23.3,
       "bids": 20,
       "wins": 7,
@@ -182,6 +220,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 8 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 8
         },
         {
@@ -193,6 +233,8 @@
           "p_six_or_more": 0.38,
           "reason": "it has bid on 11 tenders for other construction in East Middle Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 11
         },
         {
@@ -204,6 +246,8 @@
           "p_six_or_more": 0.37,
           "reason": "it has bid on 11 tenders for other construction in East Middle Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 11
         }
       ],
@@ -218,6 +262,11 @@
       "status": "active",
       "why": "Bid on 12 tenders with six or more competitors since 2024 and won 2.",
       "contrast": "With up to five bidders it won 7 of 17; with six or more, 2 of 12.",
+      "class": "hot",
+      "why_text": "Won 17% of 12 bids against 6+ competitors, vs 41% with fewer",
+      "now_text": "New tender from Fastighetskontoret; they bid on 4 of its tenders before. Deadline 29 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+      "bid_cost_msek": 107.7,
       "cost_msek": 20.8,
       "bids": 29,
       "wins": 9,
@@ -233,6 +282,8 @@
           "p_six_or_more": 0.03,
           "reason": "it has bid on 4 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 4
         },
         {
@@ -244,6 +295,8 @@
           "p_six_or_more": 0.5,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "roads and rail",
+          "region": "Stockholm",
           "earlier_bids": 2
         },
         {
@@ -255,6 +308,8 @@
           "p_six_or_more": 0.43,
           "reason": "it has bid on 12 tenders for other construction in Stockholm",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 12
         }
       ],
@@ -269,6 +324,11 @@
       "status": "active",
       "why": "Bid on 26 tenders with six or more competitors since 2024 and won 0.",
       "contrast": "With up to five bidders it won 3 of 20; with six or more, 0 of 26.",
+      "class": "hot",
+      "why_text": "Lost all 26 bids against 6+ competitors, vs 15% with fewer",
+      "now_text": "New tender from Skolfastigheter i Stockholm Aktiebolag (SISAB); they bid on 3 of its tenders before. Deadline 22 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/795738-2026",
+      "bid_cost_msek": 22.4,
       "cost_msek": 8.6,
       "bids": 46,
       "wins": 3,
@@ -284,6 +344,8 @@
           "p_six_or_more": 0.32,
           "reason": "it has bid on 3 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "Stockholm",
           "earlier_bids": 3
         },
         {
@@ -295,6 +357,8 @@
           "p_six_or_more": 0.03,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 2
         },
         {
@@ -306,6 +370,8 @@
           "p_six_or_more": 0.33,
           "reason": "it has bid on 9 tenders for buildings in South Sweden",
           "strength": 1,
+          "work_type": "buildings",
+          "region": "South Sweden",
           "earlier_bids": 9
         }
       ],
@@ -320,6 +386,11 @@
       "status": "active",
       "why": "Bid on 24 tenders with six or more competitors since 2024 and won 3.",
       "contrast": "With up to five bidders it won 5 of 14; with six or more, 3 of 24.",
+      "class": "hot",
+      "why_text": "Won 12% of 24 bids against 6+ competitors, vs 36% with fewer",
+      "now_text": "New tender from Västra Götalandsregionen; they bid on 2 of its tenders before. Deadline 13 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/806139-2026",
+      "bid_cost_msek": 21.2,
       "cost_msek": 7.7,
       "bids": 38,
       "wins": 8,
@@ -335,6 +406,8 @@
           "p_six_or_more": 0.21,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "engineering structures",
+          "region": "West Sweden",
           "earlier_bids": 2
         },
         {
@@ -346,6 +419,8 @@
           "p_six_or_more": 0.44,
           "reason": "it has bid on 11 tenders for other construction in West Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "West Sweden",
           "earlier_bids": 11
         },
         {
@@ -357,62 +432,13 @@
           "p_six_or_more": 0.34,
           "reason": "it has bid on 11 tenders for other construction in West Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "West Sweden",
           "earlier_bids": 11
         }
       ],
       "opener": "You have bid on 24 public tenders with six or more competitors since 2024 and won 3. How do you decide which tenders are worth the bid cost?",
       "top_buyer": "Kommunfastigheter i Laholm AB"
-    },
-    {
-      "name": "Byggmästar´n i Skåne AB",
-      "slug": "byggmastar-n-i-skane-ab",
-      "org_id": "556463-5273",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 20 tenders with six or more competitors since 2024 and won 4.",
-      "contrast": null,
-      "cost_msek": 6.7,
-      "bids": 26,
-      "wins": 5,
-      "long_shots": 20,
-      "long_shot_wins": 4,
-      "this_week": [
-        {
-          "title": "Hammars Park förskola",
-          "buyer": "Serviceförvaltningen (SEF)",
-          "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-          "deadline": "2027-01-11",
-          "expected_bidders": 4.6,
-          "p_six_or_more": 0.33,
-          "reason": "it has bid on 15 tenders for buildings in South Sweden",
-          "strength": 1,
-          "earlier_bids": 15
-        },
-        {
-          "title": "Ramavtal servicearbeten inom bygg",
-          "buyer": "Aktiebolaget Trelleborgshem",
-          "url": "https://ted.europa.eu/en/notice/-/detail/812236-2026",
-          "deadline": "2027-01-11",
-          "expected_bidders": 6.6,
-          "p_six_or_more": 0.55,
-          "reason": "it has bid on 3 tenders for other construction in South Sweden",
-          "strength": 1,
-          "earlier_bids": 3
-        },
-        {
-          "title": "Migrationsverket Åstorp, Ny- och ombyggnation.",
-          "buyer": "Specialfastigheter Sverige AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/792838-2026",
-          "deadline": "2026-12-14",
-          "expected_bidders": 4.8,
-          "p_six_or_more": 0.35,
-          "reason": "it has bid on 3 tenders for other construction in South Sweden",
-          "strength": 1,
-          "earlier_bids": 3
-        }
-      ],
-      "opener": "You have bid on 20 public tenders with six or more competitors since 2024 and won 4. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Laholmshem AB"
     },
     {
       "name": "Bravida Sverige AB",
@@ -422,6 +448,11 @@
       "status": "active",
       "why": "Bid on 8 tenders with six or more competitors since 2024 and won 0.",
       "contrast": "With up to five bidders it won 3 of 15; with six or more, 0 of 8.",
+      "class": "hot",
+      "why_text": "Lost all 8 bids against 6+ competitors, vs 20% with fewer",
+      "now_text": "New tender from Locum AB; they bid on 2 of its tenders before. Deadline 19 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/799685-2026",
+      "bid_cost_msek": 15.2,
       "cost_msek": 6.7,
       "bids": 23,
       "wins": 3,
@@ -437,6 +468,8 @@
           "p_six_or_more": 0.5,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "roads and rail",
+          "region": "Stockholm",
           "earlier_bids": 2
         },
         {
@@ -448,6 +481,8 @@
           "p_six_or_more": 0.43,
           "reason": "it has bid on 6 tenders for other construction in Stockholm",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 6
         },
         {
@@ -459,193 +494,13 @@
           "p_six_or_more": 0.35,
           "reason": "it has bid on 6 tenders for other construction in Stockholm",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 6
         }
       ],
       "opener": "You have bid on 8 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?",
       "top_buyer": "Halmstads Energi och Miljö AB"
-    },
-    {
-      "name": "Wästbygg Entreprenad AB",
-      "slug": "wastbygg-entreprenad-ab",
-      "org_id": "556083-0829",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 13 tenders with six or more competitors since 2024 and won 1.",
-      "contrast": null,
-      "cost_msek": 6.5,
-      "bids": 15,
-      "wins": 1,
-      "long_shots": 13,
-      "long_shot_wins": 1,
-      "this_week": [
-        {
-          "title": "Hammars Park förskola",
-          "buyer": "Serviceförvaltningen (SEF)",
-          "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-          "deadline": "2027-01-11",
-          "expected_bidders": 4.6,
-          "p_six_or_more": 0.33,
-          "reason": "it has bid on 7 tenders for buildings in South Sweden",
-          "strength": 1,
-          "earlier_bids": 7
-        }
-      ],
-      "opener": "You have bid on 13 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Lunds Kommuns Fastighets AB"
-    },
-    {
-      "name": "Betbygg Sverige AB",
-      "slug": "betbygg-sverige-ab",
-      "org_id": "559123-6640",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 13 tenders with six or more competitors since 2024 and won 0.",
-      "contrast": "With up to five bidders it won 1 of 5; with six or more, 0 of 13.",
-      "cost_msek": 5.5,
-      "bids": 18,
-      "wins": 1,
-      "long_shots": 13,
-      "long_shot_wins": 0,
-      "this_week": [
-        {
-          "title": "Hammars Park förskola",
-          "buyer": "Serviceförvaltningen (SEF)",
-          "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-          "deadline": "2027-01-11",
-          "expected_bidders": 4.6,
-          "p_six_or_more": 0.33,
-          "reason": "it has bid on 6 tenders for buildings in South Sweden",
-          "strength": 1,
-          "earlier_bids": 6
-        },
-        {
-          "title": "Hyresmaskiner och hyresmaterial, Ramavtal",
-          "buyer": "Norrtälje Vatten & Avfall AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/812004-2026",
-          "deadline": "2026-12-22",
-          "expected_bidders": 5.5,
-          "p_six_or_more": 0.43,
-          "reason": "it has bid on 4 tenders for other construction in Stockholm",
-          "strength": 1,
-          "earlier_bids": 4
-        },
-        {
-          "title": "Fasadrenovering och installation av FX-system Turkosen 11-12",
-          "buyer": "Telge Inköp AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/812093-2026",
-          "deadline": "2027-01-12",
-          "expected_bidders": 4.8,
-          "p_six_or_more": 0.35,
-          "reason": "it has bid on 4 tenders for other construction in Stockholm",
-          "strength": 1,
-          "earlier_bids": 4
-        }
-      ],
-      "opener": "You have bid on 13 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Lunds Kommuns Fastighets AB"
-    },
-    {
-      "name": "Arka Energy AB",
-      "slug": "arka-energy-ab",
-      "org_id": "559320-9223",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 6 tenders with six or more competitors since 2024 and won 1.",
-      "contrast": null,
-      "cost_msek": 4.9,
-      "bids": 10,
-      "wins": 2,
-      "long_shots": 6,
-      "long_shot_wins": 1,
-      "this_week": [
-        {
-          "title": "Samverkan Badhus & Sporthall Oxelösund",
-          "buyer": "Oxelösunds kommun",
-          "url": "https://ted.europa.eu/en/notice/-/detail/796582-2026",
-          "deadline": "2026-12-15",
-          "expected_bidders": 5.1,
-          "p_six_or_more": 0.38,
-          "reason": "it has bid on 3 tenders for other construction in East Middle Sweden",
-          "strength": 1,
-          "earlier_bids": 3
-        },
-        {
-          "title": "Ny mottagningsstation och reservkraftsanläggning USÖ",
-          "buyer": "Region Örebro Län",
-          "url": "https://ted.europa.eu/en/notice/-/detail/807148-2026",
-          "deadline": "2026-12-23",
-          "expected_bidders": 4.9,
-          "p_six_or_more": 0.37,
-          "reason": "it has bid on 3 tenders for other construction in East Middle Sweden",
-          "strength": 1,
-          "earlier_bids": 3
-        },
-        {
-          "title": "Östra Björkborn teknisk infrastruktur",
-          "buyer": "Karlskoga Elnät AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/797218-2026",
-          "deadline": null,
-          "expected_bidders": 3.6,
-          "p_six_or_more": 0.2,
-          "reason": "it has bid on 3 tenders for other construction in East Middle Sweden",
-          "strength": 1,
-          "earlier_bids": 3
-        }
-      ],
-      "opener": "You have bid on 6 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Halmstads Energi och Miljö AB"
-    },
-    {
-      "name": "Arcona Aktiebolag",
-      "slug": "arcona-aktiebolag",
-      "org_id": "556066-3196",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 10 tenders with six or more competitors since 2024 and won 4.",
-      "contrast": null,
-      "cost_msek": 4.6,
-      "bids": 29,
-      "wins": 7,
-      "long_shots": 10,
-      "long_shot_wins": 4,
-      "this_week": [
-        {
-          "title": "Nybyggnation multihall Enskede IP",
-          "buyer": "Fastighetskontoret",
-          "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-          "deadline": "2026-12-29",
-          "expected_bidders": 1.9,
-          "p_six_or_more": 0.03,
-          "reason": "it has bid on 9 earlier tenders from this buyer",
-          "strength": 2,
-          "earlier_bids": 9
-        },
-        {
-          "title": "Ramavtal markentreprenad på Solna sjukhusområde",
-          "buyer": "Locum AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/799685-2026",
-          "deadline": "2027-01-19",
-          "expected_bidders": 6.1,
-          "p_six_or_more": 0.5,
-          "reason": "it has bid on 6 earlier tenders from this buyer",
-          "strength": 2,
-          "earlier_bids": 6
-        },
-        {
-          "title": "Hyresmaskiner och hyresmaterial, Ramavtal",
-          "buyer": "Norrtälje Vatten & Avfall AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/812004-2026",
-          "deadline": "2026-12-22",
-          "expected_bidders": 5.5,
-          "p_six_or_more": 0.43,
-          "reason": "it has bid on 13 tenders for other construction in Stockholm",
-          "strength": 1,
-          "earlier_bids": 13
-        }
-      ],
-      "opener": "You have bid on 10 public tenders with six or more competitors since 2024 and won 4. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Fastighetskontoret"
     },
     {
       "name": "SH Bygg Sten & Anläggning AB",
@@ -655,6 +510,11 @@
       "status": "active",
       "why": "Bid on 24 tenders with six or more competitors since 2024 and won 2.",
       "contrast": "With up to five bidders it won 6 of 21; with six or more, 2 of 24.",
+      "class": "hot",
+      "why_text": "Won 8% of 24 bids against 6+ competitors, vs 29% with fewer",
+      "now_text": "New tender from Fastighetskontoret; they bid on 2 of its tenders before. Deadline 29 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+      "bid_cost_msek": 15.5,
       "cost_msek": 4.5,
       "bids": 45,
       "wins": 8,
@@ -670,6 +530,8 @@
           "p_six_or_more": 0.03,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 2
         },
         {
@@ -681,6 +543,8 @@
           "p_six_or_more": 0.38,
           "reason": "it has bid on 15 tenders for other construction in East Middle Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 15
         },
         {
@@ -692,62 +556,13 @@
           "p_six_or_more": 0.37,
           "reason": "it has bid on 15 tenders for other construction in East Middle Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 15
         }
       ],
       "opener": "You have bid on 24 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?",
       "top_buyer": "Västerås stad"
-    },
-    {
-      "name": "Tage & Söner i Varberg AB",
-      "slug": "tage-soner-i-varberg-ab",
-      "org_id": "556158-2536",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 8 tenders with six or more competitors since 2024 and won 1.",
-      "contrast": "With up to five bidders it won 1 of 5; with six or more, 1 of 8.",
-      "cost_msek": 4.5,
-      "bids": 13,
-      "wins": 2,
-      "long_shots": 8,
-      "long_shot_wins": 1,
-      "this_week": [
-        {
-          "title": "Upphandling av entreprenadmaskiner inkl förare",
-          "buyer": "Rambo AB",
-          "url": "https://ted.europa.eu/en/notice/-/detail/810655-2026",
-          "deadline": "2026-12-22",
-          "expected_bidders": 5.5,
-          "p_six_or_more": 0.44,
-          "reason": "it has bid on 4 tenders for other construction in West Sweden",
-          "strength": 1,
-          "earlier_bids": 4
-        },
-        {
-          "title": "Totalentreprenad av Resecentrum; nybyggnation av bussterminal och infrastruktur",
-          "buyer": "Lerums kommun",
-          "url": "https://ted.europa.eu/en/notice/-/detail/804012-2026",
-          "deadline": "2026-12-18",
-          "expected_bidders": 4.7,
-          "p_six_or_more": 0.34,
-          "reason": "it has bid on 4 tenders for other construction in West Sweden",
-          "strength": 1,
-          "earlier_bids": 4
-        },
-        {
-          "title": "Nybyggnation skjutbana i Borås",
-          "buyer": "Polismyndigheten",
-          "url": "https://ted.europa.eu/en/notice/-/detail/795479-2026",
-          "deadline": "2026-12-22",
-          "expected_bidders": 4.6,
-          "p_six_or_more": 0.32,
-          "reason": "it has bid on 4 tenders for other construction in West Sweden",
-          "strength": 1,
-          "earlier_bids": 4
-        }
-      ],
-      "opener": "You have bid on 8 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen"
     },
     {
       "name": "HMB Construction AB",
@@ -757,6 +572,11 @@
       "status": "active",
       "why": "Bid on 14 tenders with six or more competitors since 2024 and won 2.",
       "contrast": null,
+      "class": "hot",
+      "why_text": "Won 14% of 14 bids against 6+ competitors, vs 20% with fewer",
+      "now_text": "New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 6 of its tenders before. Deadline 14 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+      "bid_cost_msek": 10.5,
       "cost_msek": 4.3,
       "bids": 24,
       "wins": 4,
@@ -772,6 +592,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 6 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 6
         },
         {
@@ -783,6 +605,8 @@
           "p_six_or_more": 0.37,
           "reason": "it has bid on 2 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 2
         },
         {
@@ -794,6 +618,8 @@
           "p_six_or_more": 0.38,
           "reason": "it has bid on 9 tenders for other construction in East Middle Sweden",
           "strength": 1,
+          "work_type": "other construction",
+          "region": "East Middle Sweden",
           "earlier_bids": 9
         }
       ],
@@ -801,69 +627,23 @@
       "top_buyer": "Eskilstuna Kommunfastigheter Aktiebolag"
     },
     {
-      "name": "ED Bygg Sverige AB",
-      "slug": "ed-bygg-sverige-ab",
-      "org_id": "556484-8918",
+      "name": "Wästbygg Entreprenad AB",
+      "slug": "wastbygg-entreprenad-ab",
+      "org_id": "556083-0829",
       "segment": "regional / mid-size",
       "status": "active",
-      "why": "Bid on 10 tenders with six or more competitors since 2024 and won 2.",
+      "why": "Bid on 13 tenders with six or more competitors since 2024 and won 1.",
       "contrast": null,
-      "cost_msek": 4.2,
+      "class": "warm",
+      "why_text": "Won 8% of 13 bids against 6+ competitors",
+      "now_text": "New buildings tender in South Sweden; they bid on 7 like it before. Deadline 11 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
+      "bid_cost_msek": 17.2,
+      "cost_msek": 6.5,
       "bids": 15,
-      "wins": 3,
-      "long_shots": 10,
-      "long_shot_wins": 2,
-      "this_week": [
-        {
-          "title": "Ramavtal Byggarbeten",
-          "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-          "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-          "deadline": "2027-01-14",
-          "expected_bidders": 6.0,
-          "p_six_or_more": 0.48,
-          "reason": "it has bid on 3 earlier tenders from this buyer",
-          "strength": 2,
-          "earlier_bids": 3
-        },
-        {
-          "title": "Samverkan Badhus & Sporthall Oxelösund",
-          "buyer": "Oxelösunds kommun",
-          "url": "https://ted.europa.eu/en/notice/-/detail/796582-2026",
-          "deadline": "2026-12-15",
-          "expected_bidders": 5.1,
-          "p_six_or_more": 0.38,
-          "reason": "it has bid on 6 tenders for other construction in East Middle Sweden",
-          "strength": 1,
-          "earlier_bids": 6
-        },
-        {
-          "title": "Ny mottagningsstation och reservkraftsanläggning USÖ",
-          "buyer": "Region Örebro Län",
-          "url": "https://ted.europa.eu/en/notice/-/detail/807148-2026",
-          "deadline": "2026-12-23",
-          "expected_bidders": 4.9,
-          "p_six_or_more": 0.37,
-          "reason": "it has bid on 6 tenders for other construction in East Middle Sweden",
-          "strength": 1,
-          "earlier_bids": 6
-        }
-      ],
-      "opener": "You have bid on 10 public tenders with six or more competitors since 2024 and won 2. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Lejonfastigheter AB"
-    },
-    {
-      "name": "Lagans Byggnads Aktiebolag",
-      "slug": "lagans-byggnads-aktiebolag",
-      "org_id": "556491-7408",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "why": "Bid on 14 tenders with six or more competitors since 2024 and won 6.",
-      "contrast": null,
-      "cost_msek": 4.0,
-      "bids": 18,
-      "wins": 6,
-      "long_shots": 14,
-      "long_shot_wins": 6,
+      "wins": 1,
+      "long_shots": 13,
+      "long_shot_wins": 1,
       "this_week": [
         {
           "title": "Hammars Park förskola",
@@ -872,13 +652,139 @@
           "deadline": "2027-01-11",
           "expected_bidders": 4.6,
           "p_six_or_more": 0.33,
-          "reason": "it has bid on 3 tenders for buildings in South Sweden",
+          "reason": "it has bid on 7 tenders for buildings in South Sweden",
           "strength": 1,
-          "earlier_bids": 3
+          "work_type": "buildings",
+          "region": "South Sweden",
+          "earlier_bids": 7
         }
       ],
-      "opener": "You have bid on 14 public tenders with six or more competitors since 2024 and won 6. How do you decide which tenders are worth the bid cost?",
-      "top_buyer": "Kommunfastigheter i Laholm AB"
+      "opener": "You have bid on 13 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?",
+      "top_buyer": "Lunds Kommuns Fastighets AB"
+    },
+    {
+      "name": "Betbygg Sverige AB",
+      "slug": "betbygg-sverige-ab",
+      "org_id": "559123-6640",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "why": "Bid on 13 tenders with six or more competitors since 2024 and won 0.",
+      "contrast": "With up to five bidders it won 1 of 5; with six or more, 0 of 13.",
+      "class": "warm",
+      "why_text": "Lost all 13 bids against 6+ competitors, vs 20% with fewer",
+      "now_text": "New buildings tender in South Sweden; they bid on 6 like it before. Deadline 11 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
+      "bid_cost_msek": 13.2,
+      "cost_msek": 5.5,
+      "bids": 18,
+      "wins": 1,
+      "long_shots": 13,
+      "long_shot_wins": 0,
+      "this_week": [
+        {
+          "title": "Hammars Park förskola",
+          "buyer": "Serviceförvaltningen (SEF)",
+          "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
+          "deadline": "2027-01-11",
+          "expected_bidders": 4.6,
+          "p_six_or_more": 0.33,
+          "reason": "it has bid on 6 tenders for buildings in South Sweden",
+          "strength": 1,
+          "work_type": "buildings",
+          "region": "South Sweden",
+          "earlier_bids": 6
+        },
+        {
+          "title": "Hyresmaskiner och hyresmaterial, Ramavtal",
+          "buyer": "Norrtälje Vatten & Avfall AB",
+          "url": "https://ted.europa.eu/en/notice/-/detail/812004-2026",
+          "deadline": "2026-12-22",
+          "expected_bidders": 5.5,
+          "p_six_or_more": 0.43,
+          "reason": "it has bid on 4 tenders for other construction in Stockholm",
+          "strength": 1,
+          "work_type": "other construction",
+          "region": "Stockholm",
+          "earlier_bids": 4
+        },
+        {
+          "title": "Fasadrenovering och installation av FX-system Turkosen 11-12",
+          "buyer": "Telge Inköp AB",
+          "url": "https://ted.europa.eu/en/notice/-/detail/812093-2026",
+          "deadline": "2027-01-12",
+          "expected_bidders": 4.8,
+          "p_six_or_more": 0.35,
+          "reason": "it has bid on 4 tenders for other construction in Stockholm",
+          "strength": 1,
+          "work_type": "other construction",
+          "region": "Stockholm",
+          "earlier_bids": 4
+        }
+      ],
+      "opener": "You have bid on 13 public tenders with six or more competitors since 2024 and won 0. How do you decide which tenders are worth the bid cost?",
+      "top_buyer": "Lunds Kommuns Fastighets AB"
+    },
+    {
+      "name": "Tage & Söner i Varberg AB",
+      "slug": "tage-soner-i-varberg-ab",
+      "org_id": "556158-2536",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "why": "Bid on 8 tenders with six or more competitors since 2024 and won 1.",
+      "contrast": "With up to five bidders it won 1 of 5; with six or more, 1 of 8.",
+      "class": "warm",
+      "why_text": "Won 12% of 8 bids against 6+ competitors, vs 20% with fewer",
+      "now_text": "New construction tender in West Sweden; they bid on 4 like it before. Deadline 22 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/810655-2026",
+      "bid_cost_msek": 10.4,
+      "cost_msek": 4.5,
+      "bids": 13,
+      "wins": 2,
+      "long_shots": 8,
+      "long_shot_wins": 1,
+      "this_week": [
+        {
+          "title": "Upphandling av entreprenadmaskiner inkl förare",
+          "buyer": "Rambo AB",
+          "url": "https://ted.europa.eu/en/notice/-/detail/810655-2026",
+          "deadline": "2026-12-22",
+          "expected_bidders": 5.5,
+          "p_six_or_more": 0.44,
+          "reason": "it has bid on 4 tenders for other construction in West Sweden",
+          "strength": 1,
+          "work_type": "other construction",
+          "region": "West Sweden",
+          "earlier_bids": 4
+        },
+        {
+          "title": "Totalentreprenad av Resecentrum; nybyggnation av bussterminal och infrastruktur",
+          "buyer": "Lerums kommun",
+          "url": "https://ted.europa.eu/en/notice/-/detail/804012-2026",
+          "deadline": "2026-12-18",
+          "expected_bidders": 4.7,
+          "p_six_or_more": 0.34,
+          "reason": "it has bid on 4 tenders for other construction in West Sweden",
+          "strength": 1,
+          "work_type": "other construction",
+          "region": "West Sweden",
+          "earlier_bids": 4
+        },
+        {
+          "title": "Nybyggnation skjutbana i Borås",
+          "buyer": "Polismyndigheten",
+          "url": "https://ted.europa.eu/en/notice/-/detail/795479-2026",
+          "deadline": "2026-12-22",
+          "expected_bidders": 4.6,
+          "p_six_or_more": 0.32,
+          "reason": "it has bid on 4 tenders for other construction in West Sweden",
+          "strength": 1,
+          "work_type": "other construction",
+          "region": "West Sweden",
+          "earlier_bids": 4
+        }
+      ],
+      "opener": "You have bid on 8 public tenders with six or more competitors since 2024 and won 1. How do you decide which tenders are worth the bid cost?",
+      "top_buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen"
     },
     {
       "name": "Peterson & Hansson Bygg AB",
@@ -888,6 +794,11 @@
       "status": "active",
       "why": "Bid on 19 tenders with six or more competitors since 2024 and won 3.",
       "contrast": null,
+      "class": "cold",
+      "why_text": "Won 16% of 19 bids against 6+ competitors",
+      "now_text": null,
+      "now_url": null,
+      "bid_cost_msek": 15.5,
       "cost_msek": 5.0,
       "bids": 20,
       "wins": 3,
@@ -905,6 +816,11 @@
       "status": "active",
       "why": "Bid on 19 tenders with six or more competitors since 2024 and won 3.",
       "contrast": null,
+      "class": "cold",
+      "why_text": "Won 16% of 19 bids against 6+ competitors",
+      "now_text": null,
+      "now_url": null,
+      "bid_cost_msek": 13.8,
       "cost_msek": 4.7,
       "bids": 21,
       "wins": 3,
@@ -924,6 +840,11 @@
       "status": "active",
       "why": "Bid on 66 tenders with six or more competitors since 2024 and won 4.",
       "contrast": "With up to five bidders it won 35 of 119; with six or more, 4 of 66.",
+      "class": "hot",
+      "why_text": "Won 6% of 66 bids against 6+ competitors, vs 29% with fewer",
+      "now_text": "New tender from Specialfastigheter Sverige AB; they bid on 9 of its tenders before. Deadline 14 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/792838-2026",
+      "bid_cost_msek": 212.9,
       "cost_msek": 59.6,
       "bids": 185,
       "wins": 39,
@@ -939,6 +860,8 @@
           "p_six_or_more": 0.35,
           "reason": "it has bid on 9 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "South Sweden",
           "earlier_bids": 9
         },
         {
@@ -950,6 +873,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 5 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 5
         },
         {
@@ -961,6 +886,8 @@
           "p_six_or_more": 0.03,
           "reason": "it has bid on 5 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 5
         }
       ],
@@ -975,6 +902,11 @@
       "status": "active",
       "why": "Bid on 70 tenders with six or more competitors since 2024 and won 12.",
       "contrast": "With up to five bidders it won 37 of 105; with six or more, 12 of 70.",
+      "class": "hot",
+      "why_text": "Won 17% of 70 bids against 6+ competitors, vs 35% with fewer",
+      "now_text": "New tender from Trafikverket Myndighet; they bid on 8 of its tenders before. Deadline 14 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
+      "bid_cost_msek": 194.8,
       "cost_msek": 55.8,
       "bids": 175,
       "wins": 49,
@@ -990,6 +922,8 @@
           "p_six_or_more": 0.31,
           "reason": "it has bid on 8 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "North Middle Sweden",
           "earlier_bids": 8
         },
         {
@@ -1001,6 +935,8 @@
           "p_six_or_more": 0.21,
           "reason": "it has bid on 8 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Upper Norrland",
           "earlier_bids": 8
         },
         {
@@ -1012,6 +948,8 @@
           "p_six_or_more": 0.14,
           "reason": "it has bid on 8 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "engineering structures",
+          "region": "West Sweden",
           "earlier_bids": 8
         }
       ],
@@ -1026,6 +964,11 @@
       "status": "active",
       "why": "Bid on 86 tenders with six or more competitors since 2024 and won 8.",
       "contrast": "With up to five bidders it won 28 of 101; with six or more, 8 of 86.",
+      "class": "hot",
+      "why_text": "Won 9% of 86 bids against 6+ competitors, vs 28% with fewer",
+      "now_text": "New tender from Eskilstuna Kommunfastigheter Aktiebolag; they bid on 10 of its tenders before. Deadline 14 Jan.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+      "bid_cost_msek": 126.3,
       "cost_msek": 46.1,
       "bids": 187,
       "wins": 36,
@@ -1041,6 +984,8 @@
           "p_six_or_more": 0.48,
           "reason": "it has bid on 10 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "buildings",
+          "region": "East Middle Sweden",
           "earlier_bids": 10
         },
         {
@@ -1052,6 +997,8 @@
           "p_six_or_more": 0.35,
           "reason": "it has bid on 6 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "South Sweden",
           "earlier_bids": 6
         },
         {
@@ -1063,6 +1010,8 @@
           "p_six_or_more": 0.03,
           "reason": "it has bid on 4 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Stockholm",
           "earlier_bids": 4
         }
       ],
@@ -1077,6 +1026,11 @@
       "status": "active",
       "why": "Bid on 21 tenders with six or more competitors since 2024 and won 1.",
       "contrast": "With up to five bidders it won 10 of 32; with six or more, 1 of 21.",
+      "class": "hot",
+      "why_text": "Won 5% of 21 bids against 6+ competitors, vs 31% with fewer",
+      "now_text": "New tender from Trafikverket Myndighet; they bid on 12 of its tenders before. Deadline 14 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
+      "bid_cost_msek": 24.6,
       "cost_msek": 9.8,
       "bids": 53,
       "wins": 11,
@@ -1092,6 +1046,8 @@
           "p_six_or_more": 0.31,
           "reason": "it has bid on 12 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "North Middle Sweden",
           "earlier_bids": 12
         },
         {
@@ -1103,6 +1059,8 @@
           "p_six_or_more": 0.21,
           "reason": "it has bid on 12 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Upper Norrland",
           "earlier_bids": 12
         },
         {
@@ -1114,6 +1072,8 @@
           "p_six_or_more": 0.14,
           "reason": "it has bid on 12 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "engineering structures",
+          "region": "West Sweden",
           "earlier_bids": 12
         }
       ],
@@ -1128,6 +1088,11 @@
       "status": "active",
       "why": "Bid on 44 tenders with six or more competitors since 2024 and won 6.",
       "contrast": "With up to five bidders it won 26 of 116; with six or more, 6 of 44.",
+      "class": "hot",
+      "why_text": "Won 14% of 44 bids against 6+ competitors, vs 22% with fewer",
+      "now_text": "New tender from Trafikverket Myndighet; they bid on 58 of its tenders before. Deadline 14 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
+      "bid_cost_msek": 20.9,
       "cost_msek": 5.6,
       "bids": 160,
       "wins": 32,
@@ -1143,6 +1108,8 @@
           "p_six_or_more": 0.31,
           "reason": "it has bid on 58 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "North Middle Sweden",
           "earlier_bids": 58
         },
         {
@@ -1154,6 +1121,8 @@
           "p_six_or_more": 0.21,
           "reason": "it has bid on 58 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Upper Norrland",
           "earlier_bids": 58
         },
         {
@@ -1165,6 +1134,8 @@
           "p_six_or_more": 0.14,
           "reason": "it has bid on 58 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "engineering structures",
+          "region": "West Sweden",
           "earlier_bids": 58
         }
       ],
@@ -1179,6 +1150,11 @@
       "status": "active",
       "why": "Bid on 30 tenders with six or more competitors since 2024 and won 2.",
       "contrast": "With up to five bidders it won 41 of 141; with six or more, 2 of 30.",
+      "class": "hot",
+      "why_text": "Won 7% of 30 bids against 6+ competitors, vs 29% with fewer",
+      "now_text": "New tender from Trafikverket Myndighet; they bid on 131 of its tenders before. Deadline 14 Dec.",
+      "now_url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
+      "bid_cost_msek": 15.9,
       "cost_msek": 4.4,
       "bids": 171,
       "wins": 43,
@@ -1194,6 +1170,8 @@
           "p_six_or_more": 0.31,
           "reason": "it has bid on 131 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "North Middle Sweden",
           "earlier_bids": 131
         },
         {
@@ -1205,6 +1183,8 @@
           "p_six_or_more": 0.21,
           "reason": "it has bid on 131 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "other construction",
+          "region": "Upper Norrland",
           "earlier_bids": 131
         },
         {
@@ -1216,6 +1196,8 @@
           "p_six_or_more": 0.14,
           "reason": "it has bid on 131 earlier tenders from this buyer",
           "strength": 2,
+          "work_type": "engineering structures",
+          "region": "West Sweden",
           "earlier_bids": 131
         }
       ],
