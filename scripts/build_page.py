@@ -586,16 +586,15 @@ def main() -> None:
 <section class="title">
 <h1>Lead classification</h1>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>Strong lead with a reason that expires: just won a contract, or a long shot / known buyer on a new tender they will likely bid on</dd>
-<dt><span class="badge warm">Warm</span></dt><dd>Strong lead, any other angle</dd>
-<dt><span class="badge cold">Cold</span></dt><dd>Has an angle, but prices fewer tenders (under ~8 a year)</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>Just won a contract; or a new tender they will likely bid on that is a long shot
+(they win less than average at that number of bids) or from a known buyer (one they keep losing with)</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>Good odds ahead · winning less this year · busy year · many lost bids · high volume</dd>
+<dt><span class="badge cold">Cold</span></dt><dd>Any of these angles, but under ~8 tenders a year</dd>
 </dl>
-<p class="keynote">Order: Hot by urgency (days to the tender deadline, or left in the 60 days
-after a win); Warm and Cold by lost bids a year</p>
 <p class="keynote">Bidding chance: <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
 <p class="keynote">Lost bid cost: estimated with the industry rate, 0.5–1% of contract value</p>
-<p class="keynote">Scored on quality: the tender is awarded on quality and price, not price only</p>
+<p class="keynote">Scored on quality: the award notice says the buyer scores quality (method, organisation, environment…) as well as price, so the lowest price does not win automatically</p>
 </section>
 
 <section class="list">
