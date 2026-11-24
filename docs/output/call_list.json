@@ -40,8 +40,9 @@
       },
       "lost_cost": {
         "lost": 40,
-        "per_bid_msek": 1.08,
-        "total_msek": 43.2
+        "median_contract_msek": 180.0,
+        "low_msek": 36.0,
+        "high_msek": 72.0
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -86,8 +87,9 @@
       },
       "lost_cost": {
         "lost": 20,
-        "per_bid_msek": 1.2,
-        "total_msek": 24.0
+        "median_contract_msek": 200.0,
+        "low_msek": 20.0,
+        "high_msek": 40.0
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -132,8 +134,9 @@
       },
       "lost_cost": {
         "lost": 22,
-        "per_bid_msek": 0.96,
-        "total_msek": 21.12
+        "median_contract_msek": 160.0,
+        "low_msek": 17.6,
+        "high_msek": 35.2
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -178,8 +181,9 @@
       },
       "lost_cost": {
         "lost": 20,
-        "per_bid_msek": 0.7350867480000001,
-        "total_msek": 14.701734960000001
+        "median_contract_msek": 122.514458,
+        "low_msek": 12.2514458,
+        "high_msek": 24.5028916
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -224,8 +228,9 @@
       },
       "lost_cost": {
         "lost": 43,
-        "per_bid_msek": 0.579,
-        "total_msek": 24.897
+        "median_contract_msek": 96.5,
+        "low_msek": 20.7475,
+        "high_msek": 41.495
       },
       "now": {
         "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
@@ -270,8 +275,9 @@
       },
       "lost_cost": {
         "lost": 37,
-        "per_bid_msek": 0.435222396,
-        "total_msek": 16.103228652000002
+        "median_contract_msek": 72.537066,
+        "low_msek": 13.41935721,
+        "high_msek": 26.83871442
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -316,8 +322,9 @@
       },
       "lost_cost": {
         "lost": 12,
-        "per_bid_msek": 1.2,
-        "total_msek": 14.4
+        "median_contract_msek": 200.0,
+        "low_msek": 12.0,
+        "high_msek": 24.0
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -358,8 +365,9 @@
       },
       "lost_cost": {
         "lost": 21,
-        "per_bid_msek": 0.7293,
-        "total_msek": 15.3153
+        "median_contract_msek": 121.55,
+        "low_msek": 12.76275,
+        "high_msek": 25.5255
       },
       "now": {
         "buyer": "Serviceförvaltningen (SEF)",
@@ -400,8 +408,9 @@
       },
       "lost_cost": {
         "lost": 14,
-        "per_bid_msek": 0.954,
-        "total_msek": 13.356
+        "median_contract_msek": 159.0,
+        "low_msek": 11.130000000000003,
+        "high_msek": 22.260000000000005
       },
       "now": {
         "buyer": "Serviceförvaltningen (SEF)",
@@ -446,8 +455,9 @@
       },
       "lost_cost": {
         "lost": 52,
-        "per_bid_msek": 1.2,
-        "total_msek": 62.4
+        "median_contract_msek": 200.0,
+        "low_msek": 52.0,
+        "high_msek": 104.0
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -492,8 +502,9 @@
       },
       "lost_cost": {
         "lost": 13,
-        "per_bid_msek": 0.490350198,
-        "total_msek": 6.374552574
+        "median_contract_msek": 81.725033,
+        "low_msek": 5.312127145000001,
+        "high_msek": 10.624254290000001
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -538,8 +549,9 @@
       },
       "lost_cost": {
         "lost": 20,
-        "per_bid_msek": 1.5,
-        "total_msek": 30.0
+        "median_contract_msek": 250.0,
+        "low_msek": 25.0,
+        "high_msek": 50.0
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -565,8 +577,9 @@
       },
       "lost_cost": {
         "lost": 30,
-        "per_bid_msek": 1.038,
-        "total_msek": 31.14
+        "median_contract_msek": 173.0,
+        "low_msek": 25.95,
+        "high_msek": 51.9
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -592,8 +605,9 @@
       },
       "lost_cost": {
         "lost": 20,
-        "per_bid_msek": 0.2862,
-        "total_msek": 5.724
+        "median_contract_msek": 47.7,
+        "low_msek": 4.77,
+        "high_msek": 9.54
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -619,8 +633,9 @@
       },
       "lost_cost": {
         "lost": 17,
-        "per_bid_msek": 1.09707,
-        "total_msek": 18.65019
+        "median_contract_msek": 182.845,
+        "low_msek": 15.541825000000001,
+        "high_msek": 31.083650000000002
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -646,8 +661,9 @@
       },
       "lost_cost": {
         "lost": 17,
-        "per_bid_msek": 0.75,
-        "total_msek": 12.75
+        "median_contract_msek": 125.0,
+        "low_msek": 10.625,
+        "high_msek": 21.25
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -673,8 +689,9 @@
       },
       "lost_cost": {
         "lost": 8,
-        "per_bid_msek": 0.006,
-        "total_msek": 0.048
+        "median_contract_msek": 1.0,
+        "low_msek": 0.04,
+        "high_msek": 0.08
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -700,8 +717,9 @@
       },
       "lost_cost": {
         "lost": 18,
-        "per_bid_msek": 0.6,
-        "total_msek": 10.8
+        "median_contract_msek": 100.0,
+        "low_msek": 9.0,
+        "high_msek": 18.0
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -727,8 +745,9 @@
       },
       "lost_cost": {
         "lost": 11,
-        "per_bid_msek": 0.5542485,
-        "total_msek": 6.0967335
+        "median_contract_msek": 92.37475,
+        "low_msek": 5.08061125,
+        "high_msek": 10.1612225
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -754,8 +773,9 @@
       },
       "lost_cost": {
         "lost": 12,
-        "per_bid_msek": 0.54,
-        "total_msek": 6.48
+        "median_contract_msek": 90.0,
+        "low_msek": 5.4,
+        "high_msek": 10.8
       },
       "now": null,
       "angle": "Fewer wasted bids: assess every tender before pricing it."
@@ -783,8 +803,9 @@
       },
       "lost_cost": {
         "lost": 146,
-        "per_bid_msek": 0.9,
-        "total_msek": 131.4
+        "median_contract_msek": 150.0,
+        "low_msek": 109.5,
+        "high_msek": 219.0
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -829,8 +850,9 @@
       },
       "lost_cost": {
         "lost": 126,
-        "per_bid_msek": 0.69,
-        "total_msek": 86.94
+        "median_contract_msek": 115.0,
+        "low_msek": 72.45,
+        "high_msek": 144.9
       },
       "now": {
         "buyer": "Specialfastigheter Sverige AB",
@@ -875,8 +897,9 @@
       },
       "lost_cost": {
         "lost": 151,
-        "per_bid_msek": 0.734030148,
-        "total_msek": 110.83855234800001
+        "median_contract_msek": 122.338358,
+        "low_msek": 92.36546029,
+        "high_msek": 184.73092058
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -921,8 +944,9 @@
       },
       "lost_cost": {
         "lost": 42,
-        "per_bid_msek": 0.816,
-        "total_msek": 34.272
+        "median_contract_msek": 136.0,
+        "low_msek": 28.56,
+        "high_msek": 57.12
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -967,8 +991,9 @@
       },
       "lost_cost": {
         "lost": 128,
-        "per_bid_msek": 0.41451363,
-        "total_msek": 53.05774464
+        "median_contract_msek": 69.085605,
+        "low_msek": 44.2147872,
+        "high_msek": 88.4295744
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -1013,8 +1038,9 @@
       },
       "lost_cost": {
         "lost": 128,
-        "per_bid_msek": 0.464058,
-        "total_msek": 59.399424
+        "median_contract_msek": 77.343,
+        "low_msek": 49.49952,
+        "high_msek": 98.99904
       },
       "now": {
         "buyer": "Trafikverket Myndighet",

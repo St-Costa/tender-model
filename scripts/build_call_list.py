@@ -45,6 +45,8 @@ MODEL = ROOT / "docs" / "model"
 YEARS = 2 + 327 / 365
 MIN_BIDS = 5
 RIVAL_MIN_CHANCE = 0.10
+# Bid cost as a share of contract value: published range (docs/model/thresholds.md).
+LOW_RATE, HIGH_RATE = 0.005, 0.010
 
 
 def load(con) -> tuple[list[dict], dict]:
@@ -95,13 +97,25 @@ def market(tenders: list[dict]) -> dict:
 
 
 def lost_bid_cost(firm: str, tenders: list[dict]) -> dict | None:
-    """Lost bids x 0.6% of the company's median contract value (robust to huge frameworks)."""
+    """Rough range of what the lost bids cost to prepare.
+
+    Not measured: no data on a company's own bid costs exists in TED. It
+    applies the published range of bid cost as a share of contract value
+    (0.5-1.0% for Swedish fixed-price tenders, interview study; 0.57% UK
+    survey average; docs/model/thresholds.md) to the company's median
+    contract value (the median, so one huge framework does not dominate).
+    """
     values = [t["value"] for t in tenders if firm in t["tenderers"] and t["value"]]
     lost = sum(1 for t in tenders if firm in t["tenderers"] and t["winner"] != firm)
     if not values:
         return None
-    per_bid = D.BASE.c * statistics.median(values)
-    return {"lost": lost, "per_bid_msek": per_bid / 1e6, "total_msek": lost * per_bid / 1e6}
+    median = statistics.median(values)
+    return {
+        "lost": lost,
+        "median_contract_msek": median / 1e6,
+        "low_msek": lost * LOW_RATE * median / 1e6,
+        "high_msek": lost * HIGH_RATE * median / 1e6,
+    }
 
 
 def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, int, int]:

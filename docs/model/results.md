@@ -140,8 +140,24 @@ Production table (all of 2026), chance of bidding:
 | 2-3 | 1.0% | 9.2% | 19.5% | 20.1% |
 | 4+ | 2.0% | 9.8% | 15.5% | 30.6% |
 
-This drives the lead classes (hot: 20%+ chance on a tender published this
-week; warm: 10–20%) and shows a competitor only when it is also likely to bid.
+This drives the lead classes and shows a competitor only when it is also
+likely to bid (10%+).
+
+**Why 20% and 10%.** The thresholds are a choice, made from the table above
+and written down here so they can be challenged:
+
+- 20% (hot) is reached only when a company has a history with the buyer
+  *and* with that work in that region: 2 or more earlier bids for the buyer
+  and 6 or more on the work in the region. It is about a hundred times the
+  rate of a random active company (0.2%), and on the test half pairs scored
+  at 20–50% bid 16–28% of the time.
+- 10% (warm) is reached with a lighter link: at least one earlier bid for
+  the buyer and 3 or more on the work in the region. A history in the region
+  alone stays at 3% or less. On the test half, pairs scored 10–20% bid 16%
+  of the time.
+- Below 10% there is no reason to call about that tender.
+
+Changing the thresholds changes which leads are hot, not the probabilities.
 
 ## 3. Forward test of the win model
 
@@ -167,6 +183,19 @@ conservative one.
 - Account list: firms with at least five long shots, ranked by that cost;
   regional and mid-size firms apart from national groups. Each has a brief.
   These are descriptive facts about past bids, not predictions.
+
+### What the lead list says about bid cost, and what it cannot
+
+A company's own bid costs are not public. The lead list shows a rough
+range: lost bids × 0.5–1.0% of the company's median contract value. The
+range is the published one for bid preparation as a share of contract value
+(Swedish fixed-price tenders 0.5–1.0%, interview study; UK survey average
+0.57%; [thresholds.md](thresholds.md)). The median keeps one very large
+framework from dominating. It is not fitted to the company: a large
+contractor with an in-house estimating team may sit at the low end, a small
+one buying outside help at the high end, and the published surveys find the
+share higher on smaller projects. It is an order of magnitude for a sales
+conversation, labelled as such, not a measurement.
 
 ## 5. Europe: more bidders, lower winning bids
 

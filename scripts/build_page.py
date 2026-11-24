@@ -230,26 +230,24 @@ def co(name: str) -> str:
     return f'<i class="co">{e(name)}</i>'
 
 
-def cmp(value: float, avg: float, relative: bool, higher_is_good: bool) -> tuple[str, str]:
-    """(class, "(+16% avg)") for a figure against the average."""
-    from tender_model.calls import vs_avg
-
-    text, sign = vs_avg(value, avg, relative)
-    if sign == "~":
-        return "", "(~avg)"
-    good = (sign == "+") == higher_is_good
-    return ("good" if good else "bad"), f"({text} avg)"
-
-
 def lead_table(rows: list[dict], m: dict) -> str:
     body = []
     for c in rows:
-        k1, t1 = cmp(c["per_year"], m["tenders_per_year"], True, True)
-        k2, t2 = cmp(c["loss_rate"], m["loss_rate"], False, False)
+        from tender_model.calls import times_avg, tone_vs_avg
+
+        k1 = tone_vs_avg(c["per_year"], m["tenders_per_year"], True, relative=True)
+        k2 = tone_vs_avg(c["loss_rate"], m["loss_rate"], False, relative=False)
+        mult = times_avg(c["per_year"], m["tenders_per_year"])
         why = [
-            f'<li><b>{c["per_year"]:.0f}</b> tenders/year <span class="{k1}">{t1}</span></li>',
+            f"<li><b>{c['per_year']:.0f}</b> tenders/year "
+            + (
+                f'(<b class="{k1}">{mult}</b> avg)'
+                if mult != "~"
+                else '<span class="quiet">(about avg)</span>'
+            )
+            + "</li>",
             f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost ({c["lost"]}/{c["bids"]}) '
-            f'<span class="{k2}">{t2}</span></li>',
+            f'<span class="quiet">(avg {m["loss_rate"]:.0%})</span></li>',
         ]
         for label, side, avg in (
             ("≤5 bidders", c["few"], m["win_rate_few"]),
@@ -257,32 +255,26 @@ def lead_table(rows: list[dict], m: dict) -> str:
         ):
             if side["rate"] is None:
                 continue
-            k, t = cmp(side["rate"], avg, False, True)
+            k = tone_vs_avg(side["rate"], avg, True, relative=False)
             why.append(
                 f'<li>{label} → <b class="{k}">{side["rate"]:.0%}</b> win rate '
-                f'<span class="{k}">{t}</span></li>'
+                f'<span class="quiet">(avg {avg:.0%})</span></li>'
             )
         lc = c["lost_cost"]
-        if lc and lc["total_msek"] >= 1:
+        if lc and lc["high_msek"] >= 1:
             why.append(
-                f"<li>Est. bid cost on lost tenders: <b>~{lc['total_msek']:.0f} MSEK</b> "
-                f'<span class="quiet">({lc["lost"]} × {lc["per_bid_msek"]:.1f} MSEK)</span></li>'
+                f"<li>Lost bids cost them roughly <b>{lc['low_msek']:.0f}–{lc['high_msek']:.0f} "
+                'MSEK</b> <span class="quiet">(industry rate 0.5–1% of contract value)</span></li>'
             )
         n = c["now"]
         if n:
             dates = e(short_date(n["published"])) + (
                 f", deadline {e(short_date(n['deadline']))}" if n["deadline"] else ""
             )
-            reason = []
-            if n["buyer_bids"]:
-                reason.append(f"{n['buyer_bids']} earlier bids for this buyer")
-            if n["work_region_bids"]:
-                reason.append(f"{n['work_region_bids']} on {e(n['work_type'])} in {e(n['region'])}")
-            kf, _ = cmp(n["their_rate"] or 0, n["avg_rate"], False, True)
+            kf = tone_vs_avg(n["their_rate"] or 0, n["avg_rate"], True, relative=False)
             items = [
                 f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
-                f"<li>Chance they bid: <b>{n['chance']:.0%}</b> "
-                f'<span class="quiet">({", ".join(reason)})</span></li>',
+                f"<li>Chance they bid: <b>{n['chance']:.0%}</b></li>",
                 f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bidders</b>, "
                 f'their win rate at that level <b class="{kf}">'
                 f"{(n['their_rate'] or 0):.0%}</b> "
@@ -316,7 +308,8 @@ def lead_table(rows: list[dict], m: dict) -> str:
 def groups_table(rows: list[dict]) -> str:
     body = "".join(
         f"<tr><td>{e(c['name'])}</td><td>{c['per_year']:.0f}</td><td>{c['loss_rate']:.0%}</td>"
-        f"<td>{(c['lost_cost'] or {}).get('total_msek', 0):.0f}</td></tr>"
+        f"<td>{(c['lost_cost'] or {}).get('low_msek', 0):.0f}–"
+        f"{(c['lost_cost'] or {}).get('high_msek', 0):.0f}</td></tr>"
         for c in rows
     )
     return (
@@ -547,7 +540,8 @@ where every bidder is published. Avg: companies with 5+ bids
 ({calls["market"]["companies"]}). Chance they bid: how often companies with the same number of
 earlier bids for the buyer and on that work in that region actually bid (tested on late 2026,
 AUC {calls["propensity_test"]["auc_table"]:.2f}). Forecast: bidders predicted from the tender
-itself (tested on 1,020 tenders). Bid cost: 0.6% of their median contract value per lost bid.
+itself (tested on 1,020 tenders). Bid cost: a rough range, the industry rate of 0.5–1% of contract value applied to their
+median contract; their own bid costs are not public.
 Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
 </section>
 </div>

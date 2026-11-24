@@ -1,11 +1,14 @@
 """Rules of the lead list.
 
 A lead is a contractor that prices many public tenders and loses most of
-them. Its class says whether there is a reason to call this week:
+them. Its class says whether there is a reason to call this week, from the
+chance that it bids on a tender published this week (tender_model.propensity):
 
-- hot: a buyer it has bid for at least twice published a tender this week;
-- warm: a tender of its usual work in its usual region was published;
-- cold: nothing new this week.
+- hot: 20% or more;
+- warm: 10-20%;
+- cold: no new tender at 10% or more.
+
+Why these thresholds: docs/model/results.md, section 2b.
 
 Every statement is a fact about past bids or about a tender published this
 week; the only forecast is the number of bidders (crowding model).
@@ -13,30 +16,11 @@ week; the only forecast is the number of bidders (crowding model).
 
 from __future__ import annotations
 
-MIN_BUYER_BIDS = 2
-MIN_CELL_BIDS = 3
 # Long shot: six or more bidders (1/n below c/M at the base scenario).
 CROWDED = 6
 # Chance that a company bids on a new tender (propensity table): hot / warm.
 HOT = 0.20
 WARM = 0.10
-
-
-def match_reason(buyer_bids: int, cell_bids: int) -> tuple[int, int] | None:
-    """How a new tender concerns a company: (strength, earlier bids), or None.
-
-    Strength 2: it bid for this buyer at least twice. Strength 1: it bid at
-    least three times on this kind of work in this region.
-    """
-    if buyer_bids >= MIN_BUYER_BIDS:
-        return 2, buyer_bids
-    if cell_bids >= MIN_CELL_BIDS:
-        return 1, cell_bids
-    return None
-
-
-def lead_class(strength: int | None) -> str:
-    return {2: "hot", 1: "warm"}.get(strength or 0, "cold")
 
 
 def class_of(chance: float | None) -> str:
@@ -46,21 +30,24 @@ def class_of(chance: float | None) -> str:
     return "hot" if chance >= HOT else "warm"
 
 
-def vs_avg(value: float, avg: float, relative: bool) -> tuple[str, str]:
-    """Difference from the average as text and sign: ("+16%", "+"), ("-6 pts", "-") or ("~", "~").
+def tone_vs_avg(value: float, avg: float, higher_is_good: bool, relative: bool) -> str:
+    """Colour of a figure against the average: "good", "bad" or "" when about average.
 
-    Relative for counts (tenders a year), percentage points for rates. Within
-    10% (relative) or 3 points (rates) it is "about average".
+    About average: within 10% of it for counts (relative), within 3 percentage
+    points for rates.
     """
-    if relative:
-        d = value / avg - 1
-        if abs(d) < 0.10:
-            return "~", "~"
-        return f"{d:+.0%}", "+" if d > 0 else "-"
-    d = (value - avg) * 100
-    if abs(d) < 3:
-        return "~", "~"
-    return f"{d:+.0f} pts", "+" if d > 0 else "-"
+    diff = value / avg - 1 if relative else value - avg
+    if abs(diff) < (0.10 if relative else 0.03):
+        return ""
+    return "good" if (diff > 0) == higher_is_good else "bad"
+
+
+def times_avg(value: float, avg: float) -> str:
+    """A count against the average, as a multiple: "3x", "0.6x", or "~" near 1."""
+    r = value / avg
+    if abs(r - 1) < 0.10:
+        return "~"
+    return f"{r:.0f}×" if r >= 2 else f"{r:.1f}×"
 
 
 def win_rates(bands: dict[str, dict]) -> dict[str, dict]:
@@ -88,20 +75,3 @@ def angle(expected_bidders: float | None, crowded_rate: float | None) -> str:
         rate = f" (they win {crowded_rate:.0%} of those)" if crowded_rate is not None else ""
         return f"Go/no-go check before pricing: a crowded tender{rate}."
     return "A tender worth winning: check requirements and risks before pricing."
-
-
-def rate_tone(rate: float | None, kind: str, compare: float | None = None) -> str:
-    """Colour for a rate: "bad" (red), "good" (green) or "" (neutral).
-
-    Loss rate: bad at 75% or more. Win rate against six or more bidders: bad
-    below 1 in 6, or below the company's own rate with fewer bidders
-    (`compare`). Win rate with fewer bidders: good at 25% or more.
-    """
-    if rate is None:
-        return ""
-    if kind == "loss":
-        return "bad" if rate >= 0.75 else ""
-    if kind == "crowded":
-        worse = compare is not None and rate < compare
-        return "bad" if rate < 1 / 6 or worse else ""
-    return "good" if rate >= 0.25 else ""

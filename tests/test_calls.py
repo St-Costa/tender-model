@@ -1,6 +1,6 @@
 """Lead-list rules."""
 
-from tender_model.calls import angle, lead_class, match_reason, rate_tone, win_rates
+from tender_model.calls import angle, win_rates
 
 
 def bands(w23, b23, w45, b45, w69, b69, w10, b10):
@@ -10,16 +10,6 @@ def bands(w23, b23, w45, b45, w69, b69, w10, b10):
         "6-9": {"wins": w69, "bids": b69},
         "10+": {"wins": w10, "bids": b10},
     }
-
-
-def test_match_reason_prefers_buyer():
-    assert match_reason(4, 9) == (2, 4)
-    assert match_reason(1, 3) == (1, 3)
-    assert match_reason(1, 2) is None
-
-
-def test_lead_class():
-    assert [lead_class(2), lead_class(1), lead_class(None)] == ["hot", "warm", "cold"]
 
 
 def test_win_rates():
@@ -38,16 +28,6 @@ def test_angle():
     assert angle(None, None).startswith("Fewer wasted bids")
 
 
-def test_rate_tone():
-    assert rate_tone(0.86, "loss") == "bad"
-    assert rate_tone(0.70, "loss") == ""
-    assert rate_tone(0.10, "crowded") == "bad"
-    assert rate_tone(0.18, "crowded") == ""
-    assert rate_tone(0.18, "crowded", compare=0.37) == "bad"
-    assert rate_tone(0.37, "few") == "good"
-    assert rate_tone(None, "few") == ""
-
-
 def test_class_of():
     from tender_model.calls import class_of
 
@@ -59,10 +39,20 @@ def test_class_of():
     ]
 
 
-def test_vs_avg():
-    from tender_model.calls import vs_avg
+def test_tone_vs_avg():
+    from tender_model.calls import tone_vs_avg
 
-    assert vs_avg(26, 22.4, relative=True) == ("+16%", "+")
-    assert vs_avg(23, 22.4, relative=True) == ("~", "~")
-    assert vs_avg(0.70, 0.76, relative=False) == ("-6 pts", "-")
-    assert vs_avg(0.18, 0.17, relative=False) == ("~", "~")
+    assert tone_vs_avg(16, 5.2, higher_is_good=True, relative=True) == "good"
+    assert tone_vs_avg(5.4, 5.2, higher_is_good=True, relative=True) == ""
+    assert tone_vs_avg(0.87, 0.75, higher_is_good=False, relative=False) == "bad"
+    assert tone_vs_avg(0.69, 0.75, higher_is_good=False, relative=False) == "good"
+    assert tone_vs_avg(0.31, 0.30, higher_is_good=True, relative=False) == ""
+
+
+def test_times_avg():
+    from tender_model.calls import times_avg
+
+    assert times_avg(16, 5.2) == "3×"
+    assert times_avg(7.5, 5.2) == "1.4×"
+    assert times_avg(3, 5.2) == "0.6×"
+    assert times_avg(5.4, 5.2) == "~"
