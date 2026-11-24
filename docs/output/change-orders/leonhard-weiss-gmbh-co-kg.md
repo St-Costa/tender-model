@@ -1,18 +1,20 @@
-# LEONHARD WEISS GmbH & Co. KG
+# Leonhard Weiss GmbH & Co. KG
 
-German construction change orders in 2025: 372 modifications on 35 contracts (10.6 per contract).
+German construction change orders in 2025: 2386 modifications on 62 contracts (38.5 per contract).
 
 ## Causes
 
-- additional_works: 307
-- unforeseen: 65
+- additional_works: 2094
+- unforeseen: 264
+- unknown: 28
+- median growth where the amount is stated (n=355): 0.1%
 
 ## Examples
 
-- mod 3143-2025 on 625555-2021: unforeseen (https://ted.europa.eu/en/notice/3143-2025)
-- mod 3344-2025 on 495059-2024: additional_works (https://ted.europa.eu/en/notice/3344-2025)
-- mod 3998-2025 on 067396-2022: additional_works (https://ted.europa.eu/en/notice/3998-2025)
-- mod 4423-2025 on 540767-2019: additional_works (https://ted.europa.eu/en/notice/4423-2025)
-- mod 4436-2025 on 625555-2021: additional_works (https://ted.europa.eu/en/notice/4436-2025)
+- mod 005937-2022 on 540767-2019: additional_works (https://ted.europa.eu/en/notice/005937-2022)
+- mod 005991-2022 on 577052-2019: additional_works (https://ted.europa.eu/en/notice/005991-2022)
+- mod 005911-2022 on 540767-2019: additional_works (https://ted.europa.eu/en/notice/005911-2022)
+- mod 005966-2022 on 607430-2019: additional_works (https://ted.europa.eu/en/notice/005966-2022)
+- mod 005915-2022 on 540767-2019: additional_works (https://ted.europa.eu/en/notice/005915-2022)
 
 Source: TED modification notices; linked originals in data/raw/change_orders_parsed.json.

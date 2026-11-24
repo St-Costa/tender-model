@@ -1,20 +1,21 @@
 # Rail Power Systems GmbH
 
-German construction change orders in 2025: 137 modifications on 36 contracts (3.8 per contract).
+German construction change orders in 2025: 545 modifications on 54 contracts (10.1 per contract).
 
 ## Causes
 
-- additional_works: 114
-- unforeseen: 22
+- additional_works: 459
+- unforeseen: 80
+- unknown: 5
 - review_clause: 1
-- median growth where the amount is stated (n=26): 1.0%
+- median growth where the amount is stated (n=131): 0.4%
 
 ## Examples
 
-- mod 3135-2025 on 287546-2020: additional_works (https://ted.europa.eu/en/notice/3135-2025)
-- mod 3762-2025 on 477001-2019: additional_works (https://ted.europa.eu/en/notice/3762-2025)
-- mod 5387-2025 on 477001-2019: additional_works (https://ted.europa.eu/en/notice/5387-2025)
-- mod 8710-2025 on 096634-2022: additional_works (https://ted.europa.eu/en/notice/8710-2025)
-- mod 13195-2025 on 096634-2022: additional_works (https://ted.europa.eu/en/notice/13195-2025)
+- mod 017520-2022 on 269357-2021: additional_works (https://ted.europa.eu/en/notice/017520-2022)
+- mod 017521-2022 on 269357-2021: additional_works (https://ted.europa.eu/en/notice/017521-2022)
+- mod 017522-2022 on 269357-2021: additional_works (https://ted.europa.eu/en/notice/017522-2022)
+- mod 037262-2022 on 447587-2021: additional_works (https://ted.europa.eu/en/notice/037262-2022)
+- mod 037228-2022 on 447587-2021: additional_works (https://ted.europa.eu/en/notice/037228-2022)
 
 Source: TED modification notices; linked originals in data/raw/change_orders_parsed.json.

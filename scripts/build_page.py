@@ -16,6 +16,8 @@ import json
 import math
 from pathlib import Path
 
+from tender_model.radar import CAUSES
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "docs" / "model"
 OUTPUT = ROOT / "docs" / "output"
@@ -357,6 +359,51 @@ def change_order_section(co: dict) -> str:
         if heavy
         else ""
     )
+    tested_n = num(summary.get("firms_tested", 0))
+    phi = summary.get("dispersion", 1.0)
+    disp_text = (
+        f"widened because contracts move in groups (lots of one project, call-offs of one "
+        f"framework: counts vary {phi:.1f} times as much as independent contracts would)"
+        if phi > 1.05
+        else "checked for contracts moving in groups (lots of one project, call-offs of one "
+        "framework): with each buyer's own rate as the expectation, counts vary no more than "
+        "independent contracts would"
+    )
+    if above or below:
+        verdict_text = (
+            f"Allowing for the buyer and for chance, of the {tested_n} firms with at least "
+            f"{summary.get('min_awards')} contracts, {len(above)} stand out above and "
+            f"{len(below)} below. Above: {firm_list(above) or 'none'}. "
+            f"Below: {firm_list(below) or 'none'}. For the rest, the share is what the "
+            "buyer predicts, as far as these data can tell."
+        )
+    else:
+        verdict_text = (
+            f"Allowing for the buyer and for chance, none of the {tested_n} firms with at "
+            f"least {summary.get('min_awards')} contracts differs from what its buyers "
+            "predict: how often a contract is seen to change is a matter of who the buyer "
+            "is, not who the contractor is, as far as these data can tell."
+        )
+    cells = {(c["year"], c["group"]): c for c in ms.get("by_award_year", [])}
+    year_rows = "".join(
+        f"<tr><td>{y}</td>"
+        + "".join(
+            f"<td>{pct(c['modified'] / c['awards'], 1)} "
+            f'<span class="muted">({num(c["modified"])} of {num(c["awards"])})</span></td>'
+            if (c := cells.get((y, g)))
+            else "<td>–</td>"
+            for g in ("deutsche_bahn", "other")
+        )
+        + "</tr>"
+        for y in sorted({y for y, _ in cells})
+    )
+    year_table = (
+        '<div class="scroll"><table class="compact"><thead><tr><th>Contracts awarded in</th>'
+        "<th>Deutsche Bahn</th><th>Other buyers</th></tr></thead>"
+        f"<tbody>{year_rows}</tbody></table></div>"
+        '<p class="muted">Share of contracts with at least one published change order. Recent '
+        "contracts had less time to be modified.</p>"
+    )
     share_rows = "".join(
         f"<tr><td>{e(r['display'])}</td><td>{num(r['awarded'])}</td><td>{r['modified']}</td>"
         f"<td>{pct(r['share_raw'], 1)}</td><td>{pct(r['expected'], 1)}</td>"
@@ -385,7 +432,12 @@ def change_order_section(co: dict) -> str:
         for c in co.get("contractors_no_db", [])[:8]
     )
     g = co.get("growth", {})
-    return f"""<p>Each modification links back to the contract it changes. Following those links,
+    by_year = co.get("modifications_by_year", {})
+    year_list = ", ".join(f"{num(n)} in {y}" for y, n in by_year.items())
+    return f"""<p>Germany publishes its contract modifications on TED, each with the reason the
+buyer gives: {num(co.get("modifications_total", 0))} for construction ({year_list}). Companies
+of the Deutsche Bahn group publish {num(co.get("modifications_db", 0))} of them.</p>
+<p>Each modification links back to the contract it changes. Following those links,
 {num(co["modifications_usable"])} modifications reach the award of the original contract
 ({num(co["contracts_modified"])} contracts, with the buyer checked on both notices).
 {num(co["unattributed_contractor"])} of them change contracts awarded to several firms at once,
@@ -393,28 +445,27 @@ or with no winner published; they count for buyers but are not attributed to any
 
 <h3>Whose contracts get changed</h3>
 <p>Of {num(ms["awards_denominator"])} construction contracts awarded to a single firm in
-2022–2025, {num(ms["modified_in_denominator"])} have a change order published in 2025. The
+{ms["award_years"][0]}–{ms["award_years"][-1]}, {num(ms["modified_in_denominator"])} have a
+change order published by the end of {ms["modification_years"][-1]}. The
 buyer matters more than the firm: {pct(rates.get("deutsche_bahn", 0), 1)} of Deutsche Bahn
-contracts against {pct(rates.get("other", 0), 1)} for all other buyers. A firm that works
-mostly for Deutsche Bahn therefore looks "often modified" whatever it does, so each firm is
-compared with the share its own mix of buyers predicts.</p>
-<p>Allowing for the buyer and for chance, few firms differ: of the
-{num(summary.get("firms_tested", 0))} firms with at least {summary.get("min_awards")} contracts,
-{len(above)} {"stands" if len(above) == 1 else "stand"} out above and {len(below)} below.
-Above: {firm_list(above) or "none"}. Below: {firm_list(below) or "none"}.{concentrated}{near_text} For the rest, the share is what
-the buyer predicts, as far as these data can tell.</p>
-<p class="muted">"Stand out" means an exact binomial test against the expected share, kept
-only if it survives the correction for testing that many firms (Benjamini–Hochberg, 5% false
-discovery rate): with hundreds of firms some would look unusual by chance alone. The range is
-the exact 95% interval of the share. Firms with the most modified contracts:</p>
+contracts against {pct(rates.get("other", 0), 1)} for all other buyers, and buyers differ
+widely within both groups. A firm that works for buyers who publish modifications looks "often
+modified" whatever it does, so each firm is compared with the share its own buyers predict:
+for each of its contracts, how often that buyer's other contracts were modified.</p>
+{year_table}
+<p>{verdict_text}{concentrated}{near_text}</p>
+<p class="muted">"Stand out" means a binomial test against the expected share, {disp_text},
+kept only if it survives the correction for testing that many firms (Benjamini–Hochberg, 5%
+false discovery rate). The range is the exact 95% interval of the share. Firms with the most
+modified contracts:</p>
 {share_head}{share_rows}</tbody></table></div>
 
 <h3>How often, why, and by how much</h3>
 <p>{pct(co["contracts_single_mod"] / co["contracts_modified"])} of the changed contracts have
-a single change order; the rest have several. Where the notice states the amount
-({num(g.get("growth_n", 0))} modifications), the median change adds
-{pct(g.get("median_growth") or 0, 1)} to the contract value. The value field of most notices
-repeats the original total instead, so most changes have no amount.</p>
+a single change order; the rest have several. Where the amount can be read
+({num(g.get("growth_n", 0))} modifications: totals before and after in the older notices, the
+change or the new total in the newer ones), the median change adds
+{pct(g.get("median_growth") or 0, 1)} to the contract value.</p>
 <div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
 <th>Contracts changed</th><th>Change orders</th><th>Per contract</th><th>Main reason</th>
 <th>Median growth</th></tr></thead><tbody>{contractor_rows}</tbody></table></div>
@@ -439,7 +490,6 @@ def main() -> None:
     fwd = load(MODEL / "forward_test.json")
     acc = load(OUTPUT / "accounts.json")
     signal = load(OUTPUT / "weekly_signal.json")
-    radar = load(OUTPUT / "radar.json")
     try:
         co = load(OUTPUT / "change_orders.json")
     except FileNotFoundError:
@@ -482,11 +532,14 @@ def main() -> None:
         + f"<td>{pct(v['share_estimate_equals_winner'] or 0)}</td></tr>"
         for c, v in countries.items()
     )
+    cause_label = dict(CAUSES.values())
     cause_rows = "".join(
-        f"<tr><td>{e(c['description'])}</td><td>{num(c['count'])}</td></tr>"
-        for c in radar["causes"]
-        if c["count"] >= 10
+        f"<tr><td>{e(cause_label.get(c, c.replace('_', ' ')))}</td><td>{num(n)}</td></tr>"
+        for c, n in co.get("causes_all", {}).items()
+        if n >= 10
     )
+    years = sorted(co.get("modifications_by_year", {}))
+    co_years = f"{years[0]}–{years[-1]}" if years else ""
     co_section = change_order_section(co)
     tenders = signal["tenders"]
 
@@ -611,11 +664,8 @@ contract value copied after the award) are left out:
 {num(europe["excluded_estimate_equals_winner"])} of them.</p>
 
 <h2>Appendix: change orders in Germany</h2>
-<p>Germany publishes contract modifications: {num(radar["modifications"])} for construction in
-{radar["year"]}, each with the reason the buyer gives. Companies of the Deutsche Bahn group
-publish {num(radar["deutsche_bahn"])} of them.</p>
 {co_section}
-<p>By declared reason:</p>
+<p>By declared reason, {co_years}:</p>
 <table class="compact"><thead><tr><th>Reason given by the buyer</th><th>Count</th></tr></thead>
 <tbody>{cause_rows}</tbody></table>
 
@@ -628,11 +678,11 @@ and who won, not prices.</li>
 a company that went bankrupt after that date is not caught.</li>
 <li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
 scenarios.</li>
-<li>German change orders: only modifications published in 2025 are in the data, so a contract
-changed in another year counts as unchanged; the shares are lower bounds. Buyers decide
-whether to publish a modification at all, so a low share is not evidence of few changes.
-Buyers are grouped only as Deutsche Bahn or other, and contracts from one framework are
-counted as independent, so the test can still mistake a buyer effect for a firm effect.</li>
+<li>German change orders: modifications published in {co_years} are in the data; a contract
+awarded late in the period had little time to be modified, so recent shares are lower. Buyers
+decide whether to publish a modification at all, so a low share is not evidence of few
+changes. The expected share comes from each buyer's other contracts; a buyer with few
+contracts borrows the rate of its group (Deutsche Bahn or other).</li>
 <li>German firms have no organisation number in the older notices; they are matched by name
 (checked by hand on samples, with one wrong merge found in 25: two firms named Weiss GmbH).</li>
 <li>Nothing here says whether a company would buy software.</li>
