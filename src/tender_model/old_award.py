@@ -12,10 +12,15 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
-# FORM codes (without the _2014 suffix) that award a contract.
-AWARD_FORMS = {"F03", "F06", "F12", "F15", "F20", "F21"}
-# Forms that can never carry a contractor (notices, PINs, corrigenda).
-NOTICE_FORMS = {"F01", "F02", "F04", "F05", "F07", "F08", "F14"}
+# FORM codes (without the _2014 suffix) of contract award notices. F20 is a
+# modification of an awarded contract, F15 a voluntary ex-ante transparency
+# notice (an intention to award, often followed by an F03): neither is an
+# award, and counting them as awards inflated the 2022-2023 denominator by
+# 20,199 modification notices.
+AWARD_FORMS = {"F03", "F06"}
+MODIFICATION_FORMS = {"F20"}
+# Forms that are not awards (notices, PINs, corrigenda, VEAT, contests).
+NOTICE_FORMS = {"F01", "F02", "F04", "F05", "F07", "F08", "F12", "F14", "F15", "F21"}
 
 
 def local(tag: str) -> str:
@@ -30,10 +35,12 @@ def base_form(form: str | None) -> str | None:
 
 
 def kind_of(form: str | None) -> str:
-    """award | notice | unknown."""
+    """award | modification | notice | unknown."""
     b = base_form(form)
     if b in AWARD_FORMS:
         return "award"
+    if b in MODIFICATION_FORMS:
+        return "modification"
     if b in NOTICE_FORMS:
         return "notice"
     return "unknown"
@@ -138,3 +145,128 @@ def parse_old_award(xml_bytes: bytes) -> dict:
         "oj_self": oj_self[:1],
         "contracting_buyer": contracting_buyer,
     }
+
+
+def oj_to_pub(oj: str | None) -> str | None:
+    """ "2019/S 076-181842" -> "181842-2019" (the OJ number ends with the
+    publication number)."""
+    if not oj:
+        return None
+    parts = oj.replace(" ", "").split("/")
+    if len(parts) != 2 or "-" not in parts[1] or not parts[0].isdigit():
+        return None
+    num = parts[1].rsplit("-", 1)[1]
+    return f"{int(num):06d}-{parts[0]}" if num.isdigit() else None
+
+
+def _text(el) -> str:
+    return " ".join(t.strip() for t in el.itertext() if t.strip())
+
+
+def _names(block) -> list[str]:
+    return [
+        (x.text or "").strip()
+        for x in block.iter()
+        if local(x.tag) == "OFFICIALNAME" and (x.text or "").strip()
+    ]
+
+
+def parse_f20(xml_bytes: bytes) -> dict:
+    """An R2.0.9 contract modification (F20): what changed, on which contract.
+
+    Returns pub, link (publication number of the modified contract's
+    notice), buyer, cause, contractors (of the modified contract), the total
+    value before and after this modification, and the description text.
+    """
+    root = ET.fromstring(xml_bytes)
+    pub = link = buyer = None
+    cause = "unknown"
+    contractors: list[str] = []
+    award_contractors: list[str] = []
+    before = after = None
+    texts: list[str] = []
+    for el in root.iter():
+        n = local(el.tag)
+        if n == "NOTICE_DATA" and pub is None:
+            for x in el:
+                if local(x.tag) == "NO_DOC_OJS":
+                    pub = oj_to_pub((x.text or "").strip())
+                elif local(x.tag) == "REF_NOTICE" and link is None:
+                    link = oj_to_pub(_text(x))
+        elif n == "NOTICE_NUMBER_OJ" and link is None:
+            link = oj_to_pub((el.text or "").strip())
+        elif n == "ADDRESS_CONTRACTING_BODY" and buyer is None:
+            names = _names(el)
+            buyer = names[0] if names else None
+        elif n == "DESCRIPTION_PROCUREMENT":
+            contractors = _names(el)
+            texts += [_text(x) for x in el if local(x.tag) == "SHORT_DESCR"]
+        elif n == "AWARD_CONTRACT" and not award_contractors:
+            award_contractors = _names(el)
+        elif n in ("ADDITIONAL_NEED", "ADDITIONNAL_NEED"):  # both spellings occur
+            cause = "additional_works"
+            texts.append(_text(el))
+        elif n == "UNFORESEEN_CIRCUMSTANCE":
+            cause = "unforeseen"
+            texts.append(_text(el))
+        elif n == "INFO_MODIFICATIONS":
+            texts += [_text(x) for x in el if local(x.tag) == "SHORT_DESCR"]
+        elif n in ("VAL_TOTAL_BEFORE", "VAL_TOTAL_AFTER"):
+            try:
+                v = float((el.text or "").strip())
+            except ValueError:
+                continue
+            if n == "VAL_TOTAL_BEFORE":
+                before = v
+            else:
+                after = v
+    return {
+        "pub": pub,
+        "link": link,
+        "buyer": buyer,
+        "cause": cause,
+        "contractors": contractors or award_contractors,
+        "value_before": before,
+        "value_after": after,
+        "text": " ".join(t for t in texts if t),
+    }
+
+
+def follow_old(
+    pub: str, parsed: dict[str, dict], oj_to_award: dict[str, list[str]], max_hops: int = 10
+) -> tuple[str | None, str]:
+    """From an old-form notice to the award of the contract, never guessing.
+
+    award -> itself; modification (F20) -> the notice it refers to;
+    contract notice -> the single cached award that cites its OJ number.
+    Keys of parsed and the returned publication numbers are unpadded.
+    Returns (award or None, route or reason).
+    """
+    route = "direct"
+    seen: set[str] = set()
+    for _ in range(max_hops):
+        if pub in seen:
+            return None, "link_cycle"
+        seen.add(pub)
+        r = parsed.get(pub)
+        if r is None:
+            return None, "not_fetched"
+        if r.get("error"):
+            return None, "xml_error"
+        kind = r.get("kind")
+        if kind == "award":
+            return pub, route
+        if kind == "modification":
+            refs = {oj_to_pub(o) for o in r.get("oj_refs", [])} - {None}
+            if len(refs) != 1:
+                return None, "modification_link_unclear"
+            num, year = next(iter(refs)).split("-")
+            pub, route = f"{int(num)}-{year}", "via_modification"
+            continue
+        if kind == "notice":
+            cands = {c for oj in r.get("oj_self", []) for c in oj_to_award.get(oj, [])}
+            if len(cands) == 1:
+                return next(iter(cands)), "via_notice"
+            return None, "several_awards_for_notice" if cands else "no_award_for_notice"
+        return None, f"other_form:{r.get('form')}"
+    return None, "chain_too_long"

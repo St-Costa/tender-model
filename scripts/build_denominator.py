@@ -1,12 +1,16 @@
-"""Step 8: denominator — every German construction award of 2022-2023.
+"""Scan the 2022-2023 monthly bulk packs (old R2.0.9 forms), one pass.
 
-Reads data/raw/bulk/{yyyy-m}.tar.gz. Two stages: a byte-regex pre-screen
-(award form, ISO_COUNTRY DE, first CPV 45*) then the tested R2.0.9 parser.
-Units are award notices (one row per notice per winning head), consistent
-with the numerator's distinct-contracts-per-contractor counts.
+- Award notices (F03, F06) -> data/raw/deu_denominator.json, the
+  denominator of the modified share (one row per notice, winning heads).
+- Modification notices (F20) -> data/raw/deu_f20_mods.json, the change
+  orders of 2022-2023 that the search API returns without their link.
+- The award XMLs are also cached in data/raw/xml_de/, so linking a
+  modification to a 2022-2023 award needs no per-notice download.
+
+Pre-screen by bytes (form, ISO_COUNTRY DE, a CPV 45*), then the tested
+parsers in tender_model.old_award.
 
 Usage: uv run python scripts/build_denominator.py
-Writes data/raw/deu_denominator.json (list of award rows).
 """
 
 from __future__ import annotations
@@ -17,12 +21,15 @@ import re
 import tarfile
 from pathlib import Path
 
+from tender_model.change_checks import check_denominator
 from tender_model.de_identity import normalize_de_name
-from tender_model.old_award import AWARD_FORMS, parse_old_award
+from tender_model.old_award import AWARD_FORMS, MODIFICATION_FORMS, parse_f20, parse_old_award
 
 ROOT = Path(__file__).resolve().parents[1]
 BULK = ROOT / "data" / "raw" / "bulk"
 OUT = ROOT / "data" / "raw" / "deu_denominator.json"
+F20_OUT = ROOT / "data" / "raw" / "deu_f20_mods.json"
+XML_DIR = ROOT / "data" / "raw" / "xml_de"
 
 FORM_RX = re.compile(rb"<(F\d+)_2014\b[^>]*\bFORM=\"(\w+)\"")
 CPV_RX = re.compile(rb'ORIGINAL_CPV CODE="45')
@@ -31,7 +38,7 @@ CPV_RX = re.compile(rb'ORIGINAL_CPV CODE="45')
 def screen(data: bytes) -> str | None:
     """Award form + German + any construction CPV (mirrors the 45* search)."""
     m = FORM_RX.search(data)
-    if not m or m.group(2).decode() not in AWARD_FORMS:
+    if not m or m.group(2).decode() not in AWARD_FORMS | MODIFICATION_FORMS:
         return None
     if b'ISO_COUNTRY VALUE="DE"' not in data:
         return None
@@ -74,6 +81,8 @@ def iter_xmls(tar_path: Path):
 
 def main() -> None:
     awards: list[dict] = []
+    mods: list[dict] = []
+    XML_DIR.mkdir(parents=True, exist_ok=True)
     n_files = n_screen = 0
     for tar_path in sorted(BULK.glob("*.tar.gz")):
         print(f"scanning {tar_path.name} ...", flush=True)
@@ -86,6 +95,15 @@ def main() -> None:
             if form is None:
                 continue
             n_screen += 1
+            if form in MODIFICATION_FORMS:
+                try:
+                    mods.append(parse_f20(data))
+                except Exception:  # noqa: BLE001
+                    pass
+                continue
+            dest = XML_DIR / f"{pub}.xml"
+            if not dest.exists():
+                dest.write_bytes(data)
             try:
                 r = parse_old_award(data)
             except Exception:  # noqa: BLE001
@@ -116,9 +134,14 @@ def main() -> None:
                     "tenders": r.get("n_tenders"),
                 }
             )
-        print(f"  files: {n_files}, screened: {n_screen}, kept: {len(awards)}", flush=True)
+        print(
+            f"  files: {n_files}, screened: {n_screen}, awards: {len(awards)}, F20: {len(mods)}",
+            flush=True,
+        )
+    check_denominator(awards)
     OUT.write_text(json.dumps(awards, ensure_ascii=False))
-    print(f"files: {n_files}, awards kept: {len(awards)}, wrote {OUT}")
+    F20_OUT.write_text(json.dumps(mods, ensure_ascii=False))
+    print(f"files: {n_files}, awards kept: {len(awards)}, F20 modifications: {len(mods)}")
 
 
 if __name__ == "__main__":
