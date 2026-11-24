@@ -373,6 +373,10 @@ def main() -> None:
     con = duckdb.connect(str(DB), read_only=True)
     pool = candidates(con, tenders, names)
     con.close()
+    # Average lost bid cost over every candidate company (5+ bids, active, regional).
+    costs = [c for c in (lost_bid_cost(a["firm"], tenders) for a in pool) if c]
+    ctx["market"]["lost_cost_low"] = statistics.mean(c["low_msek"] for c in costs)
+    ctx["market"]["lost_cost_high"] = statistics.mean(c["high_msek"] for c in costs)
     leads = [x for x in (entry(a, ctx) for a in pool) if x["angles"]]
     leads.sort(key=K.sort_key)
     # All hot and warm leads; the strongest cold ones (by lost bids a year).

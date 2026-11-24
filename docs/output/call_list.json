@@ -11,7 +11,9 @@
     "win_rate_few": 0.3043368633383762,
     "win_rate_crowded": 0.13161346742457367,
     "companies": 305,
-    "quality_share": 0.2651527266911882
+    "quality_share": 0.2651527266911882,
+    "lost_cost_low": 3.941613016789668,
+    "lost_cost_high": 7.883226033579336
   },
   "propensity_test": {
     "auc_table": 0.9078476219312297,

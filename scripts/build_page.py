@@ -273,15 +273,24 @@ def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
                 + avg_sup(f"avg {avg:.0%}")
                 + "</li>"
             )
+        kq = tone_vs_avg(c["quality_share"], m["quality_share"], True, relative=False)
         why.append(
-            f"<li><b>{c['quality_share']:.0%}</b> of bids scored on quality"
+            f'<li><b class="{kq}">{c["quality_share"]:.0%}</b> of bids scored on quality'
             + avg_sup(f"avg {m['quality_share']:.0%}")
             + "</li>"
         )
         lc = c["lost_cost"]
         if lc and lc["high_msek"] >= 1:
+            kc = tone_vs_avg(
+                (lc["low_msek"] + lc["high_msek"]) / 2,
+                (m["lost_cost_low"] + m["lost_cost_high"]) / 2,
+                False,
+                relative=True,
+            )
             why.append(
-                f"<li>Lost bid cost: <b>{lc['low_msek']:.0f}–{lc['high_msek']:.0f} MSEK</b></li>"
+                f'<li>Lost bid cost: <b class="{kc}">{lc["low_msek"]:.0f}–{lc["high_msek"]:.0f}</b> MSEK'
+                + avg_sup(f"avg {m['lost_cost_low']:.0f}–{m['lost_cost_high']:.0f}")
+                + "</li>"
             )
         n = c["now"]
         if n:
@@ -590,10 +599,10 @@ def main() -> None:
 <dt><span class="badge warm">Warm</span></dt><dd>Good odds ahead · winning less this year · busy year · many lost bids · high volume</dd>
 <dt><span class="badge cold">Cold</span></dt><dd>Any of these angles, but under ~8 tenders a year</dd>
 </dl>
-<p class="keynote">Bidding chance: <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
+<p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
-<p class="keynote">Lost bid cost: estimated with the industry rate, 0.5–1% of contract value</p>
-<p class="keynote">Scored on quality: awarded for quality (method, organisation…) instead of lowest price</p>
+<p class="keynote"><b>Lost bid cost:</b> estimated with the industry rate, 0.5–1% of contract value</p>
+<p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>
 
 <section class="list">
