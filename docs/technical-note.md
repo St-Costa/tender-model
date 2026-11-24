@@ -93,5 +93,4 @@ nothing here measures whether a firm would buy software.
 ## Next
 
 Score the forward test and the stored crowding forecasts as awards arrive;
-download German modifications of other years, so the change-order shares
-are not limited to modifications published in 2025.
+classify the free-text causes of German change orders.

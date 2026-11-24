@@ -1,7 +1,7 @@
 # Change orders in Germany: plan to finish the analysis
 
-Status: done through step 8 and reviewed (24 Nov 2026, see
-[Review](#review-24-nov-2026) at the end). Results in
+Status: done through step 8, reviewed twice (24 Nov 2026, see
+[Review](#review-24-nov-2026) at the end), modifications of 2022–2025. Results in
 [results.md §6](../model/results.md); page section in the appendix of
 `docs/output/index.html`.
 
@@ -171,7 +171,7 @@ modified per contractor, with intervals.
 *Status: bulk check done — monthly packages (`ted.europa.eu/packages/monthly/{yyyy-n}`,
 anonymous, back to 1993) make it feasible. Not implemented (optional).*
 
-*Outcome (after review): 83,142 single-firm awards of 2022–2025 (bulk
+*Superseded by the second review (below). First outcome: 83,142 single-firm awards of 2022–2025 (bulk
 packs for the old forms, search API for eForms from October 2023); 929
 have a change order published in 2025. The buyer dominates: 4.2% of
 Deutsche Bahn awards against 0.7% for others. Each firm is compared with the
@@ -203,8 +203,7 @@ hand sample and on the cost of the classifier.
 The commands, in order, are in [pipeline.md](../data/pipeline.md) (from
 `resolve_change_orders.py` to `build_modification_share.py`). Raw data is
 cached under `data/raw/` (modifications, linked originals, bulk packs).
-Next steps: modifications of other years (shares are lower bounds while
-only 2025 is in), finer buyer groups than Deutsche Bahn / other, and step 9.
+Next step: step 9 (finer causes from the text).
 
 ## Review (24 Nov 2026)
 
@@ -223,3 +222,20 @@ each with a regression test.
 | Verdict from a shrunk interval, no correction for many firms | 36 firms flagged, most by chance (0 of 255 at 0.7% expected is 17% likely) | Exact binomial test, Benjamini–Hochberg |
 | Gamma–Poisson prior at its floor | Claimed a correction that did nothing | Dropped; raw ratio shown |
 | Page said "share of contracts later modified" | Overstated: only 2025 modifications are in the data | Wording and a limit on the page |
+
+### Second round (24 Nov 2026)
+
+| Problem | Effect | Fix |
+|---|---|---|
+| `AWARD_FORMS` included F20 (modification) and F15 (transparency notice) | 20,199 modifications counted as 2022–2023 awards, mostly Deutsche Bahn: Leonhard Weiss had 1,830 "contracts" instead of 252, the Deutsche Bahn rate looked like 4% instead of 34%, and both firms "below" their buyers were artefacts | Awards are F03/F06 only; a pipeline check stops on any other form |
+| Only 2025 modifications in the data | Shares were lower bounds, contracts changed in other years counted as unchanged | Modifications of 2022–2025: eForms from the search API, F20 from the bulk packs (which name the contractor and the totals before and after; the F20 contractor agrees with the award in 89% of cases where both are known, the rest mostly a consortium against one member) |
+| Additional-works tag read in one spelling only | 15,857 F20 causes "unknown" | Both spellings |
+| Expected share from two buyer groups only | Firms working for buyers that publish more looked unusual | Expected from each buyer's other contracts, the firm's own left out |
+| Test assumed independent contracts | Clustered lots and call-offs could look like a firm effect | Quasi-binomial with the dispersion estimated from the firms |
+| Three definitions of Deutsche Bahn in three scripts | Tables and expectations split differently | `tender_model.de_buyers` |
+| Figures typed in docs drifted three times | Readers see stale numbers | `tests/test_docs_numbers.py`; pipeline checks in `tender_model.change_checks` |
+
+Result: no firm differs from what its buyers predict, under the main
+specification and three alternatives (`sensitivity` in the output). The
+buyer effect is large and stable by award year.
+

@@ -18,14 +18,15 @@ uv run python scripts/fit_hierarchical.py                # → docs/model/hierar
 uv run python scripts/europe_dispersion.py               # → docs/model/europe.json (≈ 5 min, bootstrap)
 uv run python scripts/build_accounts.py                  # → docs/output/accounts.json, briefs/
 uv run python scripts/build_radar.py                     # → docs/output/radar.json
-uv run python scripts/resolve_change_orders.py           # steps 1-2: links → data/raw/change_orders_links.json
-uv run python scripts/fetch_deu_awards.py                # step 8: eForms awards Oct 2023-2024 → data/raw/DEU-awards-*.json
-uv run python scripts/download_change_orders.py          # step 3: originals → data/raw/xml_de/, deu_orig_eforms.json (follows links to the award)
-uv run python scripts/parse_change_orders.py             # steps 4-6: → data/raw/change_orders_parsed.json
-uv run python scripts/build_change_orders.py             # step 7: → docs/output/change_orders.json, change-orders/
-uv run python scripts/bulk_download.py                   # step 8: monthly packs 2022-2023 → data/raw/bulk/ (≈ 5 GB)
-uv run python scripts/build_denominator.py               # step 8: → data/raw/deu_denominator.json
-uv run python scripts/build_modification_share.py        # step 8: share modified → change_orders.json
+uv run python scripts/bulk_download.py                   # monthly packs 2022-2023 → data/raw/bulk/ (≈ 5 GB)
+uv run python scripts/build_denominator.py               # bulk scan: awards → deu_denominator.json, F20 modifications → deu_f20_mods.json, award XMLs → xml_de/
+uv run python scripts/fetch_deu_awards.py                # eForms awards Oct 2023-2024 → data/raw/DEU-awards-*.json
+uv run python scripts/fetch_deu_modifs.py                # eForms modifications Oct 2023-2024 → data/raw/DEU-modif-*.json
+uv run python scripts/resolve_change_orders.py           # links of every modification → data/raw/change_orders_links.json
+uv run python scripts/download_change_orders.py          # missing originals (follows links to the award)
+uv run python scripts/parse_change_orders.py             # → data/raw/change_orders_parsed.json (stops on failed checks)
+uv run python scripts/build_change_orders.py             # → docs/output/change_orders.json, change-orders/
+uv run python scripts/build_modification_share.py        # share modified per firm against its buyers → change_orders.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```

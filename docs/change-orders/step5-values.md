@@ -60,5 +60,10 @@ Two weaknesses of the rules above, fixed in `tender_model/change_value.py`:
   both (38 rows). Now one figure per modification: the amount stated in
   words, else the field, each within ±50%.
 
-Result: 791 modifications with a growth figure (78 from the text), median
-1.5%.
+Result on 2025 alone: 791 modifications with a growth figure (78 from the
+text), median 1.5%.
+
+Old-form modifications (F20, 2022–2023) state the total before and after
+each modification; growth = (after − before) / before, within the same ±50%
+cap, and preferred over text amounts. With them the figures cover
+2022–2025 (see `growth` in `docs/output/change_orders.json`).

@@ -40,7 +40,7 @@
 
 - Score the forward test (first reading at 150 new awards) and the stored crowding forecasts.
 - Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
-- German modifications of years other than 2025, so change-order shares are not lower bounds.
+- German change orders: classify the free-text causes (step 9 of [change-orders/plan.md](change-orders/plan.md)).
 
 ## Open questions
 
