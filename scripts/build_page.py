@@ -293,6 +293,145 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 """
 
 
+CAUSE_LABEL = {
+    "additional_works": "additional works",
+    "unforeseen": "unforeseen circumstances",
+}
+
+
+def main_reason(causes: dict) -> str:
+    cause, n = max(causes.items(), key=lambda x: x[1])
+    share = n / sum(causes.values())
+    return f"{CAUSE_LABEL.get(cause, cause.replace('_', ' '))} ({share:.0%})"
+
+
+def growth_cell(c: dict) -> str:
+    if c.get("median_growth") is None:
+        return "–"
+    return f"{c['median_growth']:.1%} (n={c['growth_n']})"
+
+
+def firm_list(rows: list[dict]) -> str:
+    return "; ".join(
+        f"{e(r['display'])}, {r['modified']} of {num(r['awarded'])} against "
+        f"{pct(r['expected'], 1)} expected"
+        for r in rows
+    )
+
+
+def change_order_section(co: dict) -> str:
+    """Appendix on German change orders, from docs/output/change_orders.json."""
+    if not co:
+        return ""
+    ms = co.get("modification_share", {})
+    summary = ms.get("summary", {})
+    rates = summary.get("group_rates", {})
+    notable = ms.get("notable", [])
+    above = [r for r in notable if r["verdict"] == "above"]
+    below = sorted((r for r in notable if r["verdict"] == "below"), key=lambda r: -r["awarded"])
+    # The firm that looks most unusual at first sight but does not survive
+    # the correction: the reason the correction is there.
+    tested = [
+        r for r in ms.get("contractors", []) if r["verdict"] == "as_expected" and r["modified"] > 0
+    ]
+    near = min(tested, key=lambda r: r["p_value"]) if tested else None
+    near_text = (
+        f" {e(near['display'])}, at {near['modified']} of {num(near['awarded'])} against an "
+        f"expected {pct(near['expected'], 1)}, looks high but does not pass: with "
+        f"{num(summary.get('firms_tested', 0))} firms compared, a gap that size is not unusual."
+        if near
+        else ""
+    )
+    # A firm below its buyers can still carry many change orders, piled on
+    # a few contracts: say so with its own numbers when there is one.
+    by_key = {c["key"]: c for c in co["contractors"]}
+    heavy = [
+        (r, by_key[r["key"]])
+        for r in below
+        if by_key.get(r["key"], {}).get("mods_per_contract", 0) >= 5
+    ]
+    concentrated = (
+        f" Below does not mean few change orders: counting contracts of every year, "
+        f"{e(heavy[0][0]['display'])} has {heavy[0][1]['mods']} change orders on "
+        f"{heavy[0][1]['contracts']} contracts."
+        if heavy
+        else ""
+    )
+    share_rows = "".join(
+        f"<tr><td>{e(r['display'])}</td><td>{num(r['awarded'])}</td><td>{r['modified']}</td>"
+        f"<td>{pct(r['share_raw'], 1)}</td><td>{pct(r['expected'], 1)}</td>"
+        f"<td>{pct(r['ci95'][0], 1)}–{pct(r['ci95'][1], 1)}</td></tr>"
+        for r in ms.get("contractors", [])[:10]
+    )
+    share_head = (
+        '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
+        "<th>Contracts won alone</th><th>With a change order</th><th>Share</th>"
+        "<th>Expected from its buyers</th><th>95% range</th></tr></thead><tbody>"
+    )
+    contractor_rows = "".join(
+        f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
+        f"<td>{c['mods_per_contract']}</td><td>{main_reason(c['causes'])}</td>"
+        f"<td>{growth_cell(c)}</td></tr>"
+        for c in co["contractors"][:10]
+    )
+    buyer_rows = "".join(
+        f"<tr><td>{e(b['buyer'])}</td><td>{b['contracts']}</td><td>{b['mods']}</td>"
+        f"<td>{main_reason(b['causes'])}</td><td>{growth_cell(b)}</td></tr>"
+        for b in co["buyers"][:8]
+    )
+    nodb_rows = "".join(
+        f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
+        f"<td>{main_reason(c['causes'])}</td><td>{growth_cell(c)}</td></tr>"
+        for c in co.get("contractors_no_db", [])[:8]
+    )
+    g = co.get("growth", {})
+    return f"""<p>Each modification links back to the contract it changes. Following those links,
+{num(co["modifications_usable"])} modifications reach the award of the original contract
+({num(co["contracts_modified"])} contracts, with the buyer checked on both notices).
+{num(co["unattributed_contractor"])} of them change contracts awarded to several firms at once,
+or with no winner published; they count for buyers but are not attributed to any firm.</p>
+
+<h3>Whose contracts get changed</h3>
+<p>Of {num(ms["awards_denominator"])} construction contracts awarded to a single firm in
+2022–2025, {num(ms["modified_in_denominator"])} have a change order published in 2025. The
+buyer matters more than the firm: {pct(rates.get("deutsche_bahn", 0), 1)} of Deutsche Bahn
+contracts against {pct(rates.get("other", 0), 1)} for all other buyers. A firm that works
+mostly for Deutsche Bahn therefore looks "often modified" whatever it does, so each firm is
+compared with the share its own mix of buyers predicts.</p>
+<p>Allowing for the buyer and for chance, few firms differ: of the
+{num(summary.get("firms_tested", 0))} firms with at least {summary.get("min_awards")} contracts,
+{len(above)} {"stands" if len(above) == 1 else "stand"} out above and {len(below)} below.
+Above: {firm_list(above) or "none"}. Below: {firm_list(below) or "none"}.{concentrated}{near_text} For the rest, the share is what
+the buyer predicts, as far as these data can tell.</p>
+<p class="muted">"Stand out" means an exact binomial test against the expected share, kept
+only if it survives the correction for testing that many firms (Benjamini–Hochberg, 5% false
+discovery rate): with hundreds of firms some would look unusual by chance alone. The range is
+the exact 95% interval of the share. Firms with the most modified contracts:</p>
+{share_head}{share_rows}</tbody></table></div>
+
+<h3>How often, why, and by how much</h3>
+<p>{pct(co["contracts_single_mod"] / co["contracts_modified"])} of the changed contracts have
+a single change order; the rest have several. Where the notice states the amount
+({num(g.get("growth_n", 0))} modifications), the median change adds
+{pct(g.get("median_growth") or 0, 1)} to the contract value. The value field of most notices
+repeats the original total instead, so most changes have no amount.</p>
+<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
+<th>Contracts changed</th><th>Change orders</th><th>Per contract</th><th>Main reason</th>
+<th>Median growth</th></tr></thead><tbody>{contractor_rows}</tbody></table></div>
+<div class="scroll"><table class="compact"><thead><tr><th>Buyer</th><th>Contracts changed</th>
+<th>Change orders</th><th>Main reason</th><th>Median growth</th></tr></thead>
+<tbody>{buyer_rows}</tbody></table></div>
+<p>Without Deutsche Bahn ({num(co.get("modifications_no_db", 0))} change orders), the firms
+with the most changed contracts:</p>
+<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
+<th>Contracts changed</th><th>Change orders</th><th>Main reason</th><th>Median growth</th></tr>
+</thead><tbody>{nodb_rows}</tbody></table></div>
+<p><b>For a sales team:</b> in Germany the buyer, not the contractor, decides how visible
+change orders are. Deutsche Bahn publishes them routinely, so its contractors are where
+change-order work can be seen and sized from public data; for most other buyers the public
+record shows little, which says more about publishing than about the work.</p>"""
+
+
 def main() -> None:
     val = load(MODEL / "validation.json")
     crowd = load(MODEL / "crowding.json")
@@ -348,78 +487,7 @@ def main() -> None:
         for c in radar["causes"]
         if c["count"] >= 10
     )
-    if co:
-        co_rows = "".join(
-            f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
-            f"<td>{c['rate_shrunk']}</td>"
-            f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(c['causes'].items(), key=lambda x: -x[1]))}</td>"
-            f"<td>{f'{c["median_growth"]:.1%} (n={c["growth_n"]})' if c['median_growth'] is not None else '–'}</td></tr>"
-            for c in co["contractors"][:10]
-        )
-        co_buyers = "".join(
-            f"<tr><td>{e(b['buyer'])}</td><td>{b['contracts']}</td><td>{b['mods']}</td>"
-            f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(b['causes'].items(), key=lambda x: -x[1]))}</td></tr>"
-            for b in co["buyers"][:8]
-        )
-        ms = co.get("modification_share")
-        if ms:
-            ms_rows = "".join(
-                f"<tr><td>{e(c['display'])}</td><td>{c['awarded']}</td><td>{c['modified']}</td>"
-                f"<td>{c['share_shrunk']:.1%}</td>"
-                f"<td>[{c['ci95'][0]:.1%}, {c['ci95'][1]:.1%}]</td></tr>"
-                for c in ms["contractors"][:10]
-            )
-            ms_table = (
-                f"<p>Share of 2022–2025 contracts later modified "
-                f"(denominator: {num(ms['awards_denominator'])} award notices — TED monthly "
-                f"bulk packs for 2022–2023 plus the 2024–2025 search-API corpora; "
-                f"Beta-Binomial shrunk, 95% intervals):</p>"
-                '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
-                "<th>Awarded</th><th>Modified</th><th>Share</th><th>95% interval</th></tr></thead>"
-                f"<tbody>{ms_rows}</tbody></table></div>"
-            )
-        else:
-            ms_table = ""
-        nodb = ""
-        if co.get("contractors_no_db"):
-            nodb_rows = "".join(
-                f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
-                f"<td>{c['rate_shrunk']}</td>"
-                f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(c['causes'].items(), key=lambda x: -x[1]))}</td></tr>"
-                for c in co["contractors_no_db"][:8]
-            )
-            nodb_buyers = "".join(
-                f"<tr><td>{e(b['buyer'])}</td><td>{b['contracts']}</td><td>{b['mods']}</td></tr>"
-                for b in co.get("buyers_no_db", [])[:8]
-            )
-            nodb = (
-                f"<p>Excluding Deutsche Bahn ({num(co.get('modifications_no_db', 0))} "
-                "modifications):</p>"
-                '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
-                "<th>Contracts</th><th>Mods</th><th>Mods/contract</th><th>Reasons</th></tr></thead>"
-                f"<tbody>{nodb_rows}</tbody></table></div>"
-                '<div class="scroll"><table class="compact"><thead><tr><th>Buyer</th>'
-                "<th>Contracts</th><th>Mods</th></tr></thead>"
-                f"<tbody>{nodb_buyers}</tbody></table></div>"
-            )
-        co_section = f"""<p>Of those, {num(co["modifications_usable"])} link to their original
-contract ({num(co["contracts_modified"])} distinct contracts, 99.8% of links resolved, buyer-checked).
-{num(co["unattributed_contractor"])} modifications sit on multi-firm lots or unpublished winners and
-stay unattributed. Deutsche Bahn accounts for {co["db_share"]:.0%}.</p>
-<p class="muted">Modifications per modified contract, shrunk with a gamma–Poisson prior
-(a={co["prior"]["a"]}, b={co["prior"]["b"]}) so small contractors are not ranked on one
-contract. Growth is the change over the original value, shown only where it is computable:
-from the value field (a change below the original, or a new total up to +50%) or mined
-from the freetext ("Wert dieser Auftragsänderung", "Gesamtauftragswert nach …"); the
-value field is a stale copy of the total in most notices.</p>
-<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th><th>Contracts</th>
-<th>Mods</th><th>Mods/contract</th><th>Reasons</th><th>Median growth</th></tr></thead>
-<tbody>{co_rows}</tbody></table></div>
-<div class="scroll"><table class="compact"><thead><tr><th>Buyer</th><th>Contracts</th>
-<th>Mods</th><th>Reasons</th></tr></thead>
-<tbody>{co_buyers}</tbody></table></div>{ms_table}{nodb}"""
-    else:
-        co_section = ""
+    co_section = change_order_section(co)
     tenders = signal["tenders"]
 
     page = f"""<!doctype html>
@@ -560,6 +628,13 @@ and who won, not prices.</li>
 a company that went bankrupt after that date is not caught.</li>
 <li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
 scenarios.</li>
+<li>German change orders: only modifications published in 2025 are in the data, so a contract
+changed in another year counts as unchanged; the shares are lower bounds. Buyers decide
+whether to publish a modification at all, so a low share is not evidence of few changes.
+Buyers are grouped only as Deutsche Bahn or other, and contracts from one framework are
+counted as independent, so the test can still mistake a buyer effect for a firm effect.</li>
+<li>German firms have no organisation number in the older notices; they are matched by name
+(checked by hand on samples, with one wrong merge found in 25: two firms named Weiss GmbH).</li>
 <li>Nothing here says whether a company would buy software.</li>
 </ul>
 

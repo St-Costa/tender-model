@@ -154,6 +154,11 @@ def main() -> None:
     payload = {
         "modifications_usable": len(ok),
         "contracts_modified": len(contracts),
+        "contracts_single_mod": sum(
+            1
+            for n in Counter(r.get("orig_pub") or r.get("resolved") for r in ok).values()
+            if n == 1
+        ),
         "unattributed_contractor": unattributed,
         "db_share": round(sum(1 for r in ok if is_db(r.get("mod_buyer"))) / len(ok), 3)
         if ok
@@ -163,6 +168,9 @@ def main() -> None:
         "contractors_no_db": contractors_nodb[:20],
         "buyers_no_db": buyers_nodb[:20],
         "modifications_no_db": len(ok_nodb),
+        "growth": growth_summary(
+            [(r["growth_source"], r["growth_used"]) for r in ok if r.get("growth_used") is not None]
+        ),
     }
     # modification_share (step 8) is merged in by build_modification_share.py;
     # preserve it across rebuilds.
@@ -199,7 +207,10 @@ def write_briefs(contractors: list[dict], ok: list[dict]) -> None:
         for cause, n in sorted(c["causes"].items(), key=lambda x: -x[1]):
             lines.append(f"- {cause}: {n}")
         if c["median_growth"] is not None:
-            lines.append(f"- median growth (deltas, n={c['growth_n']}): {c['median_growth']:.1%}")
+            lines.append(
+                f"- median growth where the amount is stated (n={c['growth_n']}): "
+                f"{c['median_growth']:.1%}"
+            )
         lines += ["", "## Examples", ""]
         for r in mods:
             lines.append(

@@ -1,13 +1,13 @@
 # Rail Power Systems GmbH
 
-German construction change orders in 2025: 137 modifications on 36 contracts (shrunk rate 3.775 mods per contract).
+German construction change orders in 2025: 137 modifications on 36 contracts (3.8 per contract).
 
 ## Causes
 
 - additional_works: 114
 - unforeseen: 22
 - review_clause: 1
-- median growth (deltas, n=27): 1.0%
+- median growth where the amount is stated (n=26): 1.0%
 
 ## Examples
 

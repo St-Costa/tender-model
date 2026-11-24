@@ -1,6 +1,6 @@
 # LEONHARD WEISS GmbH & Co. KG
 
-German construction change orders in 2025: 372 modifications on 35 contracts (shrunk rate 10.501 mods per contract).
+German construction change orders in 2025: 372 modifications on 35 contracts (10.6 per contract).
 
 ## Causes
 
