@@ -31,9 +31,11 @@ STRONG_VOLUME = 1.5
 TIED_TO_TENDER = {"long_shot", "known_buyer", "just_won"}
 # A win this recent means they are buying subcontracts now.
 JUST_WON_DAYS = 60
+# A win rate counts as above or below the average only beyond 3 points,
+# the same tolerance as the colours on the page.
+RATE_MARGIN = 0.03
 BUSY_YEAR_WINS = 5
-QUALITY_SHARE = 0.5
-QUALITY_MIN_BIDS = 10
+
 # Strength of each angle, for ordering leads within a class.
 ANGLE_ORDER = [
     "long_shot",
@@ -42,7 +44,6 @@ ANGLE_ORDER = [
     "good_odds",
     "winning_less",
     "busy_year",
-    "quality_scored",
     "many_lost",
     "high_volume",
 ]
@@ -67,13 +68,14 @@ def angles(f: dict) -> list[dict]:
     Brickanta states on its site; sources in docs/model/results.md). `f` keys:
     per_year, avg_per_year, loss_rate, avg_loss, lost_per_year, few_rate,
     few_bids, avg_few, crowded_rate, crowded_bids, avg_crowded, recent and
-    earlier ({bids, wins, rate}), last_win (None, or buyer, date, days_ago),
-    quality_share, bids, and `now` (None, or expected_bidders, crowded,
+    earlier ({bids, wins, rate}), last_win (None, or date_text, days_ago,
+    url), and `now` (None, or expected_bidders, crowded,
     buyer_bids, buyer_wins).
 
     The tender angle is symmetric so that no combination is left out: at the
-    forecast level of crowding (6+ bids or fewer), a win rate below the
-    average is a long shot, at or above it good odds. It needs 5+ earlier
+    forecast level of crowding (6+ bids or fewer), a win rate more than 3
+    points below the average is a long shot, more than 3 points above it
+    good odds, and about average gives no tender angle. It needs 5+ earlier
     bids at that level.
     """
     out = []
@@ -85,7 +87,7 @@ def angles(f: dict) -> list[dict]:
             fact = (
                 f"~{max(2, round(now['expected_bidders']))} bids expected with win rate {rate:.0%}."
             )
-            if rate < avg:
+            if rate < avg - RATE_MARGIN:
                 out.append(
                     {
                         "key": "long_shot",
@@ -94,7 +96,7 @@ def angles(f: dict) -> list[dict]:
                         "offer": "Offer a bid/no-bid report before they price it.",
                     }
                 )
-            else:
+            elif rate > avg + RATE_MARGIN:
                 out.append(
                     {
                         "key": "good_odds",
@@ -109,8 +111,7 @@ def angles(f: dict) -> list[dict]:
                     "key": "known_buyer",
                     "title": "Known buyer, few wins",
                     "fact": f"For this buyer: {now['buyer_wins']}/{now['buyer_bids']} bids won.",
-                    "offer": "Offer to load their past bids for this buyer into Brickanta, "
-                    "so what the buyer asked for before is checked in the new bid.",
+                    "offer": "Offer to check the new bid against this buyer's past requirements.",
                 }
             )
     win = f.get("last_win")
@@ -119,7 +120,8 @@ def angles(f: dict) -> list[dict]:
             {
                 "key": "just_won",
                 "title": "Just won",
-                "fact": f"Won a contract with {win['buyer']} on {win['date_text']}.",
+                "fact": f"Won a contract on {win['date_text']}.",
+                "url": win.get("url"),
                 "offer": "Offer subcontract packages drafted from the tender documents.",
             }
         )
@@ -141,15 +143,6 @@ def angles(f: dict) -> list[dict]:
                 "title": "Busy year",
                 "fact": f"Won {rec['wins']} contracts this year.",
                 "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources.",
-            }
-        )
-    if f.get("bids", 0) >= QUALITY_MIN_BIDS and f.get("quality_share", 0) >= QUALITY_SHARE:
-        out.append(
-            {
-                "key": "quality_scored",
-                "title": "Quality-scored tenders",
-                "fact": f"{f['quality_share']:.0%} of their tenders scored on quality.",
-                "offer": "Offer requirement extraction: every requirement listed with its source.",
             }
         )
     if f["loss_rate"] >= f["avg_loss"] + 0.05:

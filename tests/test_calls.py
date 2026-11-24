@@ -85,6 +85,8 @@ def test_tender_angle_covers_every_combination():
     assert at(True, 0.40) == ["good_odds"]  # crowded, strong there
     assert at(False, 0.15) == ["long_shot"]  # thin, weak there
     assert at(False, 0.41) == ["good_odds"]  # thin, strong there
+    assert at(False, 0.29) == []  # thin, about average (avg 30%): no tender angle
+    assert at(True, 0.14) == []  # crowded, about average (avg 13%)
     assert (
         keys(
             facts(
@@ -172,15 +174,12 @@ def test_new_angles():
         now=None,
         loss_rate=0.70,
         per_year=8,
-        bids=30,
-        quality_share=0.74,
         recent={"bids": 20, "wins": 6, "rate": 0.30},
         earlier={"bids": 20, "wins": 6, "rate": 0.30},
         last_win={"buyer": "Locum AB", "date_text": "25 Sep", "days_ago": 59},
     )
-    assert keys(f) == ["just_won", "busy_year", "quality_scored"]
-    assert angles(f)[0]["fact"] == "Won a contract with Locum AB on 25 Sep."
+    assert keys(f) == ["just_won", "busy_year"]
+    assert angles(f)[0]["fact"] == "Won a contract on 25 Sep."
     assert class_of(8, 5.2, angles(f)) == "hot"  # a fresh win is a reason to call now
     old = f | {"last_win": {"buyer": "X", "date_text": "1 Aug", "days_ago": 61}}
     assert "just_won" not in keys(old)
-    assert "quality_scored" not in keys(f | {"bids": 9})  # too few bids to say

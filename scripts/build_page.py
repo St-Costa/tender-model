@@ -267,6 +267,11 @@ def lead_table(rows: list[dict], m: dict) -> str:
                 + avg_sup(f"avg {avg:.0%}")
                 + "</li>"
             )
+        why.append(
+            f"<li><b>{c['quality_share']:.0%}</b> of bids scored on quality"
+            + avg_sup(f"avg {m['quality_share']:.0%}")
+            + "</li>"
+        )
         lc = c["lost_cost"]
         if lc and lc["high_msek"] >= 1:
             why.append(
@@ -304,15 +309,21 @@ def lead_table(rows: list[dict], m: dict) -> str:
             now = '<span class="quiet">No new tender they may bid on.</span>'
         if any(a["key"] == "just_won" for a in c["angles"]):
             w = c["last_win"]
-            won = f"<li>Won a contract with {co(w['buyer'])} ({e(w['date_text'])})</li>"
+            won = f'<li>Won <a href="{e(w["url"])}">a contract</a> ({e(w["date_text"])})</li>'
             now = f"<ul>{won}{now[4:]}" if now.startswith("<ul>") else f"<ul>{won}</ul>"
         if c["angles"]:
-            first, rest = c["angles"][0], c["angles"][1:]
-            angle = (
-                f'<b class="angle-title">{e(first["title"])}</b>'
-                f'<span class="fact">{e(first["fact"])}</span>'
-                f'<span class="offer">{e(first["offer"])}</span>'
-            )
+            shown, rest = c["angles"][:3], c["angles"][3:]
+            parts = []
+            for a in shown:
+                fact = e(a["fact"])
+                if a.get("url"):
+                    fact = fact.replace("a contract", f'<a href="{e(a["url"])}">a contract</a>', 1)
+                parts.append(
+                    f'<div class="ang"><b class="angle-title">{e(a["title"])}</b>'
+                    f'<span class="fact">{fact}</span>'
+                    f'<span class="offer">{e(a["offer"])}</span></div>'
+                )
+            angle = "".join(parts)
             if rest:
                 angle += (
                     '<span class="also">Also: '
@@ -425,7 +436,7 @@ vertical-align:.05em}
 table.leads td.angle{font-weight:400}
 .angle-title{display:block;font-weight:600;margin-bottom:4px}
 .also{display:block;margin-top:7px;font-size:.78rem;color:var(--quiet)}
-.angle .fact,.angle .offer{display:block}.angle .offer{margin-top:4px;color:var(--muted)}
+.angle .fact,.angle .offer{display:block}.ang + .ang{margin-top:14px}.angle .offer{margin-top:4px;color:var(--muted)}
 .cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 13px}
 i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
 table.leads td.lead .badge{display:block;width:fit-content;margin:7px 0 0 1px}
@@ -577,6 +588,7 @@ def main() -> None:
 <p class="keynote">Bidding chance: <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
 <p class="keynote">Lost bid cost: estimated with the industry rate, 0.5–1% of contract value</p>
+<p class="keynote">Scored on quality: the tender is awarded on quality and price, not price only</p>
 </section>
 
 <section class="list">

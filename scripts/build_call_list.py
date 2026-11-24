@@ -101,6 +101,8 @@ def market(tenders: list[dict]) -> dict:
         "win_rate_few": few["w"] / few["b"],
         "win_rate_crowded": many["w"] / many["b"],
         "companies": len(active),
+        "quality_share": sum(len(t["tenderers"]) for t in tenders if t["quality"])
+        / sum(len(t["tenderers"]) for t in tenders),
     }
 
 
@@ -223,6 +225,7 @@ def entry(a: dict, ctx: dict) -> dict:
         "lost_per_year": lost / YEARS,
         "recent": base["recent"],
         "last_win": base["last_win"],
+        "quality_share": base["quality_share"],
         "earlier": base["earlier"],
         "few": rates["few"],
         "crowded": rates["crowded"],
@@ -251,7 +254,7 @@ def last_wins(tenders: list[dict]) -> dict[str, dict]:
         d = dt.date.fromisoformat(t["decided"])
         prev = out.get(t["winner"])
         if prev is None or d > prev["d"]:
-            out[t["winner"]] = {"d": d, "buyer": t["buyer_name"]}
+            out[t["winner"]] = {"d": d, "buyer": t["buyer_name"], "id": t["id"]}
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
     return {
         f: {
@@ -259,6 +262,7 @@ def last_wins(tenders: list[dict]) -> dict[str, dict]:
             "date": v["d"].isoformat(),
             "date_text": f"{v['d'].day} {months[v['d'].month - 1]}",
             "days_ago": (DATA_END - v["d"]).days,
+            "url": "https://ted.europa.eu/en/notice/-/detail/" + v["id"].split("#")[0],
         }
         for f, v in out.items()
     }
