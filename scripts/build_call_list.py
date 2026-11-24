@@ -33,6 +33,8 @@ from tender_model import db as store
 from tender_model import decision as D
 
 ROOT = Path(__file__).resolve().parents[1]
+# January 2024 to 23 November 2026, in years.
+YEARS = 2 + 327 / 365
 DB = ROOT / "data" / "ted.duckdb"
 OUT = ROOT / "docs" / "output"
 
@@ -109,27 +111,18 @@ def short_date(iso: str) -> str:
 
 
 def now_text(h: dict) -> str:
-    """The "why now" sentence: the tender, why it concerns them, and the forecast."""
-    deadline = f", deadline {short_date(h['deadline'])}" if h["deadline"] else ""
+    """Why now: a live tender they are probably working on, and its deadline."""
+    deadline = f" Deadline {short_date(h['deadline'])}." if h["deadline"] else ""
     if h["strength"] == 2:
-        link = (
-            f"{h['buyer']} published a tender{deadline}. "
-            f"They bid for this buyer {h['earlier_bids']} times before."
+        return (
+            f"{h['buyer']} just published a tender. They bid on {h['earlier_bids']} "
+            f"of this buyer's tenders before.{deadline}"
         )
-    else:
-        work = h["work_type"].replace("other construction", "construction")
-        link = (
-            f"A new {work} tender in {h['region']}{deadline}. "
-            f"They bid on {h['earlier_bids']} like it before."
-        )
-    n = max(2, round(h["expected_bidders"]))
-    v = K.verdict(h["expected_bidders"], h["p_six_or_more"])
-    forecast = {
-        "crowded": f"Forecast: about {n} bidders, likely a long shot.",
-        "good": f"Forecast: about {n} bidders, good odds.",
-        "average": f"Forecast: about {n} bidders.",
-    }[v]
-    return f"{link} {forecast}"
+    work = h["work_type"].replace("other construction", "construction")
+    return (
+        f"A new {work} tender in {h['region']}, the work they bid on "
+        f"({h['earlier_bids']} times before).{deadline}"
+    )
 
 
 def entry(a: dict, tenders, by_buyer, by_cell, costs) -> dict:
@@ -149,6 +142,12 @@ def entry(a: dict, tenders, by_buyer, by_cell, costs) -> dict:
         "contrast": K.contrast(a["bands"]),
         "class": K.lead_class(a_hooks[0]["strength"] if a_hooks else None),
         "why_text": K.why_text(a["bands"]),
+        "fit_text": K.fit_text(a["bids"], a["wins"], YEARS),
+        "say": K.opener(
+            a_hooks[0]["buyer"] if a_hooks else None,
+            a_hooks[0]["earlier_bids"] if a_hooks else None,
+            a_hooks[0]["strength"] if a_hooks else None,
+        ),
         "now_text": now_text(a_hooks[0]) if a_hooks else None,
         "now_url": a_hooks[0]["url"] if a_hooks else None,
         "now_verdict": (
@@ -181,16 +180,11 @@ def main() -> None:
     con.close()
 
     tenders = signal["tenders"]
-    # A lead is listed only when its own record fits the reason to call.
-    regional = [
-        entry(a, tenders, by_buyer, by_cell, costs)
-        for a in accounts["regional"]
-        if K.story_holds(a["bands"])
-    ]
+    regional = [entry(a, tenders, by_buyer, by_cell, costs) for a in accounts["regional"]]
     groups = [entry(a, tenders, by_buyer, by_cell, costs) for a in accounts["groups"]]
     # HOT first, then WARM, then COLD; within a class, by what the long shots cost.
     order = {"hot": 0, "warm": 1, "cold": 2}
-    regional.sort(key=lambda e: (order[e["class"]], -e["cost_msek"]))
+    regional.sort(key=lambda e: (order[e["class"]], -e["bids"]))
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(tenders)},
         "status_date": accounts["status_date"],

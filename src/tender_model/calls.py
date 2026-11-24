@@ -95,3 +95,29 @@ def story_holds(bands: dict[str, dict]) -> bool:
     if fb >= 5:
         return mw / mb < fw / fb
     return mw / mb < 1 / 6
+
+
+def fit_text(bids: int, wins: int, years: float) -> str:
+    """Why the company fits: how much tender work it does, and how much of it is lost.
+
+    Every lost bid is reading and pricing work that was not paid back, the work
+    a tender-assessment tool takes off the team.
+    """
+    per_year = round(bids / years)
+    return f"{bids} public tenders since 2024 (about {per_year} a year); lost {bids - wins}."
+
+
+def opener(buyer: str | None, earlier_bids: int | None, strength: int | None) -> str:
+    """What to say: one question offering to assess the live tender before they price it."""
+    ask = "Want us to assess it before your team spends days pricing it?"
+    if strength == 2:
+        return (
+            f"{buyer} just put out a new tender, and you have bid on {earlier_bids} of theirs. "
+            f"{ask}"
+        )
+    if strength == 1:
+        return f"There is a new tender in your usual work and region this week. {ask}"
+    return (
+        "You price a public tender every few weeks and lose most of them. "
+        "Want us to assess the next one before your team prices it?"
+    )

@@ -70,3 +70,19 @@ def test_story_holds():
     assert not story_holds(bands(1, 10, 2, 9, 3, 7, 1, 3))  # 16% with fewer, 40% with 6+
     assert not story_holds(bands(1, 2, 0, 1, 6, 10, 0, 4))  # 43% with 6+, little else
     assert story_holds(bands(1, 2, 0, 1, 1, 10, 0, 3))  # 8% with 6+, below 1 in 6
+
+
+def test_fit_text():
+    from tender_model.calls import fit_text
+
+    assert fit_text(74, 22, 2.9) == "74 public tenders since 2024 (about 26 a year); lost 52."
+
+
+def test_opener_mentions_the_buyer_when_known():
+    from tender_model.calls import opener
+
+    assert opener("Locum AB", 4, 2).startswith(
+        "Locum AB just put out a new tender, and you have bid on 4"
+    )
+    assert "usual work and region" in opener(None, 3, 1)
+    assert "every few weeks" in opener(None, None, None)
