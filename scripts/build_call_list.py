@@ -15,8 +15,8 @@ Per lead:
   on that work in that region), the bidder forecast and the company's win
   rate at that level; the competitor that beat it most often, only if that
   competitor is also likely to bid;
-- class: hot (chance it bids 20% or more), warm (10-20%), cold (below);
-- angle: the proposition in one line.
+- pitch and class: tender_model.calls (pitch_of, class_of);
+- angle: the proposition that fits the pitch.
 
 Usage:
     uv run python scripts/build_call_list.py
@@ -128,11 +128,25 @@ def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, 
 def entry(a: dict, ctx: dict) -> dict:
     rates = K.win_rates(a["bands"])
     firm = a["firm"]
+    mk = ctx["market"]
+    pitch = K.pitch_of(
+        (a["bids"] - a["wins"]) / a["bids"],
+        mk["loss_rate"],
+        rates["crowded"]["rate"],
+        mk["win_rate_crowded"],
+        rates["crowded"]["bids"],
+    )
+    # Among new tenders they may bid on (10%+), prefer one that sharpens the pitch,
+    # then the most likely.
     best = None
     for t in ctx["new"]:
         p, b, c = chance(ctx["hist"], ctx["table"], firm, t)
-        if best is None or p > best[0]:
-            best = (p, b, c, t)
+        crowded = t["expected_bidders"] >= K.CROWDED - 0.5
+        sharp = p >= K.WARM and (crowded if pitch == "waste" else not crowded)
+        key = (sharp, p)
+        if best is None or key > best[0]:
+            best = (key, p, b, c, t)
+    best = best[1:] if best else None
     now = None
     if best and best[0] >= K.WARM:
         p, b, c, t = best
@@ -166,7 +180,8 @@ def entry(a: dict, ctx: dict) -> dict:
         "name": a["name"],
         "slug": a["slug"],
         "org_id": a["org_id"],
-        "class": K.class_of(now["chance"] if now else None),
+        "class": K.class_of(now["chance"] if now else None, pitch, now["crowded"] if now else None),
+        "pitch": pitch,
         "bids": a["bids"],
         "per_year": a["bids"] / YEARS,
         "lost": a["bids"] - a["wins"],
@@ -175,7 +190,7 @@ def entry(a: dict, ctx: dict) -> dict:
         "crowded": rates["crowded"],
         "lost_cost": lost_bid_cost(firm, ctx["tenders"]),
         "now": now,
-        "angle": K.angle(now["expected_bidders"] if now else None, rates["crowded"]["rate"]),
+        "angle": K.ANGLE[pitch],
     }
 
 
@@ -208,7 +223,7 @@ def main() -> None:
     regional = [entry(a, ctx) for a in accounts["regional"]]
     groups = [entry(a, ctx) for a in accounts["groups"]]
     order = {"hot": 0, "warm": 1, "cold": 2}
-    regional.sort(key=lambda e: (order[e["class"]], -(e["now"] or {}).get("chance", 0)))
+    regional.sort(key=lambda e: (order[e["class"]], -e["bids"]))
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],

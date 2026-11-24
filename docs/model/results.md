@@ -140,24 +140,30 @@ Production table (all of 2026), chance of bidding:
 | 2-3 | 1.0% | 9.2% | 19.5% | 20.1% |
 | 4+ | 2.0% | 9.8% | 15.5% | 30.6% |
 
-This drives the lead classes and shows a competitor only when it is also
-likely to bid (10%+).
+**What the probability can and cannot say.** Even with a long history with
+the buyer and the work, a company bids on about one tender in four or five;
+above 20% the data cannot separate companies (a smooth model fitted on the
+same data predicts 35% where 24% bid). Companies with the same history get
+the same number, and that is correct, not a rounding artefact.
 
-**Why 20% and 10%.** The thresholds are a choice, made from the table above
-and written down here so they can be challenged:
+**How the lead list uses it.** A new tender counts as a reason to call this
+week when the chance is 10% or more: about fifty times a random company
+(0.2%), and pairs scored 10–20% on the test half bid 16% of the time. The
+dot is green at 20%+ and amber at 10–20%. The class then depends on the
+company's own record (`tender_model.calls`):
 
-- 20% (hot) is reached only when a company has a history with the buyer
-  *and* with that work in that region: 2 or more earlier bids for the buyer
-  and 6 or more on the work in the region. It is about a hundred times the
-  rate of a random active company (0.2%), and on the test half pairs scored
-  at 20–50% bid 16–28% of the time.
-- 10% (warm) is reached with a lighter link: at least one earlier bid for
-  the buyer and 3 or more on the work in the region. A history in the region
-  alone stays at 3% or less. On the test half, pairs scored 10–20% bid 16%
-  of the time.
-- Below 10% there is no reason to call about that tender.
+- the pitch is "decide whether to bid" when the company loses more than the
+  average or does worse than the average in tenders with six or more bids,
+  and "bid more tenders with the same team" when it wins more than the
+  average (the two cases in Brickanta's own customer stories: deciding
+  quickly which tenders to bid on, and building more with the same team);
+- hot: the new tender backs the pitch (forecast at 6+ bids, a likely loss,
+  for the first; forecast at 5 or fewer, a likely win, for the second);
+- warm: a new tender they may bid on that does not back the pitch;
+- cold: no new tender at 10% or more; listed under the table.
 
-Changing the thresholds changes which leads are hot, not the probabilities.
+A competitor is shown when it beat the company at least twice and has a
+10%+ chance of bidding on the same tender.
 
 ## 3. Forward test of the win model
 

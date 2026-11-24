@@ -1,6 +1,6 @@
 """Lead-list rules."""
 
-from tender_model.calls import angle, win_rates
+from tender_model.calls import win_rates
 
 
 def bands(w23, b23, w45, b45, w69, b69, w10, b10):
@@ -19,24 +19,24 @@ def test_win_rates():
     assert win_rates(bands(0, 0, 0, 0, 1, 5, 0, 0))["few"]["rate"] is None
 
 
-def test_angle():
-    assert (
-        angle(6.7, 0.18)
-        == "Go/no-go check before pricing: a crowded tender (they win 18% of those)."
-    )
-    assert angle(2.0, 0.18).startswith("A tender worth winning")
-    assert angle(None, None).startswith("Fewer wasted bids")
+def test_pitch_of():
+    from tender_model.calls import pitch_of
+
+    assert pitch_of(0.87, 0.75, 0.0, 0.13, 21) == "waste"
+    assert pitch_of(0.69, 0.75, 0.17, 0.13, 12) == "capacity"
+    assert pitch_of(0.70, 0.75, 0.05, 0.13, 20) == "waste"  # fine overall, poor when crowded
+    assert pitch_of(0.70, 0.75, 0.0, 0.13, 3) == "capacity"  # too few crowded bids to say
 
 
 def test_class_of():
     from tender_model.calls import class_of
 
-    assert [class_of(0.3), class_of(0.15), class_of(0.05), class_of(None)] == [
-        "hot",
-        "warm",
-        "cold",
-        "cold",
-    ]
+    assert class_of(0.3, "waste", crowded=True) == "hot"
+    assert class_of(0.3, "waste", crowded=False) == "warm"
+    assert class_of(0.3, "capacity", crowded=False) == "hot"
+    assert class_of(0.15, "capacity", crowded=True) == "warm"
+    assert class_of(0.05, "waste", crowded=True) == "cold"
+    assert class_of(None, "waste", None) == "cold"
 
 
 def test_tone_vs_avg():

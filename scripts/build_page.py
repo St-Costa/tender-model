@@ -230,71 +230,68 @@ def co(name: str) -> str:
     return f'<i class="co">{e(name)}</i>'
 
 
+def avg_sup(text: str) -> str:
+    return f'<sup class="avg">{text}</sup>'
+
+
+def chance_dot(p: float) -> str:
+    level = "high" if p >= 0.20 else "mid"
+    return f'<span class="dot {level}"></span><b>{p:.0%}</b>'
+
+
 def lead_table(rows: list[dict], m: dict) -> str:
+    from tender_model.calls import times_avg, tone_vs_avg
+
     body = []
     for c in rows:
-        from tender_model.calls import times_avg, tone_vs_avg
-
         k1 = tone_vs_avg(c["per_year"], m["tenders_per_year"], True, relative=True)
         k2 = tone_vs_avg(c["loss_rate"], m["loss_rate"], False, relative=False)
         mult = times_avg(c["per_year"], m["tenders_per_year"])
         why = [
-            f"<li><b>{c['per_year']:.0f}</b> tenders/year "
-            + (
-                f'(<b class="{k1}">{mult}</b> avg)'
-                if mult != "~"
-                else '<span class="quiet">(about avg)</span>'
-            )
+            f"<li><b>{c['per_year']:.0f}</b> tenders/yr"
+            + avg_sup(f'<b class="{k1}">{mult}</b> avg' if mult != "~" else "≈ avg")
             + "</li>",
-            f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost ({c["lost"]}/{c["bids"]}) '
-            f'<span class="quiet">(avg {m["loss_rate"]:.0%})</span></li>',
+            f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost ({c["lost"]}/{c["bids"]})'
+            + avg_sup(f"avg {m['loss_rate']:.0%}")
+            + "</li>",
         ]
         for label, side, avg in (
-            ("≤5 bidders", c["few"], m["win_rate_few"]),
-            ("6+ bidders", c["crowded"], m["win_rate_crowded"]),
+            ("≤5 bids", c["few"], m["win_rate_few"]),
+            ("6+ bids", c["crowded"], m["win_rate_crowded"]),
         ):
             if side["rate"] is None:
                 continue
             k = tone_vs_avg(side["rate"], avg, True, relative=False)
             why.append(
-                f'<li>{label} → <b class="{k}">{side["rate"]:.0%}</b> win rate '
-                f'<span class="quiet">(avg {avg:.0%})</span></li>'
+                f'<li>{label} → <b class="{k}">{side["rate"]:.0%}</b> win rate'
+                + avg_sup(f"avg {avg:.0%}")
+                + "</li>"
             )
         lc = c["lost_cost"]
         if lc and lc["high_msek"] >= 1:
             why.append(
-                f"<li>Lost bids cost them roughly <b>{lc['low_msek']:.0f}–{lc['high_msek']:.0f} "
-                'MSEK</b> <span class="quiet">(industry rate 0.5–1% of contract value)</span></li>'
+                f"<li>Lost bid cost: <b>{lc['low_msek']:.0f}–{lc['high_msek']:.0f} MSEK</b></li>"
             )
         n = c["now"]
-        if n:
-            dates = e(short_date(n["published"])) + (
-                f", deadline {e(short_date(n['deadline']))}" if n["deadline"] else ""
-            )
-            kf = tone_vs_avg(n["their_rate"] or 0, n["avg_rate"], True, relative=False)
-            items = [
-                f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
-                f"<li>Chance they bid: <b>{n['chance']:.0%}</b></li>",
-                f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bidders</b>, "
-                f'their win rate at that level <b class="{kf}">'
-                f"{(n['their_rate'] or 0):.0%}</b> "
-                f'<span class="quiet">(avg {n["avg_rate"]:.0%})</span></li>',
-            ]
-            if n["rival"]:
-                r = n["rival"]
-                items.append(
-                    f"<li>Often beaten by {co(r['name'])} ({r['times']}×), "
-                    f"likely bidding too ({r['chance']:.0%})</li>"
-                )
-            now = f"<ul>{''.join(items)}</ul>"
-        else:
-            now = '<span class="quiet">No new tender they are likely to bid on.</span>'
+        dates = e(short_date(n["published"])) + (
+            f", due {e(short_date(n['deadline']))}" if n["deadline"] else ""
+        )
+        kf = tone_vs_avg(n["their_rate"] or 0, n["avg_rate"], True, relative=False)
+        items = [
+            f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
+            f"<li>Bidding chance: {chance_dot(n['chance'])}</li>",
+            f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bids</b> → "
+            f'<b class="{kf}">{(n["their_rate"] or 0):.0%}</b> win rate</li>',
+        ]
+        if n["rival"]:
+            r = n["rival"]
+            items.append(f"<li>{co(r['name'])} (beat them {r['times']}×) may bid too</li>")
         body.append(
             f'<tr class="{c["class"]}">'
             f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
             f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
             f'<td data-label="Why they are a lead"><ul>{"".join(why)}</ul></td>'
-            f'<td data-label="Why now">{now}</td>'
+            f'<td data-label="Why now"><ul>{"".join(items)}</ul></td>'
             f'<td data-label="Angle" class="angle">{e(c["angle"])}</td></tr>'
         )
     return (
@@ -383,6 +380,14 @@ table.leads .c-say{width:17%}
 table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
 table.leads td.angle{font-weight:600}
 .bad{color:var(--red)}.good{color:var(--good)}
+sup.avg{font-size:.62em;color:var(--quiet);margin-left:.3em;vertical-align:.7em;font-weight:400}
+sup.avg b{font-weight:600}
+.dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin:0 .3em 0 .1em;
+vertical-align:.05em}
+.dot.high{background:var(--good)}.dot.mid{background:#e0a100}
+.title p.keynote{font-size:.68rem;color:var(--quiet);margin-top:14px;max-width:1100px;
+white-space:normal}
+.cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 14px}
 i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
 table.leads td.lead .badge{display:block;width:fit-content;margin:8px 0 0 1px}
 
@@ -527,27 +532,32 @@ def main() -> None:
 <h1>Lead classification</h1>
 <p class="one">Contractors that price many public tenders and lose most of them.</p>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>New tender (&lt; 1 week) they are likely to bid on: 20%+ chance</dd>
-<dt><span class="badge warm">Warm</span></dt><dd>New tender (&lt; 1 week) they may bid on: 10–20% chance</dd>
-<dt><span class="badge cold">Cold</span></dt><dd>No new tender they are likely to bid on</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>New tender (&lt; 1 week) they may bid on, and it backs the angle</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>New tender (&lt; 1 week) they may bid on</dd>
+<dt><span class="badge cold">Cold</span></dt><dd>No new tender: listed under the table</dd>
 </dl>
+<p class="keynote">Bidding chance: how often companies with the same history with this buyer
+and this work bid (a random company: 0.2%) <span class="dot high"></span>20%+
+<span class="dot mid"></span>10–20%. Lost bid cost: estimated with the industry rate, 0.5–1%
+of contract value.</p>
 </section>
 
 <section class="list">
-{lead_table(regional, calls["market"])}
+{lead_table([c for c in regional if c["class"] != "cold"], calls["market"])}
+<p class="cold-list"><span class="badge cold">Cold</span> No new tender this week:
+{", ".join(e(c["name"]) for c in regional if c["class"] == "cold")}.</p>
 <p class="note">Since January 2024, Swedish public construction tenders above the EU threshold,
-where every bidder is published. Avg: companies with 5+ bids
-({calls["market"]["companies"]}). Chance they bid: how often companies with the same number of
-earlier bids for the buyer and on that work in that region actually bid (tested on late 2026,
-AUC {calls["propensity_test"]["auc_table"]:.2f}). Forecast: bidders predicted from the tender
-itself (tested on 1,020 tenders). Bid cost: a rough range, the industry rate of 0.5–1% of contract value applied to their
-median contract; their own bid costs are not public.
-Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
+where every bidder is published. Avg: companies with 5+ bids ({calls["market"]["companies"]}).
+Hot backs the angle: for "decide whether to bid", a tender forecast at 6+ bids (a likely loss);
+for "bid more", one forecast at 5 or fewer (a likely win). Bidding chance tested on late 2026
+(AUC {calls["propensity_test"]["auc_table"]:.2f}); bid forecast tested on 1,020 tenders.
+Bankruptcy-checked {e(short_date(calls["status_date"]))}. Method:
+<a href="#why">why these companies</a>.</p>
 </section>
 </div>
 
 <main>
-<h2>Why these companies</h2>
+<h2 id="why">Why these companies</h2>
 <p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
 every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
 or less elsewhere). {num(market["tenders"])} Swedish tenders and {num(market["bids"])} bids
