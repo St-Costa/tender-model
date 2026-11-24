@@ -133,7 +133,7 @@ and work, a company bids on about one tender in three.
 
 Production table (all of 2026), chance of bidding:
 
-| Earlier bids for the buyer \\ on the work in the region | 0 | 1–2 | 3–5 | 6+ |
+| Earlier bids for the buyer (rows), on the work in the region (columns) | 0 | 1–2 | 3–5 | 6+ |
 |---|---:|---:|---:|---:|
 | 0 | 0.0% | 0.5% | 1.3% | 3.1% |
 | 1 | 0.4% | 7.3% | 11.8% | 19.2% |
