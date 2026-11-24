@@ -42,7 +42,8 @@ def screen(data: bytes) -> str | None:
 
 def pub_of(name: str) -> str | None:
     m = re.fullmatch(r"(\d+)_(\d{4})\.xml", Path(name).name)
-    return f"{m.group(1)}-{m.group(2)}" if m else None
+    # Bulk packs zero-pad to 8 digits (00287858_2022.xml = 287858-2022).
+    return f"{int(m.group(1))}-{m.group(2)}" if m else None
 
 
 def iter_xmls(tar_path: Path):
