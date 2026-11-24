@@ -21,7 +21,12 @@ from tender_model import ted_api as api
 from tender_model.change_checks import check_share
 from tender_model.change_share import canon_pub, share_table, sole_winner
 from tender_model.de_buyers import SAME_BUYER, buyer_group, buyer_key
-from tender_model.de_identity import company_key, merge_unclassed, normalize_de_name
+from tender_model.de_identity import (
+    company_key,
+    is_placeholder_name,
+    merge_unclassed,
+    normalize_de_name,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -45,10 +50,15 @@ def main() -> None:
     n_notices = n_sole = 0
 
     def add(pub: str, winners: list[str], buyer: str | None) -> None:
+        # Every award counts for its buyer group; only awards with a
+        # published winner count for firms.
         nonlocal n_notices, n_sole
-        n_notices += 1
         group[pub] = buyer_group(buyer)
         buyer_of[pub] = buyer_key(buyer)
+        winners = [w for w in winners if not is_placeholder_name(w)]
+        if not winners:
+            return
+        n_notices += 1
         key = sole_winner([key_of(w) for w in winners])
         if key is None:
             return
@@ -61,22 +71,28 @@ def main() -> None:
         if pub and pub.split("-")[1] in YEARS and pub not in seen:
             seen.add(pub)
             add(pub, [c["name"] for c in a["contractors"]], a.get("buyer"))
-    n_bulk = n_notices
+    n_bulk = len(seen)
     for fname in EFORMS_CORPORA:
         for a in api.load_raw(RAW / fname):
             pub = canon_pub(a.get("publication-number"))
             winners = api.vals(a, "winner-name")
-            if pub and pub.split("-")[1] in YEARS and pub not in seen and winners:
+            if pub and pub.split("-")[1] in YEARS and pub not in seen:
                 seen.add(pub)
                 add(pub, winners, (api.vals(a, "buyer-name") or [None])[0])
-    print(f"award notices with a winner: {n_notices} ({n_bulk} bulk), single firm: {n_sole}")
+    print(
+        f"award notices: {len(seen)} ({n_bulk} bulk), with a winner: {n_notices}, "
+        f"single firm: {n_sole}"
+    )
 
     modified: dict[str, set[str]] = {}
     mod_years: set[str] = set()
+    reached: set[str] = set()  # contracts a modification reaches, attributed or not
     for r in json.loads((RAW / "change_orders_parsed.json").read_text()):
         mod_years.add(r["mod"].split("-")[1])
         if r.get("status") != "ok" or r.get("buyer_match") not in SAME_BUYER:
             continue
+        if canon_pub(r.get("orig_pub")):
+            reached.add(canon_pub(r["orig_pub"]))
         if not r.get("contractor") or r.get("contractor_ambiguous") or r.get("consortium"):
             continue
         pub = canon_pub(r.get("orig_pub"))
@@ -120,24 +136,31 @@ def main() -> None:
         )
         print(f"sensitivity {label}: {s_v['firms_tested']} tested, {len(flagged)} flagged")
 
-    # Share modified by award year and buyer group: the buyer effect at a
-    # glance, and how recent contracts had less time to be modified.
+    # Share modified by award year and buyer group, over every award (with
+    # or without a published winner): the buyer effect at a glance, and how
+    # recent contracts had less time to be modified.
     by_year: dict[tuple[str, str], list[int]] = {}
-    for key, pubs in awarded.items():
-        mods = modified.get(key, set())
-        for p in pubs:
-            cell = by_year.setdefault((p.split("-")[1], group[p]), [0, 0])
-            cell[0] += 1
-            cell[1] += p in mods
+    for p in seen:
+        cell = by_year.setdefault((p.split("-")[1], group[p]), [0, 0])
+        cell[0] += 1
+        cell[1] += p in reached
+    all_rates = {}
+    for g in ("deutsche_bahn", "other"):
+        n = sum(v[0] for (_, gg), v in by_year.items() if gg == g)
+        k = sum(v[1] for (_, gg), v in by_year.items() if gg == g)
+        all_rates[g] = {"awards": n, "modified": k, "share": round(k / n, 5) if n else 0.0}
+    print(f"all awards by group: {all_rates}")
     payload = json.loads(OUT.read_text())
     payload["modification_share"] = {
         "award_years": list(YEARS),
         "modification_years": sorted(mod_years),
         "awards_denominator": n_sole,
         "awards_with_winner": n_notices,
+        "awards_all": len(seen),
         "modified_in_denominator": n_mod,
         "modified_outside_denominator": dropped,
         "summary": summary,
+        "all_awards": all_rates,
         "sensitivity": sensitivity,
         "by_award_year": [
             {"year": y, "group": g, "awards": n, "modified": k}

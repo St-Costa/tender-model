@@ -1,7 +1,8 @@
 """Scan the 2022-2023 monthly bulk packs (old R2.0.9 forms), one pass.
 
 - Award notices (F03, F06) -> data/raw/deu_denominator.json, the
-  denominator of the modified share (one row per notice, winning heads).
+  denominator of the modified share (one row per notice, winning heads,
+  an empty list when no winner is published).
 - Modification notices (F20) -> data/raw/deu_f20_mods.json, the change
   orders of 2022-2023 that the search API returns without their link.
 - The award XMLs are also cached in data/raw/xml_de/, so linking a
@@ -121,8 +122,8 @@ def main() -> None:
                             "consortium": norm["consortium"],
                         },
                     )
-            if not heads:
-                continue
+            # Awards without a published winner are kept (contractors []):
+            # they enter the buyer-group rates, not the firm comparison.
             vals = {v for _, v, _ in r.get("val_totals", []) if v and v > 1.0}
             awards.append(
                 {
