@@ -225,15 +225,24 @@ def emphasise(text: str) -> str:
     import re
 
     out = e(text)
-    out = re.sub(r"(Lost all \d+)", r"<b>\1</b>", out)
+    out = re.sub(r"(won none|won \d+)", r"<b>\1</b>", out)
     return re.sub(r"(\d+%)", r"<b>\1</b>", out)
+
+
+def forecast_html(text: str, verdict: str | None) -> str:
+    """Put the forecast sentence on its own line, coloured by verdict."""
+    head, sep, forecast = text.partition("Forecast:")
+    if not sep:
+        return e(text)
+    return f'{e(head.strip())}<span class="fc {verdict}">Forecast:{e(forecast)}</span>'
 
 
 def lead_table(rows: list[dict]) -> str:
     body = []
     for c in rows:
         now = (
-            f'{e(c["now_text"])} <a href="{e(c["now_url"])}">View tender</a>'
+            f"{forecast_html(c['now_text'], c['now_verdict'])} "
+            f'<a href="{e(c["now_url"])}">View tender</a>'
             if c["now_text"]
             else '<span class="quiet">No new tender this week.</span>'
         )
@@ -241,13 +250,13 @@ def lead_table(rows: list[dict]) -> str:
             f'<tr class="{c["class"]}">'
             f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a></td>'
             f'<td><span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
-            f'<td data-label="Why this lead">{emphasise(c["why_text"])}</td>'
-            f'<td data-label="Why now">{now}</td></tr>'
+            f'<td data-label="Their pattern">{emphasise(c["why_text"])}</td>'
+            f'<td data-label="This week">{now}</td></tr>'
         )
     return (
         '<table class="leads"><colgroup><col class="c-lead"><col class="c-class">'
         '<col class="c-why"><col class="c-now"></colgroup><thead><tr><th>Lead</th><th>Class</th>'
-        "<th>Why this lead</th><th>Why now</th></tr></thead>"
+        "<th>Their pattern</th><th>This week: the tender to call about</th></tr></thead>"
         f"<tbody>{''.join(body)}</tbody></table>"
     )
 
@@ -303,11 +312,12 @@ STYLE = """
 --quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
 --grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
 *{box-sizing:border-box}
+html{font-size:18px}
 body{margin:0;background:var(--bg);color:var(--fg);
-font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+font:18px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,h4,.bar,.badge,th,.legend{font-family:Tektur,Geist,system-ui,sans-serif}
 a{color:var(--fg);text-decoration-color:var(--red);text-underline-offset:3px}
-.frame{max-width:1120px;margin:0 auto;border-left:1px solid var(--line);
+.frame{max-width:1480px;margin:0 auto;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);
 font-size:.95rem}
@@ -316,13 +326,15 @@ font-size:.95rem}
 .title{padding:40px 24px 28px;border-bottom:1px solid var(--line)}
 .title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 14px;font-weight:600;
 letter-spacing:-.01em}
-.title p{margin:0;max-width:640px;font-size:1.08rem;color:var(--muted)}
+.title p{margin:0;max-width:900px;font-size:1.08rem;color:var(--muted)}
 .list{padding:8px 24px 28px}
 table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
 table-layout:fixed}
 table.leads .c-lead{width:25%}table.leads .c-class{width:9%}table.leads .c-why{width:30%}
 table.leads .c-now{width:36%}
 table.leads td b{font-weight:600}
+.fc{display:block;margin-top:4px;font-weight:600}
+.fc.crowded{color:var(--red)}.fc.good{color:var(--good)}.fc.average{color:var(--fg)}
 table.leads th{font-weight:500;font-size:.85rem;color:var(--muted);text-align:left;
 padding:12px 10px;border-bottom:1px solid var(--fg)}
 table.leads td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;
@@ -342,7 +354,7 @@ text-transform:uppercase;padding:3px 8px;border-radius:3px;line-height:1.3}
 color:var(--muted);margin:6px 0}
 .legend .badge{margin-left:8px}.legend .badge:first-child{margin-left:0}
 .note{font-size:.82rem;color:var(--quiet);max-width:760px;margin:8px 0 0}
-main{max-width:1120px;margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
+main{max-width:1480px;margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 h2{font-size:1.5rem;font-weight:600;margin:0 -24px 10px;padding:28px 24px 0;
 border-top:1px solid var(--line)}
@@ -456,8 +468,9 @@ def main() -> None:
 
 <section class="title">
 <h1>Lead classification</h1>
-<p>Swedish contractors that keep bidding on public tenders they are unlikely to win,
-and a reason to call them this week.</p>
+<p>Swedish contractors that keep bidding on crowded public tenders they rarely win. For each
+one, a tender published this week and how many bidders to expect on it: the opening to help
+them decide which tenders are worth bidding on.</p>
 </section>
 
 <section class="list">
@@ -465,6 +478,9 @@ and a reason to call them this week.</p>
 <p class="legend"><span class="badge hot">Hot</span> new tender this week from a buyer they bid
 for before <span class="badge warm">Warm</span> new tender this week in their usual work and
 region <span class="badge cold">Cold</span> nothing new this week</p>
+<p class="legend">Forecast: the number of bidders a tender will draw, predicted on the day it is
+published from its value, procedure, criteria, place and type of work; tested on 1,020 tenders
+from 2026. Long shot: six or more bidders is more likely than not.</p>
 <p class="note">Bids since January 2024 on Swedish public construction tenders above the EU
 threshold, where every bidder is published. "6+ competitors": tenders with six or more bids,
 where the chance of winning is about 1 in 6 or less. Companies checked against Bolagsverket

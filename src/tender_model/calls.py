@@ -60,15 +60,26 @@ def win_rates(bands: dict[str, dict]) -> tuple[int, int, int, int]:
 
 
 def why_text(bands: dict[str, dict]) -> str:
-    """One plain sentence on the company's record against six or more bidders."""
+    """The company's pattern in plain words: crowded tenders, and how it does there."""
     fw, fb, mw, mb = win_rates(bands)
-    if mw == 0:
-        head = f"Lost all {mb} bids against 6+ competitors"
-    else:
-        head = f"Won {mw / mb:.0%} of {mb} bids against 6+ competitors"
+    won = "won none" if mw == 0 else f"won {mw}"
+    head = f"Bid on {mb} tenders with 6+ competitors and {won}."
     if fb >= 5:
-        return f"{head}, vs {fw / fb:.0%} with fewer"
+        return f"{head} With fewer competitors they win {fw / fb:.0%}."
     return head
+
+
+def verdict(expected_bidders: float, p_six_or_more: float) -> str:
+    """Forecast verdict for a new tender: crowded, good odds, or in between.
+
+    Likely crowded: six or more bidders is more likely than not (a long shot
+    at the base bid cost and margin). Good odds: four or fewer expected.
+    """
+    if p_six_or_more >= 0.5:
+        return "crowded"
+    if expected_bidders <= 4:
+        return "good"
+    return "average"
 
 
 def story_holds(bands: dict[str, dict]) -> bool:

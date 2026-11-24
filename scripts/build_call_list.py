@@ -109,17 +109,27 @@ def short_date(iso: str) -> str:
 
 
 def now_text(h: dict) -> str:
-    """The "why now" sentence, in English, without the tender's Swedish title."""
-    deadline = f" Deadline {short_date(h['deadline'])}." if h["deadline"] else ""
+    """The "why now" sentence: the tender, why it concerns them, and the forecast."""
+    deadline = f", deadline {short_date(h['deadline'])}" if h["deadline"] else ""
     if h["strength"] == 2:
-        return (
-            f"New tender from {h['buyer']}; they bid on {h['earlier_bids']} of its "
-            f"tenders before.{deadline}"
+        link = (
+            f"{h['buyer']} published a tender{deadline}. "
+            f"They bid for this buyer {h['earlier_bids']} times before."
         )
-    return (
-        f"New {h['work_type'].replace('other construction', 'construction')} tender in "
-        f"{h['region']}; they bid on {h['earlier_bids']} like it before.{deadline}"
-    )
+    else:
+        work = h["work_type"].replace("other construction", "construction")
+        link = (
+            f"A new {work} tender in {h['region']}{deadline}. "
+            f"They bid on {h['earlier_bids']} like it before."
+        )
+    n = max(2, round(h["expected_bidders"]))
+    v = K.verdict(h["expected_bidders"], h["p_six_or_more"])
+    forecast = {
+        "crowded": f"Forecast: about {n} bidders, likely a long shot.",
+        "good": f"Forecast: about {n} bidders, good odds.",
+        "average": f"Forecast: about {n} bidders.",
+    }[v]
+    return f"{link} {forecast}"
 
 
 def entry(a: dict, tenders, by_buyer, by_cell, costs) -> dict:
@@ -141,6 +151,11 @@ def entry(a: dict, tenders, by_buyer, by_cell, costs) -> dict:
         "why_text": K.why_text(a["bands"]),
         "now_text": now_text(a_hooks[0]) if a_hooks else None,
         "now_url": a_hooks[0]["url"] if a_hooks else None,
+        "now_verdict": (
+            K.verdict(a_hooks[0]["expected_bidders"], a_hooks[0]["p_six_or_more"])
+            if a_hooks
+            else None
+        ),
         "bid_cost_msek": round(costs.get(a["firm"], 0.0) / 1e6, 1),
         "cost_msek": round(msek, 1),
         "bids": a["bids"],

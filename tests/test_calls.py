@@ -44,12 +44,23 @@ def test_why_text():
     from tender_model.calls import why_text
 
     assert why_text(bands(4, 10, 2, 15, 0, 15, 0, 6)) == (
-        "Lost all 21 bids against 6+ competitors, vs 24% with fewer"
+        "Bid on 21 tenders with 6+ competitors and won none. With fewer competitors they win 24%."
     )
     assert why_text(bands(10, 30, 7, 16, 4, 20, 1, 8)) == (
-        "Won 18% of 28 bids against 6+ competitors, vs 37% with fewer"
+        "Bid on 28 tenders with 6+ competitors and won 5. With fewer competitors they win 37%."
     )
-    assert why_text(bands(1, 2, 0, 1, 1, 10, 0, 5)) == "Won 7% of 15 bids against 6+ competitors"
+    assert (
+        why_text(bands(1, 2, 0, 1, 1, 10, 0, 5))
+        == "Bid on 15 tenders with 6+ competitors and won 1."
+    )
+
+
+def test_verdict():
+    from tender_model.calls import verdict
+
+    assert verdict(6.7, 0.56) == "crowded"
+    assert verdict(1.9, 0.03) == "good"
+    assert verdict(5.1, 0.38) == "average"
 
 
 def test_story_holds():
