@@ -90,10 +90,10 @@ def main() -> None:
             if src in side:
                 side.setdefault(dst, set()).update(side.pop(src))
     print(f"unclassed spellings merged: {len(merges)}")
-    prior, rows, dropped = share_table(awarded, modified, group)
+    summary, rows, dropped = share_table(awarded, modified, group)
     n_mod = sum(r["modified"] for r in rows)
     print(f"modified contracts in the denominator: {n_mod}, outside it: {dropped}")
-    print(f"prior: {prior}")
+    print(f"summary: {summary}")
     for r in rows:
         # The most frequent published spelling, after any merge.
         names = Counter()
@@ -109,19 +109,19 @@ def main() -> None:
         "awards_with_winner": n_notices,
         "modified_in_denominator": n_mod,
         "modified_outside_denominator": dropped,
-        "prior": prior,
+        "summary": summary,
         "contractors_with_awards": len(rows),
         "contractors": rows[:40],
-        # Firms whose 95% interval excludes the share expected from their
-        # buyers, most modified first.
-        "notable": [r for r in rows if r["verdict"] != "as_expected"],
+        # Firms whose count differs from the share expected from their
+        # buyers (exact test, Benjamini-Hochberg), most modified first.
+        "notable": [r for r in rows if r["verdict"] in ("above", "below")],
     }
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     for c in rows[:12]:
         print(
             f" {c['display'][:45]:45} {c['modified']:3}/{c['awarded']:4} "
-            f"share={c['share_shrunk']:.3f} [{c['ci95'][0]:.3f},{c['ci95'][1]:.3f}] "
-            f"expected={c['expected']:.3f} db={c['group_shares'].get('deutsche_bahn', 0):.2f}"
+            f"share={c['share_raw']:.3f} [{c['ci95'][0]:.3f},{c['ci95'][1]:.3f}] "
+            f"expected={c['expected']:.3f} {c['verdict']}"
         )
 
 
