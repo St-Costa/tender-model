@@ -25,10 +25,22 @@ OUT = ROOT / "docs" / "output" / "change_orders.json"
 YEARS = {"2022", "2023"}
 
 
+def canon(pub: str | None) -> str | None:
+    """Canonical publication number: bulk packs pad (000082-2022) while the
+    search API does not (82-2022)."""
+    if not pub or "-" not in pub:
+        return None
+    num, year = pub.rsplit("-", 1)
+    return f"{int(num):d}-{year}" if num.isdigit() else pub
+
+
 def main() -> None:
     denom = json.loads((RAW / "deu_denominator.json").read_text())
     awarded: Counter = Counter()
     names: dict[str, str] = {}
+    den_by_pub: dict[str, list] = {}
+    for a in denom:
+        den_by_pub.setdefault(canon(a["pub"]) or a["pub"], []).append(a)
     for a in denom:
         for c in a["contractors"]:
             if c.get("consortium"):
@@ -45,11 +57,22 @@ def main() -> None:
         if r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
         and r.get("contractor")
         and not r.get("contractor_ambiguous")
-        and ((r.get("orig_pub") or r.get("resolved") or "").split("-") + [""])[1] in YEARS
+        and (canon(r.get("orig_pub") or r.get("resolved")) or "-").split("-")[1] in YEARS
     ]
     modified: dict[str, set] = {}
     for r in usable:
-        modified.setdefault(r["company_key"], set()).add(r.get("orig_pub"))
+        pub = canon(r.get("orig_pub") or r.get("resolved"))
+        if pub is None:
+            continue
+        modified.setdefault(r["company_key"], set()).add(pub)
+    # Restrict to pubs covered by the bulk denominator (coverage check).
+    den_pubs = set(den_by_pub)
+    for k in modified:
+        modified[k] = {p for p in modified[k] if p in den_pubs}
+    n_cov = sum(len(v) for v in modified.values())
+    print(f"modified pubs in bulk coverage: {n_cov}")
+    # Only pubs present in the denominator count (bulk coverage check).
+    den_pubs = set(den_by_pub)
 
     keys = [k for k in set(awarded) | set(modified)]
     pairs = [(len(modified.get(k, ())), awarded.get(k, 0)) for k in keys]

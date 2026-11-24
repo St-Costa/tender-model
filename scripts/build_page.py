@@ -361,6 +361,24 @@ def main() -> None:
             f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(b['causes'].items(), key=lambda x: -x[1]))}</td></tr>"
             for b in co["buyers"][:8]
         )
+        ms = co.get("modification_share")
+        if ms:
+            ms_rows = "".join(
+                f"<tr><td>{e(c['display'])}</td><td>{c['awarded']}</td><td>{c['modified']}</td>"
+                f"<td>{c['share_shrunk']:.1%}</td>"
+                f"<td>[{c['ci95'][0]:.1%}, {c['ci95'][1]:.1%}]</td></tr>"
+                for c in ms["contractors"][:10]
+            )
+            ms_table = (
+                f"<p>Share of 2022–2023 contracts later modified "
+                f"(denominator: {num(ms['awards_denominator'])} award notices from TED monthly "
+                f"bulk packs; Beta-Binomial shrunk, 95% intervals):</p>"
+                '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
+                "<th>Awarded</th><th>Modified</th><th>Share</th><th>95% interval</th></tr></thead>"
+                f"<tbody>{ms_rows}</tbody></table></div>"
+            )
+        else:
+            ms_table = ""
         co_section = f"""<p>Of those, {num(co["modifications_usable"])} link to their original
 contract ({num(co["contracts_modified"])} distinct contracts, 99.8% of links resolved, buyer-checked).
 {num(co["unattributed_contractor"])} modifications sit on multi-firm lots or unpublished winners and
@@ -375,7 +393,7 @@ most notices.</p>
 <tbody>{co_rows}</tbody></table></div>
 <div class="scroll"><table class="compact"><thead><tr><th>Buyer</th><th>Contracts</th>
 <th>Mods</th><th>Reasons</th></tr></thead>
-<tbody>{co_buyers}</tbody></table></div>"""
+<tbody>{co_buyers}</tbody></table></div>{ms_table}"""
     else:
         co_section = ""
     tenders = signal["tenders"]

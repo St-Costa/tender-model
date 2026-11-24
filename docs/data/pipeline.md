@@ -22,6 +22,9 @@ uv run python scripts/resolve_change_orders.py           # steps 1-2: links → 
 uv run python scripts/download_change_orders.py          # step 3: originals → data/raw/xml_de/, deu_orig_eforms.json
 uv run python scripts/parse_change_orders.py             # steps 4-6: → data/raw/change_orders_parsed.json
 uv run python scripts/build_change_orders.py             # step 7: → docs/output/change_orders.json, change-orders/
+uv run python scripts/bulk_download.py                   # step 8: monthly packs 2022-2023 → data/raw/bulk/
+uv run python scripts/build_denominator.py               # step 8: → data/raw/deu_denominator.json
+uv run python scripts/build_modification_share.py        # step 8: share modified → change_orders.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
