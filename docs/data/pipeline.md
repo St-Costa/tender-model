@@ -19,6 +19,7 @@ uv run python scripts/europe_dispersion.py               # → docs/model/europe
 uv run python scripts/build_accounts.py                  # → docs/output/accounts.json, briefs/
 uv run python scripts/build_radar.py                     # → docs/output/radar.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
+uv run python scripts/build_call_list.py                 # → docs/output/call_list.json
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
 

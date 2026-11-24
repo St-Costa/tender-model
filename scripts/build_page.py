@@ -193,7 +193,7 @@ def brief_html(a: dict) -> str:
     )
     comps = ", ".join(f"{e(c['name'])} ({c['times']})" for c in a["competitors"])
     org = f"org. nr {e(a['org_id'])} · " if a["org_id"] else ""
-    return f"""<details class="brief"><summary><span>{e(a["name"])}</span>
+    return f"""<details class="brief" id="brief-{e(a["slug"])}"><summary><span>{e(a["name"])}</span>
 <span class="muted">{ls["bids"]} long shots · {msek(loss["base"])} MSEK</span></summary>
 <p class="muted">{org}{e(a["segment"])}</p>
 <p><strong>{a["bids"]} tenders entered, {a["wins"]} won</strong> ({a["expected_wins"]} expected
@@ -209,18 +209,83 @@ be expected to bring: <strong>{msek(loss["base"])} MSEK</strong> at the base ass
 </details>"""
 
 
-def account_table(accounts: list[dict]) -> str:
-    rows = "".join(
-        f"<tr><td>{e(a['name'])}</td><td>{a['bids']}</td>"
-        f"<td>{a['long_shots']['bids']}</td>"
-        f"<td>{a['long_shots']['wins']} / {a['long_shots']['expected_wins']}</td>"
-        f"<td>{msek(a['expected_loss_sek']['base'])}</td></tr>"
-        for a in accounts
+def short_date(iso: str | None) -> str:
+    if not iso:
+        return "no deadline given"
+    y, m, d = iso.split("-")
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return f"{int(d)} {months[int(m) - 1]}"
+
+
+def call_card(c: dict, rank: int) -> str:
+    hook = ""
+    if c["this_week"]:
+        h = c["this_week"][0]
+        more = len(c["this_week"]) - 1
+        extra = f'<div class="hook-more">+{more} more this week</div>' if more > 0 else ""
+        hook = f"""<div class="hook"><div class="hook-label">Why now</div>
+<p><b>{e(h["buyer"])}</b> published <a href="{e(h["url"])}">{e(h["title"])}</a>.
+Deadline {e(short_date(h["deadline"]))}, about {h["expected_bidders"]:.0f} bidders expected.
+<span class="hook-why">{e(h["reason"][0].upper() + h["reason"][1:])}.</span></p>{extra}</div>"""
+    contrast = f'<p class="contrast">{e(c["contrast"])}</p>' if c["contrast"] else ""
+    return f"""<article class="call" id="call-{e(c["slug"])}">
+<header><span class="rank">{rank}</span><h3>{e(c["name"])}</h3>
+<span class="chip ok">Active</span></header>
+<p class="why">{e(c["why"])}</p>{contrast}
+<div class="nums"><div><b>{c["long_shots"]}</b><span>bids with 6+ competitors</span></div>
+<div><b>{c["long_shot_wins"]}</b><span>of them won</span></div>
+<div><b>{c["cost_msek"]:.0f} MSEK</b><span>bid cost beyond expected margin</span></div></div>
+{hook}
+<p class="opener"><span class="hook-label">Open with</span> “{e(c["opener"])}”</p>
+<a class="more" href="#brief-{e(c["slug"])}">Full record ↓</a>
+</article>"""
+
+
+def clip(text: str, n: int) -> str:
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
+def call_table(rows: list[dict]) -> str:
+    body = []
+    for i, c in enumerate(rows, 1):
+        if c["this_week"]:
+            h = c["this_week"][0]
+            now = (
+                f"<b>{e(h['buyer'])}</b> · {e(clip(h['title'], 48))}"
+                f'<span class="due">deadline {e(short_date(h["deadline"]))}</span>'
+            )
+        else:
+            now = '<span class="muted">no matching tender this week</span>'
+        body.append(
+            f'<tr><td class="n">{i}</td>'
+            f'<td><a class="co" href="#call-{e(c["slug"])}">{e(c["name"])}</a></td>'
+            f'<td class="num" data-label="Won against 6+ bidders">'
+            f"<b>{c['long_shot_wins']}</b> of {c['long_shots']}</td>"
+            f'<td class="num" data-label="Bid cost lost"><b>{c["cost_msek"]:.0f}</b> MSEK</td>'
+            f'<td class="now" data-label="Why now">{now}</td></tr>'
+        )
+    return (
+        '<table class="calltable"><thead><tr><th></th><th>Company</th>'
+        "<th>Won against<br>6+ bidders</th><th>Bid cost<br>lost</th>"
+        "<th>Why now: their kind of tender, published this week</th>"
+        f"</tr></thead><tbody>{''.join(body)}</tbody></table>"
+        '<p class="muted">Won against 6+ bidders: wins out of bids in tenders with six or more '
+        "competitors since 2024. Bid cost lost: preparation cost of those bids beyond the margin "
+        "they could be expected to bring (0.6% bid cost, 3% margin).</p>"
+    )
+
+
+def groups_table(rows: list[dict]) -> str:
+    body = "".join(
+        f"<tr><td>{e(c['name'])}</td><td>{c['long_shots']}</td><td>{c['long_shot_wins']}</td>"
+        f"<td>{c['cost_msek']:.0f}</td>"
+        f"<td>{e(c['this_week'][0]['buyer']) if c['this_week'] else '–'}</td></tr>"
+        for c in rows
     )
     return (
-        '<div class="scroll"><table><thead><tr><th>Company</th><th>Bids</th>'
-        "<th>Long shots</th><th>Won / expected</th><th>Cost, MSEK</th></tr></thead>"
-        f"<tbody>{rows}</tbody></table></div>"
+        '<div class="scroll"><table><thead><tr><th>Company</th><th>Bids with 6+</th>'
+        "<th>Won</th><th>MSEK</th><th>Tender this week from</th></tr></thead>"
+        f"<tbody>{body}</tbody></table></div>"
     )
 
 
@@ -250,30 +315,91 @@ def signal_table(tenders: list[dict], limit: int = 10) -> str:
 
 
 STYLE = """
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5f5e59;--line:#dcd9d0;--card:#ffffff;
---accent:#1f5fbf;--accent2:#c9672b;--good:#2f7d4f;--grid:#e9e6de}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;
---muted:#a6a59f;--line:#3a3935;--card:#1f1f1d;--accent:#7fb0ff;--accent2:#f0a36d;--good:#7fcf9c;
---grid:#2c2b28}}
-:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--muted:#a6a59f;--line:#3a3935;--card:#1f1f1d;
---accent:#7fb0ff;--accent2:#f0a36d;--good:#7fcf9c;--grid:#2c2b28}
+:root{--bg:#f6f7fb;--fg:#14171f;--muted:#5a6172;--line:#e1e4ec;--card:#ffffff;
+--brand:#1d4ed8;--brand-ink:#ffffff;--hero1:#1e3a8a;--hero2:#1d4ed8;
+--warm:#b45309;--warm-bg:#fff7ed;--warm-line:#fed7aa;--ok:#15803d;--ok-bg:#dcfce7;
+--accent:#1d4ed8;--accent2:#ea580c;--good:#15803d;--grid:#e8ebf2;--quote:#eef2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--fg:#e8eaf0;
+--muted:#9aa3b5;--line:#262c3a;--card:#161b26;--brand:#7aa2ff;--brand-ink:#0e1117;
+--hero1:#172554;--hero2:#1e3a8a;--warm:#fdba74;--warm-bg:#2a1a0c;--warm-line:#7c2d12;
+--ok:#86efac;--ok-bg:#14301f;--accent:#7aa2ff;--accent2:#fb923c;--good:#86efac;--grid:#222836;
+--quote:#1a2140}}
+:root[data-theme="dark"]{--bg:#0e1117;--fg:#e8eaf0;--muted:#9aa3b5;--line:#262c3a;
+--card:#161b26;--brand:#7aa2ff;--brand-ink:#0e1117;--hero1:#172554;--hero2:#1e3a8a;
+--warm:#fdba74;--warm-bg:#2a1a0c;--warm-line:#7c2d12;--ok:#86efac;--ok-bg:#14301f;
+--accent:#7aa2ff;--accent2:#fb923c;--good:#86efac;--grid:#222836;--quote:#1a2140}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,
 "Segoe UI",sans-serif}
-main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+.wrap,main{max-width:920px;margin:0 auto;padding:0 16px}
+main{padding-bottom:64px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:48px 0 40px}
+.hero .eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;opacity:.85;margin:0}
+.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.1;margin:10px 0 14px}
+.hero .sub{font-size:1.12rem;max-width:680px;opacity:.95;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+border-radius:999px;padding:4px 12px;font-size:.88rem}
+.steps{list-style:none;padding:0;margin:-22px 0 8px;display:grid;gap:10px;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+box-shadow:0 4px 14px rgba(15,23,42,.06);counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;
+border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.85rem;
+margin-right:8px}
+.steps b{font-size:1rem}.steps span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
 h1{font-size:1.9rem;line-height:1.2;margin:0 0 12px}
-h2{font-size:1.35rem;margin:48px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
-h3{font-size:1.05rem;margin:24px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
-p{margin:8px 0}a{color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}
-.lead{font-size:1.1rem}
+h2{font-size:1.45rem;margin:56px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h2.first{border-top:0;margin-top:36px;padding-top:0}
+h3{font-size:1.08rem;margin:26px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
+p{margin:8px 0}a{color:var(--brand)}.muted{color:var(--muted);font-size:.9rem}
+.lead{font-size:1.08rem}
+.calls{display:grid;gap:14px}
+.call{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.call header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.call h3{margin:0;font-size:1.2rem;flex:1}
+.rank{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;
+background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.9rem}
+.chip{font-size:.78rem;border-radius:999px;padding:2px 10px;font-weight:600}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.call .why{font-size:1.08rem;font-weight:600;margin:12px 0 2px}
+.call .contrast{color:var(--muted);margin:0 0 6px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.nums div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.nums b{display:block;font-size:1.25rem}.nums span{color:var(--muted);font-size:.8rem;line-height:1.3;display:block}
+.hook{background:var(--warm-bg);border:1px solid var(--warm-line);border-left:4px solid var(--warm);
+border-radius:10px;padding:10px 14px;margin:10px 0}
+.hook p{margin:2px 0}.hook-why{color:var(--muted)}
+.hook-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--warm)}
+.hook-more{font-size:.82rem;color:var(--muted);margin-top:4px}
+.opener{margin:8px 0;font-style:italic}.opener .hook-label{color:var(--brand);font-style:normal;
+margin-right:6px}
+table.calltable th,table.calltable td{text-align:left;vertical-align:middle;padding:10px 8px}
+table.calltable th.num,table.calltable td.num{text-align:right;white-space:nowrap}
+table.calltable thead th:nth-child(3),table.calltable thead th:nth-child(4){text-align:right;white-space:nowrap}
+.calltable td.n{color:var(--muted);width:28px}
+.calltable .co{font-weight:700;font-size:1.02rem;text-decoration:none}
+.calltable td.num b{font-size:1.1rem}
+.calltable .due{display:block;color:var(--warm);font-size:.82rem;font-weight:600}
+.calltable tbody tr:hover{background:var(--quote)}
+@media (max-width:640px){.calltable thead{display:none}
+.calltable tr{display:grid;grid-template-columns:28px 1fr 1fr;gap:2px 10px;padding:12px 0;
+border-bottom:1px solid var(--line)}
+.calltable td{border:0;padding:2px 0}.calltable td.n{grid-row:span 3}
+.calltable td:nth-child(2){grid-column:2/4}
+table.calltable td.num{text-align:left}.calltable td.num::before,.calltable td.now::before{
+content:attr(data-label);display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+.calltable td.now{grid-column:2/4}}
+.more{font-size:.9rem;font-weight:600;text-decoration:none}
+details.more-calls{margin:14px 0}
+details.more-calls>summary{cursor:pointer;font-weight:600;color:var(--brand);padding:10px 0}
 .findings{display:grid;gap:12px;margin:20px 0;padding:0;list-style:none}
-.findings li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.findings li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);
+border-radius:10px;padding:14px 16px}
 .findings b{display:block;margin-bottom:2px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
-.tile .v{font-size:1.5rem;font-weight:650}.tile .l{color:var(--muted);font-size:.85rem}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
-th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 th{font-weight:600;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
 table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
 svg{width:100%;height:auto;display:block;margin:12px 0}
@@ -283,13 +409,15 @@ svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-o
 svg .bar-a{fill:var(--accent2)}svg .bar-b{fill:var(--accent)}
 .legend{display:flex;gap:16px;font-size:.85rem;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px}
-details.brief{background:var(--card);border:1px solid var(--line);border-radius:8px;
+details.brief{background:var(--card);border:1px solid var(--line);border-radius:10px;
 margin:8px 0;padding:0 14px}
 details.brief summary{cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;
 gap:12px;flex-wrap:wrap}
 details.brief[open]{padding-bottom:12px}
 .pass{color:var(--good);font-weight:600}
 footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){.nums{grid-template-columns:1fr 1fr 1fr}.nums b{font-size:1.05rem}
+.call{padding:14px}}
 """
 
 
@@ -301,6 +429,7 @@ def main() -> None:
     acc = load(OUTPUT / "accounts.json")
     signal = load(OUTPUT / "weekly_signal.json")
     radar = load(OUTPUT / "radar.json")
+    calls = load(OUTPUT / "call_list.json")
 
     market = acc["market"]
     base = acc["scenarios"]["base"]
@@ -345,6 +474,11 @@ def main() -> None:
         if c["count"] >= 10
     )
     tenders = signal["tenders"]
+    regional = calls["regional"]
+    with_hook = sum(1 for c in regional if c["this_week"])
+    shown, rest = regional[:8], regional[8:]
+    cards = "".join(call_card(c, i + 1) for i, c in enumerate(shown))
+    more_cards = "".join(call_card(c, i + 9) for i, c in enumerate(rest))
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -355,14 +489,47 @@ def main() -> None:
 <meta name="description" content="What Swedish and European public construction tenders say about who wins, how crowded a tender will be, and which firms spend most on long shots.">
 <style>{STYLE}</style>
 </head>
-<body><main>
+<body>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">Prospecting from public tender data · Swedish construction</p>
+<h1>Who to call this week, and what to say</h1>
+<p class="sub">Construction firms that keep paying to bid on public tenders they are unlikely
+to win. For each one: the evidence from its own bids, a tender published this week that makes
+now the moment to call, and an opening question.</p>
+<div class="chips"><span>{len(regional)} regional and mid-size firms</span>
+<span>{with_hook} with a reason to call this week</span>
+<span>Week of {e(short_date(signal["from"]))}–{e(short_date(signal["to"]))}</span>
+<span>Bankruptcy-checked {e(short_date(calls["status_date"]))}</span></div>
+</div></section>
 
-<h1>Who wins public construction tenders, and what that means for whom to call</h1>
+<main>
+<ol class="steps">
+<li><b>Pick a company</b><span>Ranked by what crowded tenders cost it; those with a tender this week first.</span></li>
+<li><b>Read why</b><span>Its own record: how often it bids against six or more competitors, and how often it wins.</span></li>
+<li><b>Call about this week's tender</b><span>Use the tender as the reason to call now, and open with the question.</span></li>
+</ol>
+
+<h2 class="first">Call list</h2>
+{call_table(regional)}
+
+<h2>Call sheets</h2>
+<p class="muted">One per company: the evidence, the tender that makes this week the moment,
+and how to open.</p>
+<div class="calls">{cards}</div>
+<details class="more-calls"><summary>Show {len(rest)} more companies</summary>
+<div class="calls">{more_cards}</div></details>
+
+<h3>National groups</h3>
+<p class="muted">Listed apart: a group-level sale, decided differently.</p>
+{groups_table(calls["groups"])}
+<p class="muted">Checked against Bolagsverket's register of {e(acc["status_date"])}; left out
+because they are not active: {excluded_text(acc["excluded_not_active"])}.</p>
+
+<h2>Why these companies</h2>
 <p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
 every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
 or less elsewhere). {num(market["tenders"])} Swedish tenders and {num(market["bids"])} bids
-from {e(market["period"])}, plus award data from six more countries, answer three
-questions.</p>
+from {e(market["period"])}, plus award data from six more countries, show three things.</p>
 
 <ul class="findings">
 <li><b>Once you know who is bidding, the winner is close to a lottery.</b>
@@ -379,13 +546,6 @@ tenders with six or more bidders, where the chance of winning is 1 in 6 or less.
 EU countries the winning bid falls about {abs(per_doubling) * 100:.0f}% further below the buyer's
 estimate each time the number of bidders doubles.</li>
 </ul>
-
-<div class="tiles">
-<div class="tile"><div class="v">{num(market["tenders"])}</div><div class="l">Swedish tenders, all bidders known</div></div>
-<div class="tile"><div class="v">{num(market["firms"])}</div><div class="l">companies</div></div>
-<div class="tile"><div class="v">{pct(share_long)}</div><div class="l">of bids in tenders with 6+ bidders</div></div>
-<div class="tile"><div class="v">{num(crowd["test_notices"])}</div><div class="l">2026 tenders in the pre-registered test</div></div>
-</div>
 
 <h2>1. Who wins</h2>
 <p>Each dot is a company with at least 20 bids. If winning were a lottery among the bidders,
@@ -423,7 +583,7 @@ the reason to call a firm this week.</p>
 <a href="weekly_signal.md">weekly_signal.md</a>. Every forecast is stored in
 <code>forecasts/</code> to be scored when the awards are published.</p>
 
-<h2>3. Who spends most on long shots</h2>
+<h2>3. The rule behind the list</h2>
 <p>If the chance of winning is about 1 in n, a bid pays when 1/n is above the bid cost
 divided by the margin. With a bid cost of {pct(base["c"], 1)} of contract value and a
 {pct(base["m"])} margin ({doc("docs/model/thresholds.md", "sources")}), that means fewer
@@ -431,14 +591,7 @@ than {base["min_bidders"]} bidders. Companies with at least five long shots are 
 ranked by the cost column: what the long shots cost beyond the
 margin they could be expected to bring: a lower bound, because tenders below the EU
 threshold are not in the data.</p>
-<h3>Regional and mid-size companies</h3>
-{account_table(acc["regional"])}
-<p class="muted">Checked against Bolagsverket's register of {e(acc["status_date"])}; left out
-because they are not active: {excluded_text(acc["excluded_not_active"])}.</p>
-<h3>National groups</h3>
-<p class="muted">Listed apart: a group-level sale, decided differently.</p>
-{account_table(acc["groups"])}
-<h3>Company briefs</h3>
+<h3>Full records</h3>
 {"".join(brief_html(a) for a in acc["regional"] + acc["groups"])}
 
 <h2>4. Europe: more bidders, lower winning bids</h2>
