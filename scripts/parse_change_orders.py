@@ -33,7 +33,7 @@ from tender_model.change_value import (
 )
 from tender_model.de_amounts import extract_amounts, text_growth
 from tender_model.de_buyers import buyer_grade
-from tender_model.de_identity import company_key, normalize_de_name
+from tender_model.de_identity import company_key, is_placeholder_name, normalize_de_name
 from tender_model.eforms_original import api_form, is_eforms_xml, notice_type, resolve_award
 from tender_model.old_award import follow_old, parse_old_award
 from tender_model.radar import cause_of, mod_value
@@ -271,7 +271,7 @@ def f20_contract(row: dict, m: dict, pub: str) -> bool:
     """Fallback when the modified contract's award is not cached: an F20
     names the contractors itself. The contract is identified by the notice
     the F20 refers to. Returns False when no contractor is named."""
-    names = m.get("contractors") or []
+    names = [n for n in m.get("contractors") or [] if not is_placeholder_name(n)]
     if not names:
         return False
     heads = {normalize_de_name(n)["head"] for n in names}
@@ -296,7 +296,7 @@ def f20_contract(row: dict, m: dict, pub: str) -> bool:
 
 def eforms_award_fields(orig: dict, pub: str) -> dict:
     """Contract fields of an eForms award notice (search-API record)."""
-    winners = api.vals(orig, "winner-name")
+    winners = [w for w in api.vals(orig, "winner-name") if not is_placeholder_name(w)]
     wheads = {normalize_de_name(w)["head"] for w in winners}
     values = [v for v in (mod_value(x) for x in api.vals(orig, "tender-value")) if v is not None]
     return {
@@ -314,7 +314,11 @@ def eforms_award_fields(orig: dict, pub: str) -> dict:
 
 def xml_award_fields(r: dict, pub: str, parsed: dict) -> dict:
     """Contract fields of an old-form award notice (parsed XML)."""
-    names = [c.get("officialname") for c in r.get("contractors", []) if c.get("officialname")]
+    names = [
+        c.get("officialname")
+        for c in r.get("contractors", [])
+        if c.get("officialname") and not is_placeholder_name(c.get("officialname"))
+    ]
     # Ambiguity on normalised heads: one firm spelled two ways across lots
     # is not ambiguous (step 6 hand-check).
     heads = {normalize_de_name(n)["head"] for n in names}

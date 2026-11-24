@@ -3,6 +3,7 @@
 from tender_model.de_identity import (
     company_key,
     group_contractors,
+    is_placeholder_name,
     merge_unclassed,
     normalize_de_name,
 )
@@ -107,3 +108,18 @@ def test_unclassed_spelling_joins_the_single_classed_one():
         "strabag|none",
     ]
     assert merge_unclassed(keys) == {"hentschke bau|none": "hentschke bau|gmbh"}
+
+
+def test_placeholders_are_not_firms():
+    # Regression: "siehe Punkt V.2.3" ranked fourth among contractors.
+    for name in (
+        "siehe Punkt V.2.3",
+        "siehe unter V.2.3.",
+        "19FEI40737 – S21; PFA 1.4 – Brücken über die B313",
+        "60596/26862 Neubau RB Jungfernheide, VE 12 Innenausbau",
+        "",
+        None,
+    ):
+        assert is_placeholder_name(name), name
+    for name in ("30°-SOLAR GmbH", "Siemens AG", "Wieland & Schultz GmbH", "Ho-Fa-Lu"):
+        assert not is_placeholder_name(name), name

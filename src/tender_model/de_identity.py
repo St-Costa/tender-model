@@ -97,6 +97,22 @@ def company_key(head: str, form_class: str | None = None) -> str:
     return f"{head}|{form_class or 'none'}"
 
 
+_REFERENCE = re.compile(r"^\s*(siehe|see|vgl\.?|wie unter|s\.\s)", re.I)
+_LEGAL_ANYWHERE = re.compile(r"\b(gmbh|mbh|ag|se|kg|kgaa|ohg|gbr|ug|e\.?\s?k\.?)\b", re.I)
+
+
+def is_placeholder_name(name: str | None) -> bool:
+    """A contractor field that names no firm: a cross-reference ("siehe
+    Punkt V.2.3") or a contract number or title typed in the name field
+    ("19FEI40737 – S21; PFA 1.4 – Brücken …"). A firm name may start with a
+    digit ("30°-SOLAR GmbH") but then carries a legal form."""
+    if not name or not name.strip():
+        return True
+    if _REFERENCE.match(name):
+        return True
+    return name.strip()[0].isdigit() and not _LEGAL_ANYWHERE.search(name)
+
+
 def merge_unclassed(keys) -> dict[str, str]:
     """Map "head|none" onto the head's single classed key, when there is one.
 
