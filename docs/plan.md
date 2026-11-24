@@ -22,7 +22,7 @@
 | Crowding model | Not in the original plan | Pre-registered, tested on 2026, **passed** |
 | Europe | Winner's discount vs ln n, dispersion by country | Done, with a robust estimator and a new data rule (copied estimates) |
 | Decision and briefs | Account list ranked by avoidable bid cost | Done, from the 1/n rule rather than a fitted model |
-| Variant radar | Demo with contractor-level briefs | Done: 6,464 of 7,597 modifications linked to 1,493 originals (contractor/buyer tables, gamma–Poisson rates, page section) |
+| Variant radar | Demo with contractor-level briefs | Done: modifications linked to their contracts, contractor and buyer tables, share modified against the share the buyers predict (page appendix) |
 | Page | Static page refreshed weekly | Done |
 | Company status | Exclude bankrupt and reorganising firms | Done with Bolagsverket's bulk file: five listed firms left out, three of them bankrupt |
 
@@ -40,6 +40,7 @@
 
 - Score the forward test (first reading at 150 new awards) and the stored crowding forecasts.
 - Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
+- German modifications of years other than 2025, so change-order shares are not lower bounds.
 
 ## Open questions
 

@@ -30,3 +30,27 @@ Deviations from the plan, with reason:
 Result: 720 companies from 6,464 usable modifications; 2,183 without a
 single attributable contractor (multi-firm lots, unpublished winners),
 reported as unattributed, never guessed.
+
+## Review (24 Nov 2026)
+
+The 29/29 check looked only at merges that happened, not at firms that
+stayed split. Comparing each firm's change orders with its awards exposed
+splits: Ed. Züblin's change orders sat under "Ed. Züblin AG, Albstadtweg 3,
+70567 Stuttgart" and "Ed. Züblin Aktiengesellschaft"; "Hentschke Bau" and
+"Hentschke Bau GmbH" were two firms. New rules, tested:
+
+- the name ends at the first legal form; what follows (branch, address,
+  town, description, cost centre) is dropped, unless it names another
+  legal form (a joint bid such as "Köhler … KG - C. Schnorpfeil … KG");
+- "Aktiengesellschaft" is AG; "NL"/"Zweigniederlassung" mark branches;
+  "BIEGE" (Bietergemeinschaft) is a consortium;
+- a spelling without a legal form joins the head's single classed
+  spelling (742 merges in the award corpus); with two classes (STRABAG AG
+  and STRABAG GmbH) it stays apart.
+
+Check: of 30,282 published names, 1,845 change key. In the 25 groups with
+the most spellings, 24 are one firm and one is a false merge (two firms
+named "Weiss GmbH", one in road building, one in lifting technology); 29 of
+30 random unclassed merges are clearly right, one uncertain (a generic
+"Landschaftsgestaltung …" name). The false merge is a known cost of the
+rule; neither firm appears in the outputs.

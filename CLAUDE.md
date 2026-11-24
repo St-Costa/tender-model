@@ -11,7 +11,7 @@ Findings that shape the code (details in [docs/model/results.md](docs/model/resu
 1. **Sweden:** once the bidders are known, winning is close to 1 in n; firm strength does not predict out of sample. Outputs therefore use the rule p ≈ 1/n (a bid is a long shot with six or more bidders at the base scenario), not fitted strengths.
 2. **Crowding:** the number of bidders is predictable from publication-day fields (pre-registered test, passed). It drives the weekly signal.
 3. **Europe:** the winning bid falls below the estimate linearly in ln(n bidders), as the auction model predicts.
-4. **Appendix:** German contract modifications counted by declared reason; the plan to finish it is [docs/change-orders/plan.md](docs/change-orders/plan.md).
+4. **Appendix:** German change orders linked to the original contract. Buyers drive whether modifications are published (Deutsche Bahn far more than others), so each firm is compared with the share its buyers predict; details and the review that corrected it in [docs/change-orders/plan.md](docs/change-orders/plan.md).
 
 **Read before working:** [docs/plan.md](docs/plan.md) (scope, what changed, next), [docs/data/pipeline.md](docs/data/pipeline.md) (how to regenerate everything), [docs/data/ted.md](docs/data/ted.md) (TED API, coverage, pitfalls), [docs/model/README.md](docs/model/README.md) (the model layer by layer), [docs/model/preregistration.md](docs/model/preregistration.md) (frozen tests: do not change a frozen specification without adding a deviation entry).
 

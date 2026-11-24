@@ -45,3 +45,20 @@ internal consistency (change = new − before to the cent, e.g. 519620-2025:
 may be another lot's value in multi-lot awards (case 485034-2025:
 "ca. 100.000 €" change on a €48k field value), so text growths carry the
 same lot-ambiguity note as field growths.
+
+## Review (24 Nov 2026)
+
+Two weaknesses of the rules above, fixed in `tender_model/change_value.py`:
+
+- A ratio above 1.5 was read as a change (growths up to +351%), and a copy
+  off by a rounding of cents (1,631,312.99 on 1,631,317.00) as a +99.9998%
+  change. Now: copy within a relative tolerance of 1e-5; change only up to
+  50% of the original, new total only up to +50% (the legal cap per
+  modification, § 132 GWB); anything else is `implausible` (61 rows) and
+  carries no growth.
+- Field and text growth were both added to the medians when a row had
+  both (38 rows). Now one figure per modification: the amount stated in
+  words, else the field, each within ±50%.
+
+Result: 791 modifications with a growth figure (78 from the text), median
+1.5%.

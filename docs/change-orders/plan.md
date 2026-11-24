@@ -1,9 +1,9 @@
 # Change orders in Germany: plan to finish the analysis
 
-Status: appendix only (counts by declared cause and by buyer,
-`scripts/build_radar.py`). This document lists everything needed to turn it
-into a contractor- and buyer-level analysis, including the heavy steps, so
-the work can start from here.
+Status: done through step 8 and reviewed (24 Nov 2026, see
+[Review](#review-24-nov-2026) at the end). Results in
+[results.md §6](../model/results.md); page section in the appendix of
+`docs/output/index.html`.
 
 ## Why it matters
 
@@ -72,8 +72,12 @@ report the modification as unattributed rather than guess by title.
 
 *Check:* share of links ending at an award, by year.
 
-*Outcome: 6,562 end at an award; 1,012 land on notices with no award in
-corpus (OJ follow, unattributed); 9 XML + 7 eForms originals missing.*
+*Outcome (after review): 6,833 links end at an award. eForms links are
+followed through the procedure (contract notices, 164 resolved) or the
+modification chain (earlier modifications, 56 resolved); 738 stay
+unattributed (no award in the procedure, several awards, forked chains, 30
+modifications citing their own identifier); 9 XML + 10 eForms originals
+missing.*
 
 ### 3. Download the originals
 
@@ -85,9 +89,10 @@ corpus (OJ follow, unattributed); 9 XML + 7 eForms originals missing.*
 
 *Check:* every resolved award has a cached file; failures counted.
 
-*Outcome: 1,088 + 94 cached XML, 8 × 404 placeholders; 576 eForms
-originals via API (2025 awards already local). Universe is 1,511 pub links
-+ 441 UUIDs, not ~4,200.*
+*Outcome: 1,192 cached XML (8 × 404 placeholders); eForms originals via
+the search API, including the late-2023 notices whose XML is eForms (57
+links, previously lost to the old-form parser). Universe is 1,511 pub
+links + 441 UUIDs, not ~4,200.*
 
 ### 4. Parser for the old forms
 
@@ -111,8 +116,9 @@ compute contract growth = change / original value, with placeholders
 pages.
 
 *Outcome: ratio rule confirmed — see [step5-values.md](step5-values.md)
-(case 1 exact to the cent). Growth shown only for the delta/new-total
-subset; copies carry no price information.*
+(case 1 exact to the cent), tightened in review: copies within a rounding
+tolerance, a 50% cap per modification (§ 132 GWB), one growth figure per
+modification. Growth shown only where the amount is stated (791).*
 
 ### 6. German company identity
 
@@ -123,10 +129,10 @@ one. Optional: GLEIF (LEI) for large groups.
 
 *Check:* 100 random merges checked by hand; precision reported.
 
-*Outcome: only 29 multi-spelling merges exist; 29/29 correct — see
-[step6-identity.md](step6-identity.md). Deviations: head + legal-form
-class (not postcode, which fragments branches); ambiguity on normalised
-heads.*
+*Outcome: 29/29 merges correct at first; the review found splits the
+check could not see (address or description after the legal form,
+spelled-out Aktiengesellschaft, spellings without a legal form) and fixed
+them — see [step6-identity.md](step6-identity.md).*
 
 ### 7. Analysis and outputs
 
@@ -134,17 +140,18 @@ Per contractor and per buyer: modified contracts, modifications per
 contract, contract growth, mix of declared reasons. Rates with a
 hierarchical gamma–Poisson prior so small contractors are not ranked on two
 contracts; intervals shown. Every table with and without Deutsche Bahn
-(73% of the data).
+(73% of all modifications, 81% of the linked ones).
 
 Outputs: a contractor table, a buyer table, two example briefs, a page
 section replacing the appendix.
 
 *Check:* numbers regenerate from the pipeline; limits stated on the page.
 
-*Outcome: `docs/output/change_orders.json` (720 companies, 181 buyers),
-two briefs, page section with contractor/buyer tables. DB share is 79%.
-Limits on the page: 34% unattributed contractors, growth only where both
-values are real.*
+*Outcome: `docs/output/change_orders.json` (contractor and buyer tables,
+with and without Deutsche Bahn, 81% of usable modifications), two briefs,
+page section. The gamma–Poisson shrinkage was dropped in review: its prior
+sat at the floor (b = 0.5) and changed nothing; tables rank by number of
+changed contracts instead.*
 
 ### 8. The heavy part: all contracts, not only modified ones (optional)
 
@@ -164,18 +171,14 @@ modified per contractor, with intervals.
 *Status: bulk check done — monthly packages (`ted.europa.eu/packages/monthly/{yyyy-n}`,
 anonymous, back to 1993) make it feasible. Not implemented (optional).*
 
-*Outcome (24 Nov 2026): DONE for 2022–2025. 24 monthly packs (~5 GB) →
-52,873 German construction awards as denominator for 2022–2023, plus the
-2024–2025 search-API corpora → 96,733 awards; 851 modified contracts in
-coverage. Share per contractor with Beta-Binomial shrinkage (mean-anchored
-prior, 95% intervals) in `change_orders.json` ("modification_share") and
-on the page. Giants rank low by share (Leonhard Weiss 22/1,949 = 1.1%
-[0.7–1.6%]; STRABAG 11/720 = 1.5%); small rail specialists rank high with
-wide intervals (Peter Gross Rail 7/32 = 16.9% [7.3–29.4%]). Recent awards
-had less time to accumulate change orders, so shares are lower bounds.
-Pack formats vary (flat daily dirs vs nested daily tarballs; 8-digit
-zero-padded names normalised to 6; API numbers unpadded — matched
-canonically).*
+*Outcome (after review): 83,142 single-firm awards of 2022–2025 (bulk
+packs for the old forms, search API for eForms from October 2023); 929
+have a change order published in 2025. The buyer dominates: 4.2% of
+Deutsche Bahn awards against 0.7% for others. Each firm is compared with the
+share its buyer mix predicts, with an exact binomial test and
+Benjamini–Hochberg at 5% over the 554 firms with at least 20 awards: one
+firm above (EUROPTEN), two below (Leonhard Weiss, Ed. Züblin). Rules in
+`tender_model/change_share.py`.*
 
 ### 9. Finer causes from the text (optional)
 
@@ -197,9 +200,26 @@ hand sample and on the cost of the classifier.
 
 ## Start here
 
-```bash
-uv run python scripts/build_radar.py   # current appendix numbers
-```
+The commands, in order, are in [pipeline.md](../data/pipeline.md) (from
+`resolve_change_orders.py` to `build_modification_share.py`). Raw data is
+cached under `data/raw/` (modifications, linked originals, bulk packs).
+Next steps: modifications of other years (shares are lower bounds while
+only 2025 is in), finer buyer groups than Deutsche Bahn / other, and step 9.
 
-Then step 0. Raw data already cached: `data/raw/DEU-modif-2025.json`,
-`data/raw/DEU-awards-2025.json`.
+## Review (24 Nov 2026)
+
+A review before merging into the page found these problems; all are fixed,
+each with a regression test.
+
+| Problem | Effect | Fix |
+|---|---|---|
+| Late-2023 originals in eForms read with the old-form parser | 46 awards, ~340 modifications lost | Format decided from the XML, eForms read through the search API |
+| 2024+ links to contract notices (85) and earlier modifications (93) taken as awards | No winner, or a change amount used as the contract value | Follow the procedure or the chain to one award, else unattributed |
+| Denominator counted eForms winners once per lot, numerator per contract; multi-winner awards on one side only | Shares too low for multi-lot winners | Single-firm award notices on both sides; numerator restricted to the firm's own awards |
+| Late-2023 eForms awards missing from the denominator | Coverage gap | `scripts/fetch_deu_awards.py` |
+| Ratios above 1.5 read as changes, rounded copies as ~100% changes, field and text growth both counted | Growths up to +351% in medians | 50% legal cap, copy tolerance, one growth per modification |
+| Names with an address, branch or description after the legal form; spellings without a legal form | One firm split in several; false "below" verdicts (e.g. Hentschke Bau 0 of 128, while "Hentschke Bau GmbH" had 8 changed contracts) | Name ends at the first legal form; unclassed spelling joins the single classed one |
+| Share compared with the overall mean | Firms working for Deutsche Bahn looked "often modified" | Expected share from the firm's buyer mix |
+| Verdict from a shrunk interval, no correction for many firms | 36 firms flagged, most by chance (0 of 255 at 0.7% expected is 17% likely) | Exact binomial test, Benjamini–Hochberg |
+| Gamma–Poisson prior at its floor | Claimed a correction that did nothing | Dropped; raw ratio shown |
+| Page said "share of contracts later modified" | Overstated: only 2025 modifications are in the data | Wording and a limit on the page |

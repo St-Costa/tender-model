@@ -6,6 +6,7 @@ Inventory of state machines in this project: explicit ones, and implicit ones id
 
 | Machine | Code location | States | Transitions owned by | Status | Notes |
 |---|---|---|---|---|---|
+| Change-order link to award | `src/tender_model/eforms_original.py` (`resolve_award`); row `status` in `scripts/parse_change_orders.py` | route: `direct`, `via_modification`, `via_procedure`, or a named failure (`not_fetched`, `link_cycle`, `modification_link_unclear`, `no_award_in_procedure`, `several_awards_in_procedure`, `chain_too_long`); row status `ok`, `notice_no_award`, `orig_missing`, `xml_missing`, `xml_error`, `unresolved_link` | `resolve_award` (route), `main` of the parse script (status) | explicit | `contractor` and `contractor_ambiguous` co-vary on a row (a name only when one firm): `deferred`, a one-shot data record, not a lifecycle; revisit if rows start being updated in place |
 
 ### Status values
 

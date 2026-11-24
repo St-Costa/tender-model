@@ -52,4 +52,6 @@ mod €57,060 on a €117,257 contract = +49% growth; equal values = copy).
 
 Measured link universe (24 Nov 2026): 1,511 unique publication numbers +
 441 unique UUIDs (all with a `-01` lot suffix), not ~4,200. UUIDs resolve
-via `procedure-identifier = <uuid>` in the search API.
+via `notice-identifier = <uuid>` in the search API (the UUID is the earlier
+notice's own identifier; an earlier draft of this record said
+`procedure-identifier`, which is wrong).

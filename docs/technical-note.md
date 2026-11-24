@@ -65,7 +65,10 @@ size depends on assumptions, and the page shows all three.
   bidders, chance of six or more, and who usually bids for that buyer and
   that work in that region. Every forecast is stored to be scored later.
 - **Europe:** chart and table by country.
-- **Appendix:** German change orders by declared reason.
+- **Appendix:** German change orders traced to the contract they change:
+  contractors and buyers, the share of each firm's contracts modified
+  against the share its buyers predict, causes and contract growth
+  ([change-orders/plan.md](change-orders/plan.md)).
 
 One static page ([output/index.html](output/index.html)) rebuilt from the
 pipeline; no number is typed by hand.
@@ -90,5 +93,5 @@ nothing here measures whether a firm would buy software.
 ## Next
 
 Score the forward test and the stored crowding forecasts as awards arrive;
-download older German awards
-so change orders can be attributed to contractors.
+download German modifications of other years, so the change-order shares
+are not limited to modifications published in 2025.

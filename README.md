@@ -29,7 +29,7 @@ All in one static page, [docs/output/index.html](docs/output/index.html), rebuil
 - **Account list and briefs:** firms with a habit of long shots, ranked by what those bids cost beyond their expected margin; national groups listed apart. One brief per firm, from its own tenders.
 - **Weekly signal:** this week's Swedish construction tenders with expected bidders and who usually bids on them; every forecast stored to be scored later.
 - **Europe:** the winning bid against the number of bidders, by country.
-- **Appendix:** German contract modifications by declared reason.
+- **Appendix:** German change orders traced to the contract they change: which contractors and buyers have them, each firm against the share its buyers predict (Deutsche Bahn modifies far more often), causes and contract growth.
 
 ## Getting started
 

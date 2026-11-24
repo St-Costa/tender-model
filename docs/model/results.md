@@ -172,8 +172,30 @@ the direction and the log shape; it does not account for the whole size.
 7,597 construction contract modifications in 2025, each with the buyer's
 declared reason: 5,561 additional works by the same contractor, 1,933
 unforeseen circumstances, the rest rare. Deutsche Bahn group companies
-publish 5,515 (73%). Only 97 link to a 2025 award, so contractor-level
-figures need the older awards first.
+publish 5,515 (73%).
+
+Linked to the contract they change ([change-orders/plan.md](../change-orders/plan.md)):
+6,731 modifications reach the original award (1,444 contracts, buyer
+checked on both notices); 1,994 are on awards with several firms or no
+published winner and are not attributed to a firm. 41% of changed
+contracts have a single change order. Where the amount is stated (791
+modifications), the median change adds 1.5% to the contract value.
+
+**The buyer, not the contractor, decides how often a contract is seen to
+change.** Of 83,142 single-firm awards of 2022–2025, 929 have a change
+order published in 2025: 4.2% of Deutsche Bahn awards against 0.7% for all
+other buyers. Comparing each firm with the share its own buyer mix
+predicts (exact binomial test, Benjamini–Hochberg at 5% over the 554 firms
+with at least 20 awards), three firms differ: EUROPTEN Deutschland above
+(9 of 41 against 3.3% expected), Leonhard Weiss (22 of 1,830 against 3.6%)
+and Ed. Züblin (4 of 868 against 3.1%) below. Both firms below carry many
+change orders on a few large contracts (Leonhard Weiss: 372 on 35). Without
+the correction a raw ranking would have flagged dozens of firms, most of
+them by chance.
+
+Limits: only modifications published in 2025 (shares are lower bounds);
+buyers decide whether to publish at all; two buyer groups only; contracts
+from one framework treated as independent.
 
 ## What this means for a sales team
 
