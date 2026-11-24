@@ -22,15 +22,27 @@ _LEGAL_TAILS = [
     (re.compile(r"\s(gmbh\s*(und|&)\s*co\s*(kg|kgaa|ohg|mbh))\s*$"), "kg"),
     (re.compile(r"\s(co\s*kg|kg|kgaa|ohg)\s*$"), "kg"),
     (re.compile(r"\s(gmbh|ug|gbr|mbh)\s*$"), "gmbh"),
-    (re.compile(r"\sag\s*$"), "ag"),
+    (re.compile(r"\s(ag|aktiengesellschaft)\s*$"), "ag"),
     (re.compile(r"\sse\s*$"), "se"),
     (re.compile(r"\s(ev|eg)\s*$"), "ev"),
     # Generic activity suffix, like Swedish "(publ)".
     (re.compile(r"\s(bauunternehmung|bauunternehmen)\s*$"), None),
 ]
 
-_BRANCH = re.compile(r"\bniederlassung\b.*$", re.I)
-_CONSORTIUM = re.compile(r"^(arge|bietergemeinschaft|arbeitsgemeinschaft)\b", re.I)
+# Branch markers: "Niederlassung", "Zweigniederlassung", and the "NL"
+# abbreviation right after a legal form ("Sauter Cumulus GmbH NL Nord").
+_BRANCH = re.compile(
+    r"\b(zweig)?niederlassung\b.*$|(?:(?<=gmbh)|(?<=mbh)|(?<=\sag))\s+nl\b.*$", re.I
+)
+# The firm ends at its first legal form: what follows is a branch, an
+# address, a town or a description ("Ed. Züblin AG, Albstadtweg 3",
+# "Siemens AG / Smart Infrastructure", "THG Baugesellschaft mbH - Tief-…").
+# Not when the rest names another firm ("Köhler … KG - C. Schnorpfeil … KG").
+_FORM = r"(?:gmbh\s*(?:&|und)\s*co\.?\s*(?:kgaa|kg|ohg)|gmbh|mbh|kgaa|kg|ag|se|aktiengesellschaft)"
+_AFTER_FORM = re.compile(rf"^(.*?\b{_FORM})(?![\w&])(.+)$")
+_ANY_FORM = re.compile(rf"\b{_FORM}\b")
+# "BIEGE" is the usual abbreviation of Bietergemeinschaft.
+_CONSORTIUM = re.compile(r"^(arge|biege|bietergemeinschaft|arbeitsgemeinschaft)\b", re.I)
 
 
 def _squash(s: str) -> str:
@@ -48,6 +60,9 @@ def normalize_de_name(name: str) -> dict:
     m = _BRANCH.search(s)
     if m:
         s, branch = s[: m.start()], m.group(0)
+    m = _AFTER_FORM.match(s)
+    if m and not _ANY_FORM.search(m.group(2)):
+        s = m.group(1)
     s = re.sub(r"[.,()\-/;:\"]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     form_class: str | None = None
@@ -80,6 +95,26 @@ def company_key(head: str, form_class: str | None = None) -> str:
     73037/74589/76316).
     """
     return f"{head}|{form_class or 'none'}"
+
+
+def merge_unclassed(keys) -> dict[str, str]:
+    """Map "head|none" onto the head's single classed key, when there is one.
+
+    A spelling without the legal form ("Hentschke Bau") is the same firm as
+    the only classed spelling of that head ("Hentschke Bau GmbH"). With two
+    or more classes (STRABAG AG and STRABAG GmbH) the unclassed spelling is
+    ambiguous and stays apart.
+    """
+    classes: dict[str, set[str]] = {}
+    for k in keys:
+        head, cls = k.rsplit("|", 1)
+        classes.setdefault(head, set()).add(cls)
+    out = {}
+    for head, cls in classes.items():
+        named = cls - {"none"}
+        if "none" in cls and len(named) == 1:
+            out[f"{head}|none"] = f"{head}|{next(iter(named))}"
+    return out
 
 
 def group_contractors(records: list[dict]) -> dict[str, dict]:
