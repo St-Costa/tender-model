@@ -1,11 +1,11 @@
 """Step 8: share of contracts modified, per contractor.
 
 Denominator: German construction award notices of 2022-2025 won by a single
-firm (bulk packs for the old forms of 2022-2023, search-API corpora for the
-eForms notices from late October 2023 on). Numerator: those notices that a
-modification published in 2025 links to (the only year of modifications
-downloaded). Each firm is compared with the share expected from its buyers
-(Deutsche Bahn or other). Rules in tender_model.change_share.
+firm (F03/F06 notices from the bulk packs for 2022-2023, search-API
+corpora for the eForms notices from late October 2023 on). Numerator: those
+notices that a modification published in 2022-2025 links to. Each firm is
+compared with the share expected from its own buyers. Rules in
+tender_model.change_share.
 
 Usage: uv run python scripts/build_modification_share.py
 Updates docs/output/change_orders.json with "modification_share".
@@ -18,7 +18,9 @@ from collections import Counter
 from pathlib import Path
 
 from tender_model import ted_api as api
+from tender_model.change_checks import check_share
 from tender_model.change_share import canon_pub, share_table, sole_winner
+from tender_model.de_buyers import SAME_BUYER, buyer_group, buyer_key
 from tender_model.de_identity import company_key, merge_unclassed, normalize_de_name
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,13 +29,6 @@ OUT = ROOT / "docs" / "output" / "change_orders.json"
 
 YEARS = ("2022", "2023", "2024", "2025")
 EFORMS_CORPORA = ("DEU-awards-2023q4.json", "DEU-awards-2024.json", "DEU-awards-2025.json")
-USABLE_BUYER = ("exact", "prefix", "db_group", "tokens", "alias")
-
-
-def buyer_group(name: str | None) -> str:
-    s = (name or "").lower()
-    db = s.startswith("db ") or "deutsche bahn" in s or "infrago" in s
-    return "deutsche_bahn" if db else "other"
 
 
 def key_of(name: str) -> tuple[str, bool]:
@@ -45,6 +40,7 @@ def main() -> None:
     awarded: dict[str, set[str]] = {}
     spellings: dict[str, Counter] = {}
     group: dict[str, str] = {}
+    buyer_of: dict[str, str] = {}
     seen: set[str] = set()
     n_notices = n_sole = 0
 
@@ -52,6 +48,7 @@ def main() -> None:
         nonlocal n_notices, n_sole
         n_notices += 1
         group[pub] = buyer_group(buyer)
+        buyer_of[pub] = buyer_key(buyer)
         key = sole_winner([key_of(w) for w in winners])
         if key is None:
             return
@@ -75,8 +72,10 @@ def main() -> None:
     print(f"award notices with a winner: {n_notices} ({n_bulk} bulk), single firm: {n_sole}")
 
     modified: dict[str, set[str]] = {}
+    mod_years: set[str] = set()
     for r in json.loads((RAW / "change_orders_parsed.json").read_text()):
-        if r.get("status") != "ok" or r.get("buyer_match") not in USABLE_BUYER:
+        mod_years.add(r["mod"].split("-")[1])
+        if r.get("status") != "ok" or r.get("buyer_match") not in SAME_BUYER:
             continue
         if not r.get("contractor") or r.get("contractor_ambiguous") or r.get("consortium"):
             continue
@@ -90,7 +89,8 @@ def main() -> None:
             if src in side:
                 side.setdefault(dst, set()).update(side.pop(src))
     print(f"unclassed spellings merged: {len(merges)}")
-    summary, rows, dropped = share_table(awarded, modified, group)
+    summary, rows, dropped = share_table(awarded, modified, group, buyer=buyer_of)
+    check_share(rows, dropped)
     n_mod = sum(r["modified"] for r in rows)
     print(f"modified contracts in the denominator: {n_mod}, outside it: {dropped}")
     print(f"summary: {summary}")
@@ -101,15 +101,28 @@ def main() -> None:
             names.update(spellings.get(k, Counter()))
         r["display"] = names.most_common(1)[0][0] if names else r["key"]
 
+    # Share modified by award year and buyer group: the buyer effect at a
+    # glance, and how recent contracts had less time to be modified.
+    by_year: dict[tuple[str, str], list[int]] = {}
+    for key, pubs in awarded.items():
+        mods = modified.get(key, set())
+        for p in pubs:
+            cell = by_year.setdefault((p.split("-")[1], group[p]), [0, 0])
+            cell[0] += 1
+            cell[1] += p in mods
     payload = json.loads(OUT.read_text())
     payload["modification_share"] = {
         "award_years": list(YEARS),
-        "modification_years": ["2025"],
+        "modification_years": sorted(mod_years),
         "awards_denominator": n_sole,
         "awards_with_winner": n_notices,
         "modified_in_denominator": n_mod,
         "modified_outside_denominator": dropped,
         "summary": summary,
+        "by_award_year": [
+            {"year": y, "group": g, "awards": n, "modified": k}
+            for (y, g), (n, k) in sorted(by_year.items())
+        ],
         "contractors_with_awards": len(rows),
         "contractors": rows[:40],
         # Firms whose count differs from the share expected from their
