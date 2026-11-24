@@ -225,51 +225,78 @@ def emphasise(text: str) -> str:
     return re.sub(r"(lost \d+)", r"<b>\1</b>", out)
 
 
-def tone(rate: float | None, kind: str, compare: float | None = None) -> str:
-    from tender_model.calls import rate_tone
-
-    if rate is None:
-        return "–"
-    return f'<span class="{rate_tone(rate, kind, compare)}">{rate:.0%}</span>'
+def co(name: str) -> str:
+    """Company and buyer names in italics, so they stand apart from the text."""
+    return f'<i class="co">{e(name)}</i>'
 
 
-def lead_table(rows: list[dict]) -> str:
+def cmp(value: float, avg: float, relative: bool, higher_is_good: bool) -> tuple[str, str]:
+    """(class, "(+16% avg)") for a figure against the average."""
+    from tender_model.calls import vs_avg
+
+    text, sign = vs_avg(value, avg, relative)
+    if sign == "~":
+        return "", "(~avg)"
+    good = (sign == "+") == higher_is_good
+    return ("good" if good else "bad"), f"({text} avg)"
+
+
+def lead_table(rows: list[dict], m: dict) -> str:
     body = []
     for c in rows:
+        k1, t1 = cmp(c["per_year"], m["tenders_per_year"], True, True)
+        k2, t2 = cmp(c["loss_rate"], m["loss_rate"], False, False)
         why = [
-            f"<li><b>{c['per_year']}</b> tenders a year ({c['bids']} since 2024)</li>",
-            f"<li>Lost {c['lost']} of {c['bids']}: <b>{tone(c['loss_rate'], 'loss')}</b></li>",
-            f"<li>Win rate: <b>{tone(c['few']['rate'], 'few')}</b> with up to 5 bidders, "
-            f"<b>{tone(c['crowded']['rate'], 'crowded', c['few']['rate'])}</b> with 6+</li>",
-            f"<li><b>≈{c['cost_msek']:.0f} MSEK</b> bid cost not earned back</li>",
+            f'<li><b>{c["per_year"]:.0f}</b> tenders/year <span class="{k1}">{t1}</span></li>',
+            f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost ({c["lost"]}/{c["bids"]}) '
+            f'<span class="{k2}">{t2}</span></li>',
         ]
-        if c["rival"]:
+        for label, side, avg in (
+            ("≤5 bidders", c["few"], m["win_rate_few"]),
+            ("6+ bidders", c["crowded"], m["win_rate_crowded"]),
+        ):
+            if side["rate"] is None:
+                continue
+            k, t = cmp(side["rate"], avg, False, True)
             why.append(
-                f"<li>Loses most often to {e(c['rival']['name'])} ({c['rival']['times']}×)</li>"
+                f'<li>{label} → <b class="{k}">{side["rate"]:.0%}</b> win rate '
+                f'<span class="{k}">{t}</span></li>'
+            )
+        lc = c["lost_cost"]
+        if lc and lc["total_msek"] >= 1:
+            why.append(
+                f"<li>Est. bid cost on lost tenders: <b>~{lc['total_msek']:.0f} MSEK</b> "
+                f'<span class="quiet">({lc["lost"]} × {lc["per_bid_msek"]:.1f} MSEK)</span></li>'
             )
         n = c["now"]
         if n:
-            link = f'<a href="{e(n["url"])}">published a tender</a>'
-            dates = f"on {e(short_date(n['published']))}" + (
+            dates = e(short_date(n["published"])) + (
                 f", deadline {e(short_date(n['deadline']))}" if n["deadline"] else ""
             )
-            if n["strength"] == 2:
-                first = f"<li>{e(n['buyer'])} {link} {dates}</li>"
-                habit = f"<li>They bid for {e(n['buyer'])} {n['earlier_bids']} times before</li>"
-            else:
-                first = f"<li>{e(n['buyer'])} {link} {dates}</li>"
-                habit = (
-                    f"<li>Their usual work: {e(n['work_type'])} in {e(n['region'])} "
-                    f"({n['earlier_bids']} bids before)</li>"
+            reason = []
+            if n["buyer_bids"]:
+                reason.append(f"{n['buyer_bids']} earlier bids for this buyer")
+            if n["work_region_bids"]:
+                reason.append(f"{n['work_region_bids']} on {e(n['work_type'])} in {e(n['region'])}")
+            kf, _ = cmp(n["their_rate"] or 0, n["avg_rate"], False, True)
+            items = [
+                f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
+                f"<li>Chance they bid: <b>{n['chance']:.0%}</b> "
+                f'<span class="quiet">({", ".join(reason)})</span></li>',
+                f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bidders</b>, "
+                f'their win rate at that level <b class="{kf}">'
+                f"{(n['their_rate'] or 0):.0%}</b> "
+                f'<span class="quiet">(avg {n["avg_rate"]:.0%})</span></li>',
+            ]
+            if n["rival"]:
+                r = n["rival"]
+                items.append(
+                    f"<li>Often beaten by {co(r['name'])} ({r['times']}×), "
+                    f"likely bidding too ({r['chance']:.0%})</li>"
                 )
-            kind = "crowded" if n["crowded"] else "few"
-            fc = (
-                f"<li>Forecast: <b>about {max(2, round(n['expected_bidders']))} bidders</b>; "
-                f"at that level they win <b>{tone(n['their_rate'], kind, c['few']['rate'] if n['crowded'] else None)}</b></li>"
-            )
-            now = f"<ul>{first}{habit}{fc}</ul>"
+            now = f"<ul>{''.join(items)}</ul>"
         else:
-            now = '<span class="quiet">No new tender this week.</span>'
+            now = '<span class="quiet">No new tender they are likely to bid on.</span>'
         body.append(
             f'<tr class="{c["class"]}">'
             f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
@@ -288,13 +315,13 @@ def lead_table(rows: list[dict]) -> str:
 
 def groups_table(rows: list[dict]) -> str:
     body = "".join(
-        f"<tr><td>{e(c['name'])}</td><td>{c['per_year']}</td><td>{c['loss_rate']:.0%}</td>"
-        f"<td>{c['cost_msek']:.0f}</td></tr>"
+        f"<tr><td>{e(c['name'])}</td><td>{c['per_year']:.0f}</td><td>{c['loss_rate']:.0%}</td>"
+        f"<td>{(c['lost_cost'] or {}).get('total_msek', 0):.0f}</td></tr>"
         for c in rows
     )
     return (
         '<div class="scroll"><table><thead><tr><th>Company</th><th>Tenders a year</th>'
-        "<th>Lost</th><th>MSEK not earned back</th></tr></thead>"
+        "<th>Lost</th><th>Est. bid cost on lost tenders, MSEK</th></tr></thead>"
         f"<tbody>{body}</tbody></table></div>"
     )
 
@@ -350,6 +377,10 @@ font-size:.95rem}
 .title{padding:40px 24px 28px;border-bottom:1px solid var(--line)}
 .title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 14px;font-weight:600;
 letter-spacing:-.01em}
+.title p.one{white-space:nowrap;overflow-wrap:normal;max-width:none}
+.key{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:22px 0 0;align-items:center;
+font-size:1.05rem}
+.key dt{margin:0}.key dd{margin:0}.key .badge{font-size:.95rem;padding:4px 12px}
 .title p{margin:0;max-width:900px;font-size:1.08rem;color:var(--muted)}
 .list{padding:8px 24px 28px}
 table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
@@ -359,7 +390,8 @@ table.leads .c-say{width:17%}
 table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
 table.leads td.angle{font-weight:600}
 .bad{color:var(--red)}.good{color:var(--good)}
-table.leads td.lead .badge{display:table;margin-top:6px}
+i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
+table.leads td.lead .badge{display:block;width:fit-content;margin:8px 0 0 1px}
 
 table.leads td b{font-weight:600}
 .fc{display:block;margin-top:4px;font-weight:600}
@@ -413,7 +445,7 @@ details.brief[open]{padding-bottom:12px}
 details.brief:target{outline:2px solid var(--red)}
 .pass{color:var(--good);font-weight:600}
 footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-@media (max-width:720px){table.leads thead{display:none}
+@media (max-width:720px){.title p.one{white-space:normal}table.leads thead{display:none}
 table.leads tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
 table.leads td{display:block;border:0;padding:3px 0}
 table.leads{table-layout:auto}table.leads colgroup{display:none}
@@ -500,20 +532,23 @@ def main() -> None:
 
 <section class="title">
 <h1>Lead classification</h1>
-<p>Contractors that price many public tenders and lose most of them. Brickanta assesses a
-tender before it is priced, so fewer estimator days go to tenders they will not win.</p>
-<p class="legend"><span class="badge hot">Hot</span> a buyer they bid for before published a
-tender this week <span class="badge warm">Warm</span> a tender in their usual work and region
-was published <span class="badge cold">Cold</span> nothing new this week</p>
+<p class="one">Contractors that price many public tenders and lose most of them.</p>
+<dl class="key">
+<dt><span class="badge hot">Hot</span></dt><dd>New tender (&lt; 1 week) they are likely to bid on: 20%+ chance</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>New tender (&lt; 1 week) they may bid on: 10–20% chance</dd>
+<dt><span class="badge cold">Cold</span></dt><dd>No new tender they are likely to bid on</dd>
+</dl>
 </section>
 
 <section class="list">
-{lead_table(regional)}
-<p class="note">Since January 2024, Swedish public construction tenders above the EU threshold
-(every bidder is published). Forecast: number of bidders predicted from the tender itself on
-the day it is published (tested on 1,020 tenders). Bid cost not earned back: on bids against
-6+ competitors, bid cost (0.6% of contract value) minus the margin they could expect (3% of
-value × chance of winning, 1 in n). Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
+{lead_table(regional, calls["market"])}
+<p class="note">Since January 2024, Swedish public construction tenders above the EU threshold,
+where every bidder is published. Avg: companies with 5+ bids
+({calls["market"]["companies"]}). Chance they bid: how often companies with the same number of
+earlier bids for the buyer and on that work in that region actually bid (tested on late 2026,
+AUC {calls["propensity_test"]["auc_table"]:.2f}). Forecast: bidders predicted from the tender
+itself (tested on 1,020 tenders). Bid cost: 0.6% of their median contract value per lost bid.
+Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
 </section>
 </div>
 

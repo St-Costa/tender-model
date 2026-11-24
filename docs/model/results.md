@@ -101,6 +101,48 @@ structures −0.47 against other work, price-only criterion −0.07.
 The effect is modest but it is the only forecastable part of the win
 chance, since E[1/n] is the ex-ante chance of winning.
 
+## 2b. Who will bid on a new tender: predictable (added later, not pre-registered)
+
+For each tender, every company with at least one earlier bid is a candidate;
+it either bid or did not (all bidders are published). The chance that a
+company bids is the observed bid rate of company–tender pairs with the same
+number of earlier bids for the buyer and on the same work type in the same
+NUTS 2 region (`tender_model.propensity`). Fitted on the first half of 2026,
+tested on the second half (328,283 pairs, 945 bids):
+
+| Model | AUC |
+|---|---:|
+| Frequency table (used) | 0.908 |
+| Logistic regression on the same counts, fitted 2024–2025 | 0.889 |
+| How active the company is, nothing else | 0.810 |
+
+Calibration on the test half:
+
+| Predicted | Observed | Pairs |
+|---:|---:|---:|
+| 0.2% | 0.1% | 324,320 |
+| 8.1% | 8.9% | 2,277 |
+| 14.8% | 15.9% | 895 |
+| 24.3% | 16.2% | 402 |
+| 33.1% | 28.0% | 389 |
+
+Fitted on older data (2024–2025) the probabilities were too high on late
+2026: bidding habits drift as more companies and tenders enter, so the
+production table uses the most recent year. Even for its most regular buyer
+and work, a company bids on about one tender in three.
+
+Production table (all of 2026), chance of bidding:
+
+| Earlier bids for the buyer \\ on the work in the region | 0 | 1–2 | 3–5 | 6+ |
+|---|---:|---:|---:|---:|
+| 0 | 0.0% | 0.5% | 1.3% | 3.1% |
+| 1 | 0.4% | 7.3% | 11.8% | 19.2% |
+| 2-3 | 1.0% | 9.2% | 19.5% | 20.1% |
+| 4+ | 2.0% | 9.8% | 15.5% | 30.6% |
+
+This drives the lead classes (hot: 20%+ chance on a tender published this
+week; warm: 10–20%) and shows a competitor only when it is also likely to bid.
+
 ## 3. Forward test of the win model
 
 Specifications A (no firm strength, buyer history only) and B (the model

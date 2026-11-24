@@ -1,19 +1,22 @@
 """Lead list: who to call, why they are a lead, why now, and the angle.
 
 Joins the account list (docs/output/accounts.json), this week's tenders
-(docs/output/weekly_signal.json) and bidding history (data/ted.duckdb).
-Rules in tender_model.calls.
+(docs/output/weekly_signal.json), the bidding-propensity table
+(docs/model/propensity.json) and the bidding history (data/ted.duckdb).
 
 Per lead:
 
-- record: tenders priced since 2024, losses, win rate with up to five and
-  with six or more bidders, bid cost not earned back (expected loss on long
-  shots, base scenario), the competitor that beat it most often;
-- this week: the best-matching tender published this week (link,
-  publication date, deadline), how often the lead bid for that buyer or that
-  kind of work, the forecast number of bidders, and the lead's own win rate
-  at that level of crowding;
-- angle: the proposition for the call in one line.
+- record, each figure against the average of companies with 5+ bids:
+  tenders a year, share lost, win rate with up to five and with six or
+  more bidders; an estimate of the bid cost spent on lost tenders (lost
+  bids x 0.6% of the company's median contract value);
+- this week: the new tender the company is most likely to bid on, with the
+  chance it bids (propensity table), why (earlier bids for the buyer and
+  on that work in that region), the bidder forecast and the company's win
+  rate at that level; the competitor that beat it most often, only if that
+  competitor is also likely to bid;
+- class: hot (chance it bids 20% or more), warm (10-20%), cold (below);
+- angle: the proposition in one line.
 
 Usage:
     uv run python scripts/build_call_list.py
@@ -23,102 +26,140 @@ Writes docs/output/call_list.json.
 from __future__ import annotations
 
 import json
+import statistics
 from collections import Counter
 from pathlib import Path
 
 import duckdb
 
 from tender_model import calls as K
-from tender_model import crowding as C
 from tender_model import db as store
+from tender_model import decision as D
+from tender_model import propensity as P
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
 OUT = ROOT / "docs" / "output"
+MODEL = ROOT / "docs" / "model"
 # January 2024 to 23 November 2026, in years.
 YEARS = 2 + 327 / 365
+MIN_BIDS = 5
+RIVAL_MIN_CHANCE = 0.10
 
 
-def history(con) -> tuple[dict[str, Counter], dict[str, Counter], dict[str, Counter], dict]:
-    """Per firm: bids by buyer, by (work type, NUTS2), winners that beat it; display names."""
+def load(con) -> tuple[list[dict], dict]:
     names = dict(con.execute("SELECT firm, display_name FROM firms").fetchall())
-    by_buyer: dict[str, Counter] = {}
-    by_cell: dict[str, Counter] = {}
-    beaten_by: dict[str, Counter] = {}
+    bids: dict[str, list[str]] = {}
+    for tid, firm in con.execute("SELECT tender_id, firm FROM bids").fetchall():
+        bids.setdefault(tid, []).append(firm)
     rows = con.execute(
-        "SELECT b.firm, t.buyer, t.cpv, t.nuts, t.winner FROM bids b"
-        " JOIN tenders t ON t.publication_number = b.tender_id"
+        "SELECT publication_number, buyer, cpv, nuts, winner, value FROM tenders"
     ).fetchall()
-    for firm, buyer, cpv, nuts, winner in rows:
-        if buyer:
-            by_buyer.setdefault(firm, Counter())[store.clean_display(buyer).lower()] += 1
-        by_cell.setdefault(firm, Counter())[(C.cpv_group(cpv), (nuts or "")[:4])] += 1
-        if winner != firm:
-            beaten_by.setdefault(firm, Counter())[winner] += 1
-    return by_buyer, by_cell, beaten_by, names
+    tenders = [
+        {
+            "id": pub,
+            "buyer": store.clean_display(buyer).lower() if buyer else "",
+            "cpv": cpv,
+            "nuts": nuts,
+            "winner": winner,
+            "value": value,
+            "tenderers": bids[pub],
+        }
+        for pub, buyer, cpv, nuts, winner, value in rows
+    ]
+    return tenders, names
 
 
-def best_tender(firm: str, tenders: list[dict], by_buyer, by_cell) -> dict | None:
-    """This week's tender that concerns the firm most: own buyer first, then own work."""
-    found = []
+def market(tenders: list[dict]) -> dict:
+    """Averages that give each lead's figures a meaning."""
+    per_firm: Counter = Counter()
+    wins: Counter = Counter()
+    few = {"w": 0, "b": 0}
+    many = {"w": 0, "b": 0}
     for t in tenders:
-        buyer_bids = by_buyer.get(firm, Counter()).get(t["buyer"].lower(), 0)
-        nuts2 = (t["nuts"] or "")[:4]
-        # A tender placed only as "Sweden" says nothing about the region.
-        cell_bids = (
-            by_cell.get(firm, Counter()).get((C.cpv_group(t["cpv"]), nuts2), 0)
-            if nuts2.startswith("SE") and len(nuts2) == 4
-            else 0
-        )
-        match = K.match_reason(buyer_bids, cell_bids)
-        if match:
-            found.append((match[0], match[1], t))
-    if not found:
+        n = len(t["tenderers"])
+        side = many if D.BASE.is_long_shot(n) else few
+        side["b"] += n
+        side["w"] += 1
+        for f in t["tenderers"]:
+            per_firm[f] += 1
+            wins[f] += int(f == t["winner"])
+    active = [f for f, k in per_firm.items() if k >= MIN_BIDS]
+    return {
+        "tenders_per_year": statistics.mean(per_firm[f] for f in active) / YEARS,
+        "loss_rate": 1 - sum(wins[f] for f in active) / sum(per_firm[f] for f in active),
+        "win_rate_few": few["w"] / few["b"],
+        "win_rate_crowded": many["w"] / many["b"],
+        "companies": len(active),
+    }
+
+
+def lost_bid_cost(firm: str, tenders: list[dict]) -> dict | None:
+    """Lost bids x 0.6% of the company's median contract value (robust to huge frameworks)."""
+    values = [t["value"] for t in tenders if firm in t["tenderers"] and t["value"]]
+    lost = sum(1 for t in tenders if firm in t["tenderers"] and t["winner"] != firm)
+    if not values:
         return None
-    strength, earlier, t = sorted(found, key=lambda m: (-m[0], -m[1]))[0]
-    return {"strength": strength, "earlier_bids": earlier, "tender": t}
+    per_bid = D.BASE.c * statistics.median(values)
+    return {"lost": lost, "per_bid_msek": per_bid / 1e6, "total_msek": lost * per_bid / 1e6}
 
 
-def entry(a: dict, tenders, by_buyer, by_cell, beaten_by, names) -> dict:
+def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, int, int]:
+    cell = P.cell_of(t)
+    b = hist.by_buyer.get(firm, Counter()).get(t["buyer"].lower(), 0)
+    c = hist.by_cell.get(firm, Counter()).get(cell, 0)
+    return table.prob(b, c), b, c
+
+
+def entry(a: dict, ctx: dict) -> dict:
     rates = K.win_rates(a["bands"])
-    rival = None
-    if beaten_by.get(a["firm"]):
-        r, times = beaten_by[a["firm"]].most_common(1)[0]
-        if times >= 2:
-            rival = {"name": names.get(r, r), "times": times}
-    hit = best_tender(a["firm"], tenders, by_buyer, by_cell)
+    firm = a["firm"]
+    best = None
+    for t in ctx["new"]:
+        p, b, c = chance(ctx["hist"], ctx["table"], firm, t)
+        if best is None or p > best[0]:
+            best = (p, b, c, t)
     now = None
-    if hit:
-        t = hit["tender"]
+    if best and best[0] >= K.WARM:
+        p, b, c, t = best
         crowded = t["expected_bidders"] >= K.CROWDED - 0.5
-        band = rates["crowded"] if crowded else rates["few"]
+        rival = None
+        beaten = ctx["beaten_by"].get(firm, Counter())
+        for r, times in beaten.most_common(5):
+            if times < 2:
+                break
+            pr, _, _ = chance(ctx["hist"], ctx["table"], r, t)
+            if pr >= RIVAL_MIN_CHANCE:
+                rival = {"name": ctx["names"].get(r, r), "times": times, "chance": pr}
+                break
         now = {
             "buyer": t["buyer"],
             "url": t["url"],
             "published": t["published"],
             "deadline": t["deadline"],
-            "strength": hit["strength"],
-            "earlier_bids": hit["earlier_bids"],
+            "chance": p,
+            "buyer_bids": b,
+            "work_region_bids": c,
             "work_type": t["work_type"].replace("other construction", "construction"),
             "region": t["region"],
             "expected_bidders": t["expected_bidders"],
             "crowded": crowded,
-            "their_rate": band["rate"],
-            "their_rate_bids": band["bids"],
+            "their_rate": (rates["crowded"] if crowded else rates["few"])["rate"],
+            "avg_rate": ctx["market"]["win_rate_crowded" if crowded else "win_rate_few"],
+            "rival": rival,
         }
     return {
         "name": a["name"],
         "slug": a["slug"],
         "org_id": a["org_id"],
-        "class": K.lead_class(hit["strength"] if hit else None),
+        "class": K.class_of(now["chance"] if now else None),
         "bids": a["bids"],
-        "per_year": round(a["bids"] / YEARS),
+        "per_year": a["bids"] / YEARS,
         "lost": a["bids"] - a["wins"],
         "loss_rate": (a["bids"] - a["wins"]) / a["bids"],
         "few": rates["few"],
         "crowded": rates["crowded"],
-        "cost_msek": round(a["expected_loss_sek"]["base"] / 1e6, 1),
-        "rival": rival,
+        "lost_cost": lost_bid_cost(firm, ctx["tenders"]),
         "now": now,
         "angle": K.angle(now["expected_bidders"] if now else None, rates["crowded"]["rate"]),
     }
@@ -127,25 +168,44 @@ def entry(a: dict, tenders, by_buyer, by_cell, beaten_by, names) -> dict:
 def main() -> None:
     accounts = json.loads((OUT / "accounts.json").read_text())
     signal = json.loads((OUT / "weekly_signal.json").read_text())
-    con = duckdb.connect(str(DB), read_only=True)
-    by_buyer, by_cell, beaten_by, names = history(con)
-    con.close()
+    prop = json.loads((MODEL / "propensity.json").read_text())
+    table = P.Table(prop["table"]["rate"], prop["table"]["pairs"])
 
-    tenders = signal["tenders"]
-    args = (tenders, by_buyer, by_cell, beaten_by, names)
-    regional = [entry(a, *args) for a in accounts["regional"]]
-    groups = [entry(a, *args) for a in accounts["groups"]]
+    con = duckdb.connect(str(DB), read_only=True)
+    tenders, names = load(con)
+    con.close()
+    hist = P.History.empty()
+    beaten_by: dict[str, Counter] = {}
+    for t in tenders:
+        for f in t["tenderers"]:
+            hist.add(f, t["buyer"], P.cell_of(t))
+            if f != t["winner"]:
+                beaten_by.setdefault(f, Counter())[t["winner"]] += 1
+    new = [dict(t, buyer=t["buyer"]) for t in signal["tenders"]]
+    ctx = {
+        "new": new,
+        "hist": hist,
+        "table": table,
+        "beaten_by": beaten_by,
+        "names": names,
+        "tenders": tenders,
+        "market": market(tenders),
+    }
+    regional = [entry(a, ctx) for a in accounts["regional"]]
+    groups = [entry(a, ctx) for a in accounts["groups"]]
     order = {"hot": 0, "warm": 1, "cold": 2}
-    regional.sort(key=lambda e: (order[e["class"]], -e["bids"]))
+    regional.sort(key=lambda e: (order[e["class"]], -(e["now"] or {}).get("chance", 0)))
     payload = {
-        "week": {"from": signal["from"], "to": signal["to"], "tenders": len(tenders)},
+        "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],
+        "market": ctx["market"],
+        "propensity_test": prop["test"],
         "regional": regional,
         "groups": groups,
     }
     (OUT / "call_list.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
-    counts = Counter(e["class"] for e in regional)
-    print(f"{len(regional)} leads: {dict(counts)}; {len(groups)} groups")
+    print(json.dumps(ctx["market"], indent=1))
+    print(dict(Counter(e["class"] for e in regional)))
 
 
 if __name__ == "__main__":

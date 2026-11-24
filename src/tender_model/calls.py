@@ -17,6 +17,9 @@ MIN_BUYER_BIDS = 2
 MIN_CELL_BIDS = 3
 # Long shot: six or more bidders (1/n below c/M at the base scenario).
 CROWDED = 6
+# Chance that a company bids on a new tender (propensity table): hot / warm.
+HOT = 0.20
+WARM = 0.10
 
 
 def match_reason(buyer_bids: int, cell_bids: int) -> tuple[int, int] | None:
@@ -34,6 +37,30 @@ def match_reason(buyer_bids: int, cell_bids: int) -> tuple[int, int] | None:
 
 def lead_class(strength: int | None) -> str:
     return {2: "hot", 1: "warm"}.get(strength or 0, "cold")
+
+
+def class_of(chance: float | None) -> str:
+    """Hot: a new tender this week they bid on with 20%+ chance; warm: 10-20%; cold: none."""
+    if chance is None or chance < WARM:
+        return "cold"
+    return "hot" if chance >= HOT else "warm"
+
+
+def vs_avg(value: float, avg: float, relative: bool) -> tuple[str, str]:
+    """Difference from the average as text and sign: ("+16%", "+"), ("-6 pts", "-") or ("~", "~").
+
+    Relative for counts (tenders a year), percentage points for rates. Within
+    10% (relative) or 3 points (rates) it is "about average".
+    """
+    if relative:
+        d = value / avg - 1
+        if abs(d) < 0.10:
+            return "~", "~"
+        return f"{d:+.0%}", "+" if d > 0 else "-"
+    d = (value - avg) * 100
+    if abs(d) < 3:
+        return "~", "~"
+    return f"{d:+.0f} pts", "+" if d > 0 else "-"
 
 
 def win_rates(bands: dict[str, dict]) -> dict[str, dict]:

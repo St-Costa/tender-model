@@ -46,3 +46,23 @@ def test_rate_tone():
     assert rate_tone(0.18, "crowded", compare=0.37) == "bad"
     assert rate_tone(0.37, "few") == "good"
     assert rate_tone(None, "few") == ""
+
+
+def test_class_of():
+    from tender_model.calls import class_of
+
+    assert [class_of(0.3), class_of(0.15), class_of(0.05), class_of(None)] == [
+        "hot",
+        "warm",
+        "cold",
+        "cold",
+    ]
+
+
+def test_vs_avg():
+    from tender_model.calls import vs_avg
+
+    assert vs_avg(26, 22.4, relative=True) == ("+16%", "+")
+    assert vs_avg(23, 22.4, relative=True) == ("~", "~")
+    assert vs_avg(0.70, 0.76, relative=False) == ("-6 pts", "-")
+    assert vs_avg(0.18, 0.17, relative=False) == ("~", "~")
