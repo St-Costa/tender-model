@@ -3,10 +3,13 @@
 Reads data/raw/change_orders_parsed.json.
 Writes docs/output/change_orders.json + two example briefs.
 
-Rates (modifications per modified contract) use a gamma-Poisson prior so
-small contractors are not ranked on one contract: posterior mean
-(mods + a) / (contracts + b) with (a, b) from the marginal moments.
-Every table is shown with and without Deutsche Bahn (73% of the data).
+Per contractor and buyer: modified contracts, modifications, the raw
+number of modifications per modified contract, declared reasons and median
+growth. Tables are ranked by modified contracts, not by the ratio, so a
+firm is never ranked on one contract. (A gamma-Poisson shrinkage was tried
+and dropped: its moment estimate hit the floor, b = 0.5, so it changed
+nothing while the page claimed a correction.) Every table is shown with
+and without Deutsche Bahn, which publishes most of the modifications.
 """
 
 from __future__ import annotations
@@ -15,6 +18,8 @@ import json
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+
+from tender_model.de_identity import merge_unclassed
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -34,22 +39,6 @@ def buyer_head(name: str | None) -> str:
     # "… – geschäftsbereich fahrweg" in the mods).
     s = re.sub(r"\s*[–-]\s*geschäftsbereich.*$", "", s)
     return s.strip(" .")
-
-
-def gamma_poisson_prior(pairs: list[tuple[int, int]]) -> tuple[float, float]:
-    """Moment-matched Gamma(a, b) prior on per-exposure rates."""
-    mods = sum(m for m, _ in pairs)
-    exp = sum(e for _, e in pairs)
-    mean = mods / exp if exp else 0.0
-    if len(pairs) < 3 or mean <= 0:
-        return 1.0, 1.0 / mean if mean > 0 else 1.0
-    import statistics
-
-    rates = [m / e for m, e in pairs if e > 0]
-    var = statistics.pvariance(rates) if len(rates) > 1 else mean
-    excess = max(var - mean / (sum(e for _, e in pairs) / len(pairs)), 1e-9)
-    b = mean / excess
-    return max(mean * b, 0.5), max(b, 0.5)
 
 
 def aggregate(ok: list[dict]):
@@ -75,10 +64,8 @@ def aggregate(ok: list[dict]):
         b["contracts"].add(ck)
         b["mods"] += 1
         b["causes"][r["cause"]] += 1
-        if r.get("growth") is not None:
-            b["growths"].append(("field", r["growth"]))
-        if r.get("text_growth") is not None:
-            b["growths"].append(("text", r["text_growth"]))
+        if r.get("growth_used") is not None:
+            b["growths"].append((r["growth_source"], r["growth_used"]))
         if r.get("contractor") and not r.get("contractor_ambiguous"):
             c = by_contractor[r["company_key"]]
             c["spellings"][r["contractor"]] += 1
@@ -89,15 +76,13 @@ def aggregate(ok: list[dict]):
             c["buyers"][r.get("mod_buyer")] += 1
             if is_db(r.get("mod_buyer")):
                 c["db_mods"] += 1
-            if r.get("growth") is not None:
-                c["growths"].append(("field", r["growth"]))
-            if r.get("text_growth") is not None:
-                c["growths"].append(("text", r["text_growth"]))
+            if r.get("growth_used") is not None:
+                c["growths"].append((r["growth_source"], r["growth_used"]))
     return by_contractor, by_buyer
 
 
 def growth_summary(growths: list[tuple[str, float]]) -> dict:
-    """Median over field + text growths, with source counts."""
+    """Median growth (one figure per modification), with source counts."""
     vals = sorted(g for _, g in growths)
     return {
         "median_growth": round(vals[len(vals) // 2], 3) if vals else None,
@@ -106,8 +91,7 @@ def growth_summary(growths: list[tuple[str, float]]) -> dict:
     }
 
 
-def tables(by_contractor, by_buyer, prior):
-    a, b = prior
+def tables(by_contractor, by_buyer):
     contractors = []
     for key, c in by_contractor.items():
         n, k = len(c["contracts"]), c["mods"]
@@ -118,7 +102,7 @@ def tables(by_contractor, by_buyer, prior):
                 "consortium": c["consortium"],
                 "contracts": n,
                 "mods": k,
-                "rate_shrunk": round((k + a) / (n + b), 3),
+                "mods_per_contract": round(k / n, 1),
                 "causes": dict(c["causes"]),
                 **growth_summary(c["growths"]),
                 "db_share": round(c["db_mods"] / k, 2) if k else 0.0,
@@ -151,23 +135,26 @@ def main() -> None:
         and r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
     ]
     print(f"parsed: {len(rows)}, usable: {len(ok)}")
+    merges = merge_unclassed({r["company_key"] for r in ok if r.get("company_key")})
+    for r in ok:
+        if r.get("company_key") in merges:
+            r["company_key"] = merges[r["company_key"]]
+    print(f"unclassed spellings merged: {len(merges)}")
 
     contracts = {r.get("orig_pub") or r.get("resolved") for r in ok}
     unattributed = sum(1 for r in ok if not r.get("contractor") or r.get("contractor_ambiguous"))
 
     by_contractor, by_buyer = aggregate(ok)
-    prior = gamma_poisson_prior([(c["mods"], len(c["contracts"])) for c in by_contractor.values()])
-    contractors, buyers = tables(by_contractor, by_buyer, prior)
+    contractors, buyers = tables(by_contractor, by_buyer)
 
     ok_nodb = [r for r in ok if not is_db(r.get("mod_buyer"))]
     by_c_nodb, by_b_nodb = aggregate(ok_nodb)
-    contractors_nodb, buyers_nodb = tables(by_c_nodb, by_b_nodb, prior)
+    contractors_nodb, buyers_nodb = tables(by_c_nodb, by_b_nodb)
 
     payload = {
         "modifications_usable": len(ok),
         "contracts_modified": len(contracts),
         "unattributed_contractor": unattributed,
-        "prior": {"a": round(prior[0], 3), "b": round(prior[1], 3)},
         "db_share": round(sum(1 for r in ok if is_db(r.get("mod_buyer"))) / len(ok), 3)
         if ok
         else 0,
@@ -193,6 +180,8 @@ def main() -> None:
 
 def write_briefs(contractors: list[dict], ok: list[dict]) -> None:
     BRIEFS.mkdir(parents=True, exist_ok=True)
+    for old in BRIEFS.glob("*.md"):  # picks change between runs; no stale briefs
+        old.unlink()
     picks = [c for c in contractors if not c["consortium"] and c["contracts"] >= 3][:2]
     for c in picks:
         slug = re.sub(r"[^a-z0-9]+", "-", c["display"].lower()).strip("-")[:60]
@@ -202,7 +191,7 @@ def write_briefs(contractors: list[dict], ok: list[dict]) -> None:
             "",
             f"German construction change orders in 2025: {c['mods']} modifications "
             f"on {c['contracts']} contracts "
-            f"(shrunk rate {c['rate_shrunk']} mods per contract).",
+            f"({c['mods_per_contract']} per contract).",
             "",
             "## Causes",
             "",

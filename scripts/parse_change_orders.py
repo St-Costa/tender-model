@@ -9,7 +9,10 @@ Attribution rules (see docs/change-orders/step0-spike.md):
   several contractors or several distinct values -> ambiguous (contract
   counts kept, contractor ranking excluded).
 - original value: PROCUREMENT_TOTAL, else the single distinct VAL_TOTAL.
-- eForms originals: winner-name[0], tender-value, tenders received.
+- eForms originals (2024+, and late-2023 notices whose XML is eForms):
+  followed to the award (tender_model.eforms_original), then winner-name,
+  tender-value, tenders received. A contract notice with several awards in
+  its procedure, or a modification chain that forks, stays unattributed.
 - notice-kind links (F02/F05/F14/...): followed to the award via the
   OJ reference map; no award found -> unattributed, never guessed.
 - buyer match graded exact/prefix/mismatch on normalised names.
@@ -22,9 +25,10 @@ import re
 from pathlib import Path
 
 from tender_model import ted_api as api
-from tender_model.change_value import classify_mod_value, contract_growth
+from tender_model.change_value import classify_mod_value, contract_growth, row_growth
 from tender_model.de_amounts import extract_amounts, text_growth
 from tender_model.de_identity import company_key, normalize_de_name
+from tender_model.eforms_original import is_eforms_xml, notice_type, resolve_award
 from tender_model.old_award import parse_old_award
 from tender_model.radar import cause_of, mod_value
 
@@ -125,19 +129,34 @@ def tenders_of(notice: dict) -> int | None:
 def main() -> None:
     mods = {m.get("publication-number"): m for m in api.load_raw(RAW / "DEU-modif-2025.json")}
     links = json.loads((RAW / "change_orders_links.json").read_text())
-    awards2025 = {
-        a.get("publication-number"): a for a in api.load_raw(RAW / "DEU-awards-2025.json")
-    }
     eforms = (
         json.loads((RAW / "deu_orig_eforms.json").read_text())
         if (RAW / "deu_orig_eforms.json").exists()
         else {}
     )
+    # Every eForms notice known locally: the award corpora first, then the
+    # notices fetched for the links (contract notices, earlier modifications).
+    notices: dict[str, dict] = {}
+    for fname in ("DEU-awards-2024.json", "DEU-awards-2025.json"):
+        for a in api.load_raw(RAW / fname):
+            notices[a.get("publication-number")] = a
+    for pub_, n in eforms.items():
+        notices.setdefault(pub_, n)
+    uuid_map = json.loads((RAW / "deu_uuid_map.json").read_text())
+    proc_awards = json.loads((RAW / "deu_procedure_awards.json").read_text())
+
+    def is_eforms_pub(pub: str) -> bool:
+        if int(pub.split("-")[1]) >= 2024:
+            return True
+        p = RAW / "xml_de" / f"{pub}.xml"
+        return p.exists() and is_eforms_xml(p.read_bytes())
 
     # Parse every downloaded XML once.
     parsed: dict[str, dict] = {}
     for p in sorted((RAW / "xml_de").glob("*.xml")):
         pub = p.stem
+        if is_eforms_xml(p.read_bytes()):
+            continue  # read through the search API instead
         try:
             parsed[pub] = parse_old_award(p.read_bytes())
         except Exception as e:  # noqa: BLE001
@@ -172,33 +191,22 @@ def main() -> None:
             row["status"] = "unresolved_link"
             rows.append(row)
             continue
-        year = int(pub.split("-")[1])
-        if year >= 2024:
-            orig = awards2025.get(pub, eforms.get(pub))
-            if orig is None:
-                row["status"] = "orig_missing"
+        if link["kind"] == "uuid" or is_eforms_pub(pub):
+            target, route = resolve_award(pub, notices, proc_awards, uuid_map)
+            row["route"] = route
+            if target is None:
+                row["status"] = "orig_missing" if route == "not_fetched" else "notice_no_award"
+                row["orig_kind"] = notice_type(notices.get(pub, {}))
                 rows.append(row)
                 continue
-            winners = api.vals(orig, "winner-name")
-            wheads = {normalize_de_name(w)["head"] for w in winners}
-            row.update(
-                {
-                    "status": "ok",
-                    "orig_kind": "award",
-                    "orig_buyer": (api.vals(orig, "buyer-name") or [None])[0],
-                    "contractor": winners[0] if len(wheads) == 1 else None,
-                    "contractor_ambiguous": len(wheads) > 1,
-                    "orig_value": first(
-                        [
-                            v
-                            for v in (mod_value(x) for x in api.vals(orig, "tender-value"))
-                            if v is not None
-                        ]
-                    ),
-                    "orig_tenders": tenders_of(orig),
-                    "via_notice": False,
-                }
-            )
+            row["via_notice"] = route != "direct"
+            orig = notices[target]
+            if api.vals(orig, "winner-name") or parsed.get(target, {}).get("kind") != "award":
+                row.update(eforms_award_fields(orig, target))
+            else:
+                # The chain ends at an old-form award: read it from its XML.
+                row["notice_link"] = pub
+                row.update(xml_award_fields(parsed[target], target, parsed))
         else:
             r = parsed.get(pub)
             if r is None:
@@ -209,6 +217,7 @@ def main() -> None:
                 row["status"] = "xml_error"
                 rows.append(row)
                 continue
+            row["via_notice"] = False
             if r.get("kind") != "award":
                 # Step 2: follow the OJ reference to the award, if in corpus.
                 target = None
@@ -226,42 +235,10 @@ def main() -> None:
                     )
                     rows.append(row)
                     continue
-                r = parsed[target]
                 row["via_notice"] = True
                 row["notice_link"] = pub
                 pub = target
-            else:
-                row["via_notice"] = False
-            names = [
-                c.get("officialname") for c in r.get("contractors", []) if c.get("officialname")
-            ]
-            heads = {normalize_de_name(n)["head"] for n in names}
-            distinct_vals = {v for _, v, _ in r.get("val_totals", []) if v and v > 1.0}
-            proc = [v for v in r.get("proc_totals", []) if v and v > 1.0]
-            row.update(
-                {
-                    "status": "ok",
-                    "orig_pub": pub,
-                    "orig_kind": r.get("kind"),
-                    "orig_form": r.get("form"),
-                    # Ambiguity on normalised heads: one firm spelled two ways
-                    # across lots is not ambiguous (step 6 hand-check).
-                    "contractor": names[0] if len(heads) == 1 else None,
-                    "contractor_ambiguous": len(heads) > 1,
-                    "n_contractor_heads": len(heads),
-                    "orig_buyer": None,  # filled below from XML
-                    "orig_value": proc[0]
-                    if proc
-                    else (next(iter(distinct_vals)) if len(distinct_vals) == 1 else None),
-                    "orig_value_ambiguous": len(distinct_vals) > 1,
-                    "orig_tenders": r.get("n_tenders"),
-                }
-            )
-            # Buyer from the XML contracting-body block is read here lightly:
-            # reuse the notice buyer via a second parse would double work, so
-            # match on the mod buyer only when the XML was German (checked in
-            # the analysis: buyer_match via orig_buyer from XML below).
-            row["orig_buyer"] = buyer_of_xml(pub, parsed)
+            row.update(xml_award_fields(parsed[pub], pub, parsed))
         row["buyer_match"] = buyer_grade(row.get("orig_buyer"), mod_buyer)
         row["value_kind"] = classify_mod_value(row.get("mod_value"), row.get("orig_value"))
         row["growth"] = (
@@ -282,6 +259,8 @@ def main() -> None:
         )
         amounts = extract_amounts(texts)
         row["text_growth"] = text_growth(amounts, row.get("orig_value"))
+        g = row_growth(row["growth"], row["text_growth"])
+        row["growth_source"], row["growth_used"] = g if g else (None, None)
         row["text_amounts"] = [{"value": a["value"], "kind": a["kind"]} for a in amounts[:12]]
         if row.get("contractor"):
             norm = normalize_de_name(row["contractor"])
@@ -319,6 +298,49 @@ def main() -> None:
     )
     OUT.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     print(f"wrote {OUT}")
+
+
+def eforms_award_fields(orig: dict, pub: str) -> dict:
+    """Contract fields of an eForms award notice (search-API record)."""
+    winners = api.vals(orig, "winner-name")
+    wheads = {normalize_de_name(w)["head"] for w in winners}
+    values = [v for v in (mod_value(x) for x in api.vals(orig, "tender-value")) if v is not None]
+    return {
+        "status": "ok",
+        "orig_pub": pub,
+        "orig_kind": "award",
+        "orig_buyer": (api.vals(orig, "buyer-name") or [None])[0],
+        "contractor": winners[0] if len(wheads) == 1 else None,
+        "contractor_ambiguous": len(wheads) > 1,
+        "n_contractor_heads": len(wheads),
+        "orig_value": first(values),
+        "orig_tenders": tenders_of(orig),
+    }
+
+
+def xml_award_fields(r: dict, pub: str, parsed: dict) -> dict:
+    """Contract fields of an old-form award notice (parsed XML)."""
+    names = [c.get("officialname") for c in r.get("contractors", []) if c.get("officialname")]
+    # Ambiguity on normalised heads: one firm spelled two ways across lots
+    # is not ambiguous (step 6 hand-check).
+    heads = {normalize_de_name(n)["head"] for n in names}
+    distinct_vals = {v for _, v, _ in r.get("val_totals", []) if v and v > 1.0}
+    proc = [v for v in r.get("proc_totals", []) if v and v > 1.0]
+    return {
+        "status": "ok",
+        "orig_pub": pub,
+        "orig_kind": r.get("kind"),
+        "orig_form": r.get("form"),
+        "contractor": names[0] if len(heads) == 1 else None,
+        "contractor_ambiguous": len(heads) > 1,
+        "n_contractor_heads": len(heads),
+        "orig_buyer": buyer_of_xml(pub, parsed),
+        "orig_value": proc[0]
+        if proc
+        else (next(iter(distinct_vals)) if len(distinct_vals) == 1 else None),
+        "orig_value_ambiguous": len(distinct_vals) > 1,
+        "orig_tenders": r.get("n_tenders"),
+    }
 
 
 def buyer_of_xml(pub: str, parsed: dict) -> str | None:
