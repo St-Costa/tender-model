@@ -107,7 +107,7 @@ def test_angles_without_a_tender():
         earlier={"bids": 30, "wins": 9, "rate": 0.30},
     )
     assert keys(f) == ["winning_less", "many_lost", "high_volume"]
-    assert angles(f)[0]["fact"] == "Won 1/12 bids this year (was 9/30 in 2024–25)."
+    assert angles(f)[0]["fact"] == "Won 1/12 bids this year (9/30 in '24-'25)."
 
 
 def test_urgency_days():
@@ -178,3 +178,16 @@ def test_new_angles():
     assert class_of(8, 5.2, angles(f)) == "hot"  # a fresh win is a reason to call now
     old = f | {"last_win": {"buyer": "X", "date_text": "1 Aug", "days_ago": 61}}
     assert "just_won" not in keys(old)
+
+
+def test_negative_expected_value_strengthens_many_lost():
+    f = facts(now=None, cost_share=(0.045, 0.09))
+    lost = [a for a in angles(f) if a["key"] == "many_lost"][0]
+    assert lost["title"] == "Bids cost more than wins earn"
+    assert lost["fact"] == "Lost bids cost 4.5%-9.0% of value won (margin ~3%)."
+    # Below the margin, a high loss rate still gives the plain angle.
+    plain = [a for a in angles(facts(now=None, cost_share=(0.01, 0.02))) if a["key"] == "many_lost"]
+    assert plain[0]["title"] == "Many lost bids"
+    # Fine loss rate but negative expected value still qualifies.
+    f2 = facts(now=None, loss_rate=0.70, cost_share=(0.04, 0.08))
+    assert "many_lost" in keys(f2)

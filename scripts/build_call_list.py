@@ -23,6 +23,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
+import build_accounts as BA  # noqa: E402  (sibling script: same brief builder)
 import duckdb
 
 from tender_model import calls as K
@@ -145,6 +146,12 @@ def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, 
     return table.prob(b, c), b, c
 
 
+def cost_share(c: dict | None) -> tuple[float, float] | None:
+    if not c or c["share_low"] is None:
+        return None
+    return (c["share_low"], c["share_high"])
+
+
 def period(outcomes: list[tuple[int, bool]], recent: bool) -> dict:
     """Bids and win rate in the current year (recent) or the years before."""
     sel = [w for y, w in outcomes if (y == CURRENT_YEAR) == recent]
@@ -172,6 +179,7 @@ def entry(a: dict, ctx: dict) -> dict:
         "bids": a["bids"],
         "quality_share": ctx["quality_share"].get(firm, 0.0),
         "last_win": ctx["last_win"].get(firm),
+        "cost_share": cost_share(ctx["lost_costs"].get(firm)),
         "recent": period(ctx["outcomes"].get(firm, []), recent=True),
         "earlier": period(ctx["outcomes"].get(firm, []), recent=False),
     }
@@ -223,6 +231,7 @@ def entry(a: dict, ctx: dict) -> dict:
     else:
         now, found = None, K.angles(base | {"now": None})
     return {
+        "firm": firm,
         "name": a["name"],
         "slug": a["slug"],
         "org_id": a["org_id"],
@@ -248,7 +257,7 @@ def entry(a: dict, ctx: dict) -> dict:
         "earlier": base["earlier"],
         "few": rates["few"],
         "crowded": rates["crowded"],
-        "lost_cost": lost_bid_cost(firm, ctx["tenders"]),
+        "lost_cost": ctx["lost_costs"].get(firm),
         "now": now,
     }
 
@@ -389,7 +398,8 @@ def main() -> None:
     pool = candidates(con, tenders, names)
     con.close()
     # Average lost bid cost over every candidate company (5+ bids, active, regional).
-    costs = [c for c in (lost_bid_cost(a["firm"], tenders) for a in pool) if c]
+    ctx["lost_costs"] = {a["firm"]: lost_bid_cost(a["firm"], tenders) for a in pool}
+    costs = [c for c in ctx["lost_costs"].values() if c]
     ctx["market"]["lost_cost_low"] = statistics.mean(c["low_msek"] for c in costs)
     ctx["market"]["lost_cost_high"] = statistics.mean(c["high_msek"] for c in costs)
     ctx["market"]["margin"] = MARGIN
@@ -398,7 +408,15 @@ def main() -> None:
     # All hot and warm leads; the strongest cold ones (by lost bids a year).
     cold = sorted((x for x in leads if x["class"] == "cold"), key=lambda x: -x["lost_per_year"])
     regional = [x for x in leads if x["class"] != "cold"] + cold[:MAX_COLD]
+    for a in accounts["groups"]:
+        ctx["lost_costs"][a["firm"]] = lost_bid_cost(a["firm"], tenders)
     groups = [entry(a, ctx) for a in accounts["groups"]]
+    # Full record per lead, for the brief under the table (same builder as the account list).
+    con = duckdb.connect(str(DB), read_only=True)
+    records, firm_info = BA.load(con)
+    con.close()
+    for x in regional:
+        x["record"] = BA.account(x["firm"], records, firm_info)
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],

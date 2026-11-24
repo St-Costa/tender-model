@@ -246,8 +246,9 @@ def chance_dot(p: float) -> str:
 
 
 def lead_name(c: dict, briefs: set[str]) -> str:
-    if c["slug"] in briefs:
-        return f'<a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
+    slug = c.get("record", {}).get("slug", c["slug"])
+    if slug in briefs:
+        return f'<a href="#brief-{e(slug)}">{e(c["name"])}</a>'
     return e(c["name"])
 
 
@@ -491,7 +492,7 @@ color:var(--muted);margin:5px 0}
 .legend .badge{margin-left:7px}.legend .badge:first-child{margin-left:0}
 .title p.legend{max-width:none;font-family:Geist,system-ui,sans-serif;font-size:.68rem;
 color:var(--muted);margin-top:16px}
-.note{font-size:.82rem;color:var(--quiet);max-width:684px;margin:7px 0 0}
+.note{font-size:.82rem;color:var(--quiet);margin:7px 0 0}.note p{margin:2px 0}
 main{width:min(94vw,1800px);margin:0 auto;padding:0 22px 58px;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 h2{font-size:1.5rem;font-weight:600;margin:0 -24px 9px;padding:25px 22px 0;
@@ -619,13 +620,14 @@ def main() -> None:
 </section>
 
 <section class="list">
-{lead_table(regional, calls["market"], {a["slug"] for a in acc["regional"] + acc["groups"]})}
-<p class="note">Since January 2024, Swedish public construction tenders above the EU threshold,
-where every bidder is published. Avg: companies with 5+ bids ({calls["market"]["companies"]}).
-Strong lead: 1.5× the average tenders a year (about 8) and at least one angle. Bidding chance
-tested on late 2026 (AUC {calls["propensity_test"]["auc_table"]:.2f}); bid forecast tested on
-1,020 tenders. Bankruptcy-checked {e(short_date(calls["status_date"]))}. Method:
-<a href="#why">why these companies</a>.</p>
+{lead_table(regional, calls["market"], {c["record"]["slug"] for c in regional})}
+<div class="note">
+<p>Source: Swedish public construction tenders above the EU threshold since January 2024, every bidder published.</p>
+<p>Avg: the {calls["market"]["companies"]} companies with 5+ bids.</p>
+<p>Strong lead: 1.5× the average tenders a year (about 8) and at least one angle.</p>
+<p>Tested: bidding chance on late 2026 (AUC {calls["propensity_test"]["auc_table"]:.2f}); bid forecast on 1,020 tenders.</p>
+<p>Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
+</div>
 </section>
 </div>
 
@@ -702,7 +704,8 @@ threshold are not in the data.</p>
 <p class="muted">Left out because not active in Bolagsverket's register:
 {excluded_text(acc["excluded_not_active"])}.</p>
 <h3>Full records</h3>
-{"".join(brief_html(a) for a in acc["regional"] + acc["groups"])}
+{"".join(brief_html(c["record"]) for c in regional)}
+{"".join(brief_html(a) for a in acc["groups"])}
 
 <h2>4. Europe: more bidders, lower winning bids</h2>
 <p>Model: bids scatter around the true cost, the lowest wins, so the winning bid falls
@@ -755,6 +758,8 @@ scenarios.</li>
 </main></body>
 </html>
 """
+    # No en or em dashes anywhere on the page: plain hyphens.
+    page = page.replace("–", "-").replace("—", "-")
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
     print(f"wrote docs/output/index.html ({len(page) // 1024} KB)")
 
