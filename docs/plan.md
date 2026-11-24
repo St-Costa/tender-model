@@ -39,10 +39,10 @@
 ## Next
 
 - Score the forward test (first reading at 150 new awards) and the stored crowding forecasts.
-- Download German awards from 2023–2024 so change orders can be attributed to contractors.
+- Change orders in Germany: full plan in [change-orders/plan.md](change-orders/plan.md).
 - Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
 
 ## Open questions
 
 - Swedish sources for the bid cost c by type of work (the one Swedish source is a 2015 interview study).
-- Whether the value field of a modification notice is the change or the new contract total.
+- Whether the value field of a modification notice is the change or the new contract total (step 0 of the change-order plan).
