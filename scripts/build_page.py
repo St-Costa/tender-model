@@ -284,7 +284,7 @@ def lead_table(rows: list[dict], m: dict) -> str:
                 items.append(
                     f'<li><b class="{kb}">{n["buyer_bids"]}</b> earlier bids for this buyer, '
                     f"{n['buyer_wins']} won"
-                    + avg_sup(f"avg {n['buyer_avg_bids']:.1f} bids")
+                    + avg_sup(f"avg {round(n['buyer_avg_bids'])}")
                     + "</li>"
                 )
             items += [
@@ -303,7 +303,11 @@ def lead_table(rows: list[dict], m: dict) -> str:
             now = '<span class="quiet">No new tender they may bid on.</span>'
         if c["angles"]:
             first, rest = c["angles"][0], c["angles"][1:]
-            angle = f'<b class="angle-title">{e(first["title"])}</b><span>{e(first["text"])}</span>'
+            angle = (
+                f'<b class="angle-title">{e(first["title"])}</b>'
+                f'<span class="fact">{e(first["fact"])}</span>'
+                f'<span class="offer">{e(first["offer"])}</span>'
+            )
             if rest:
                 angle += (
                     '<span class="also">Also: '
@@ -416,6 +420,7 @@ vertical-align:.05em}
 table.leads td.angle{font-weight:400}
 .angle-title{display:block;font-weight:600;margin-bottom:4px}
 .also{display:block;margin-top:8px;font-size:.78rem;color:var(--quiet)}
+.angle .fact,.angle .offer{display:block}.angle .offer{margin-top:4px;color:var(--muted)}
 .cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 14px}
 i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
 table.leads td.lead .badge{display:block;width:fit-content;margin:8px 0 0 1px}

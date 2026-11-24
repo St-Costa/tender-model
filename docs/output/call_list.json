@@ -28,22 +28,26 @@
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "text": "~6 bids expected; they win 0% of those. Offer a bid/no-bid check before pricing."
+          "fact": "~6 bids expected with win rate 0%.",
+          "offer": "Offer a bid/no-bid report before they price it."
         },
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "7 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 1/7 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
         },
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 14 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~14 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "16 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "16 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 46,
@@ -53,10 +57,12 @@
       "lost_per_year": 13.812677388836331,
       "recent": {
         "bids": 24,
+        "wins": 4,
         "rate": 0.16666666666666666
       },
       "earlier": {
         "bids": 22,
+        "wins": 2,
         "rate": 0.09090909090909091
       },
       "few": {
@@ -103,9 +109,16 @@
       "class": "hot",
       "angles": [
         {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~2 bids expected with win rate 16%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "9 bids for this buyer, 2 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 2/9 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
         }
       ],
       "bids": 29,
@@ -115,10 +128,12 @@
       "lost_per_year": 7.596972563859982,
       "recent": {
         "bids": 11,
+        "wins": 2,
         "rate": 0.18181818181818182
       },
       "earlier": {
         "bids": 18,
+        "wins": 5,
         "rate": 0.2777777777777778
       },
       "few": {
@@ -159,97 +174,34 @@
       }
     },
     {
-      "name": "HMB Construction AB",
-      "slug": "hmb-construction-ab",
-      "org_id": "556483-0957",
-      "class": "hot",
-      "angles": [
-        {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "text": "6 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
-        },
-        {
-          "key": "winning_less",
-          "title": "Winning less this year",
-          "text": "Won 10% of 10 bids this year, down from 21% before. Offer to screen tenders before pricing."
-        },
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "text": "About 7 lost bids a year. Offer to screen tenders before pricing."
-        }
-      ],
-      "bids": 24,
-      "per_year": 8.287606433301798,
-      "lost": 20,
-      "loss_rate": 0.8333333333333334,
-      "lost_per_year": 6.9063386944181655,
-      "recent": {
-        "bids": 10,
-        "rate": 0.1
-      },
-      "earlier": {
-        "bids": 14,
-        "rate": 0.21428571428571427
-      },
-      "few": {
-        "wins": 2,
-        "bids": 10,
-        "rate": 0.2
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 14,
-        "rate": 0.14285714285714285
-      },
-      "lost_cost": {
-        "lost": 20,
-        "median_contract_msek": 122.514458,
-        "low_msek": 12.2514458,
-        "high_msek": 24.5028916
-      },
-      "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
-        "chance": 0.306162422308131,
-        "buyer_bids": 6,
-        "buyer_wins": 1,
-        "buyer_avg_bids": 2.2444444444444445,
-        "work_region_bids": 6,
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.14285714285714285,
-        "avg_rate": 0.13161346742457367,
-        "rival": {
-          "name": "Tuna Entreprenad AB",
-          "times": 3,
-          "chance": 0.15536406530386465
-        }
-      }
-    },
-    {
       "name": "JSB Construction AB",
       "slug": "jsb-construction-ab",
       "org_id": "556401-1756",
       "class": "hot",
       "angles": [
         {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 15%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "3 bids for this buyer, 0 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 0/3 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
         },
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 15 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~15 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "16 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "16 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 46,
@@ -259,10 +211,12 @@
       "lost_per_year": 14.848628192999055,
       "recent": {
         "bids": 15,
+        "wins": 2,
         "rate": 0.13333333333333333
       },
       "earlier": {
         "bids": 31,
+        "wins": 1,
         "rate": 0.03225806451612903
       },
       "few": {
@@ -303,6 +257,233 @@
       }
     },
     {
+      "name": "SH Bygg Sten & Anläggning AB",
+      "slug": "sh-bygg-sten-anlaggning-ab",
+      "org_id": "556051-9232",
+      "class": "hot",
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~2 bids expected with win rate 29%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~13 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "fact": "16 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
+        }
+      ],
+      "bids": 45,
+      "per_year": 15.539262062440871,
+      "lost": 37,
+      "loss_rate": 0.8222222222222222,
+      "lost_per_year": 12.776726584673606,
+      "recent": {
+        "bids": 21,
+        "wins": 6,
+        "rate": 0.2857142857142857
+      },
+      "earlier": {
+        "bids": 24,
+        "wins": 2,
+        "rate": 0.08333333333333333
+      },
+      "few": {
+        "wins": 6,
+        "bids": 21,
+        "rate": 0.2857142857142857
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 24,
+        "rate": 0.08333333333333333
+      },
+      "lost_cost": {
+        "lost": 37,
+        "median_contract_msek": 72.537066,
+        "low_msek": 13.41935721,
+        "high_msek": 26.83871442
+      },
+      "now": {
+        "buyer": "Fastighetskontoret",
+        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+        "published": "2026-11-23",
+        "deadline": "2026-12-29",
+        "chance": 0.20102727878904003,
+        "buyer_bids": 2,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 2.6551724137931036,
+        "work_region_bids": 14,
+        "expected_bidders": 1.9,
+        "crowded": false,
+        "their_rate": 0.2857142857142857,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "In3prenör AB",
+          "times": 4,
+          "chance": 0.306162422308131
+        }
+      }
+    },
+    {
+      "name": "Byggmästar´n i Skåne AB",
+      "slug": "byggmastar-n-i-skane-ab",
+      "org_id": "556463-5273",
+      "class": "hot",
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~5 bids expected with win rate 17%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~7 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        }
+      ],
+      "bids": 26,
+      "per_year": 8.978240302743615,
+      "lost": 21,
+      "loss_rate": 0.8076923076923077,
+      "lost_per_year": 7.251655629139074,
+      "recent": {
+        "bids": 5,
+        "wins": 1,
+        "rate": 0.2
+      },
+      "earlier": {
+        "bids": 21,
+        "wins": 4,
+        "rate": 0.19047619047619047
+      },
+      "few": {
+        "wins": 1,
+        "bids": 6,
+        "rate": 0.16666666666666666
+      },
+      "crowded": {
+        "wins": 4,
+        "bids": 20,
+        "rate": 0.2
+      },
+      "lost_cost": {
+        "lost": 21,
+        "median_contract_msek": 121.55,
+        "low_msek": 12.76275,
+        "high_msek": 25.5255
+      },
+      "now": {
+        "buyer": "Serviceförvaltningen (SEF)",
+        "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
+        "published": "2026-11-16",
+        "deadline": "2027-01-11",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.0714285714285714,
+        "work_region_bids": 15,
+        "expected_bidders": 4.6,
+        "crowded": false,
+        "their_rate": 0.16666666666666666,
+        "avg_rate": 0.3043368633383762,
+        "rival": null
+      }
+    },
+    {
+      "name": "HMB Construction AB",
+      "slug": "hmb-construction-ab",
+      "org_id": "556483-0957",
+      "class": "hot",
+      "angles": [
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "fact": "For this buyer: 1/6 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
+        },
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~6 bids expected with win rate 14%.",
+          "offer": "Offer a contract check before signing, so the win pays."
+        },
+        {
+          "key": "winning_less",
+          "title": "Winning less this year",
+          "fact": "Won 1/10 bids this year (was 3/14 in 2024–25).",
+          "offer": "Offer a drawings-vs-specs check, so errors don't reach the price."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~7 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        }
+      ],
+      "bids": 24,
+      "per_year": 8.287606433301798,
+      "lost": 20,
+      "loss_rate": 0.8333333333333334,
+      "lost_per_year": 6.9063386944181655,
+      "recent": {
+        "bids": 10,
+        "wins": 1,
+        "rate": 0.1
+      },
+      "earlier": {
+        "bids": 14,
+        "wins": 3,
+        "rate": 0.21428571428571427
+      },
+      "few": {
+        "wins": 2,
+        "bids": 10,
+        "rate": 0.2
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 14,
+        "rate": 0.14285714285714285
+      },
+      "lost_cost": {
+        "lost": 20,
+        "median_contract_msek": 122.514458,
+        "low_msek": 12.2514458,
+        "high_msek": 24.5028916
+      },
+      "now": {
+        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+        "published": "2026-11-18",
+        "deadline": "2027-01-14",
+        "chance": 0.306162422308131,
+        "buyer_bids": 6,
+        "buyer_wins": 1,
+        "buyer_avg_bids": 2.2444444444444445,
+        "work_region_bids": 6,
+        "expected_bidders": 6.0,
+        "crowded": true,
+        "their_rate": 0.14285714285714285,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "Tuna Entreprenad AB",
+          "times": 3,
+          "chance": 0.15536406530386465
+        }
+      }
+    },
+    {
       "name": "In3prenör AB",
       "slug": "in3prenor-ab",
       "org_id": "556241-2964",
@@ -311,7 +492,8 @@
         {
           "key": "good_odds",
           "title": "Good odds ahead",
-          "text": "~2 bids expected; they win 41% of those. Offer a risk and contract check so the win pays."
+          "fact": "~2 bids expected with win rate 41%.",
+          "offer": "Offer a contract check before signing, so the win pays."
         }
       ],
       "bids": 29,
@@ -321,10 +503,12 @@
       "lost_per_year": 6.9063386944181655,
       "recent": {
         "bids": 10,
+        "wins": 5,
         "rate": 0.5
       },
       "earlier": {
         "bids": 19,
+        "wins": 4,
         "rate": 0.21052631578947367
       },
       "few": {
@@ -373,12 +557,14 @@
         {
           "key": "good_odds",
           "title": "Good odds ahead",
-          "text": "~2 bids expected; they win 37% of those. Offer a risk and contract check so the win pays."
+          "fact": "~6 bids expected with win rate 18%.",
+          "offer": "Offer a contract check before signing, so the win pays."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "26 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "26 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 74,
@@ -388,10 +574,12 @@
       "lost_per_year": 17.95648060548723,
       "recent": {
         "bids": 30,
+        "wins": 10,
         "rate": 0.3333333333333333
       },
       "earlier": {
         "bids": 44,
+        "wins": 12,
         "rate": 0.2727272727272727
       },
       "few": {
@@ -411,149 +599,24 @@
         "high_msek": 104.0
       },
       "now": {
-        "buyer": "Fastighetskontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-29",
-        "chance": 0.11790247872365112,
-        "buyer_bids": 1,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 2.6551724137931036,
+        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+        "published": "2026-11-18",
+        "deadline": "2027-01-14",
+        "chance": 0.15536406530386465,
+        "buyer_bids": 4,
+        "buyer_wins": 2,
+        "buyer_avg_bids": 2.2444444444444445,
         "work_region_bids": 5,
-        "expected_bidders": 1.9,
-        "crowded": false,
-        "their_rate": 0.3695652173913043,
-        "avg_rate": 0.3043368633383762,
+        "expected_bidders": 6.0,
+        "crowded": true,
+        "their_rate": 0.17857142857142858,
+        "avg_rate": 0.13161346742457367,
         "rival": {
           "name": "Skanska Sverige AB",
           "times": 13,
-          "chance": 0.306162422308131
+          "chance": 0.20102727878904003
         }
-      }
-    },
-    {
-      "name": "SH Bygg Sten & Anläggning AB",
-      "slug": "sh-bygg-sten-anlaggning-ab",
-      "org_id": "556051-9232",
-      "class": "warm",
-      "angles": [
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "text": "About 13 lost bids a year. Offer to screen tenders before pricing."
-        },
-        {
-          "key": "high_volume",
-          "title": "High volume",
-          "text": "16 tenders a year: reading time caps how many they can price. Offer to read them first."
-        }
-      ],
-      "bids": 45,
-      "per_year": 15.539262062440871,
-      "lost": 37,
-      "loss_rate": 0.8222222222222222,
-      "lost_per_year": 12.776726584673606,
-      "recent": {
-        "bids": 21,
-        "rate": 0.2857142857142857
-      },
-      "earlier": {
-        "bids": 24,
-        "rate": 0.08333333333333333
-      },
-      "few": {
-        "wins": 6,
-        "bids": 21,
-        "rate": 0.2857142857142857
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 24,
-        "rate": 0.08333333333333333
-      },
-      "lost_cost": {
-        "lost": 37,
-        "median_contract_msek": 72.537066,
-        "low_msek": 13.41935721,
-        "high_msek": 26.83871442
-      },
-      "now": {
-        "buyer": "Fastighetskontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-29",
-        "chance": 0.20102727878904003,
-        "buyer_bids": 2,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 2.6551724137931036,
-        "work_region_bids": 14,
-        "expected_bidders": 1.9,
-        "crowded": false,
-        "their_rate": 0.2857142857142857,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "In3prenör AB",
-          "times": 4,
-          "chance": 0.306162422308131
-        }
-      }
-    },
-    {
-      "name": "Byggmästar´n i Skåne AB",
-      "slug": "byggmastar-n-i-skane-ab",
-      "org_id": "556463-5273",
-      "class": "warm",
-      "angles": [
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "text": "About 7 lost bids a year. Offer to screen tenders before pricing."
-        }
-      ],
-      "bids": 26,
-      "per_year": 8.978240302743615,
-      "lost": 21,
-      "loss_rate": 0.8076923076923077,
-      "lost_per_year": 7.251655629139074,
-      "recent": {
-        "bids": 5,
-        "rate": 0.2
-      },
-      "earlier": {
-        "bids": 21,
-        "rate": 0.19047619047619047
-      },
-      "few": {
-        "wins": 1,
-        "bids": 6,
-        "rate": 0.16666666666666666
-      },
-      "crowded": {
-        "wins": 4,
-        "bids": 20,
-        "rate": 0.2
-      },
-      "lost_cost": {
-        "lost": 21,
-        "median_contract_msek": 121.55,
-        "low_msek": 12.76275,
-        "high_msek": 25.5255
-      },
-      "now": {
-        "buyer": "Serviceförvaltningen (SEF)",
-        "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-        "published": "2026-11-16",
-        "deadline": "2027-01-11",
-        "chance": 0.1919535734253524,
-        "buyer_bids": 1,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.0714285714285714,
-        "work_region_bids": 15,
-        "expected_bidders": 4.6,
-        "crowded": false,
-        "their_rate": 0.16666666666666666,
-        "avg_rate": 0.3043368633383762,
-        "rival": null
       }
     },
     {
@@ -565,7 +628,8 @@
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 7 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~7 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         }
       ],
       "bids": 23,
@@ -575,10 +639,12 @@
       "lost_per_year": 6.9063386944181655,
       "recent": {
         "bids": 8,
+        "wins": 2,
         "rate": 0.25
       },
       "earlier": {
         "bids": 15,
+        "wins": 1,
         "rate": 0.06666666666666667
       },
       "few": {
@@ -608,7 +674,14 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "8 bids for this buyer, 2 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 2/8 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
+        },
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~6 bids expected with win rate 20%.",
+          "offer": "Offer a contract check before signing, so the win pays."
         }
       ],
       "bids": 20,
@@ -618,10 +691,12 @@
       "lost_per_year": 4.489120151371807,
       "recent": {
         "bids": 12,
+        "wins": 4,
         "rate": 0.3333333333333333
       },
       "earlier": {
         "bids": 8,
+        "wins": 3,
         "rate": 0.375
       },
       "few": {
@@ -668,9 +743,16 @@
       "class": "cold",
       "angles": [
         {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~6 bids expected with win rate 20%.",
+          "offer": "Offer a contract check before signing, so the win pays."
+        },
+        {
           "key": "winning_less",
           "title": "Winning less this year",
-          "text": "Won 14% of 7 bids this year, down from 25% before. Offer to screen tenders before pricing."
+          "fact": "Won 1/7 bids this year (was 2/8 in 2024–25).",
+          "offer": "Offer a drawings-vs-specs check, so errors don't reach the price."
         }
       ],
       "bids": 15,
@@ -680,10 +762,12 @@
       "lost_per_year": 4.143803216650899,
       "recent": {
         "bids": 7,
+        "wins": 1,
         "rate": 0.14285714285714285
       },
       "earlier": {
         "bids": 8,
+        "wins": 2,
         "rate": 0.25
       },
       "few": {
@@ -728,7 +812,8 @@
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 5 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~5 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         }
       ],
       "bids": 15,
@@ -738,10 +823,12 @@
       "lost_per_year": 4.8344370860927155,
       "recent": {
         "bids": 4,
+        "wins": 0,
         "rate": 0.0
       },
       "earlier": {
         "bids": 11,
+        "wins": 1,
         "rate": 0.09090909090909091
       },
       "few": {
@@ -790,7 +877,8 @@
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 6 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~6 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         }
       ],
       "bids": 21,
@@ -800,10 +888,12 @@
       "lost_per_year": 6.215704824976348,
       "recent": {
         "bids": 3,
+        "wins": 0,
         "rate": 0.0
       },
       "earlier": {
         "bids": 18,
+        "wins": 3,
         "rate": 0.16666666666666666
       },
       "few": {
@@ -833,7 +923,8 @@
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 6 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~6 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         }
       ],
       "bids": 18,
@@ -843,10 +934,12 @@
       "lost_per_year": 5.87038789025544,
       "recent": {
         "bids": 3,
+        "wins": 0,
         "rate": 0.0
       },
       "earlier": {
         "bids": 15,
+        "wins": 1,
         "rate": 0.06666666666666667
       },
       "few": {
@@ -876,7 +969,8 @@
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 6 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~6 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         }
       ],
       "bids": 20,
@@ -886,10 +980,12 @@
       "lost_per_year": 5.87038789025544,
       "recent": {
         "bids": 3,
+        "wins": 0,
         "rate": 0.0
       },
       "earlier": {
         "bids": 17,
+        "wins": 3,
         "rate": 0.17647058823529413
       },
       "few": {
@@ -919,7 +1015,8 @@
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 4 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~4 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         }
       ],
       "bids": 13,
@@ -929,10 +1026,12 @@
       "lost_per_year": 3.798486281929991,
       "recent": {
         "bids": 6,
+        "wins": 1,
         "rate": 0.16666666666666666
       },
       "earlier": {
         "bids": 7,
+        "wins": 1,
         "rate": 0.14285714285714285
       },
       "few": {
@@ -966,10 +1065,12 @@
       "lost_per_year": 10.359508041627247,
       "recent": {
         "bids": 9,
+        "wins": 2,
         "rate": 0.2222222222222222
       },
       "earlier": {
         "bids": 29,
+        "wins": 6,
         "rate": 0.20689655172413793
       },
       "few": {
@@ -1003,10 +1104,12 @@
       "lost_per_year": 6.9063386944181655,
       "recent": {
         "bids": 7,
+        "wins": 3,
         "rate": 0.42857142857142855
       },
       "earlier": {
         "bids": 18,
+        "wins": 2,
         "rate": 0.1111111111111111
       },
       "few": {
@@ -1040,10 +1143,12 @@
       "lost_per_year": 4.143803216650899,
       "recent": {
         "bids": 4,
+        "wins": 0,
         "rate": 0.0
       },
       "earlier": {
         "bids": 14,
+        "wins": 6,
         "rate": 0.42857142857142855
       },
       "few": {
@@ -1077,10 +1182,12 @@
       "lost_per_year": 2.762535477767266,
       "recent": {
         "bids": 0,
+        "wins": 0,
         "rate": null
       },
       "earlier": {
         "bids": 10,
+        "wins": 2,
         "rate": 0.2
       },
       "few": {
@@ -1112,17 +1219,20 @@
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "text": "~6 bids expected; they win 6% of those. Offer a bid/no-bid check before pricing."
+          "fact": "~6 bids expected with win rate 6%.",
+          "offer": "Offer a bid/no-bid report before they price it."
         },
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "5 bids for this buyer, 0 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 0/5 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "64 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "64 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 185,
@@ -1132,10 +1242,12 @@
       "lost_per_year": 50.416272469252604,
       "recent": {
         "bids": 78,
+        "wins": 17,
         "rate": 0.21794871794871795
       },
       "earlier": {
         "bids": 107,
+        "wins": 22,
         "rate": 0.205607476635514
       },
       "few": {
@@ -1184,17 +1296,20 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "7 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 1/7 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
         },
         {
           "key": "good_odds",
           "title": "Good odds ahead",
-          "text": "~5 bids expected; they win 35% of those. Offer a risk and contract check so the win pays."
+          "fact": "~5 bids expected with win rate 35%.",
+          "offer": "Offer a contract check before signing, so the win pays."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "60 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "60 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 175,
@@ -1204,10 +1319,12 @@
       "lost_per_year": 43.509933774834444,
       "recent": {
         "bids": 58,
+        "wins": 14,
         "rate": 0.2413793103448276
       },
       "earlier": {
         "bids": 117,
+        "wins": 35,
         "rate": 0.29914529914529914
       },
       "few": {
@@ -1256,22 +1373,26 @@
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "text": "~6 bids expected; they win 9% of those. Offer a bid/no-bid check before pricing."
+          "fact": "~6 bids expected with win rate 9%.",
+          "offer": "Offer a bid/no-bid report before they price it."
         },
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "text": "10 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+          "fact": "For this buyer: 1/10 won.",
+          "offer": "Offer to reuse what this buyer required in past tenders."
         },
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "text": "About 52 lost bids a year. Offer to screen tenders before pricing."
+          "fact": "~52 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "65 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "65 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 187,
@@ -1281,10 +1402,12 @@
       "lost_per_year": 52.142857142857146,
       "recent": {
         "bids": 52,
+        "wins": 11,
         "rate": 0.21153846153846154
       },
       "earlier": {
         "bids": 135,
+        "wins": 25,
         "rate": 0.18518518518518517
       },
       "few": {
@@ -1333,17 +1456,20 @@
         {
           "key": "good_odds",
           "title": "Good odds ahead",
-          "text": "~2 bids expected; they win 31% of those. Offer a risk and contract check so the win pays."
+          "fact": "~2 bids expected with win rate 31%.",
+          "offer": "Offer a contract check before signing, so the win pays."
         },
         {
           "key": "winning_less",
           "title": "Winning less this year",
-          "text": "Won 9% of 23 bids this year, down from 30% before. Offer to screen tenders before pricing."
+          "fact": "Won 2/23 bids this year (was 9/30 in 2024–25).",
+          "offer": "Offer a drawings-vs-specs check, so errors don't reach the price."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "18 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "18 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 53,
@@ -1353,10 +1479,12 @@
       "lost_per_year": 14.503311258278147,
       "recent": {
         "bids": 23,
+        "wins": 2,
         "rate": 0.08695652173913043
       },
       "earlier": {
         "bids": 30,
+        "wins": 9,
         "rate": 0.3
       },
       "few": {
@@ -1400,12 +1528,19 @@
       "name": "Peab Anläggning AB",
       "slug": "peab-anlaggning-ab",
       "org_id": "556568-6721",
-      "class": "warm",
+      "class": "hot",
       "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 22%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "55 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "55 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 160,
@@ -1415,10 +1550,12 @@
       "lost_per_year": 44.200567644276255,
       "recent": {
         "bids": 69,
+        "wins": 18,
         "rate": 0.2608695652173913
       },
       "earlier": {
         "bids": 91,
+        "wins": 14,
         "rate": 0.15384615384615385
       },
       "few": {
@@ -1467,12 +1604,14 @@
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "text": "~6 bids expected; they win 7% of those. Offer a bid/no-bid check before pricing."
+          "fact": "~4 bids expected with win rate 29%.",
+          "offer": "Offer a bid/no-bid report before they price it."
         },
         {
           "key": "high_volume",
           "title": "High volume",
-          "text": "59 tenders a year: reading time caps how many they can price. Offer to read them first."
+          "fact": "59 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
         }
       ],
       "bids": 171,
@@ -1482,10 +1621,12 @@
       "lost_per_year": 44.200567644276255,
       "recent": {
         "bids": 75,
+        "wins": 17,
         "rate": 0.22666666666666666
       },
       "earlier": {
         "bids": 96,
+        "wins": 26,
         "rate": 0.2708333333333333
       },
       "few": {
@@ -1505,19 +1646,19 @@
         "high_msek": 98.99904
       },
       "now": {
-        "buyer": "Trafikkontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800384-2026",
-        "published": "2026-11-18",
-        "deadline": "2026-12-17",
-        "chance": 0.11790247872365112,
-        "buyer_bids": 1,
-        "buyer_wins": 1,
-        "buyer_avg_bids": 1.0952380952380953,
-        "work_region_bids": 4,
-        "expected_bidders": 5.8,
-        "crowded": true,
-        "their_rate": 0.06666666666666667,
-        "avg_rate": 0.13161346742457367,
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
+        "published": "2026-11-16",
+        "deadline": "2026-12-14",
+        "chance": 0.306162422308131,
+        "buyer_bids": 131,
+        "buyer_wins": 37,
+        "buyer_avg_bids": 5.711538461538462,
+        "work_region_bids": 8,
+        "expected_bidders": 4.4,
+        "crowded": false,
+        "their_rate": 0.2907801418439716,
+        "avg_rate": 0.3043368633383762,
         "rival": null
       }
     }

@@ -52,55 +52,63 @@ def win_rates(bands: dict[str, dict]) -> dict[str, dict]:
 def angles(f: dict) -> list[dict]:
     """Sales angles supported by a lead's facts, strongest first.
 
-    `f` keys: per_year, avg_per_year, loss_rate, avg_loss, lost_per_year,
-    few_rate, avg_few, crowded_rate, avg_crowded, crowded_bids, recent
-    (bids, rate) for the current year, earlier (bids, rate) before it, and
-    `now` (None, or expected_bidders, crowded, buyer_bids, buyer_wins).
+    Each angle has a title, a fact (from the data) and an offer (a capability
+    Brickanta states on its site; sources in docs/model/results.md). `f` keys:
+    per_year, avg_per_year, loss_rate, avg_loss, lost_per_year, few_rate,
+    few_bids, avg_few, crowded_rate, crowded_bids, avg_crowded, recent and
+    earlier ({bids, wins, rate}), and `now` (None, or expected_bidders,
+    crowded, buyer_bids, buyer_wins).
+
+    The tender angle is symmetric so that no combination is left out: at the
+    forecast level of crowding (6+ bids or fewer), a win rate below the
+    average is a long shot, at or above it good odds. It needs 5+ earlier
+    bids at that level.
     """
     out = []
     now = f.get("now")
-    crowded_rate = f["crowded_rate"]
-    if (
-        now
-        and now["crowded"]
-        and f["crowded_bids"] >= 5
-        and crowded_rate is not None
-        and crowded_rate < f["avg_crowded"]
-    ):
-        out.append(
-            {
-                "key": "long_shot",
-                "title": "Long shot ahead",
-                "text": f"~{round(now['expected_bidders'])} bids expected; they win "
-                f"{crowded_rate:.0%} of those. Offer a bid/no-bid check before pricing.",
-            }
-        )
-    if now and now["buyer_bids"] >= 3 and now["buyer_wins"] * 4 <= now["buyer_bids"]:
-        out.append(
-            {
-                "key": "known_buyer",
-                "title": "Known buyer, few wins",
-                "text": f"{now['buyer_bids']} bids for this buyer, {now['buyer_wins']} won. "
-                "Offer to bring what this buyer asked for before into the new bid.",
-            }
-        )
-    if now and not now["crowded"] and f["few_rate"] is not None and f["few_rate"] >= f["avg_few"]:
-        out.append(
-            {
-                "key": "good_odds",
-                "title": "Good odds ahead",
-                "text": f"~{max(2, round(now['expected_bidders']))} bids expected; they win "
-                f"{f['few_rate']:.0%} of those. Offer a risk and contract check so the win pays.",
-            }
-        )
+    if now:
+        level = "crowded" if now["crowded"] else "few"
+        rate, bids, avg = f[f"{level}_rate"], f[f"{level}_bids"], f[f"avg_{level}"]
+        if rate is not None and bids >= 5:
+            fact = (
+                f"~{max(2, round(now['expected_bidders']))} bids expected with win rate {rate:.0%}."
+            )
+            if rate < avg:
+                out.append(
+                    {
+                        "key": "long_shot",
+                        "title": "Long shot ahead",
+                        "fact": fact,
+                        "offer": "Offer a bid/no-bid report before they price it.",
+                    }
+                )
+            else:
+                out.append(
+                    {
+                        "key": "good_odds",
+                        "title": "Good odds ahead",
+                        "fact": fact,
+                        "offer": "Offer a contract check before signing, so the win pays.",
+                    }
+                )
+        if now["buyer_bids"] >= 3 and now["buyer_wins"] * 4 <= now["buyer_bids"]:
+            out.append(
+                {
+                    "key": "known_buyer",
+                    "title": "Known buyer, few wins",
+                    "fact": f"For this buyer: {now['buyer_wins']}/{now['buyer_bids']} won.",
+                    "offer": "Offer to reuse what this buyer required in past tenders.",
+                }
+            )
     rec, ear = f["recent"], f["earlier"]
     if rec["bids"] >= 5 and ear["bids"] >= 5 and rec["rate"] <= ear["rate"] - 0.10:
         out.append(
             {
                 "key": "winning_less",
                 "title": "Winning less this year",
-                "text": f"Won {rec['rate']:.0%} of {rec['bids']} bids this year, down from "
-                f"{ear['rate']:.0%} before. Offer to screen tenders before pricing.",
+                "fact": f"Won {rec['wins']}/{rec['bids']} bids this year "
+                f"(was {ear['wins']}/{ear['bids']} in 2024–25).",
+                "offer": "Offer a drawings-vs-specs check, so errors don't reach the price.",
             }
         )
     if f["loss_rate"] >= f["avg_loss"] + 0.05:
@@ -108,8 +116,9 @@ def angles(f: dict) -> list[dict]:
             {
                 "key": "many_lost",
                 "title": "Many lost bids",
-                "text": f"About {f['lost_per_year']:.0f} lost bids a year. Offer to screen "
-                "tenders before pricing.",
+                "fact": f"~{f['lost_per_year']:.0f} lost bids a year.",
+                "offer": "Offer a qualification check (requirements vs their references) "
+                "before pricing.",
             }
         )
     if f["per_year"] >= 3 * f["avg_per_year"]:
@@ -117,11 +126,12 @@ def angles(f: dict) -> list[dict]:
             {
                 "key": "high_volume",
                 "title": "High volume",
-                "text": f"{f['per_year']:.0f} tenders a year: reading time caps how many they "
-                "can price. Offer to read them first.",
+                "fact": f"{f['per_year']:.0f} tenders a year.",
+                "offer": "Offer to read each tender as it lands, so the team prices more.",
             }
         )
-    return out
+    order = {k: i for i, k in enumerate(ANGLE_ORDER)}
+    return sorted(out, key=lambda x: order[x["key"]])
 
 
 def class_of(per_year: float, avg_per_year: float, found: list[dict]) -> str:

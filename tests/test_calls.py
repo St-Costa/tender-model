@@ -27,12 +27,13 @@ def facts(**over):
         "avg_loss": 0.75,
         "lost_per_year": 14,
         "few_rate": 0.24,
+        "few_bids": 25,
         "avg_few": 0.30,
         "crowded_rate": 0.0,
         "avg_crowded": 0.13,
         "crowded_bids": 21,
-        "recent": {"bids": 20, "rate": 0.10},
-        "earlier": {"bids": 26, "rate": 0.15},
+        "recent": {"bids": 20, "wins": 2, "rate": 0.10},
+        "earlier": {"bids": 26, "wins": 4, "rate": 0.15},
         "now": {"expected_bidders": 6.0, "crowded": True, "buyer_bids": 7, "buyer_wins": 1},
     }
     return base | over
@@ -51,8 +52,11 @@ def test_win_rates():
 
 def test_angles_for_a_lead_that_loses_crowded_tenders():
     assert keys(facts()) == ["long_shot", "known_buyer", "many_lost", "high_volume"]
-    text = angles(facts())[0]["text"]
-    assert text.startswith("~6 bids expected; they win 0% of those.")
+    first = angles(facts())[0]
+    assert first["fact"] == "~6 bids expected with win rate 0%."
+    assert first["offer"] == "Offer a bid/no-bid report before they price it."
+    offers = [a["offer"] for a in angles(facts())]
+    assert len(set(offers)) == len(offers)  # every angle has its own offer
 
 
 def test_angles_for_a_lead_that_wins():
@@ -66,10 +70,42 @@ def test_angles_for_a_lead_that_wins():
     assert keys(f) == ["good_odds"]
 
 
+def test_tender_angle_covers_every_combination():
+    def at(crowded, rate):
+        level = "crowded_rate" if crowded else "few_rate"
+        now = {
+            "expected_bidders": 6 if crowded else 2,
+            "crowded": crowded,
+            "buyer_bids": 0,
+            "buyer_wins": 0,
+        }
+        return keys(facts(now=now, loss_rate=0.7, per_year=8, **{level: rate}))
+
+    assert at(True, 0.05) == ["long_shot"]  # crowded, weak there
+    assert at(True, 0.40) == ["good_odds"]  # crowded, strong there
+    assert at(False, 0.15) == ["long_shot"]  # thin, weak there
+    assert at(False, 0.41) == ["good_odds"]  # thin, strong there
+    assert (
+        keys(
+            facts(
+                now={"expected_bidders": 6, "crowded": True, "buyer_bids": 0, "buyer_wins": 0},
+                crowded_bids=3,
+                loss_rate=0.7,
+                per_year=8,
+            )
+        )
+        == []
+    )  # too few bids at that level to say
+
+
 def test_angles_without_a_tender():
-    f = facts(now=None, recent={"bids": 12, "rate": 0.05}, earlier={"bids": 30, "rate": 0.30})
+    f = facts(
+        now=None,
+        recent={"bids": 12, "wins": 1, "rate": 1 / 12},
+        earlier={"bids": 30, "wins": 9, "rate": 0.30},
+    )
     assert keys(f) == ["winning_less", "many_lost", "high_volume"]
-    assert angles(f)[0]["text"].startswith("Won 5% of 12 bids this year, down from 30% before.")
+    assert angles(f)[0]["fact"] == "Won 1/12 bids this year (was 9/30 in 2024–25)."
 
 
 def test_sort_key():

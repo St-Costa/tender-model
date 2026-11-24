@@ -129,7 +129,7 @@ def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, 
 def period(outcomes: list[tuple[int, bool]], recent: bool) -> dict:
     """Bids and win rate in the current year (recent) or the years before."""
     sel = [w for y, w in outcomes if (y == CURRENT_YEAR) == recent]
-    return {"bids": len(sel), "rate": sum(sel) / len(sel) if sel else None}
+    return {"bids": len(sel), "wins": sum(sel), "rate": sum(sel) / len(sel) if sel else None}
 
 
 def entry(a: dict, ctx: dict) -> dict:
@@ -145,6 +145,7 @@ def entry(a: dict, ctx: dict) -> dict:
         "avg_loss": mk["loss_rate"],
         "lost_per_year": lost / YEARS,
         "few_rate": rates["few"]["rate"],
+        "few_bids": rates["few"]["bids"],
         "avg_few": mk["win_rate_few"],
         "crowded_rate": rates["crowded"]["rate"],
         "avg_crowded": mk["win_rate_crowded"],

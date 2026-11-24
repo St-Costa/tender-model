@@ -6,6 +6,7 @@ Inventory of state machines in this project: explicit ones, and implicit ones id
 
 | Machine | Code location | States | Transitions owned by | Status | Notes |
 |---|---|---|---|---|---|
+| Lead class | `src/tender_model/calls.py` | `hot`, `warm`, `cold` | `class_of` (pure function of the lead's facts and angles) | explicit | Derived on every run, never stored. Angles from `angles`; every combination of forecast crowding and win rate at that level is covered by tests. |
 
 ### Status values
 

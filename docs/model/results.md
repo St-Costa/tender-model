@@ -151,18 +151,24 @@ week when the chance is 10% or more: about fifty times a random company
 (0.2%), and pairs scored 10–20% on the test half bid 16% of the time. The
 dot is green at 20%+ and amber at 10–20%.
 
-**Sales angles** (`tender_model.calls.angles`). Each is a fact from the data
-paired with something Brickanta says it does; a lead gets every angle its
-numbers support, strongest first:
+**Sales angles** (`tender_model.calls.angles`). Each pairs a fact from the
+data with an offer that is something Brickanta states it does (brickanta.com,
+checked 24 Nov 2026: product page and the Spentab customer story). Every
+angle has its own offer; a lead gets every angle its numbers support:
 
-| Angle | When | Offer |
-|---|---|---|
-| Long shot ahead | a tender they may bid on is forecast at 6+ bids, and they win less than the average in such tenders (5+ such bids) | a bid/no-bid check before pricing |
-| Good odds ahead | a tender they may bid on is forecast at 5 or fewer bids, and they win at least the average in such tenders | a risk and contract check, so the win pays |
-| Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | bring what this buyer asked for before into the new bid |
-| Winning less this year | win rate in 2026 at least 10 points below 2024–2025 (5+ bids in each) | screen tenders before pricing |
-| Many lost bids | loss rate at least 5 points above the average | screen tenders before pricing |
-| High volume | 3× the average tenders a year | read tenders first, so the team can price more |
+| Angle | When | Offer | Where Brickanta says it |
+|---|---|---|---|
+| Long shot ahead | at the forecast crowding of a tender they may bid on (6+ bids or fewer), their win rate is below the average (5+ earlier bids at that level) | a bid/no-bid report before pricing | product, "Decide Whether to Bid" |
+| Good odds ahead | same, win rate at or above the average | a contract check before signing, so the win pays | Spentab: compares the proposed contract with the rest of the contract documents before signing |
+| Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | reuse what this buyer required in past tenders | product, "Take Project Experience With You" |
+| Winning less this year | 2026 win rate at least 10 points below 2024–2025 (5+ bids in each) | a drawings-vs-specifications check, so errors don't reach the price | Spentab: contradictions surface before they reach the estimate |
+| Many lost bids | loss rate at least 5 points above the average | a qualification check (requirements against their references) before pricing | changelog, 6 Nov 2026: requirements compared with what the company can show |
+| High volume | 3× the average tenders a year | read each tender as it lands, so the team prices more | Spentab: reads each tender as soon as it lands in SharePoint |
+
+The tender angle is symmetric so that no combination is left out: crowded
+and weak (long shot), crowded and strong (good odds), thin and weak (long
+shot), thin and strong (good odds); with fewer than 5 earlier bids at that
+level, no tender angle (tested in `tests/test_calls.py`).
 
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
 and at least one angle. Hot: a strong lead whose strongest angle is tied to a
