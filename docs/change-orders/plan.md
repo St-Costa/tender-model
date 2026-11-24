@@ -239,3 +239,12 @@ Result: no firm differs from what its buyers predict, under the main
 specification and three alternatives (`sensitivity` in the output). The
 buyer effect is large and stable by award year.
 
+### Third round (24 Nov 2026)
+
+| Check | Finding | Action |
+|---|---|---|
+| Headline rate against awards without a published winner | 20% of Deutsche Bahn awards publish no winner and are modified less often (13.7% against 35.6%); leaving them out inflated the Deutsche Bahn rate | Buyer-group rates and the year table use every award; the firm comparison keeps single-firm awards |
+| 38 change orders per contract for Leonhard Weiss | Real: single large Deutsche Bahn contracts (VDE 8.1, Stuttgart 21, RRX) with up to 249 distinct F20 notices each, no duplicates | Concentration reported: the tenth of changed contracts with the most carry about two thirds of all change orders |
+| Hand check of new links (F20 and 2024), 11 random cases against TED pages | 11/11: contractor on the award page, modification cites that contract | None |
+| Every generated sentence reread | Placeholders taken as firms ("siehe Punkt V.2.3", contract numbers in the name field); briefs said "2025"; buyer names lower-cased | `is_placeholder_name`; briefs and tables generated from the data |
+
