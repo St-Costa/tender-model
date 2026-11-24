@@ -26,6 +26,15 @@ WARM = 0.10
 # (about 8 a year) and has at least one angle.
 STRONG_VOLUME = 1.5
 TIED_TO_TENDER = {"long_shot", "good_odds", "known_buyer"}
+# Strength of each angle, for ordering leads within a class.
+ANGLE_ORDER = [
+    "long_shot",
+    "known_buyer",
+    "good_odds",
+    "winning_less",
+    "many_lost",
+    "high_volume",
+]
 
 
 def win_rates(bands: dict[str, dict]) -> dict[str, dict]:
@@ -40,21 +49,12 @@ def win_rates(bands: dict[str, dict]) -> dict[str, dict]:
     }
 
 
-def losing_streak(outcomes: list[bool]) -> int:
-    """Bids lost in a row at the end of a history ordered oldest first (True = won)."""
-    n = 0
-    for won in reversed(outcomes):
-        if won:
-            break
-        n += 1
-    return n
-
-
 def angles(f: dict) -> list[dict]:
     """Sales angles supported by a lead's facts, strongest first.
 
     `f` keys: per_year, avg_per_year, loss_rate, avg_loss, lost_per_year,
-    few_rate, avg_few, crowded_rate, avg_crowded, crowded_bids, streak, and
+    few_rate, avg_few, crowded_rate, avg_crowded, crowded_bids, recent
+    (bids, rate) for the current year, earlier (bids, rate) before it, and
     `now` (None, or expected_bidders, crowded, buyer_bids, buyer_wins).
     """
     out = []
@@ -75,15 +75,6 @@ def angles(f: dict) -> list[dict]:
                 f"{crowded_rate:.0%} of those. Offer a bid/no-bid check before pricing.",
             }
         )
-    if now and not now["crowded"] and f["few_rate"] is not None and f["few_rate"] >= f["avg_few"]:
-        out.append(
-            {
-                "key": "good_odds",
-                "title": "Good odds ahead",
-                "text": f"~{max(2, round(now['expected_bidders']))} bids expected; they win "
-                f"{f['few_rate']:.0%} of those. Offer a risk and contract check so the win pays.",
-            }
-        )
     if now and now["buyer_bids"] >= 3 and now["buyer_wins"] * 4 <= now["buyer_bids"]:
         out.append(
             {
@@ -93,13 +84,23 @@ def angles(f: dict) -> list[dict]:
                 "Offer to bring what this buyer asked for before into the new bid.",
             }
         )
-    if f["streak"] >= 5:
+    if now and not now["crowded"] and f["few_rate"] is not None and f["few_rate"] >= f["avg_few"]:
         out.append(
             {
-                "key": "losing_streak",
-                "title": "Losing streak",
-                "text": f"Lost their last {f['streak']} bids. Offer to screen tenders "
-                "before pricing.",
+                "key": "good_odds",
+                "title": "Good odds ahead",
+                "text": f"~{max(2, round(now['expected_bidders']))} bids expected; they win "
+                f"{f['few_rate']:.0%} of those. Offer a risk and contract check so the win pays.",
+            }
+        )
+    rec, ear = f["recent"], f["earlier"]
+    if rec["bids"] >= 5 and ear["bids"] >= 5 and rec["rate"] <= ear["rate"] - 0.10:
+        out.append(
+            {
+                "key": "winning_less",
+                "title": "Winning less this year",
+                "text": f"Won {rec['rate']:.0%} of {rec['bids']} bids this year, down from "
+                f"{ear['rate']:.0%} before. Offer to screen tenders before pricing.",
             }
         )
     if f["loss_rate"] >= f["avg_loss"] + 0.05:
@@ -149,3 +150,13 @@ def times_avg(value: float, avg: float) -> str:
     if abs(r - 1) < 0.10:
         return "~"
     return f"{r:.0f}×" if r >= 2 else f"{r:.1f}×"
+
+
+def sort_key(lead: dict) -> tuple:
+    """Order within the list: class, then strongest angle, then bidding chance,
+    then lost bids a year."""
+    order = {"hot": 0, "warm": 1, "cold": 2}
+    first = lead["angles"][0]["key"] if lead["angles"] else None
+    rank = ANGLE_ORDER.index(first) if first in ANGLE_ORDER else len(ANGLE_ORDER)
+    chance = (lead.get("now") or {}).get("chance", 0.0)
+    return (order[lead["class"]], rank, -chance, -lead["lost_per_year"])

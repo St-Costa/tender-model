@@ -160,7 +160,7 @@ numbers support, strongest first:
 | Long shot ahead | a tender they may bid on is forecast at 6+ bids, and they win less than the average in such tenders (5+ such bids) | a bid/no-bid check before pricing |
 | Good odds ahead | a tender they may bid on is forecast at 5 or fewer bids, and they win at least the average in such tenders | a risk and contract check, so the win pays |
 | Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | bring what this buyer asked for before into the new bid |
-| Losing streak | their last 5+ bids lost | screen tenders before pricing |
+| Winning less this year | win rate in 2026 at least 10 points below 2024–2025 (5+ bids in each) | screen tenders before pricing |
 | Many lost bids | loss rate at least 5 points above the average | screen tenders before pricing |
 | High volume | 3× the average tenders a year | read tenders first, so the team can price more |
 
@@ -169,6 +169,22 @@ and at least one angle. Hot: a strong lead whose strongest angle is tied to a
 tender published this week (the first three). Warm: a strong lead without
 such an angle. Cold: the rest. Among the tenders a lead may bid on, the one
 giving a tender-tied angle is preferred, then the most likely.
+
+**Order.** Within a class, by strongest angle (long shot, known buyer, good
+odds, winning less, many lost bids, high volume), then bidding chance, then
+lost bids a year.
+
+**Why a count, not a share, for "known buyer".** The offer is to reuse what
+the buyer asked for in earlier tenders, so its value grows with the number
+of that buyer's tenders the company has read, not with their share of its
+work: a company with 300 bids and 10 for one buyer has ten tenders to learn
+from (3%); one with 2 bids, both for that buyer, has two (100%). The row
+shows the count against the average for companies that bid for that buyer.
+
+**Why a yearly trend, not a losing streak.** A streak resets with one win
+and depends on the order of decisions; the change in win rate between 2026
+and 2024–2025 (5+ bids in each) uses all bids and says whether things are
+getting worse.
 
 A competitor is shown when it beat the company at least twice and has a
 10%+ chance of bidding on the same tender.

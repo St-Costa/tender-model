@@ -3,7 +3,7 @@
 from tender_model.calls import (
     angles,
     class_of,
-    losing_streak,
+    sort_key,
     times_avg,
     tone_vs_avg,
     win_rates,
@@ -31,7 +31,8 @@ def facts(**over):
         "crowded_rate": 0.0,
         "avg_crowded": 0.13,
         "crowded_bids": 21,
-        "streak": 2,
+        "recent": {"bids": 20, "rate": 0.10},
+        "earlier": {"bids": 26, "rate": 0.15},
         "now": {"expected_bidders": 6.0, "crowded": True, "buyer_bids": 7, "buyer_wins": 1},
     }
     return base | over
@@ -46,13 +47,6 @@ def test_win_rates():
     assert r["few"] == {"wins": 6, "bids": 25, "rate": 0.24}
     assert r["crowded"] == {"wins": 0, "bids": 21, "rate": 0.0}
     assert win_rates(bands(0, 0, 0, 0, 1, 5, 0, 0))["few"]["rate"] is None
-
-
-def test_losing_streak():
-    assert losing_streak([True, False, False, False]) == 3
-    assert losing_streak([False, True]) == 0
-    assert losing_streak([False, False]) == 2
-    assert losing_streak([]) == 0
 
 
 def test_angles_for_a_lead_that_loses_crowded_tenders():
@@ -73,8 +67,42 @@ def test_angles_for_a_lead_that_wins():
 
 
 def test_angles_without_a_tender():
-    f = facts(now=None, streak=6)
-    assert keys(f) == ["losing_streak", "many_lost", "high_volume"]
+    f = facts(now=None, recent={"bids": 12, "rate": 0.05}, earlier={"bids": 30, "rate": 0.30})
+    assert keys(f) == ["winning_less", "many_lost", "high_volume"]
+    assert angles(f)[0]["text"].startswith("Won 5% of 12 bids this year, down from 30% before.")
+
+
+def test_sort_key():
+    leads = [
+        {"class": "warm", "angles": [{"key": "many_lost"}], "lost_per_year": 20},
+        {
+            "class": "hot",
+            "angles": [{"key": "good_odds"}],
+            "now": {"chance": 0.3},
+            "lost_per_year": 5,
+        },
+        {
+            "class": "hot",
+            "angles": [{"key": "long_shot"}],
+            "now": {"chance": 0.12},
+            "lost_per_year": 5,
+        },
+        {
+            "class": "hot",
+            "angles": [{"key": "long_shot"}],
+            "now": {"chance": 0.31},
+            "lost_per_year": 5,
+        },
+    ]
+    ordered = sorted(leads, key=sort_key)
+    assert [
+        (x["class"], x["angles"][0]["key"], x.get("now", {}).get("chance")) for x in ordered
+    ] == [
+        ("hot", "long_shot", 0.31),
+        ("hot", "long_shot", 0.12),
+        ("hot", "good_odds", 0.3),
+        ("warm", "many_lost", None),
+    ]
 
 
 def test_class_of():

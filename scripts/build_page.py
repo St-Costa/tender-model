@@ -278,8 +278,16 @@ def lead_table(rows: list[dict], m: dict) -> str:
                 f", due {e(short_date(n['deadline']))}" if n["deadline"] else ""
             )
             kf = tone_vs_avg(n["their_rate"] or 0, n["avg_rate"], True, relative=False)
-            items = [
-                f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
+            items = [f'<li>New <a href="{e(n["url"])}">{co(n["buyer"])} tender</a> ({dates})</li>']
+            if n["buyer_bids"]:
+                kb = tone_vs_avg(n["buyer_bids"], n["buyer_avg_bids"] or 1, True, relative=True)
+                items.append(
+                    f'<li><b class="{kb}">{n["buyer_bids"]}</b> earlier bids for this buyer, '
+                    f"{n['buyer_wins']} won"
+                    + avg_sup(f"avg {n['buyer_avg_bids']:.1f} bids")
+                    + "</li>"
+                )
+            items += [
                 f"<li>Bidding chance: {chance_dot(n['chance'])}</li>",
                 f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bids</b> → "
                 f'<b class="{kf}">{(n["their_rate"] or 0):.0%}</b> win rate</li>',
@@ -397,7 +405,8 @@ table.leads .c-lead{width:15%}table.leads .c-why{width:28%}table.leads .c-now{wi
 table.leads .c-say{width:27%}
 table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
 .bad{color:var(--red)}.good{color:var(--good)}
-sup.avg{font-size:.62em;color:var(--quiet);margin-left:.3em;vertical-align:.7em;font-weight:400}
+sup.avg{font-size:.62em;color:var(--quiet);margin-left:.3em;vertical-align:.7em;font-weight:400;
+white-space:nowrap}
 sup.avg b{font-weight:600}
 .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin:0 .3em 0 .1em;
 vertical-align:.05em}

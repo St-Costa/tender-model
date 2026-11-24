@@ -46,6 +46,8 @@ MIN_BIDS = 5
 RIVAL_MIN_CHANCE = 0.10
 # Bid cost as a share of contract value: published range (docs/model/thresholds.md).
 LOW_RATE, HIGH_RATE = 0.005, 0.010
+# "This year": tenders published in 2026 (to 23 Nov), against 2024-2025.
+CURRENT_YEAR = 2026
 
 
 def load(con) -> tuple[list[dict], dict]:
@@ -124,6 +126,12 @@ def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, 
     return table.prob(b, c), b, c
 
 
+def period(outcomes: list[tuple[int, bool]], recent: bool) -> dict:
+    """Bids and win rate in the current year (recent) or the years before."""
+    sel = [w for y, w in outcomes if (y == CURRENT_YEAR) == recent]
+    return {"bids": len(sel), "rate": sum(sel) / len(sel) if sel else None}
+
+
 def entry(a: dict, ctx: dict) -> dict:
     rates = K.win_rates(a["bands"])
     firm = a["firm"]
@@ -141,7 +149,8 @@ def entry(a: dict, ctx: dict) -> dict:
         "crowded_rate": rates["crowded"]["rate"],
         "avg_crowded": mk["win_rate_crowded"],
         "crowded_bids": rates["crowded"]["bids"],
-        "streak": K.losing_streak(ctx["outcomes"].get(firm, [])),
+        "recent": period(ctx["outcomes"].get(firm, []), recent=True),
+        "earlier": period(ctx["outcomes"].get(firm, []), recent=False),
     }
     # The tender of the week: among those they may bid on (10%+), the one that
     # gives the strongest angle, then the most likely.
@@ -179,6 +188,8 @@ def entry(a: dict, ctx: dict) -> dict:
             "deadline": t["deadline"],
             "chance": p,
             "buyer_bids": b,
+            "buyer_wins": now_f["buyer_wins"],
+            "buyer_avg_bids": ctx["buyer_avg"].get(t["buyer"].lower()),
             "work_region_bids": c,
             "expected_bidders": t["expected_bidders"],
             "crowded": crowded,
@@ -198,12 +209,24 @@ def entry(a: dict, ctx: dict) -> dict:
         "per_year": per_year,
         "lost": lost,
         "loss_rate": lost / a["bids"],
-        "streak": base["streak"],
+        "lost_per_year": lost / YEARS,
+        "recent": base["recent"],
+        "earlier": base["earlier"],
         "few": rates["few"],
         "crowded": rates["crowded"],
         "lost_cost": lost_bid_cost(firm, ctx["tenders"]),
         "now": now,
     }
+
+
+def buyer_average(hist: P.History) -> dict[str, float]:
+    totals: Counter = Counter()
+    firms: Counter = Counter()
+    for counts in hist.by_buyer.values():
+        for buyer, k in counts.items():
+            totals[buyer] += k
+            firms[buyer] += 1
+    return {b: totals[b] / firms[b] for b in totals}
 
 
 def main() -> None:
@@ -223,7 +246,7 @@ def main() -> None:
         for f in sorted(t["tenderers"]):
             hist.add(f, t["buyer"], P.cell_of(t))
             won = f == t["winner"]
-            outcomes.setdefault(f, []).append(won)
+            outcomes.setdefault(f, []).append((P.order_key(t["id"])[0], won))
             if won:
                 buyer_wins.setdefault(f, Counter())[t["buyer"]] += 1
             else:
@@ -236,14 +259,15 @@ def main() -> None:
         "beaten_by": beaten_by,
         "buyer_wins": buyer_wins,
         "outcomes": outcomes,
+        # Average earlier bids per buyer among companies that bid for it at least once.
+        "buyer_avg": buyer_average(hist),
         "names": names,
         "tenders": tenders,
         "market": market(tenders),
     }
     regional = [entry(a, ctx) for a in accounts["regional"]]
     groups = [entry(a, ctx) for a in accounts["groups"]]
-    order = {"hot": 0, "warm": 1, "cold": 2}
-    regional.sort(key=lambda e: (order[e["class"]], -len(e["angles"]), -e["bids"]))
+    regional.sort(key=K.sort_key)
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],
