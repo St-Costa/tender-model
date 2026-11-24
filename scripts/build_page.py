@@ -248,8 +248,8 @@ def lead_table(rows: list[dict], m: dict) -> str:
         k2 = tone_vs_avg(c["loss_rate"], m["loss_rate"], False, relative=False)
         mult = times_avg(c["per_year"], m["tenders_per_year"])
         why = [
-            f"<li><b>{c['per_year']:.0f}</b> tenders/yr"
-            + avg_sup(f'<b class="{k1}">{mult}</b> avg' if mult != "~" else "≈ avg")
+            f"<li><b>{c['per_year']:.0f}</b> tenders/yr "
+            + (f'(<b class="{k1}">{mult}</b> avg)' if mult != "~" else "(≈ avg)")
             + "</li>",
             f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost ({c["lost"]}/{c["bids"]})'
             + avg_sup(f"avg {m['loss_rate']:.0%}")
