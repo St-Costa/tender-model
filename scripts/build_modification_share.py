@@ -45,7 +45,7 @@ def main() -> None:
         if r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
         and r.get("contractor")
         and not r.get("contractor_ambiguous")
-        and (r.get("orig_pub") or "").split("-")[1] in YEARS
+        and ((r.get("orig_pub") or r.get("resolved") or "").split("-") + [""])[1] in YEARS
     ]
     modified: dict[str, set] = {}
     for r in usable:
@@ -56,14 +56,11 @@ def main() -> None:
     tot_k = sum(k for k, _ in pairs)
     tot_n = sum(n for _, n in pairs)
     mean = tot_k / tot_n if tot_n else 0.0
-    import statistics
-
-    rates = [k / n for k, n in pairs if n > 0]
-    var = statistics.pvariance(rates) if len(rates) > 1 else mean
-    m_bar = tot_n / len(pairs) if pairs else 1.0
-    excess = max(var - mean * (1 - mean) / m_bar, 1e-9)
-    s = mean * (1 - mean) / excess - 1  # pseudo-count
-    a, b = max(mean * s, 0.5), max((1 - mean) * s, 0.5)
+    # Fixed-strength empirical Bayes: shrink toward the observed mean with
+    # the weight of s awards. Moment-matching fails here (variance dominated
+    # by a few DB-heavy contractors), which would park the prior at 22%.
+    s = 10.0
+    a, b = max(mean * s, 0.05), max((1 - mean) * s, 0.5)
     n_pubs = len({p for v in modified.values() for p in v})
     print(f"modified pubs: {n_pubs}, prior a={a:.2f} b={b:.2f}")
 

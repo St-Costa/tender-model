@@ -1286,5 +1286,458 @@
       },
       "median_growth": 0.028
     }
-  ]
+  ],
+  "modification_share": {
+    "years": [
+      "2022",
+      "2023"
+    ],
+    "awards_denominator": 38882,
+    "prior": {
+      "a": 0.5,
+      "b": 1.752
+    },
+    "contractors": [
+      {
+        "key": "rail power systems|gmbh",
+        "display": "Rail Power Systems GmbH",
+        "awarded": 379,
+        "modified": 9,
+        "share_shrunk": 0.0249,
+        "ci95": [
+          0.0118,
+          0.0427
+        ]
+      },
+      {
+        "key": "leonhard weiss|kg",
+        "display": "Leonhard Weiss GmbH & Co. KG",
+        "awarded": 1304,
+        "modified": 9,
+        "share_shrunk": 0.0073,
+        "ci95": [
+          0.0034,
+          0.0125
+        ]
+      },
+      {
+        "key": "strabag|ag",
+        "display": "STRABAG AG",
+        "awarded": 408,
+        "modified": 6,
+        "share_shrunk": 0.0158,
+        "ci95": [
+          0.0061,
+          0.03
+        ]
+      },
+      {
+        "key": "peter gross rail|kg",
+        "display": "Peter Gross Rail GmbH & Co. KG",
+        "awarded": 15,
+        "modified": 4,
+        "share_shrunk": 0.2608,
+        "ci95": [
+          0.0893,
+          0.4846
+        ]
+      },
+      {
+        "key": "spitzke|se",
+        "display": "Spitzke SE",
+        "awarded": 324,
+        "modified": 4,
+        "share_shrunk": 0.0138,
+        "ci95": [
+          0.0042,
+          0.029
+        ]
+      },
+      {
+        "key": "db bahnbau gruppe|gmbh",
+        "display": "DB Bahnbau Gruppe GmbH",
+        "awarded": 573,
+        "modified": 4,
+        "share_shrunk": 0.0078,
+        "ci95": [
+          0.0024,
+          0.0165
+        ]
+      },
+      {
+        "key": "bahnbau weidlich|gmbh",
+        "display": "Bahnbau Weidlich GmbH",
+        "awarded": 2,
+        "modified": 3,
+        "share_shrunk": 0.8231,
+        "ci95": [
+          0.3958,
+          0.998
+        ]
+      },
+      {
+        "key": "umwelttechnik und wasserbau spezialtiefbau|gmbh",
+        "display": "Umwelttechnik und Wasserbau Spezialtiefbau GmbH",
+        "awarded": 8,
+        "modified": 3,
+        "share_shrunk": 0.3414,
+        "ci95": [
+          0.101,
+          0.6399
+        ]
+      },
+      {
+        "key": "salcef bau|gmbh",
+        "display": "Salcef Bau GmbH",
+        "awarded": 21,
+        "modified": 3,
+        "share_shrunk": 0.1505,
+        "ci95": [
+          0.0395,
+          0.3177
+        ]
+      },
+      {
+        "key": "itg ingenieur tief und gleisbau|gmbh",
+        "display": "ITG Ingenieur-, Tief- und Gleisbau GmbH",
+        "awarded": 56,
+        "modified": 3,
+        "share_shrunk": 0.0601,
+        "ci95": [
+          0.015,
+          0.1333
+        ]
+      },
+      {
+        "key": "strabag rail fahrleitungen|gmbh",
+        "display": "STRABAG Rail Fahrleitungen GmbH",
+        "awarded": 58,
+        "modified": 3,
+        "share_shrunk": 0.0581,
+        "ci95": [
+          0.0145,
+          0.129
+        ]
+      },
+      {
+        "key": "bug verkehrsbau|se",
+        "display": "BUG Verkehrsbau SE",
+        "awarded": 62,
+        "modified": 3,
+        "share_shrunk": 0.0545,
+        "ci95": [
+          0.0135,
+          0.1212
+        ]
+      },
+      {
+        "key": "hasselmann|gmbh",
+        "display": "Hasselmann GmbH",
+        "awarded": 117,
+        "modified": 3,
+        "share_shrunk": 0.0293,
+        "ci95": [
+          0.0072,
+          0.0661
+        ]
+      },
+      {
+        "key": "spl powerlines germany|gmbh",
+        "display": "SPL Powerlines Germany GmbH",
+        "awarded": 229,
+        "modified": 3,
+        "share_shrunk": 0.0151,
+        "ci95": [
+          0.0037,
+          0.0344
+        ]
+      },
+      {
+        "key": "max boegl stiftung|kg",
+        "display": "Max Bögl Stiftung & Co. KG",
+        "awarded": 480,
+        "modified": 3,
+        "share_shrunk": 0.0073,
+        "ci95": [
+          0.0018,
+          0.0165
+        ]
+      },
+      {
+        "key": "delta gebaeudetechnik|gmbh",
+        "display": "DELTA Gebäudetechnik GmbH",
+        "awarded": 1,
+        "modified": 2,
+        "share_shrunk": 0.7687,
+        "ci95": [
+          0.2694,
+          0.9972
+        ]
+      },
+      {
+        "key": "geck vodanovic|gmbh",
+        "display": "Geck Vodanovic GmbH",
+        "awarded": 2,
+        "modified": 2,
+        "share_shrunk": 0.5879,
+        "ci95": [
+          0.1589,
+          0.942
+        ]
+      },
+      {
+        "key": "bauhauf|gmbh",
+        "display": "BAUHAUF GmbH",
+        "awarded": 7,
+        "modified": 2,
+        "share_shrunk": 0.2702,
+        "ci95": [
+          0.0541,
+          0.5789
+        ]
+      },
+      {
+        "key": "sewe tief und rohrleitungsbau anlagentechnik|gmbh",
+        "display": "SeWe Tief-und Rohrleitungsbau Anlagentechnik GmbH",
+        "awarded": 8,
+        "modified": 2,
+        "share_shrunk": 0.2439,
+        "ci95": [
+          0.0479,
+          0.5329
+        ]
+      },
+      {
+        "key": "city schutz|gmbh",
+        "display": "City Schutz GmbH",
+        "awarded": 9,
+        "modified": 2,
+        "share_shrunk": 0.2222,
+        "ci95": [
+          0.0429,
+          0.4933
+        ]
+      },
+      {
+        "key": "proklima|gmbh",
+        "display": "Proklima GmbH",
+        "awarded": 14,
+        "modified": 2,
+        "share_shrunk": 0.1538,
+        "ci95": [
+          0.0283,
+          0.3584
+        ]
+      },
+      {
+        "key": "eab elektroanlagenbau gmbh rhein main|none",
+        "display": "EAB Elektroanlagenbau GmbH Rhein/Main",
+        "awarded": 15,
+        "modified": 2,
+        "share_shrunk": 0.1449,
+        "ci95": [
+          0.0265,
+          0.3396
+        ]
+      },
+      {
+        "key": "sell|gmbh",
+        "display": "Sell GmbH",
+        "awarded": 15,
+        "modified": 2,
+        "share_shrunk": 0.1449,
+        "ci95": [
+          0.0265,
+          0.3396
+        ]
+      },
+      {
+        "key": "eurovia beton|gmbh",
+        "display": "EUROVIA Beton GmbH",
+        "awarded": 17,
+        "modified": 2,
+        "share_shrunk": 0.1299,
+        "ci95": [
+          0.0235,
+          0.3074
+        ]
+      },
+      {
+        "key": "jaeger umwelt + verkehr gmbh +|kg",
+        "display": "Jaeger Umwelt + Verkehr GmbH + Co. KG",
+        "awarded": 20,
+        "modified": 2,
+        "share_shrunk": 0.1123,
+        "ci95": [
+          0.0201,
+          0.2691
+        ]
+      },
+      {
+        "key": "europten deutschland|gmbh",
+        "display": "Europten Deutschland GmbH",
+        "awarded": 21,
+        "modified": 2,
+        "share_shrunk": 0.1075,
+        "ci95": [
+          0.0192,
+          0.2583
+        ]
+      },
+      {
+        "key": "werkstaetten fuer denkmalpflege gmbh quedlinburg|none",
+        "display": "Werkstätten für Denkmalpflege GmbH Quedlinburg",
+        "awarded": 22,
+        "modified": 2,
+        "share_shrunk": 0.1031,
+        "ci95": [
+          0.0183,
+          0.2484
+        ]
+      },
+      {
+        "key": "soell geruestbau|gmbh",
+        "display": "Söll Gerüstbau GmbH",
+        "awarded": 24,
+        "modified": 2,
+        "share_shrunk": 0.0952,
+        "ci95": [
+          0.0168,
+          0.2306
+        ]
+      },
+      {
+        "key": "groetz|kg",
+        "display": "Grötz GmbH & Co. KG",
+        "awarded": 24,
+        "modified": 2,
+        "share_shrunk": 0.0952,
+        "ci95": [
+          0.0168,
+          0.2306
+        ]
+      },
+      {
+        "key": "swing tiefbau|gmbh",
+        "display": "Swing Tiefbau GmbH",
+        "awarded": 24,
+        "modified": 2,
+        "share_shrunk": 0.0952,
+        "ci95": [
+          0.0168,
+          0.2306
+        ]
+      },
+      {
+        "key": "r+s solutions|gmbh",
+        "display": "R+S solutions GmbH",
+        "awarded": 25,
+        "modified": 2,
+        "share_shrunk": 0.0917,
+        "ci95": [
+          0.0162,
+          0.2226
+        ]
+      },
+      {
+        "key": "technische gebaeudeausruestung tga|gmbh",
+        "display": "Technische Gebäudeausrüstung TGA GmbH",
+        "awarded": 25,
+        "modified": 2,
+        "share_shrunk": 0.0917,
+        "ci95": [
+          0.0162,
+          0.2226
+        ]
+      },
+      {
+        "key": "h f wiebe|kg",
+        "display": "H.F. Wiebe GmbH & Co. KG",
+        "awarded": 28,
+        "modified": 2,
+        "share_shrunk": 0.0826,
+        "ci95": [
+          0.0145,
+          0.2017
+        ]
+      },
+      {
+        "key": "caverion deutschland|gmbh",
+        "display": "Caverion Deutschland GmbH",
+        "awarded": 33,
+        "modified": 2,
+        "share_shrunk": 0.0709,
+        "ci95": [
+          0.0123,
+          0.1744
+        ]
+      },
+      {
+        "key": "gut gleisunterhaltungstechnik|gmbh",
+        "display": "GUT Gleisunterhaltungstechnik GmbH",
+        "awarded": 35,
+        "modified": 2,
+        "share_shrunk": 0.0671,
+        "ci95": [
+          0.0116,
+          0.1654
+        ]
+      },
+      {
+        "key": "geschwister balter|gmbh",
+        "display": "Geschwister Balter GmbH",
+        "awarded": 35,
+        "modified": 2,
+        "share_shrunk": 0.0671,
+        "ci95": [
+          0.0116,
+          0.1654
+        ]
+      },
+      {
+        "key": "iso basaran|gmbh",
+        "display": "ISO-BASARAN GmbH",
+        "awarded": 49,
+        "modified": 2,
+        "share_shrunk": 0.0488,
+        "ci95": [
+          0.0084,
+          0.1216
+        ]
+      },
+      {
+        "key": "porr|kg",
+        "display": "Porr GmbH & Co. KgaA",
+        "awarded": 64,
+        "modified": 2,
+        "share_shrunk": 0.0377,
+        "ci95": [
+          0.0064,
+          0.0947
+        ]
+      },
+      {
+        "key": "franz kassecker|gmbh",
+        "display": "Franz Kassecker GmbH",
+        "awarded": 71,
+        "modified": 2,
+        "share_shrunk": 0.0341,
+        "ci95": [
+          0.0058,
+          0.0858
+        ]
+      },
+      {
+        "key": "lindner|se",
+        "display": "Lindner SE",
+        "awarded": 75,
+        "modified": 2,
+        "share_shrunk": 0.0324,
+        "ci95": [
+          0.0055,
+          0.0815
+        ]
+      }
+    ]
+  }
 }
