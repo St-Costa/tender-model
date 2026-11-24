@@ -46,6 +46,11 @@ compares with the original value.
 *Check:* contractor found in ≥ 90% of the award notices; value semantics
 settled. If not, stop and record why.
 
+*Outcome (24 Nov 2026): GO — see [step0-spike.md](step0-spike.md).
+Contractor in 34/37 DE awards (92%); the value field mixes change and
+stale copy of the total, disambiguated in step 5 by the ratio rule. Links
+validate by buyer match (~90% usable).*
+
 ### 1. Resolve every link to a notice
 
 - Publication numbers: direct.
