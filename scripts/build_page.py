@@ -298,6 +298,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 CAUSE_LABEL = {
     "additional_works": "additional works",
     "unforeseen": "unforeseen circumstances",
+    "unknown": "no reason code given",
 }
 
 
@@ -327,7 +328,7 @@ def change_order_section(co: dict) -> str:
         return ""
     ms = co.get("modification_share", {})
     summary = ms.get("summary", {})
-    rates = summary.get("group_rates", {})
+    allr = ms.get("all_awards", {})
     notable = ms.get("notable", [])
     above = [r for r in notable if r["verdict"] == "above"]
     below = sorted((r for r in notable if r["verdict"] == "below"), key=lambda r: -r["awarded"])
@@ -409,8 +410,10 @@ def change_order_section(co: dict) -> str:
         '<div class="scroll"><table class="compact"><thead><tr><th>Contracts awarded in</th>'
         "<th>Deutsche Bahn</th><th>Other buyers</th></tr></thead>"
         f"<tbody>{year_rows}</tbody></table></div>"
-        '<p class="muted">Share of contracts with at least one published change order. Recent '
-        "contracts had less time to be modified.</p>"
+        '<p class="muted">Share of contracts with at least one published change order, all '
+        "awards whether or not the winner is published. Recent contracts had less time to be "
+        "modified. The firm comparison below uses the "
+        f"{num(ms['awards_denominator'])} awards won by a single named firm.</p>"
     )
     share_rows = "".join(
         f"<tr><td>{e(r['display'])}</td><td>{num(r['awarded'])}</td><td>{r['modified']}</td>"
@@ -430,7 +433,7 @@ def change_order_section(co: dict) -> str:
         for c in co["contractors"][:10]
     )
     buyer_rows = "".join(
-        f"<tr><td>{e(b['buyer'])}</td><td>{b['contracts']}</td><td>{b['mods']}</td>"
+        f"<tr><td>{e(b.get('display', b['buyer']))}</td><td>{b['contracts']}</td><td>{b['mods']}</td>"
         f"<td>{main_reason(b['causes'])}</td><td>{growth_cell(b)}</td></tr>"
         for b in co["buyers"][:8]
     )
@@ -452,11 +455,11 @@ of the Deutsche Bahn group publish {num(co.get("modifications_db", 0))} of them.
 or with no winner published; they count for buyers but are not attributed to any firm.</p>
 
 <h3>Whose contracts get changed</h3>
-<p>Of {num(ms["awards_denominator"])} construction contracts awarded to a single firm in
-{ms["award_years"][0]}–{ms["award_years"][-1]}, {num(ms["modified_in_denominator"])} have a
-change order published by the end of {ms["modification_years"][-1]}. The
-buyer matters more than the firm: {pct(rates.get("deutsche_bahn", 0), 1)} of Deutsche Bahn
-contracts against {pct(rates.get("other", 0), 1)} for all other buyers, and buyers differ
+<p>Of {num(ms["awards_all"])} construction contracts awarded in
+{ms["award_years"][0]}–{ms["award_years"][-1]}, {num(sum(g["modified"] for g in allr.values()))}
+have a change order published by the end of {ms["modification_years"][-1]}. The buyer matters
+more than the firm: {pct(allr["deutsche_bahn"]["share"], 1)} of Deutsche Bahn contracts against
+{pct(allr["other"]["share"], 1)} for all other buyers, and buyers differ
 widely within both groups. A firm that works for buyers who publish modifications looks "often
 modified" whatever it does, so each firm is compared with the share its own buyers predict:
 for each of its contracts, how often that buyer's other contracts were modified.</p>
@@ -471,10 +474,14 @@ the most modified contracts:</p>
 
 <h3>How often, why, and by how much</h3>
 <p>{pct(co["contracts_single_mod"] / co["contracts_modified"])} of the changed contracts have
-a single change order; the rest have several. Where the amount can be read
+a single change order, while the tenth with the most carry
+{pct(co.get("top_decile", {}).get("mod_share", 0))} of all change orders; {pct(co.get("top_decile", {}).get("db_share", 0))}
+of those contracts are Deutsche Bahn's. Where the amount can be read
 ({num(g.get("growth_n", 0))} modifications: totals before and after in the older notices, the
 change or the new total in the newer ones), the median change adds
-{pct(g.get("median_growth") or 0, 1)} to the contract value.</p>
+{pct(g.get("median_growth") or 0, 1)} to the contract value. The tables below count every
+contract a change order reaches, whatever year it was awarded, so their counts are larger than
+those of the 2022–2025 awards above.</p>
 <div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
 <th>Contracts changed</th><th>Change orders</th><th>Per contract</th><th>Main reason</th>
 <th>Median growth</th></tr></thead><tbody>{contractor_rows}</tbody></table></div>
@@ -541,7 +548,7 @@ def main() -> None:
         + f"<td>{pct(v['share_estimate_equals_winner'] or 0)}</td></tr>"
         for c, v in countries.items()
     )
-    cause_label = dict(CAUSES.values())
+    cause_label = dict(CAUSES.values()) | {"unknown": "no reason code given"}
     cause_rows = "".join(
         f"<tr><td>{e(cause_label.get(c, c.replace('_', ' ')))}</td><td>{num(n)}</td></tr>"
         for c, n in co.get("causes_all", {}).items()

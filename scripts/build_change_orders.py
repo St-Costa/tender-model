@@ -21,6 +21,8 @@ from pathlib import Path
 
 from tender_model.de_buyers import SAME_BUYER, buyer_key, is_deutsche_bahn
 from tender_model.de_identity import merge_unclassed
+from tender_model.eforms_original import api_form
+from tender_model.radar import CAUSES
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
@@ -42,12 +44,19 @@ def aggregate(ok: list[dict]):
         }
     )
     by_buyer: dict[str, dict] = defaultdict(
-        lambda: {"contracts": set(), "mods": 0, "causes": Counter(), "growths": []}
+        lambda: {
+            "contracts": set(),
+            "mods": 0,
+            "causes": Counter(),
+            "growths": [],
+            "spellings": Counter(),
+        }
     )
     for r in ok:
         ck = r.get("orig_pub") or r.get("resolved")
         bkey = buyer_key(r.get("mod_buyer"))
         b = by_buyer[bkey]
+        b["spellings"][r.get("mod_buyer") or bkey] += 1
         b["contracts"].add(ck)
         b["mods"] += 1
         b["causes"][r["cause"]] += 1
@@ -66,6 +75,21 @@ def aggregate(ok: list[dict]):
             if r.get("growth_used") is not None:
                 c["growths"].append((r["growth_source"], r["growth_used"]))
     return by_contractor, by_buyer
+
+
+def top_decile(ok: list[dict]) -> dict:
+    """The 10% of changed contracts with the most change orders: their share
+    of all change orders and the share of them let by Deutsche Bahn."""
+    per = Counter(r.get("orig_pub") for r in ok)
+    buyer = {r.get("orig_pub"): r.get("mod_buyer") for r in ok}
+    ranked = [p for p, _ in per.most_common()]
+    top = ranked[: max(1, len(ranked) // 10)]
+    return {
+        "mod_share": round(sum(per[p] for p in top) / sum(per.values()), 3) if per else 0.0,
+        "db_share": round(sum(is_deutsche_bahn(buyer[p]) for p in top) / len(top), 3)
+        if top
+        else 0.0,
+    }
 
 
 def growth_summary(growths: list[tuple[str, float]]) -> dict:
@@ -103,6 +127,7 @@ def tables(by_contractor, by_buyer):
         buyers.append(
             {
                 "buyer": key,
+                "display": c["spellings"].most_common(1)[0][0],
                 "contracts": n,
                 "mods": k,
                 "causes": dict(c["causes"]),
@@ -144,6 +169,7 @@ def main() -> None:
         ),
         "causes_all": dict(Counter(r["cause"] for r in per_mod.values()).most_common()),
         "modifications_usable": len(ok),
+        "top_decile": top_decile(ok),
         "contracts_modified": len(contracts),
         "contracts_single_mod": sum(
             1
@@ -181,40 +207,50 @@ def write_briefs(contractors: list[dict], ok: list[dict]) -> None:
     BRIEFS.mkdir(parents=True, exist_ok=True)
     for old in BRIEFS.glob("*.md"):  # picks change between runs; no stale briefs
         old.unlink()
+    label = dict(CAUSES.values()) | {"unknown": "no reason code given"}
     picks = [c for c in contractors if not c["consortium"] and c["contracts"] >= 3][:2]
     for c in picks:
         slug = re.sub(r"[^a-z0-9]+", "-", c["display"].lower()).strip("-")[:60]
-        mods = [r for r in ok if r.get("company_key") == c["key"]][:5]
+        own = [r for r in ok if r.get("company_key") == c["key"]]
+        years = sorted({r["mod"].split("-")[1] for r in own})
+        per_contract = Counter(r.get("orig_pub") for r in own)
         lines = [
             f"# {c['display']}",
             "",
-            f"German construction change orders in 2025: {c['mods']} modifications "
-            f"on {c['contracts']} contracts "
-            f"({c['mods_per_contract']} per contract).",
+            f"German construction change orders published {years[0]}–{years[-1]}: "
+            f"{num(c['mods'])} on {c['contracts']} contracts awarded to this firm alone "
+            f"({c['mods_per_contract']} per contract). {c['db_share']:.0%} come from "
+            "Deutsche Bahn group buyers.",
             "",
-            "## Causes",
+            "## Causes declared by the buyer",
             "",
         ]
         for cause, n in sorted(c["causes"].items(), key=lambda x: -x[1]):
-            lines.append(f"- {cause}: {n}")
+            lines.append(f"- {label.get(cause, cause.replace('_', ' '))}: {num(n)}")
         if c["median_growth"] is not None:
+            lines += [
+                "",
+                "## Growth",
+                "",
+                f"Median change {c['median_growth']:.1%} of the contract value, over the "
+                f"{c['growth_n']} change orders whose amount can be read.",
+            ]
+        lines += ["", "## Contracts with the most change orders", ""]
+        for pub, n in per_contract.most_common(3):
             lines.append(
-                f"- median growth where the amount is stated (n={c['growth_n']}): "
-                f"{c['median_growth']:.1%}"
-            )
-        lines += ["", "## Examples", ""]
-        for r in mods:
-            lines.append(
-                f"- mod {r['mod']} on {r.get('orig_pub') or r.get('resolved')}: "
-                f"{r['cause']} (https://ted.europa.eu/en/notice/{r['mod']})"
+                f"- {api_form(pub)}: {n} (https://ted.europa.eu/en/notice/{api_form(pub)})"
             )
         lines += [
             "",
-            "Source: TED modification notices; linked originals in "
-            "data/raw/change_orders_parsed.json.",
+            "Source: TED modification notices, each linked to the award of the contract it "
+            "changes. Generated by scripts/build_change_orders.py.",
         ]
         (BRIEFS / f"{slug}.md").write_text("\n".join(lines) + "\n")
         print(f"brief: {slug}.md")
+
+
+def num(x: int) -> str:
+    return f"{x:,}"
 
 
 if __name__ == "__main__":
