@@ -2160,6 +2160,23 @@
       "dispersion": 1.0,
       "expectation": "buyer"
     },
+    "sensitivity": [
+      {
+        "variant": "buyer groups only",
+        "firms_tested": 427,
+        "flagged": []
+      },
+      {
+        "variant": "at least 10 awards",
+        "firms_tested": 1376,
+        "flagged": []
+      },
+      {
+        "variant": "firm not left out",
+        "firms_tested": 427,
+        "flagged": []
+      }
+    ],
     "by_award_year": [
       {
         "year": "2022",

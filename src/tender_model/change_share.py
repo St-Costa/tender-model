@@ -126,9 +126,10 @@ def buyer_expected(
     buyer: dict[str, str],
     rates: dict[str, float],
     prior: float = BUYER_PRIOR,
+    leave_out: bool = True,
 ) -> dict[str, float]:
     """Expected share per firm from its buyers, the firm's own awards left
-    out of each buyer's rate."""
+    out of each buyer's rate (leave_out=False only as a sensitivity check)."""
     n_b: dict[str, int] = {}
     k_b: dict[str, int] = {}
     for key, pubs in awarded.items():
@@ -142,8 +143,8 @@ def buyer_expected(
         own_k: dict[str, int] = {}
         for p in pubs:
             b = buyer.get(p, "?")
-            own_n[b] = own_n.get(b, 0) + 1
-            own_k[b] = own_k.get(b, 0) + (p in kept[key])
+            own_n[b] = own_n.get(b, 0) + leave_out
+            own_k[b] = own_k.get(b, 0) + (leave_out and p in kept[key])
         total = 0.0
         for p in pubs:
             b = buyer.get(p, "?")
@@ -159,6 +160,7 @@ def share_table(
     group: dict[str, str] | None = None,
     min_awards: int = MIN_AWARDS,
     buyer: dict[str, str] | None = None,
+    leave_out: bool = True,
 ) -> tuple[dict, list[dict], int]:
     """Share modified per firm against the share expected from its buyers
     (group: publication -> buyer group, missing = "other"; buyer:
@@ -173,7 +175,9 @@ def share_table(
     dropped = sum(len(v) for v in modified.values()) - sum(len(v) for v in kept.values())
     tot_k = sum(len(v) for v in kept.values())
     tot_n = sum(len(v) for v in awarded.values())
-    by_buyer = buyer_expected(awarded, kept, group, buyer, rates) if buyer else None
+    by_buyer = (
+        buyer_expected(awarded, kept, group, buyer, rates, leave_out=leave_out) if buyer else None
+    )
     expect: dict[str, tuple[float, float]] = {}
     for key, pubs in awarded.items():
         e_group = sum(rates[group.get(p, "other")] for p in pubs) / len(pubs)

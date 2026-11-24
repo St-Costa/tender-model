@@ -101,6 +101,22 @@ def main() -> None:
             names.update(spellings.get(k, Counter()))
         r["display"] = names.most_common(1)[0][0] if names else r["key"]
 
+    # The verdicts under other reasonable choices: a finding that holds
+    # only under one specification is not reported as a finding.
+    variants = {
+        "buyer groups only": {"buyer": None},
+        "at least 10 awards": {"buyer": buyer_of, "min_awards": 10},
+        "firm not left out": {"buyer": buyer_of, "leave_out": False},
+    }
+    sensitivity = []
+    for label, kw in variants.items():
+        s_v, rows_v, _ = share_table(awarded, modified, group, **kw)
+        flagged = [r["key"] for r in rows_v if r["verdict"] in ("above", "below")]
+        sensitivity.append(
+            {"variant": label, "firms_tested": s_v["firms_tested"], "flagged": flagged}
+        )
+        print(f"sensitivity {label}: {s_v['firms_tested']} tested, {len(flagged)} flagged")
+
     # Share modified by award year and buyer group: the buyer effect at a
     # glance, and how recent contracts had less time to be modified.
     by_year: dict[tuple[str, str], list[int]] = {}
@@ -119,6 +135,7 @@ def main() -> None:
         "modified_in_denominator": n_mod,
         "modified_outside_denominator": dropped,
         "summary": summary,
+        "sensitivity": sensitivity,
         "by_award_year": [
             {"year": y, "group": g, "awards": n, "modified": k}
             for (y, g), (n, k) in sorted(by_year.items())

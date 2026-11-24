@@ -384,6 +384,14 @@ def change_order_section(co: dict) -> str:
             "predict: how often a contract is seen to change is a matter of who the buyer "
             "is, not who the contractor is, as far as these data can tell."
         )
+    sens = ms.get("sensitivity", [])
+    sens_text = (
+        " The answer is the same with "
+        + ", with ".join(e(v["variant"]) for v in sens)
+        + ("." if all(not v["flagged"] for v in sens) else ", except where noted in the data.")
+        if sens and all(not v["flagged"] for v in sens) == (not above and not below)
+        else ""
+    )
     cells = {(c["year"], c["group"]): c for c in ms.get("by_award_year", [])}
     year_rows = "".join(
         f"<tr><td>{y}</td>"
@@ -453,7 +461,7 @@ widely within both groups. A firm that works for buyers who publish modification
 modified" whatever it does, so each firm is compared with the share its own buyers predict:
 for each of its contracts, how often that buyer's other contracts were modified.</p>
 {year_table}
-<p>{verdict_text}{concentrated}{near_text}</p>
+<p>{verdict_text}{concentrated}{near_text}{sens_text}</p>
 <p class="muted">"Stand out" means a binomial test against the expected share, {disp_text},
 kept only if it survives the correction for testing that many firms (Benjamini–Hochberg, 5%
 false discovery rate). The range is the exact 95% interval of the share. Firms with the most
