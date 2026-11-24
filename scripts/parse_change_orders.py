@@ -33,7 +33,49 @@ OUT = RAW / "change_orders_parsed.json"
 
 
 def squash(s: str | None) -> str:
-    return re.sub(r"\s+", " ", (s or "").lower()).strip()
+    s = re.sub(r"[.,\-–—/()\":;]", " ", (s or "").lower())
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def is_db_group(name: str | None) -> bool:
+    s = squash(name)
+    return (
+        s.startswith("db ")
+        or "deutsche bahn" in s
+        or "infrago" in s
+        or "beschaffung infrastruktur" in s
+    )
+
+
+_STOP = {
+    "land",
+    "kreis",
+    "stadt",
+    "stadtverwaltung",
+    "der",
+    "die",
+    "das",
+    "den",
+    "dem",
+    "des",
+    "und",
+    "vertreten",
+    "durch",
+    "im",
+    "am",
+    "fuer",
+    "für",
+    "von",
+    "beim",
+    "zum",
+    "zur",
+    "bezeichnung",
+    "derzeit",
+}
+
+
+def _tokens(name: str | None) -> set[str]:
+    return {t for t in squash(name).split() if t not in _STOP and len(t) > 1}
 
 
 def buyer_grade(orig: str | None, mod: str | None) -> str:
@@ -44,6 +86,15 @@ def buyer_grade(orig: str | None, mod: str | None) -> str:
         return "exact"
     if a.startswith(b[:40]) or b.startswith(a[:40]):
         return "prefix"
+    ta, tb = _tokens(orig), _tokens(mod)
+    if len(ta) >= 2 and ta <= tb or len(tb) >= 2 and tb <= ta:
+        return "tokens"  # same authority, different word order or office
+    la = re.search(r"landratsamt (\w+)", a) or re.search(r"landratsamt (\w+)", b)
+    lb = re.search(r"landkreis (\w+)", b) or re.search(r"landkreis (\w+)", a)
+    if la and lb and la.group(1) == lb.group(1) and la.group(1) not in _STOP:
+        return "alias"  # district office vs district
+    if is_db_group(a) and is_db_group(b):
+        return "db_group"  # DB reorganisation (Netz -> InfraGO) and its buyers
     return "mismatch"
 
 
@@ -128,13 +179,14 @@ def main() -> None:
                 rows.append(row)
                 continue
             winners = api.vals(orig, "winner-name")
+            wheads = {normalize_de_name(w)["head"] for w in winners}
             row.update(
                 {
                     "status": "ok",
                     "orig_kind": "award",
                     "orig_buyer": (api.vals(orig, "buyer-name") or [None])[0],
-                    "contractor": winners[0] if winners else None,
-                    "contractor_ambiguous": len(set(winners)) > 1,
+                    "contractor": winners[0] if len(wheads) == 1 else None,
+                    "contractor_ambiguous": len(wheads) > 1,
                     "orig_value": first(
                         [
                             v
@@ -182,6 +234,7 @@ def main() -> None:
             names = [
                 c.get("officialname") for c in r.get("contractors", []) if c.get("officialname")
             ]
+            heads = {normalize_de_name(n)["head"] for n in names}
             distinct_vals = {v for _, v, _ in r.get("val_totals", []) if v and v > 1.0}
             proc = [v for v in r.get("proc_totals", []) if v and v > 1.0]
             row.update(
@@ -190,9 +243,11 @@ def main() -> None:
                     "orig_pub": pub,
                     "orig_kind": r.get("kind"),
                     "orig_form": r.get("form"),
-                    "contractor": names[0] if len(set(names)) == 1 else None,
-                    "contractor_ambiguous": len(set(names)) > 1,
-                    "n_contractors": len(set(names)),
+                    # Ambiguity on normalised heads: one firm spelled two ways
+                    # across lots is not ambiguous (step 6 hand-check).
+                    "contractor": names[0] if len(heads) == 1 else None,
+                    "contractor_ambiguous": len(heads) > 1,
+                    "n_contractor_heads": len(heads),
                     "orig_buyer": None,  # filled below from XML
                     "orig_value": proc[0]
                     if proc
@@ -215,21 +270,23 @@ def main() -> None:
         )
         if row.get("contractor"):
             norm = normalize_de_name(row["contractor"])
-            row["company_key"] = company_key(norm["head"], None)
+            row["company_key"] = company_key(norm["head"], norm["form_class"])
             # Postcode joined when the XML carried it (pre-eForms only).
             row["company_head"] = norm["head"]
             row["consortium"] = norm["consortium"]
         rows.append(row)
 
-    # Attach postcodes: re-read contractor blocks for pre-eForms ok rows.
+    # Postcodes are attributes, not part of the key: same-head rows with
+    # different office postcodes are branches of one firm (step 6 finding:
+    # e.g. Leonhard Weiss in 73037/74589/76316). The key stays head-only.
     for row in rows:
         pub = row.get("orig_pub") or (row.get("resolved") if row.get("status") == "ok" else None)
         r = parsed.get(pub, {}) if pub else {}
         for c in r.get("contractors", []) if isinstance(r, dict) else []:
             if c.get("officialname") == row.get("contractor") and c.get("postal_code"):
-                norm = normalize_de_name(row["contractor"])
-                row["company_key"] = company_key(norm["head"], c["postal_code"])
                 row["postal_code"] = c["postal_code"]
+                if c.get("town"):
+                    row["contractor_town"] = c["town"]
                 break
 
     ok = sum(1 for r in rows if r.get("status") == "ok")

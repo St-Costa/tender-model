@@ -18,6 +18,10 @@ uv run python scripts/fit_hierarchical.py                # → docs/model/hierar
 uv run python scripts/europe_dispersion.py               # → docs/model/europe.json (≈ 5 min, bootstrap)
 uv run python scripts/build_accounts.py                  # → docs/output/accounts.json, briefs/
 uv run python scripts/build_radar.py                     # → docs/output/radar.json
+uv run python scripts/resolve_change_orders.py           # steps 1-2: links → data/raw/change_orders_links.json
+uv run python scripts/download_change_orders.py          # step 3: originals → data/raw/xml_de/, deu_orig_eforms.json
+uv run python scripts/parse_change_orders.py             # steps 4-6: → data/raw/change_orders_parsed.json
+uv run python scripts/build_change_orders.py             # step 7: → docs/output/change_orders.json, change-orders/
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```

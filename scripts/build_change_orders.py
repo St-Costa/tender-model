@@ -50,7 +50,10 @@ def gamma_poisson_prior(pairs: list[tuple[int, int]]) -> tuple[float, float]:
 def main() -> None:
     rows = json.loads((RAW / "change_orders_parsed.json").read_text())
     ok = [
-        r for r in rows if r.get("status") == "ok" and r.get("buyer_match") in ("exact", "prefix")
+        r
+        for r in rows
+        if r.get("status") == "ok"
+        and r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
     ]
     print(f"parsed: {len(rows)}, usable: {len(ok)}")
 
@@ -62,6 +65,7 @@ def main() -> None:
             "causes": Counter(),
             "growths": [],
             "buyers": Counter(),
+            "spellings": Counter(),
             "db_mods": 0,
         }
     )
@@ -81,7 +85,7 @@ def main() -> None:
             b["growths"].append(r["growth"])
         if r.get("contractor") and not r.get("contractor_ambiguous"):
             c = by_contractor[r["company_key"]]
-            c["display"] = r["contractor"]
+            c["spellings"][r["contractor"]] += 1
             c["contracts"].add(ck)
             c["mods"] += 1
             c["causes"][r["cause"]] += 1
@@ -102,7 +106,7 @@ def main() -> None:
         contractors.append(
             {
                 "key": key,
-                "display": c["display"],
+                "display": c["spellings"].most_common(1)[0][0],
                 "consortium": c["consortium"],
                 "contracts": n,
                 "mods": k,

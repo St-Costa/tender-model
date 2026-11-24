@@ -54,10 +54,14 @@ validate by buyer match (~90% usable).*
 ### 1. Resolve every link to a notice
 
 - Publication numbers: direct.
-- UUIDs: they are eForms procedure identifiers; find the notices with
-  `procedure-identifier = <uuid>` in the search API.
+- UUIDs: they are the previous notice's eForms notice-id plus a lot suffix;
+  strip the suffix and resolve via `notice-identifier = <uuid>`
+  (corrected from procedure-identifier in step 0; see step0-spike record).
 
 *Check:* share of modifications resolved, by link type.
+
+*Outcome: 7,590/7,606 resolved (99.8%); 9 UUIDs unresolvable (deleted or
+out of window).*
 
 ### 2. From contract notice to award
 
@@ -67,6 +71,9 @@ award notice's reference to the earlier publication; where there is none,
 report the modification as unattributed rather than guess by title.
 
 *Check:* share of links ending at an award, by year.
+
+*Outcome: 6,562 end at an award; 1,012 land on notices with no award in
+corpus (OJ follow, unattributed); 9 XML + 7 eForms originals missing.*
 
 ### 3. Download the originals
 
@@ -78,6 +85,10 @@ report the modification as unattributed rather than guess by title.
 
 *Check:* every resolved award has a cached file; failures counted.
 
+*Outcome: 1,088 + 94 cached XML, 8 × 404 placeholders; 576 eForms
+originals via API (2025 awards already local). Universe is 1,511 pub links
++ 441 UUIDs, not ~4,200.*
+
 ### 4. Parser for the old forms
 
 A tested parser (fixtures from step 0) for the pre-eForms award forms:
@@ -86,6 +97,9 @@ number of tenders, lot. Same style as `tender_model.multilot`.
 
 *Check:* tests on fixtures; on the spike sample, parsed values match the
 readable notice page.
+
+*Outcome: `tender_model/old_award.py` + `tests/test_old_award.py`
+(F03/F06 awards, notices, unsuccessful lots, OJ refs, contracting buyer).*
 
 ### 5. Value of a modification
 
@@ -96,6 +110,10 @@ compute contract growth = change / original value, with placeholders
 *Check:* a hand-checked sample of 20 modifications against the readable
 pages.
 
+*Outcome: ratio rule confirmed — see [step5-values.md](step5-values.md)
+(case 1 exact to the cent). Growth shown only for the delta/new-total
+subset; copies carry no price information.*
+
 ### 6. German company identity
 
 There is no organisation number as in Sweden. Normalise names (legal forms
@@ -104,6 +122,11 @@ normalised name plus postcode, and use the national ID where the notice has
 one. Optional: GLEIF (LEI) for large groups.
 
 *Check:* 100 random merges checked by hand; precision reported.
+
+*Outcome: only 29 multi-spelling merges exist; 29/29 correct — see
+[step6-identity.md](step6-identity.md). Deviations: head + legal-form
+class (not postcode, which fragments branches); ambiguity on normalised
+heads.*
 
 ### 7. Analysis and outputs
 
@@ -117,6 +140,11 @@ Outputs: a contractor table, a buyer table, two example briefs, a page
 section replacing the appendix.
 
 *Check:* numbers regenerate from the pipeline; limits stated on the page.
+
+*Outcome: `docs/output/change_orders.json` (720 companies, 181 buyers),
+two briefs, page section with contractor/buyer tables. DB share is 79%.
+Limits on the page: 34% unattributed contractors, growth only where both
+values are real.*
 
 ### 8. The heavy part: all contracts, not only modified ones (optional)
 
@@ -132,6 +160,9 @@ request per notice would make it feasible.
 
 *Check:* denominator built for at least 2022–2023; share of contracts
 modified per contractor, with intervals.
+
+*Status: bulk check done — monthly packages (`ted.europa.eu/packages/monthly/{yyyy-n}`,
+anonymous, back to 1993) make it feasible. Not implemented (optional).*
 
 ### 9. Finer causes from the text (optional)
 

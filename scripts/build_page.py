@@ -301,6 +301,10 @@ def main() -> None:
     acc = load(OUTPUT / "accounts.json")
     signal = load(OUTPUT / "weekly_signal.json")
     radar = load(OUTPUT / "radar.json")
+    try:
+        co = load(OUTPUT / "change_orders.json")
+    except FileNotFoundError:
+        co = {}
 
     market = acc["market"]
     base = acc["scenarios"]["base"]
@@ -344,6 +348,36 @@ def main() -> None:
         for c in radar["causes"]
         if c["count"] >= 10
     )
+    if co:
+        co_rows = "".join(
+            f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
+            f"<td>{c['rate_shrunk']}</td>"
+            f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(c['causes'].items(), key=lambda x: -x[1]))}</td>"
+            f"<td>{f'{c["median_growth"]:.1%} (n={c["growth_n"]})' if c['median_growth'] is not None else '–'}</td></tr>"
+            for c in co["contractors"][:10]
+        )
+        co_buyers = "".join(
+            f"<tr><td>{e(b['buyer'])}</td><td>{b['contracts']}</td><td>{b['mods']}</td>"
+            f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(b['causes'].items(), key=lambda x: -x[1]))}</td></tr>"
+            for b in co["buyers"][:8]
+        )
+        co_section = f"""<p>Of those, {num(co["modifications_usable"])} link to their original
+contract ({num(co["contracts_modified"])} distinct contracts, 99.8% of links resolved, buyer-checked).
+{num(co["unattributed_contractor"])} modifications sit on multi-firm lots or unpublished winners and
+stay unattributed. Deutsche Bahn accounts for {co["db_share"]:.0%}.</p>
+<p class="muted">Modifications per modified contract, shrunk with a gamma–Poisson prior
+(a={co["prior"]["a"]}, b={co["prior"]["b"]}) so small contractors are not ranked on one
+contract. Growth is the change over the original value, shown only where both are real
+values (median of the usable cases); the value field is a stale copy of the total in
+most notices.</p>
+<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th><th>Contracts</th>
+<th>Mods</th><th>Mods/contract</th><th>Reasons</th><th>Median growth</th></tr></thead>
+<tbody>{co_rows}</tbody></table></div>
+<div class="scroll"><table class="compact"><thead><tr><th>Buyer</th><th>Contracts</th>
+<th>Mods</th><th>Reasons</th></tr></thead>
+<tbody>{co_buyers}</tbody></table></div>"""
+    else:
+        co_section = ""
     tenders = signal["tenders"]
 
     page = f"""<!doctype html>
@@ -469,8 +503,9 @@ contract value copied after the award) are left out:
 <h2>Appendix: change orders in Germany</h2>
 <p>Germany publishes contract modifications: {num(radar["modifications"])} for construction in
 {radar["year"]}, each with the reason the buyer gives. Companies of the Deutsche Bahn group
-publish {num(radar["deutsche_bahn"])} of them. Only {radar["linked_to_2025_award"]} can be
-linked to an award from the same year, so contractor-level figures need older awards first.</p>
+publish {num(radar["deutsche_bahn"])} of them.</p>
+{co_section}
+<p>By declared reason:</p>
 <table class="compact"><thead><tr><th>Reason given by the buyer</th><th>Count</th></tr></thead>
 <tbody>{cause_rows}</tbody></table>
 

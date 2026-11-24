@@ -15,11 +15,19 @@ _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 
 # Trailing legal-form phrases, applied repeatedly ("gmbh & co kg",
 # "gmbh und co kgaa", "ag", ...). Ampersands are kept until the end so the
-# multi-token forms match.
-_LEGAL_TAIL = re.compile(
-    r"\s(gmbh(\s*(und|&)\s*co\s*(kg|kgaa|ohg|mbh)?)?"
-    r"|co\s*kg|ag|se|ug|gbr|kgaa|ohg|ev|eg|mbh)\s*$"
-)
+# multi-token forms match. Each alternative carries its class so that
+# distinct legal entities sharing a head (STRABAG AG vs STRABAG GmbH) do
+# not merge.
+_LEGAL_TAILS = [
+    (re.compile(r"\s(gmbh\s*(und|&)\s*co\s*(kg|kgaa|ohg|mbh))\s*$"), "kg"),
+    (re.compile(r"\s(co\s*kg|kg|kgaa|ohg)\s*$"), "kg"),
+    (re.compile(r"\s(gmbh|ug|gbr|mbh)\s*$"), "gmbh"),
+    (re.compile(r"\sag\s*$"), "ag"),
+    (re.compile(r"\sse\s*$"), "se"),
+    (re.compile(r"\s(ev|eg)\s*$"), "ev"),
+    # Generic activity suffix, like Swedish "(publ)".
+    (re.compile(r"\s(bauunternehmung|bauunternehmen)\s*$"), None),
+]
 
 _BRANCH = re.compile(r"\bniederlassung\b.*$", re.I)
 _CONSORTIUM = re.compile(r"^(arge|bietergemeinschaft|arbeitsgemeinschaft)\b", re.I)
@@ -42,24 +50,36 @@ def normalize_de_name(name: str) -> dict:
         s, branch = s[: m.start()], m.group(0)
     s = re.sub(r"[.,()\-/;:\"]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
+    form_class: str | None = None
     prev = None
     while prev != s:
         prev = s
-        s = _LEGAL_TAIL.sub("", s).strip()
+        for rx, cls in _LEGAL_TAILS:
+            if rx.search(s):
+                s = rx.sub("", s).strip()
+                if cls is not None:
+                    form_class = cls
     # A lone "&"/"co" left over from a legal form goes too.
     s = re.sub(r"\s(&|und co|co)\s*$", "", s).strip()
     head = re.sub(r"\s+", " ", s.replace("&", " und ")).strip()
     flat = _squash(name)
     return {
         "head": head,
+        "form_class": form_class or "none",
         "branch": _squash(branch) if branch else None,
         "consortium": bool(_CONSORTIUM.match(flat)),
     }
 
 
-def company_key(head: str, postal_code: str | None) -> str:
-    """Grouping key: normalised head name plus postcode."""
-    return f"{head}|{(postal_code or '').strip()}"
+def company_key(head: str, form_class: str | None = None) -> str:
+    """Grouping key: normalised head plus legal-form class.
+
+    The class keeps distinct entities apart (STRABAG AG vs STRABAG GmbH);
+    postcodes are attributes, not key parts: same-head rows with different
+    office postcodes are branches of one firm (e.g. Leonhard Weiss in
+    73037/74589/76316).
+    """
+    return f"{head}|{form_class or 'none'}"
 
 
 def group_contractors(records: list[dict]) -> dict[str, dict]:
@@ -71,7 +91,7 @@ def group_contractors(records: list[dict]) -> dict[str, dict]:
     groups: dict[str, dict] = {}
     for r in records:
         norm = normalize_de_name(r.get("name", ""))
-        key = company_key(norm["head"], r.get("postal_code"))
+        key = company_key(norm["head"], norm["form_class"])
         g = groups.setdefault(
             key,
             {
