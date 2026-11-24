@@ -259,6 +259,15 @@ one buying outside help at the high end, and the published surveys find the
 share higher on smaller projects. It is an order of magnitude for a sales
 conversation, labelled as such, not a measurement.
 
+The lead list sets that cost against the value the company won (wins ×
+the median value of the contracts it won), and colours it against a typical
+contractor margin of 3% (Veidekke's construction barometer and the large
+groups' contracting segments, [thresholds.md](thresholds.md)). Above 3%,
+the lost bids cost more than the won ones earn: at the company's own win
+rate, the expected value of a bid is negative. This is the decision rule of
+section 4 (bid if win chance × margin > bid cost) seen from the company's
+side. Their own margin is not known; the call is where it gets asked.
+
 ## 5. Europe: more bidders, lower winning bids
 
 With Gumbel bid noise of scale s, the winning log bid sits s·(ln n + γ)

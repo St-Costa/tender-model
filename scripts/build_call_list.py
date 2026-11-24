@@ -42,6 +42,8 @@ MAX_COLD = 10
 RIVAL_MIN_CHANCE = 0.10
 # Bid cost as a share of contract value: published range (docs/model/thresholds.md).
 LOW_RATE, HIGH_RATE = 0.005, 0.010
+# Typical operating margin of Swedish contractors (docs/model/thresholds.md).
+MARGIN = 0.03
 # "This year": tenders published in 2026 (to 23 Nov), against 2024-2025.
 CURRENT_YEAR = 2026
 # Last day of the award data.
@@ -102,24 +104,37 @@ def market(tenders: list[dict]) -> dict:
 
 
 def lost_bid_cost(firm: str, tenders: list[dict]) -> dict | None:
-    """Rough range of what the lost bids cost to prepare.
+    """Rough range of what the lost bids cost to prepare, and its share of the value won.
 
     Not measured: no data on a company's own bid costs exists in TED. It
     applies the published range of bid cost as a share of contract value
     (0.5-1.0% for Swedish fixed-price tenders, interview study; 0.57% UK
     survey average; docs/model/thresholds.md) to the company's median
-    contract value (the median, so one huge framework does not dominate).
+    contract value. The value won is wins x the median value of the contracts
+    it won. Medians, so one huge framework ceiling does not dominate.
+
+    Share of value won above the typical margin (MARGIN) means the lost bids
+    cost more than the won ones earn: a negative expected value per bid.
     """
-    values = [t["value"] for t in tenders if firm in t["tenderers"] and t["value"]]
-    lost = sum(1 for t in tenders if firm in t["tenderers"] and t["winner"] != firm)
+    mine = [t for t in tenders if firm in t["tenderers"]]
+    values = [t["value"] for t in mine if t["value"]]
+    won_values = [t["value"] for t in mine if t["winner"] == firm and t["value"]]
+    lost = sum(1 for t in mine if t["winner"] != firm)
+    wins = len(mine) - lost
     if not values:
         return None
     median = statistics.median(values)
+    low = lost * LOW_RATE * median / 1e6
+    high = lost * HIGH_RATE * median / 1e6
+    won = wins * statistics.median(won_values) / 1e6 if won_values else 0.0
     return {
         "lost": lost,
         "median_contract_msek": median / 1e6,
-        "low_msek": lost * LOW_RATE * median / 1e6,
-        "high_msek": lost * HIGH_RATE * median / 1e6,
+        "low_msek": low,
+        "high_msek": high,
+        "value_won_msek": won,
+        "share_low": low / won if won else None,
+        "share_high": high / won if won else None,
     }
 
 
@@ -377,6 +392,7 @@ def main() -> None:
     costs = [c for c in (lost_bid_cost(a["firm"], tenders) for a in pool) if c]
     ctx["market"]["lost_cost_low"] = statistics.mean(c["low_msek"] for c in costs)
     ctx["market"]["lost_cost_high"] = statistics.mean(c["high_msek"] for c in costs)
+    ctx["market"]["margin"] = MARGIN
     leads = [x for x in (entry(a, ctx) for a in pool) if x["angles"]]
     leads.sort(key=K.sort_key)
     # All hot and warm leads; the strongest cold ones (by lost bids a year).

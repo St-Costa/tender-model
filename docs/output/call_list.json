@@ -13,7 +13,8 @@
     "companies": 305,
     "quality_share": 0.2651527266911882,
     "lost_cost_low": 3.941613016789668,
-    "lost_cost_high": 7.883226033579336
+    "lost_cost_high": 7.883226033579336,
+    "margin": 0.03
   },
   "propensity_test": {
     "auc_table": 0.9078476219312297,
@@ -80,7 +81,10 @@
         "lost": 21,
         "median_contract_msek": 80.016,
         "low_msek": 8.40168,
-        "high_msek": 16.80336
+        "high_msek": 16.80336,
+        "value_won_msek": 1040.0,
+        "share_low": 0.008078538461538462,
+        "share_high": 0.016157076923076923
       },
       "now": null
     },
@@ -148,7 +152,10 @@
         "lost": 20,
         "median_contract_msek": 200.0,
         "low_msek": 20.0,
-        "high_msek": 40.0
+        "high_msek": 40.0,
+        "value_won_msek": 1080.0,
+        "share_low": 0.018518518518518517,
+        "share_high": 0.037037037037037035
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -235,7 +242,10 @@
         "lost": 23,
         "median_contract_msek": 64.041826,
         "low_msek": 7.36480999,
-        "high_msek": 14.72961998
+        "high_msek": 14.72961998,
+        "value_won_msek": 163.075788,
+        "share_low": 0.04516188503715831,
+        "share_high": 0.09032377007431662
       },
       "now": {
         "buyer": "Norrtälje Vatten & Avfall AB",
@@ -328,7 +338,10 @@
         "lost": 52,
         "median_contract_msek": 200.0,
         "low_msek": 52.0,
-        "high_msek": 104.0
+        "high_msek": 104.0,
+        "value_won_msek": 4400.0,
+        "share_low": 0.011818181818181818,
+        "share_high": 0.023636363636363636
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -427,7 +440,10 @@
         "lost": 46,
         "median_contract_msek": 246.0,
         "low_msek": 56.58,
-        "high_msek": 113.16
+        "high_msek": 113.16,
+        "value_won_msek": 4446.0,
+        "share_low": 0.01272604588394062,
+        "share_high": 0.02545209176788124
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -520,7 +536,10 @@
         "lost": 36,
         "median_contract_msek": 118.254253,
         "low_msek": 21.28576554,
-        "high_msek": 42.57153108
+        "high_msek": 42.57153108,
+        "value_won_msek": 3208.388736,
+        "share_low": 0.006634409758755617,
+        "share_high": 0.013268819517511235
       },
       "now": {
         "buyer": "Telge Inköp AB",
@@ -600,7 +619,10 @@
         "lost": 22,
         "median_contract_msek": 160.0,
         "low_msek": 17.6,
-        "high_msek": 35.2
+        "high_msek": 35.2,
+        "value_won_msek": 2800.0,
+        "share_low": 0.006285714285714286,
+        "share_high": 0.012571428571428572
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -686,7 +708,10 @@
         "lost": 31,
         "median_contract_msek": 63.995657,
         "low_msek": 9.919326835,
-        "high_msek": 19.83865367
+        "high_msek": 19.83865367,
+        "value_won_msek": 1300.0,
+        "share_low": 0.0076302514115384615,
+        "share_high": 0.015260502823076923
       },
       "now": {
         "buyer": "Telge Inköp AB",
@@ -778,7 +803,10 @@
         "lost": 40,
         "median_contract_msek": 180.0,
         "low_msek": 36.0,
-        "high_msek": 72.0
+        "high_msek": 72.0,
+        "value_won_msek": 735.086748,
+        "share_low": 0.04897381172759219,
+        "share_high": 0.09794762345518437
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -864,7 +892,10 @@
         "lost": 20,
         "median_contract_msek": 122.514458,
         "low_msek": 12.2514458,
-        "high_msek": 24.5028916
+        "high_msek": 24.5028916,
+        "value_won_msek": 687.84,
+        "share_low": 0.01781147621539893,
+        "share_high": 0.03562295243079786
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -956,7 +987,10 @@
         "lost": 43,
         "median_contract_msek": 96.5,
         "low_msek": 20.7475,
-        "high_msek": 41.495
+        "high_msek": 41.495,
+        "value_won_msek": 344.7,
+        "share_low": 0.060190020307513775,
+        "share_high": 0.12038004061502755
       },
       "now": {
         "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
@@ -1048,7 +1082,10 @@
         "lost": 35,
         "median_contract_msek": 89.7835,
         "low_msek": 15.712112500000002,
-        "high_msek": 31.424225000000003
+        "high_msek": 31.424225000000003,
+        "value_won_msek": 985.237,
+        "share_low": 0.015947546123420052,
+        "share_high": 0.031895092246840104
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -1128,7 +1165,10 @@
         "lost": 29,
         "median_contract_msek": 68.0683705,
         "low_msek": 9.8699137225,
-        "high_msek": 19.739827445
+        "high_msek": 19.739827445,
+        "value_won_msek": 558.23661,
+        "share_low": 0.017680520312883096,
+        "share_high": 0.03536104062576619
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -1208,7 +1248,10 @@
         "lost": 22,
         "median_contract_msek": 83.3,
         "low_msek": 9.163,
-        "high_msek": 18.326
+        "high_msek": 18.326,
+        "value_won_msek": 295.0,
+        "share_low": 0.03106101694915254,
+        "share_high": 0.06212203389830508
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -1294,7 +1337,10 @@
         "lost": 37,
         "median_contract_msek": 72.537066,
         "low_msek": 13.41935721,
-        "high_msek": 26.83871442
+        "high_msek": 26.83871442,
+        "value_won_msek": 258.7448,
+        "share_low": 0.05186329236374992,
+        "share_high": 0.10372658472749983
       },
       "now": {
         "buyer": "Fastighetskontoret",
@@ -1368,7 +1414,10 @@
         "lost": 29,
         "median_contract_msek": 65.0,
         "low_msek": 9.425,
-        "high_msek": 18.85
+        "high_msek": 18.85,
+        "value_won_msek": 247.008785,
+        "share_low": 0.03815653763083771,
+        "share_high": 0.07631307526167543
       },
       "now": null
     },
@@ -1423,7 +1472,10 @@
         "lost": 28,
         "median_contract_msek": 0.57382,
         "low_msek": 0.0803348,
-        "high_msek": 0.1606696
+        "high_msek": 0.1606696,
+        "value_won_msek": 10.83348,
+        "share_low": 0.007415419606626864,
+        "share_high": 0.014830839213253727
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -1503,7 +1555,10 @@
         "lost": 24,
         "median_contract_msek": 65.0,
         "low_msek": 7.8,
-        "high_msek": 15.6
+        "high_msek": 15.6,
+        "value_won_msek": 158.421,
+        "share_low": 0.04923589675611188,
+        "share_high": 0.09847179351222377
       },
       "now": null
     },
@@ -1564,7 +1619,10 @@
         "lost": 24,
         "median_contract_msek": 120.0,
         "low_msek": 14.4,
-        "high_msek": 28.8
+        "high_msek": 28.8,
+        "value_won_msek": 280.0,
+        "share_low": 0.05142857142857143,
+        "share_high": 0.10285714285714286
       },
       "now": {
         "buyer": "Umeå Hamn AB",
@@ -1644,7 +1702,10 @@
         "lost": 24,
         "median_contract_msek": 141.448322,
         "low_msek": 16.973798640000002,
-        "high_msek": 33.947597280000004
+        "high_msek": 33.947597280000004,
+        "value_won_msek": 2396.8476,
+        "share_low": 0.007081717936509606,
+        "share_high": 0.014163435873019213
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -1718,7 +1779,10 @@
         "lost": 24,
         "median_contract_msek": 102.0,
         "low_msek": 12.24,
-        "high_msek": 24.48
+        "high_msek": 24.48,
+        "value_won_msek": 2100.0,
+        "share_low": 0.005828571428571429,
+        "share_high": 0.011657142857142857
       },
       "now": null
     },
@@ -1779,7 +1843,10 @@
         "lost": 21,
         "median_contract_msek": 121.55,
         "low_msek": 12.76275,
-        "high_msek": 25.5255
+        "high_msek": 25.5255,
+        "value_won_msek": 400.0,
+        "share_low": 0.031906875,
+        "share_high": 0.06381375
       },
       "now": {
         "buyer": "Serviceförvaltningen (SEF)",
@@ -1849,7 +1916,10 @@
         "lost": 20,
         "median_contract_msek": 47.7,
         "low_msek": 4.77,
-        "high_msek": 9.54
+        "high_msek": 9.54,
+        "value_won_msek": 69.0,
+        "share_low": 0.06913043478260869,
+        "share_high": 0.13826086956521738
       },
       "now": null
     },
@@ -1904,7 +1974,10 @@
         "lost": 20,
         "median_contract_msek": 166.484076,
         "low_msek": 16.648407600000002,
-        "high_msek": 33.296815200000005
+        "high_msek": 33.296815200000005,
+        "value_won_msek": 2710.503,
+        "share_low": 0.006142183793930499,
+        "share_high": 0.012284367587860999
       },
       "now": null
     },
@@ -1971,7 +2044,10 @@
         "lost": 18,
         "median_contract_msek": 103.8821605,
         "low_msek": 9.349394445,
-        "high_msek": 18.69878889
+        "high_msek": 18.69878889,
+        "value_won_msek": 810.33,
+        "share_low": 0.011537761708192958,
+        "share_high": 0.023075523416385916
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -2051,7 +2127,10 @@
         "lost": 16,
         "median_contract_msek": 42.381,
         "low_msek": 3.39048,
-        "high_msek": 6.78096
+        "high_msek": 6.78096,
+        "value_won_msek": 462.776545,
+        "share_low": 0.00732638686344832,
+        "share_high": 0.01465277372689664
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -2121,7 +2200,10 @@
         "lost": 15,
         "median_contract_msek": 87.0,
         "low_msek": 6.525,
-        "high_msek": 13.05
+        "high_msek": 13.05,
+        "value_won_msek": 846.0,
+        "share_low": 0.007712765957446809,
+        "share_high": 0.015425531914893618
       },
       "now": null
     },
@@ -2176,7 +2258,10 @@
         "lost": 20,
         "median_contract_msek": 5.88619,
         "low_msek": 0.588619,
-        "high_msek": 1.177238
+        "high_msek": 1.177238,
+        "value_won_msek": 39.762041,
+        "share_low": 0.01480354089469401,
+        "share_high": 0.02960708178938802
       },
       "now": null
     },
@@ -2237,7 +2322,10 @@
         "lost": 18,
         "median_contract_msek": 48.0,
         "low_msek": 4.32,
-        "high_msek": 8.64
+        "high_msek": 8.64,
+        "value_won_msek": 104.0,
+        "share_low": 0.04153846153846154,
+        "share_high": 0.08307692307692308
       },
       "now": null
     },
@@ -2292,7 +2380,10 @@
         "lost": 18,
         "median_contract_msek": 100.0,
         "low_msek": 9.0,
-        "high_msek": 18.0
+        "high_msek": 18.0,
+        "value_won_msek": 300.0,
+        "share_low": 0.03,
+        "share_high": 0.06
       },
       "now": null
     },
@@ -2341,7 +2432,10 @@
         "lost": 17,
         "median_contract_msek": 5.0,
         "low_msek": 0.42500000000000004,
-        "high_msek": 0.8500000000000001
+        "high_msek": 0.8500000000000001,
+        "value_won_msek": 0.0,
+        "share_low": null,
+        "share_high": null
       },
       "now": null
     },
@@ -2396,7 +2490,10 @@
         "lost": 17,
         "median_contract_msek": 182.845,
         "low_msek": 15.541825000000001,
-        "high_msek": 31.083650000000002
+        "high_msek": 31.083650000000002,
+        "value_won_msek": 654.607004,
+        "share_low": 0.023742222287618544,
+        "share_high": 0.04748444457523709
       },
       "now": null
     },
@@ -2457,7 +2554,10 @@
         "lost": 17,
         "median_contract_msek": 78.290031,
         "low_msek": 6.654652635000001,
-        "high_msek": 13.309305270000001
+        "high_msek": 13.309305270000001,
+        "value_won_msek": 180.0,
+        "share_low": 0.03697029241666667,
+        "share_high": 0.07394058483333334
       },
       "now": null
     },
@@ -2512,7 +2612,10 @@
         "lost": 17,
         "median_contract_msek": 125.0,
         "low_msek": 10.625,
-        "high_msek": 21.25
+        "high_msek": 21.25,
+        "value_won_msek": 450.0,
+        "share_low": 0.02361111111111111,
+        "share_high": 0.04722222222222222
       },
       "now": null
     },
@@ -2573,7 +2676,10 @@
         "lost": 16,
         "median_contract_msek": 3.444,
         "low_msek": 0.27552,
-        "high_msek": 0.55104
+        "high_msek": 0.55104,
+        "value_won_msek": 11.595,
+        "share_low": 0.023761966364812415,
+        "share_high": 0.04752393272962483
       },
       "now": null
     },
@@ -2628,7 +2734,10 @@
         "lost": 15,
         "median_contract_msek": 68.17121,
         "low_msek": 5.11284075,
-        "high_msek": 10.2256815
+        "high_msek": 10.2256815,
+        "value_won_msek": 217.587,
+        "share_low": 0.02349791462725255,
+        "share_high": 0.0469958292545051
       },
       "now": null
     },
@@ -2683,7 +2792,10 @@
         "lost": 15,
         "median_contract_msek": 126.474,
         "low_msek": 9.48555,
-        "high_msek": 18.9711
+        "high_msek": 18.9711,
+        "value_won_msek": 330.0,
+        "share_low": 0.02874409090909091,
+        "share_high": 0.05748818181818182
       },
       "now": null
     }
@@ -2765,7 +2877,10 @@
         "lost": 146,
         "median_contract_msek": 150.0,
         "low_msek": 109.5,
-        "high_msek": 219.0
+        "high_msek": 219.0,
+        "value_won_msek": 7800.0,
+        "share_low": 0.014038461538461538,
+        "share_high": 0.028076923076923076
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -2864,7 +2979,10 @@
         "lost": 126,
         "median_contract_msek": 115.0,
         "low_msek": 72.45,
-        "high_msek": 144.9
+        "high_msek": 144.9,
+        "value_won_msek": 7350.0,
+        "share_low": 0.009857142857142858,
+        "share_high": 0.019714285714285715
       },
       "now": {
         "buyer": "Specialfastigheter Sverige AB",
@@ -2962,7 +3080,10 @@
         "lost": 151,
         "median_contract_msek": 122.338358,
         "low_msek": 92.36546029,
-        "high_msek": 184.73092058
+        "high_msek": 184.73092058,
+        "value_won_msek": 7200.0,
+        "share_low": 0.012828536151388889,
+        "share_high": 0.025657072302777778
       },
       "now": {
         "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
@@ -3048,7 +3169,10 @@
         "lost": 42,
         "median_contract_msek": 136.0,
         "low_msek": 28.56,
-        "high_msek": 57.12
+        "high_msek": 57.12,
+        "value_won_msek": 1496.0,
+        "share_low": 0.01909090909090909,
+        "share_high": 0.03818181818181818
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -3141,7 +3265,10 @@
         "lost": 128,
         "median_contract_msek": 69.085605,
         "low_msek": 44.2147872,
-        "high_msek": 88.4295744
+        "high_msek": 88.4295744,
+        "value_won_msek": 2676.05072,
+        "share_low": 0.016522402535031174,
+        "share_high": 0.03304480507006235
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
@@ -3227,7 +3354,10 @@
         "lost": 128,
         "median_contract_msek": 77.343,
         "low_msek": 49.49952,
-        "high_msek": 98.99904
+        "high_msek": 98.99904,
+        "value_won_msek": 5934.0,
+        "share_low": 0.008341678463094034,
+        "share_high": 0.016683356926188067
       },
       "now": {
         "buyer": "Trafikkontoret",

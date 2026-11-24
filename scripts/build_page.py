@@ -230,6 +230,12 @@ def co(name: str) -> str:
     return f'<i class="co">{e(name)}</i>'
 
 
+def pct_range(lo: float, hi: float) -> str:
+    """ "0.8–1.5%" below 10%, "12–24%" above."""
+    f = ".1%" if hi < 0.10 else ".0%"
+    return f"{lo:{f}}–{hi:{f}}".replace("%–", "–")
+
+
 def avg_sup(text: str) -> str:
     return f'<sup class="avg">{text}</sup>'
 
@@ -281,15 +287,22 @@ def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
         )
         lc = c["lost_cost"]
         if lc and lc["high_msek"] >= 1:
-            kc = tone_vs_avg(
-                (lc["low_msek"] + lc["high_msek"]) / 2,
-                (m["lost_cost_low"] + m["lost_cost_high"]) / 2,
-                False,
-                relative=True,
-            )
+            if lc["share_low"] is not None:
+                margin = m["margin"]
+                kc = (
+                    "bad"
+                    if lc["share_low"] > margin
+                    else ("good" if lc["share_high"] < margin else "")
+                )
+                share = (
+                    f' (<b class="{kc}">{pct_range(lc["share_low"], lc["share_high"])}</b>'
+                    " of value won)"
+                )
+            else:
+                share = " (no wins)"
             why.append(
-                f'<li>Lost bid cost: <b class="{kc}">{lc["low_msek"]:.0f}–{lc["high_msek"]:.0f}</b> MSEK'
-                + avg_sup(f"avg {m['lost_cost_low']:.0f}–{m['lost_cost_high']:.0f}")
+                f"<li>Lost bid cost: <b>{lc['low_msek']:.0f}–{lc['high_msek']:.0f}</b> MSEK"
+                + share
                 + "</li>"
             )
         n = c["now"]
@@ -601,7 +614,7 @@ def main() -> None:
 </dl>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
-<p class="keynote"><b>Lost bid cost:</b> estimated with the industry rate, 0.5–1% of contract value</p>
+<p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; red above 3% of value won (a typical margin), i.e. lost bids cost more than wins earn</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>
 
