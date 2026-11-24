@@ -30,3 +30,18 @@ against the readable rendering (`…/notice/{id}/html`, section 7).
 
 Growth figures therefore cover the delta/new-total subset (802/6,464 usable
 rows with both values real) and are labelled as such wherever shown.
+
+## Text-mined growth (+47 rows)
+
+Only 195/6,464 descriptions state any Euro amount (DB texts describe works
+without prices — a structural ceiling). `tender_model/de_amounts.py`
+extracts amounts with the nearest preceding keyword (`Wert dieser
+Auftragsänderung` → change; `Gesamtauftragswert nach …` → new total;
+`… vor …` → before total) and computes growth as change/original or
+(new − before)/before. Unit-tested on synthetic snippets; 7/7 sampled
+text-only rows read correctly against the pages, three with triple
+internal consistency (change = new − before to the cent, e.g. 519620-2025:
+277,439.56 = 931,479.56 − 654,040.00). One caution kept: the denominator
+may be another lot's value in multi-lot awards (case 485034-2025:
+"ca. 100.000 €" change on a €48k field value), so text growths carry the
+same lot-ambiguity note as field growths.

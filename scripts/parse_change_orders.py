@@ -23,6 +23,7 @@ from pathlib import Path
 
 from tender_model import ted_api as api
 from tender_model.change_value import classify_mod_value, contract_growth
+from tender_model.de_amounts import extract_amounts, text_growth
 from tender_model.de_identity import company_key, normalize_de_name
 from tender_model.old_award import parse_old_award
 from tender_model.radar import cause_of, mod_value
@@ -268,6 +269,20 @@ def main() -> None:
             if (row.get("mod_value") and row.get("orig_value"))
             else None
         )
+        # Freetext amounts: buyers often state the change or the new total
+        # in words while the value field carries a stale copy.
+        texts = " ".join(
+            x
+            for vals in (
+                api.vals(m, "modification-description"),
+                api.vals(m, "modification-reason-description"),
+            )
+            for x in vals
+            if isinstance(x, str)
+        )
+        amounts = extract_amounts(texts)
+        row["text_growth"] = text_growth(amounts, row.get("orig_value"))
+        row["text_amounts"] = [{"value": a["value"], "kind": a["kind"]} for a in amounts[:12]]
         if row.get("contractor"):
             norm = normalize_de_name(row["contractor"])
             row["company_key"] = company_key(norm["head"], norm["form_class"])

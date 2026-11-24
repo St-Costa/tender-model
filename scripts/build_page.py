@@ -370,30 +370,54 @@ def main() -> None:
                 for c in ms["contractors"][:10]
             )
             ms_table = (
-                f"<p>Share of 2022–2023 contracts later modified "
-                f"(denominator: {num(ms['awards_denominator'])} award notices from TED monthly "
-                f"bulk packs; Beta-Binomial shrunk, 95% intervals):</p>"
+                f"<p>Share of 2022–2025 contracts later modified "
+                f"(denominator: {num(ms['awards_denominator'])} award notices — TED monthly "
+                f"bulk packs for 2022–2023 plus the 2024–2025 search-API corpora; "
+                f"Beta-Binomial shrunk, 95% intervals):</p>"
                 '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
                 "<th>Awarded</th><th>Modified</th><th>Share</th><th>95% interval</th></tr></thead>"
                 f"<tbody>{ms_rows}</tbody></table></div>"
             )
         else:
             ms_table = ""
+        nodb = ""
+        if co.get("contractors_no_db"):
+            nodb_rows = "".join(
+                f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
+                f"<td>{c['rate_shrunk']}</td>"
+                f"<td>{'; '.join(f'{k} {v}' for k, v in sorted(c['causes'].items(), key=lambda x: -x[1]))}</td></tr>"
+                for c in co["contractors_no_db"][:8]
+            )
+            nodb_buyers = "".join(
+                f"<tr><td>{e(b['buyer'])}</td><td>{b['contracts']}</td><td>{b['mods']}</td></tr>"
+                for b in co.get("buyers_no_db", [])[:8]
+            )
+            nodb = (
+                f"<p>Excluding Deutsche Bahn ({num(co.get('modifications_no_db', 0))} "
+                "modifications):</p>"
+                '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
+                "<th>Contracts</th><th>Mods</th><th>Mods/contract</th><th>Reasons</th></tr></thead>"
+                f"<tbody>{nodb_rows}</tbody></table></div>"
+                '<div class="scroll"><table class="compact"><thead><tr><th>Buyer</th>'
+                "<th>Contracts</th><th>Mods</th></tr></thead>"
+                f"<tbody>{nodb_buyers}</tbody></table></div>"
+            )
         co_section = f"""<p>Of those, {num(co["modifications_usable"])} link to their original
 contract ({num(co["contracts_modified"])} distinct contracts, 99.8% of links resolved, buyer-checked).
 {num(co["unattributed_contractor"])} modifications sit on multi-firm lots or unpublished winners and
 stay unattributed. Deutsche Bahn accounts for {co["db_share"]:.0%}.</p>
 <p class="muted">Modifications per modified contract, shrunk with a gamma–Poisson prior
 (a={co["prior"]["a"]}, b={co["prior"]["b"]}) so small contractors are not ranked on one
-contract. Growth is the change over the original value, shown only where both are real
-values (median of the usable cases); the value field is a stale copy of the total in
-most notices.</p>
+contract. Growth is the change over the original value, shown only where it is computable:
+from the value field (a change below the original, or a new total up to +50%) or mined
+from the freetext ("Wert dieser Auftragsänderung", "Gesamtauftragswert nach …"); the
+value field is a stale copy of the total in most notices.</p>
 <div class="scroll"><table class="compact"><thead><tr><th>Contractor</th><th>Contracts</th>
 <th>Mods</th><th>Mods/contract</th><th>Reasons</th><th>Median growth</th></tr></thead>
 <tbody>{co_rows}</tbody></table></div>
 <div class="scroll"><table class="compact"><thead><tr><th>Buyer</th><th>Contracts</th>
 <th>Mods</th><th>Reasons</th></tr></thead>
-<tbody>{co_buyers}</tbody></table></div>{ms_table}"""
+<tbody>{co_buyers}</tbody></table></div>{ms_table}{nodb}"""
     else:
         co_section = ""
     tenders = signal["tenders"]

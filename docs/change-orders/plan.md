@@ -164,17 +164,18 @@ modified per contractor, with intervals.
 *Status: bulk check done — monthly packages (`ted.europa.eu/packages/monthly/{yyyy-n}`,
 anonymous, back to 1993) make it feasible. Not implemented (optional).*
 
-*Outcome (24 Nov 2026): DONE for 2022–2023. 24 monthly packs (~5 GB) →
-52,873 German construction awards as denominator; 356 modified 2022–2023
-contracts in bulk coverage. Share per contractor with Beta-Binomial
-shrinkage and 95% intervals in `change_orders.json` ("modification_share")
-and on the page. Giants rank low by share (Leonhard Weiss 9/1,724 = 0.5%,
-STRABAG 6/532 = 1.1%); small rail specialists rank high with wide
-intervals (Peter Gross Rail 4/26 = 11.3% [3.3%, 23.3%]). Numerator window:
-2025 modifications on 2022–2023 awards, so shares are lower bounds (recent
-awards had less time to accumulate change orders). Pack formats vary
-(flat daily dirs vs nested daily tarballs; 8-digit zero-padded names
-normalised to 6).*
+*Outcome (24 Nov 2026): DONE for 2022–2025. 24 monthly packs (~5 GB) →
+52,873 German construction awards as denominator for 2022–2023, plus the
+2024–2025 search-API corpora → 96,733 awards; 851 modified contracts in
+coverage. Share per contractor with Beta-Binomial shrinkage (mean-anchored
+prior, 95% intervals) in `change_orders.json` ("modification_share") and
+on the page. Giants rank low by share (Leonhard Weiss 22/1,949 = 1.1%
+[0.7–1.6%]; STRABAG 11/720 = 1.5%); small rail specialists rank high with
+wide intervals (Peter Gross Rail 7/32 = 16.9% [7.3–29.4%]). Recent awards
+had less time to accumulate change orders, so shares are lower bounds.
+Pack formats vary (flat daily dirs vs nested daily tarballs; 8-digit
+zero-padded names normalised to 6; API numbers unpadded — matched
+canonically).*
 
 ### 9. Finer causes from the text (optional)
 

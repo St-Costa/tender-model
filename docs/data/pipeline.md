@@ -25,6 +25,7 @@ uv run python scripts/build_change_orders.py             # step 7: → docs/outp
 uv run python scripts/bulk_download.py                   # step 8: monthly packs 2022-2023 → data/raw/bulk/
 uv run python scripts/build_denominator.py               # step 8: → data/raw/deu_denominator.json
 uv run python scripts/build_modification_share.py        # step 8: share modified → change_orders.json
+uv run python scripts/fetch_deu_2024.py                   # step 8: 2024 eForms awards → data/raw/DEU-awards-2024.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```

@@ -28,7 +28,12 @@ def is_db(name: str | None) -> bool:
 
 def buyer_head(name: str | None) -> str:
     s = re.sub(r"\s+", " ", (name or "").lower()).strip()
-    return re.sub(r"\s*\(.*?\)\s*", " ", s).strip(" .")
+    s = re.sub(r"^bezeichnung:\s*", "", s)  # data-entry artifact
+    s = re.sub(r"\s*\(.*?\)\s*", " ", s)
+    # DB sub-unit suffixes name the same buyer ("db infrago ag" =
+    # "… – geschäftsbereich fahrweg" in the mods).
+    s = re.sub(r"\s*[–-]\s*geschäftsbereich.*$", "", s)
+    return s.strip(" .")
 
 
 def gamma_poisson_prior(pairs: list[tuple[int, int]]) -> tuple[float, float]:
@@ -47,17 +52,8 @@ def gamma_poisson_prior(pairs: list[tuple[int, int]]) -> tuple[float, float]:
     return max(mean * b, 0.5), max(b, 0.5)
 
 
-def main() -> None:
-    rows = json.loads((RAW / "change_orders_parsed.json").read_text())
-    ok = [
-        r
-        for r in rows
-        if r.get("status") == "ok"
-        and r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
-    ]
-    print(f"parsed: {len(rows)}, usable: {len(ok)}")
-
-    contracts = {r.get("orig_pub") or r.get("resolved") for r in ok}
+def aggregate(ok: list[dict]):
+    """Contractor and buyer tables over a row subset."""
     by_contractor: dict[str, dict] = defaultdict(
         lambda: {
             "contracts": set(),
@@ -72,8 +68,6 @@ def main() -> None:
     by_buyer: dict[str, dict] = defaultdict(
         lambda: {"contracts": set(), "mods": 0, "causes": Counter(), "growths": []}
     )
-    unattributed = sum(1 for r in ok if not r.get("contractor") or r.get("contractor_ambiguous"))
-
     for r in ok:
         ck = r.get("orig_pub") or r.get("resolved")
         bkey = buyer_head(r.get("mod_buyer"))
@@ -82,7 +76,9 @@ def main() -> None:
         b["mods"] += 1
         b["causes"][r["cause"]] += 1
         if r.get("growth") is not None:
-            b["growths"].append(r["growth"])
+            b["growths"].append(("field", r["growth"]))
+        if r.get("text_growth") is not None:
+            b["growths"].append(("text", r["text_growth"]))
         if r.get("contractor") and not r.get("contractor_ambiguous"):
             c = by_contractor[r["company_key"]]
             c["spellings"][r["contractor"]] += 1
@@ -94,11 +90,23 @@ def main() -> None:
             if is_db(r.get("mod_buyer")):
                 c["db_mods"] += 1
             if r.get("growth") is not None:
-                c["growths"].append(r["growth"])
+                c["growths"].append(("field", r["growth"]))
+            if r.get("text_growth") is not None:
+                c["growths"].append(("text", r["text_growth"]))
+    return by_contractor, by_buyer
 
-    # Tables below carry a db_share column; the page shows each with and
-    # without Deutsche Bahn by filtering on it.
-    prior = gamma_poisson_prior([(c["mods"], len(c["contracts"])) for c in by_contractor.values()])
+
+def growth_summary(growths: list[tuple[str, float]]) -> dict:
+    """Median over field + text growths, with source counts."""
+    vals = sorted(g for _, g in growths)
+    return {
+        "median_growth": round(vals[len(vals) // 2], 3) if vals else None,
+        "growth_n": len(vals),
+        "growth_n_text": sum(1 for s, _ in growths if s == "text"),
+    }
+
+
+def tables(by_contractor, by_buyer, prior):
     a, b = prior
     contractors = []
     for key, c in by_contractor.items():
@@ -112,16 +120,12 @@ def main() -> None:
                 "mods": k,
                 "rate_shrunk": round((k + a) / (n + b), 3),
                 "causes": dict(c["causes"]),
-                "median_growth": round(sorted(c["growths"])[len(c["growths"]) // 2], 3)
-                if c["growths"]
-                else None,
-                "growth_n": len(c["growths"]),
+                **growth_summary(c["growths"]),
                 "db_share": round(c["db_mods"] / k, 2) if k else 0.0,
                 "top_buyers": [f"{x} ({v})" for x, v in c["buyers"].most_common(3)],
             }
         )
     contractors.sort(key=lambda c: (-c["contracts"], -c["mods"]))
-
     buyers = []
     for key, c in by_buyer.items():
         n, k = len(c["contracts"]), c["mods"]
@@ -131,24 +135,56 @@ def main() -> None:
                 "contracts": n,
                 "mods": k,
                 "causes": dict(c["causes"]),
-                "median_growth": round(sorted(c["growths"])[len(c["growths"]) // 2], 3)
-                if c["growths"]
-                else None,
+                **growth_summary(c["growths"]),
             }
         )
     buyers.sort(key=lambda x: -x["mods"])
+    return contractors, buyers
+
+
+def main() -> None:
+    rows = json.loads((RAW / "change_orders_parsed.json").read_text())
+    ok = [
+        r
+        for r in rows
+        if r.get("status") == "ok"
+        and r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
+    ]
+    print(f"parsed: {len(rows)}, usable: {len(ok)}")
+
+    contracts = {r.get("orig_pub") or r.get("resolved") for r in ok}
+    unattributed = sum(1 for r in ok if not r.get("contractor") or r.get("contractor_ambiguous"))
+
+    by_contractor, by_buyer = aggregate(ok)
+    prior = gamma_poisson_prior([(c["mods"], len(c["contracts"])) for c in by_contractor.values()])
+    contractors, buyers = tables(by_contractor, by_buyer, prior)
+
+    ok_nodb = [r for r in ok if not is_db(r.get("mod_buyer"))]
+    by_c_nodb, by_b_nodb = aggregate(ok_nodb)
+    contractors_nodb, buyers_nodb = tables(by_c_nodb, by_b_nodb, prior)
 
     payload = {
         "modifications_usable": len(ok),
         "contracts_modified": len(contracts),
         "unattributed_contractor": unattributed,
-        "prior": {"a": round(a, 3), "b": round(b, 3)},
+        "prior": {"a": round(prior[0], 3), "b": round(prior[1], 3)},
         "db_share": round(sum(1 for r in ok if is_db(r.get("mod_buyer"))) / len(ok), 3)
         if ok
         else 0,
         "contractors": contractors[:50],
         "buyers": buyers[:30],
+        "contractors_no_db": contractors_nodb[:20],
+        "buyers_no_db": buyers_nodb[:20],
+        "modifications_no_db": len(ok_nodb),
     }
+    # modification_share (step 8) is merged in by build_modification_share.py;
+    # preserve it across rebuilds.
+    try:
+        old = json.loads(OUT.read_text())
+        if "modification_share" in old:
+            payload["modification_share"] = old["modification_share"]
+    except FileNotFoundError:
+        pass
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     print(f"contractors: {len(contractors)}, buyers: {len(buyers)}")
     print(f"wrote {OUT}")
