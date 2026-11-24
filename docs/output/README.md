@@ -24,7 +24,7 @@ The other outputs change only when the award data is refreshed (full pipeline).
 ## Serve locally
 
 ```bash
-python3 -m http.server 8080 --directory docs/output
+python3 -m http.server 8765 --directory docs/output
 ```
 
-Then open <http://localhost:8080>. Links to the documentation point to the GitHub repository.
+Then open <http://localhost:8765>. Links to the documentation point to the GitHub repository.
