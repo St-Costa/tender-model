@@ -289,11 +289,10 @@ def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
         lc = c["lost_cost"]
         if lc and lc["high_msek"] >= 1:
             if lc["share_low"] is not None:
-                margin = m["margin"]
                 kc = (
                     "bad"
-                    if lc["share_low"] > margin
-                    else ("good" if lc["share_high"] < margin else "")
+                    if lc["share_low"] > m["share_high"]
+                    else ("good" if lc["share_high"] < m["share_low"] else "")
                 )
                 share = (
                     f' (<b class="{kc}">{pct_range(lc["share_low"], lc["share_high"])}</b>'
@@ -615,24 +614,23 @@ def main() -> None:
 </dl>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
-<p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; red above 3% of value won (a typical margin), i.e. lost bids cost more than wins earn</p>
+<p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; red above 5% of value won, more than contractors usually earn</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>
 
 <section class="list">
 {lead_table(regional, calls["market"], {c["record"]["slug"] for c in regional})}
-<div class="note">
-<p>Source: Swedish public construction tenders above the EU threshold since January 2024, every bidder published.</p>
-<p>Avg: the {calls["market"]["companies"]} companies with 5+ bids.</p>
-<p>Strong lead: 1.5× the average tenders a year (about 8) and at least one angle.</p>
-<p>Tested: bidding chance on late 2026 (AUC {calls["propensity_test"]["auc_table"]:.2f}); bid forecast on 1,020 tenders.</p>
-<p>Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
-</div>
+
 </section>
 </div>
 
 <main>
 <h2 id="why">Why these companies</h2>
+<p class="muted">The lead list: Swedish public construction tenders above the EU threshold since
+January 2024, where every bidder is published. Averages are over the {calls["market"]["companies"]}
+companies with 5+ bids. A strong lead prices 1.5× the average tenders a year (about 8) and has at
+least one angle. Bidding chance tested on late 2026 (AUC {calls["propensity_test"]["auc_table"]:.2f});
+bid forecast on 1,020 tenders. Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
 <p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
 every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
 or less elsewhere). {num(market["tenders"])} Swedish tenders and {num(market["bids"])} bids

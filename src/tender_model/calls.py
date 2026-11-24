@@ -28,9 +28,6 @@ CROWDED = 6
 WARM = 0.10
 # A tender angle makes a lead hot only when they bid on such a tender with 20%+.
 HOT_CHANCE = 0.20
-# Typical contractor operating margin: lost bid cost above this share of the
-# value won means a negative expected value per bid (docs/model/thresholds.md).
-MARGIN = 0.03
 # A strong lead prices at least 1.5 times the average number of tenders a year
 # (about 8 a year) and has at least one angle.
 STRONG_VOLUME = 1.5
@@ -77,8 +74,7 @@ def angles(f: dict) -> list[dict]:
     per_year, avg_per_year, loss_rate, avg_loss, lost_per_year, few_rate,
     few_bids, avg_few, crowded_rate, crowded_bids, avg_crowded, recent and
     earlier ({bids, wins, rate}), last_win (None, or date_text, days_ago,
-    url), cost_share (None, or (low, high) lost bid cost / value won), and
-    `now` (None, or expected_bidders, crowded,
+    url), and `now` (None, or expected_bidders, crowded,
     buyer_bids, buyer_wins).
 
     The tender angle is symmetric so that no combination is left out: at the
@@ -154,25 +150,14 @@ def angles(f: dict) -> list[dict]:
                 "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources.",
             }
         )
-    share = f.get("cost_share")
-    offer_q = "Offer a qualification check (requirements vs their references) before pricing."
-    if share and share[0] > MARGIN:
-        out.append(
-            {
-                "key": "many_lost",
-                "title": "Bids cost more than wins earn",
-                "fact": f"Lost bids cost {share[0]:.1%}-{share[1]:.1%} of value won "
-                f"(margin ~{MARGIN:.0%}).",
-                "offer": offer_q,
-            }
-        )
-    elif f["loss_rate"] >= f["avg_loss"] + 0.05:
+    if f["loss_rate"] >= f["avg_loss"] + 0.05:
         out.append(
             {
                 "key": "many_lost",
                 "title": "Many lost bids",
                 "fact": f"~{f['lost_per_year']:.0f} lost bids a year.",
-                "offer": offer_q,
+                "offer": "Offer a qualification check (requirements vs their references) "
+                "before pricing.",
             }
         )
     if f["per_year"] >= 3 * f["avg_per_year"]:

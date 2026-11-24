@@ -162,7 +162,7 @@ angle has its own offer; a lead gets every angle its numbers support:
 | Good odds ahead | same, win rate more than 3 points above the average | a contract check before signing, to protect margins | Spentab: compares the proposed contract with the rest of the contract documents before signing |
 | Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid | product, "Take Project Experience With You" |
 | Winning less this year | 2026 win rate at least 10 points below 2024–2025 (5+ bids in each) | a drawings-vs-specifications check, so errors don't reach the price | Spentab: contradictions surface before they reach the estimate |
-| Bids cost more than wins earn / Many lost bids | lost bid cost above 3% of the value won (a negative expected value per bid; shown with that title), otherwise a loss rate at least 5 points above the average | a qualification check (requirements against their references) before pricing | changelog, 6 Nov 2026: requirements compared with what the company can show |
+| Many lost bids | loss rate at least 5 points above the average | a qualification check (requirements against their references) before pricing | changelog, 6 Nov 2026: requirements compared with what the company can show |
 | High volume | 3× the average tenders a year | read each tender as it lands, so the team prices more | Spentab: reads each tender as soon as it lands in SharePoint |
 | Just won | a contract won in the last 60 days (decision date) | subcontract packages drafted from the tender documents | product, "Work Packages That Follow Your Process" (procurement packages, subcontract drafts) |
 | Busy year | 5+ contracts won in 2026 | change-order (ÄTA) tracking: agreed vs changed, with sources | Brickanta: changes and ÄTA (what was planned vs what changed) |
@@ -260,13 +260,17 @@ share higher on smaller projects. It is an order of magnitude for a sales
 conversation, labelled as such, not a measurement.
 
 The lead list sets that cost against the value the company won (wins ×
-the median value of the contracts it won), and colours it against a typical
-contractor margin of 3% (Veidekke's construction barometer and the large
-groups' contracting segments, [thresholds.md](thresholds.md)). Above 3%,
-the lost bids cost more than the won ones earn: at the company's own win
-rate, the expected value of a bid is negative. This is the decision rule of
-section 4 (bid if win chance × margin > bid cost) seen from the company's
-side. Their own margin is not known; the call is where it gets asked.
+the median value of the contracts it won). Read against a margin, this is
+the decision rule of section 4 (bid if win chance × margin > bid cost)
+seen from the company's side: if the share is above their margin, the lost
+bids cost more than the won ones earn. It is shown as a detail for the
+call, not as an angle, because it rests on three estimates: the bid-cost
+range (which alone doubles the figure), the medians, and a margin nobody
+outside the company knows. Published contractor margins run from 0.2% to
+4.7% ([thresholds.md](thresholds.md)), so the share is coloured red only
+above 5% (almost surely a loss on bidding) and green below 2%; in between
+it is neutral and becomes a question for the call: what margin do you
+make?
 
 ## 5. Europe: more bidders, lower winning bids
 

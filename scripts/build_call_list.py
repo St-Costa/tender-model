@@ -43,8 +43,9 @@ MAX_COLD = 10
 RIVAL_MIN_CHANCE = 0.10
 # Bid cost as a share of contract value: published range (docs/model/thresholds.md).
 LOW_RATE, HIGH_RATE = 0.005, 0.010
-# Typical operating margin of Swedish contractors (docs/model/thresholds.md).
-MARGIN = 0.03
+# Published contractor margins (docs/model/thresholds.md): 0.2-4.7%. Above 5% of the
+# value won, lost bids almost surely cost more than wins earn; below 2%, almost surely not.
+SHARE_HIGH, SHARE_LOW = 0.05, 0.02
 # "This year": tenders published in 2026 (to 23 Nov), against 2024-2025.
 CURRENT_YEAR = 2026
 # Last day of the award data.
@@ -114,8 +115,9 @@ def lost_bid_cost(firm: str, tenders: list[dict]) -> dict | None:
     contract value. The value won is wins x the median value of the contracts
     it won. Medians, so one huge framework ceiling does not dominate.
 
-    Share of value won above the typical margin (MARGIN) means the lost bids
-    cost more than the won ones earn: a negative expected value per bid.
+    The share of value won is a detail for the call, not a finding: it rests
+    on the bid-cost range, the medians and, when read against a margin, on a
+    margin nobody outside the company knows.
     """
     mine = [t for t in tenders if firm in t["tenderers"]]
     values = [t["value"] for t in mine if t["value"]]
@@ -146,12 +148,6 @@ def chance(hist: P.History, table: P.Table, firm: str, t: dict) -> tuple[float, 
     return table.prob(b, c), b, c
 
 
-def cost_share(c: dict | None) -> tuple[float, float] | None:
-    if not c or c["share_low"] is None:
-        return None
-    return (c["share_low"], c["share_high"])
-
-
 def period(outcomes: list[tuple[int, bool]], recent: bool) -> dict:
     """Bids and win rate in the current year (recent) or the years before."""
     sel = [w for y, w in outcomes if (y == CURRENT_YEAR) == recent]
@@ -179,7 +175,6 @@ def entry(a: dict, ctx: dict) -> dict:
         "bids": a["bids"],
         "quality_share": ctx["quality_share"].get(firm, 0.0),
         "last_win": ctx["last_win"].get(firm),
-        "cost_share": cost_share(ctx["lost_costs"].get(firm)),
         "recent": period(ctx["outcomes"].get(firm, []), recent=True),
         "earlier": period(ctx["outcomes"].get(firm, []), recent=False),
     }
@@ -402,7 +397,8 @@ def main() -> None:
     costs = [c for c in ctx["lost_costs"].values() if c]
     ctx["market"]["lost_cost_low"] = statistics.mean(c["low_msek"] for c in costs)
     ctx["market"]["lost_cost_high"] = statistics.mean(c["high_msek"] for c in costs)
-    ctx["market"]["margin"] = MARGIN
+    ctx["market"]["share_high"] = SHARE_HIGH
+    ctx["market"]["share_low"] = SHARE_LOW
     leads = [x for x in (entry(a, ctx) for a in pool) if x["angles"]]
     leads.sort(key=K.sort_key)
     # All hot and warm leads; the strongest cold ones (by lost bids a year).
