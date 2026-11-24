@@ -586,10 +586,12 @@ def main() -> None:
 <section class="title">
 <h1>Lead classification</h1>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>Strong lead, likely to lose a tender published this week, a buyer they keep losing with, or just won a contract</dd>
-<dt><span class="badge warm">Warm</span></dt><dd>Strong lead, no tender-tied angle this week</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>Strong lead with a reason that expires: just won a contract, or a long shot / known buyer on a new tender they will likely bid on</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>Strong lead, any other angle</dd>
 <dt><span class="badge cold">Cold</span></dt><dd>Has an angle, but prices fewer tenders (under ~8 a year)</dd>
 </dl>
+<p class="keynote">Order: Hot by urgency (days to the tender deadline, or left in the 60 days
+after a win); Warm and Cold by lost bids a year</p>
 <p class="keynote">Bidding chance: <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
 <p class="keynote">Lost bid cost: estimated with the industry rate, 0.5–1% of contract value</p>

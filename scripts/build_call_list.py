@@ -211,7 +211,16 @@ def entry(a: dict, ctx: dict) -> dict:
         "name": a["name"],
         "slug": a["slug"],
         "org_id": a["org_id"],
-        "class": K.class_of(per_year, mk["tenders_per_year"], found),
+        "class": K.class_of(
+            per_year, mk["tenders_per_year"], found, now["chance"] if now else None
+        ),
+        "urgency_days": K.urgency_days(
+            (dt.date.fromisoformat(now["deadline"]) - DATA_END).days
+            if now and now["deadline"]
+            else None,
+            base["last_win"]["days_ago"] if base["last_win"] else None,
+            {a["key"] for a in found},
+        ),
         "angles": found,
         "bids": a["bids"],
         "per_year": per_year,

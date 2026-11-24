@@ -110,48 +110,43 @@ def test_angles_without_a_tender():
     assert angles(f)[0]["fact"] == "Won 1/12 bids this year (was 9/30 in 2024–25)."
 
 
+def test_urgency_days():
+    from tender_model.calls import urgency_days
+
+    assert urgency_days(36, 59, {"just_won", "good_odds"}) == 1  # window closes first
+    assert urgency_days(24, None, {"long_shot"}) == 24
+    assert urgency_days(None, 30, {"many_lost"}) is None
+
+
 def test_sort_key():
     leads = [
-        {"class": "warm", "angles": [{"key": "many_lost"}], "lost_per_year": 20},
-        {
-            "class": "hot",
-            "angles": [{"key": "good_odds"}],
-            "now": {"chance": 0.3},
-            "lost_per_year": 5,
-        },
-        {
-            "class": "hot",
-            "angles": [{"key": "long_shot"}],
-            "now": {"chance": 0.12},
-            "lost_per_year": 5,
-        },
-        {
-            "class": "hot",
-            "angles": [{"key": "long_shot"}],
-            "now": {"chance": 0.31},
-            "lost_per_year": 5,
-        },
+        {"class": "warm", "lost_per_year": 20},
+        {"class": "warm", "lost_per_year": 30},
+        {"class": "hot", "urgency_days": None, "lost_per_year": 5},
+        {"class": "hot", "urgency_days": 36, "lost_per_year": 5},
+        {"class": "hot", "urgency_days": 1, "lost_per_year": 5},
+        {"class": "cold", "lost_per_year": 9},
     ]
     ordered = sorted(leads, key=sort_key)
-    assert [
-        (x["class"], x["angles"][0]["key"], x.get("now", {}).get("chance")) for x in ordered
-    ] == [
-        ("hot", "long_shot", 0.31),
-        ("hot", "long_shot", 0.12),
-        ("hot", "good_odds", 0.3),
-        ("warm", "many_lost", None),
+    assert [(x["class"], x.get("urgency_days"), x["lost_per_year"]) for x in ordered] == [
+        ("hot", 1, 5),
+        ("hot", 36, 5),
+        ("hot", None, 5),
+        ("warm", None, 30),
+        ("warm", None, 20),
+        ("cold", None, 9),
     ]
 
 
 def test_class_of():
-    hot = angles(facts())
-    assert class_of(16, 5.2, hot) == "hot"
+    hot = angles(facts())  # long shot + known buyer
+    assert class_of(16, 5.2, hot, chance=0.31) == "hot"
+    assert class_of(16, 5.2, hot, chance=0.16) == "warm"  # amber chance: not reliable enough
     assert class_of(16, 5.2, angles(facts(now=None))) == "warm"
     assert class_of(16, 5.2, []) == "cold"  # nothing to call about
-    assert class_of(8, 5.2, hot) == "hot"
-    good = [{"key": "good_odds"}]
-    assert class_of(16, 5.2, good) == "warm"  # good odds alone is not hot
-    assert class_of(7, 5.2, hot) == "cold"
+    assert class_of(7, 5.2, hot, chance=0.31) == "cold"
+    assert class_of(16, 5.2, [{"key": "good_odds"}], chance=0.31) == "warm"
+    assert class_of(16, 5.2, [{"key": "long_shot"}, {"key": "just_won"}], chance=0.10) == "hot"
 
 
 def test_tone_vs_avg():

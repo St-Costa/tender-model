@@ -190,15 +190,21 @@ ten cold ones with the most lost bids a year. (An earlier version started
 from the account list of section 4 and kept companies with no angle.)
 
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
-and at least one angle. Hot: a strong lead whose strongest angle is a long shot
-this week, a buyer they keep losing with, or a contract won in the last 60 days
-(good odds alone stays warm). Warm: a strong lead without
-such an angle. Cold: the rest. Among the tenders a lead may bid on, the one
-giving a tender-tied angle is preferred, then the most likely.
+and at least one angle. Hot: a strong lead with a reason to call that
+expires and is reliable: a contract won in the last 60 days (they buy
+subcontracts now, then the window closes), or a long shot / known buyer on
+a new tender they bid on with a 20%+ chance (green dot; at 10–20% it is not
+reliable enough). Warm: a strong lead with any other angle. Cold: the rest.
+Among the tenders a lead may bid on, the one giving a tender-tied angle is
+preferred, then the most likely.
 
-**Order.** Within a class, by strongest angle (long shot, known buyer, just
-won, good odds, winning less, busy year, many lost bids, high volume), then bidding chance, then
-lost bids a year.
+**Order.** Hot by urgency: fewest days left to act, i.e. days to the tender
+deadline, or days left in the 60 after a win, whichever is sooner; hot
+leads whose tender has no published deadline come last. Warm and cold by
+lost bids a year, the size of the problem. Rejected: ordering by the number
+of angles (rewards many weak angles over one strong one) and a combined
+score (hard to explain on a call). The order is stated in the page key.
+This is a working hypothesis, to be checked with the sales team.
 
 **Why a count, not a share, for "known buyer".** The offer is to reuse what
 the buyer asked for in earlier tenders, so its value grows with the number

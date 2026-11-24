@@ -4,8 +4,9 @@ A lead is a contractor that prices many public tenders. Each lead gets the
 sales angles its own numbers support (`angles`), strongest first, and a
 class (`class_of`):
 
-- hot: a strong lead whose strongest angle is a long shot this week, a
-  buyer they keep losing with, or a contract won in the last 60 days;
+- hot: a strong lead with a reason that expires and is reliable: a
+  contract won in the last 60 days, or a long shot / known buyer on a new
+  tender they bid on with a 20%+ chance;
 - warm: a strong lead without such an angle this week;
 - cold: a weaker lead (fewer than 1.5 times the average number of tenders a
   year, or no angle to call with).
@@ -25,12 +26,14 @@ NATIONAL_GROUPS = ("skanska", "ncc", "peab", "veidekke", "jm", "svevia")
 CROWDED = 6
 # A new tender is a reason to call when the chance the lead bids is 10%+.
 WARM = 0.10
+# A tender angle makes a lead hot only when they bid on such a tender with 20%+.
+HOT_CHANCE = 0.20
 # A strong lead prices at least 1.5 times the average number of tenders a year
 # (about 8 a year) and has at least one angle.
 STRONG_VOLUME = 1.5
 # Angles that make a strong lead hot: a tender this week where they are likely
 # to lose, or a buyer they keep losing with. "Good odds" stays warm.
-TIED_TO_TENDER = {"long_shot", "known_buyer", "just_won"}
+TIED_TO_TENDER = {"long_shot", "known_buyer", "just_won"}  # preferred when picking the tender
 # A win this recent means they are buying subcontracts now.
 JUST_WON_DAYS = 60
 # A win rate counts as above or below the average only beyond 3 points,
@@ -170,10 +173,19 @@ def angles(f: dict) -> list[dict]:
     return sorted(out, key=lambda x: order[x["key"]])
 
 
-def class_of(per_year: float, avg_per_year: float, found: list[dict]) -> str:
+def class_of(
+    per_year: float, avg_per_year: float, found: list[dict], chance: float | None = None
+) -> str:
+    """Hot: a strong lead with a reason to call that expires and is reliable:
+    a contract won in the last 60 days, or a long shot / known buyer on a new
+    tender they bid on with a 20%+ chance. Warm: a strong lead with any other
+    angle. Cold: fewer than 1.5x the average tenders a year, or no angle."""
     if per_year < STRONG_VOLUME * avg_per_year or not found:
         return "cold"
-    if found and found[0]["key"] in TIED_TO_TENDER:
+    keys = {a["key"] for a in found}
+    if "just_won" in keys:
+        return "hot"
+    if keys & {"long_shot", "known_buyer"} and (chance or 0) >= HOT_CHANCE:
         return "hot"
     return "warm"
 
@@ -198,11 +210,22 @@ def times_avg(value: float, avg: float) -> str:
     return f"{r:.0f}×" if r >= 2 else f"{r:.1f}×"
 
 
+def urgency_days(deadline_days: int | None, won_days_ago: int | None, keys: set[str]) -> int | None:
+    """Days left to act: to the tender deadline, or to the end of the 60 days after
+    a win; the sooner of the two that apply. None when neither applies."""
+    options = []
+    if deadline_days is not None and keys & {"long_shot", "known_buyer", "good_odds"}:
+        options.append(deadline_days)
+    if won_days_ago is not None and "just_won" in keys:
+        options.append(JUST_WON_DAYS - won_days_ago)
+    return min(options) if options else None
+
+
 def sort_key(lead: dict) -> tuple:
-    """Order within the list: class, then strongest angle, then bidding chance,
-    then lost bids a year."""
+    """Order within the list: hot by urgency (fewest days left first; none last),
+    warm and cold by lost bids a year (most first)."""
     order = {"hot": 0, "warm": 1, "cold": 2}
-    first = lead["angles"][0]["key"] if lead["angles"] else None
-    rank = ANGLE_ORDER.index(first) if first in ANGLE_ORDER else len(ANGLE_ORDER)
-    chance = (lead.get("now") or {}).get("chance", 0.0)
-    return (order[lead["class"]], rank, -chance, -lead["lost_per_year"])
+    if lead["class"] == "hot":
+        days = lead.get("urgency_days")
+        return (0, days is None, days if days is not None else 0, -lead["lost_per_year"])
+    return (order[lead["class"]], False, 0, -lead["lost_per_year"])
