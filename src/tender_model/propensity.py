@@ -82,11 +82,12 @@ def build_rows(tenders: list[dict]) -> tuple[np.ndarray, np.ndarray, np.ndarray,
         buyer = t["buyer"]
         bidders = set(t["tenderers"])
         year = order_key(t["id"])[0]
-        for firm in list(hist.total):
+        # Sorted, so rows come out in the same order on every run.
+        for firm in sorted(hist.total):
             X.append(hist.features(firm, buyer, cell))
             y.append(1.0 if firm in bidders else 0.0)
             years.append(year)
-        for firm in bidders:
+        for firm in sorted(bidders):
             hist.add(firm, buyer, cell)
     return np.array(X), np.array(y), np.array(years), hist
 

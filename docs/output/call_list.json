@@ -13,10 +13,10 @@
     "companies": 305
   },
   "propensity_test": {
-    "auc_table": 0.9078537366728777,
-    "logloss_table": 0.01309390296104224,
-    "auc_logistic_2024_2025": 0.8892323020255005,
-    "auc_activity_only": 0.8100316127132445
+    "auc_table": 0.9078476219312297,
+    "logloss_table": 0.013095819845419798,
+    "auc_logistic_2024_2025": 0.8892316942689952,
+    "auc_activity_only": 0.8099807438170231
   },
   "regional": [
     {
