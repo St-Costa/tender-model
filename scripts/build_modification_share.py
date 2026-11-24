@@ -104,9 +104,12 @@ def main() -> None:
     # The verdicts under other reasonable choices: a finding that holds
     # only under one specification is not reported as a finding.
     variants = {
-        "buyer groups only": {"buyer": None},
-        "at least 10 awards": {"buyer": buyer_of, "min_awards": 10},
-        "firm not left out": {"buyer": buyer_of, "leave_out": False},
+        "expecting from the two buyer groups only": {"buyer": None},
+        "testing every firm with 10 or more contracts": {"buyer": buyer_of, "min_awards": 10},
+        "keeping each firm's own contracts in its buyers' rates": {
+            "buyer": buyer_of,
+            "leave_out": False,
+        },
     }
     sensitivity = []
     for label, kw in variants.items():

@@ -2162,17 +2162,17 @@
     },
     "sensitivity": [
       {
-        "variant": "buyer groups only",
+        "variant": "expecting from the two buyer groups only",
         "firms_tested": 427,
         "flagged": []
       },
       {
-        "variant": "at least 10 awards",
+        "variant": "testing every firm with 10 or more contracts",
         "firms_tested": 1376,
         "flagged": []
       },
       {
-        "variant": "firm not left out",
+        "variant": "keeping each firm's own contracts in its buyers' rates",
         "firms_tested": 427,
         "flagged": []
       }

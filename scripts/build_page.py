@@ -386,8 +386,8 @@ def change_order_section(co: dict) -> str:
         )
     sens = ms.get("sensitivity", [])
     sens_text = (
-        " The answer is the same with "
-        + ", with ".join(e(v["variant"]) for v in sens)
+        " The answer is the same when "
+        + "; when ".join(e(v["variant"]) for v in sens)
         + ("." if all(not v["flagged"] for v in sens) else ", except where noted in the data.")
         if sens and all(not v["flagged"] for v in sens) == (not above and not below)
         else ""
@@ -464,8 +464,9 @@ for each of its contracts, how often that buyer's other contracts were modified.
 <p>{verdict_text}{concentrated}{near_text}{sens_text}</p>
 <p class="muted">"Stand out" means a binomial test against the expected share, {disp_text},
 kept only if it survives the correction for testing that many firms (Benjamini–Hochberg, 5%
-false discovery rate). The range is the exact 95% interval of the share. Firms with the most
-modified contracts:</p>
+false discovery rate). Firms with fewer than {summary.get("min_awards")} contracts are shown but not
+tested: their range is too wide. The range is the exact 95% interval of the share. Firms with
+the most modified contracts:</p>
 {share_head}{share_rows}</tbody></table></div>
 
 <h3>How often, why, and by how much</h3>
