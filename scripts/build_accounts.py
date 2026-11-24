@@ -26,6 +26,7 @@ from pathlib import Path
 
 import duckdb
 
+from tender_model import calls as K
 from tender_model import db as store
 from tender_model import decision as D
 from tender_model import tenders as T
@@ -42,7 +43,7 @@ MIN_LONG_SHOTS = 5
 TOP_REGIONAL = 20
 TOP_GROUPS = 6
 # Construction groups with national coverage, listed apart: a group-level sale.
-NATIONAL_GROUPS = ("skanska", "ncc", "peab", "veidekke", "jm", "svevia")
+NATIONAL_GROUPS = K.NATIONAL_GROUPS
 PERIOD = "January 2024 – 23 November 2026"
 
 

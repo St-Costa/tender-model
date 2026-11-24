@@ -19,6 +19,8 @@ docs/model/results.md.
 
 from __future__ import annotations
 
+# Construction groups with national coverage: a group-level sale, listed apart.
+NATIONAL_GROUPS = ("skanska", "ncc", "peab", "veidekke", "jm", "svevia")
 # Long shot: six or more bids (1/n below c/M at the base scenario).
 CROWDED = 6
 # A new tender is a reason to call when the chance the lead bids is 10%+.

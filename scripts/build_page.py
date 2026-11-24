@@ -239,7 +239,13 @@ def chance_dot(p: float) -> str:
     return f'<span class="dot {level}"></span><b>{p:.0%}</b>'
 
 
-def lead_table(rows: list[dict], m: dict) -> str:
+def lead_name(c: dict, briefs: set[str]) -> str:
+    if c["slug"] in briefs:
+        return f'<a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
+    return e(c["name"])
+
+
+def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
     from tender_model.calls import times_avg, tone_vs_avg
 
     body = []
@@ -288,10 +294,9 @@ def lead_table(rows: list[dict], m: dict) -> str:
                 kb = tone_vs_avg(n["buyer_bids"], n["buyer_avg_bids"] or 1, True, relative=True)
                 items.append(
                     f'<li><b class="{kb}">{n["buyer_bids"]}</b> earlier '
-                    f"{'bid' if n['buyer_bids'] == 1 else 'bids'} for this buyer, "
-                    f"{n['buyer_wins']} won"
+                    f"{'bid' if n['buyer_bids'] == 1 else 'bids'} for this buyer"
                     + avg_sup(f"avg {round(n['buyer_avg_bids'])}")
-                    + "</li>"
+                    + f" ({n['buyer_wins']} won)</li>"
                 )
             items += [
                 f"<li>Bidding chance: {chance_dot(n['chance'])}</li>",
@@ -331,10 +336,10 @@ def lead_table(rows: list[dict], m: dict) -> str:
                     + "</span>"
                 )
         else:
-            angle = '<span class="quiet">Nothing to call about yet.</span>'
+            angle = ""
         body.append(
             f'<tr class="{c["class"]}">'
-            f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
+            f'<td class="lead">{lead_name(c, briefs)}'
             f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
             f'<td data-label="Why they are a lead"><ul>{"".join(why)}</ul></td>'
             f'<td data-label="Why now">{now}</td>'
@@ -583,7 +588,7 @@ def main() -> None:
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Strong lead, likely to lose a tender published this week, a buyer they keep losing with, or just won a contract</dd>
 <dt><span class="badge warm">Warm</span></dt><dd>Strong lead, no tender-tied angle this week</dd>
-<dt><span class="badge cold">Cold</span></dt><dd>Fewer tenders a year, or nothing to call about</dd>
+<dt><span class="badge cold">Cold</span></dt><dd>Has an angle, but prices fewer tenders (under ~8 a year)</dd>
 </dl>
 <p class="keynote">Bidding chance: <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
@@ -592,7 +597,7 @@ def main() -> None:
 </section>
 
 <section class="list">
-{lead_table(regional, calls["market"])}
+{lead_table(regional, calls["market"], {a["slug"] for a in acc["regional"] + acc["groups"]})}
 <p class="note">Since January 2024, Swedish public construction tenders above the EU threshold,
 where every bidder is published. Avg: companies with 5+ bids ({calls["market"]["companies"]}).
 Strong lead: 1.5× the average tenders a year (about 8) and at least one angle. Bidding chance

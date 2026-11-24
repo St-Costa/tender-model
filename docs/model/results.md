@@ -183,6 +183,12 @@ shot), thin and strong (good odds); within 3 points of the average, or with
 fewer than 5 earlier bids at that level, no tender angle (tested in
 `tests/test_calls.py`).
 
+**Which companies are leads.** Every active regional or mid-size company
+with 5+ bids is a candidate (national groups are listed apart); it is a lead
+when it has at least one angle. All hot and warm leads are shown, and the
+ten cold ones with the most lost bids a year. (An earlier version started
+from the account list of section 4 and kept companies with no angle.)
+
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
 and at least one angle. Hot: a strong lead whose strongest angle is a long shot
 this week, a buyer they keep losing with, or a contract won in the last 60 days

@@ -1,21 +1,14 @@
 """Lead list: who to call, why they are a lead, why now, and the angle.
 
-Joins the account list (docs/output/accounts.json), this week's tenders
-(docs/output/weekly_signal.json), the bidding-propensity table
-(docs/model/propensity.json) and the bidding history (data/ted.duckdb).
+Leads are built from the data: every active regional or mid-size company
+with 5+ bids is a candidate, and it becomes a lead when it has at least one
+sales angle (tender_model.calls). All hot and warm leads are listed, plus
+the ten cold ones with the most lost bids a year. National groups come from
+the account list (docs/output/accounts.json) and are shown apart.
 
-Per lead:
-
-- record, each figure against the average of companies with 5+ bids:
-  tenders a year, share lost, win rate with up to five and with six or
-  more bidders; an estimate of the bid cost spent on lost tenders (lost
-  bids x 0.6% of the company's median contract value);
-- this week: the new tender the company is most likely to bid on, with the
-  chance it bids (propensity table), why (earlier bids for the buyer and
-  on that work in that region), the bidder forecast and the company's win
-  rate at that level; the competitor that beat it most often, only if that
-  competitor is also likely to bid;
-- angles and class: tender_model.calls (angles, class_of).
+Inputs: this week's tenders (docs/output/weekly_signal.json), the
+bidding-propensity table (docs/model/propensity.json), the bidding history
+and company status (data/ted.duckdb).
 
 Usage:
     uv run python scripts/build_call_list.py
@@ -36,6 +29,7 @@ from tender_model import calls as K
 from tender_model import db as store
 from tender_model import decision as D
 from tender_model import propensity as P
+from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
@@ -44,6 +38,7 @@ MODEL = ROOT / "docs" / "model"
 # January 2024 to 23 November 2026, in years.
 YEARS = 2 + 327 / 365
 MIN_BIDS = 5
+MAX_COLD = 10
 RIVAL_MIN_CHANCE = 0.10
 # Bid cost as a share of contract value: published range (docs/model/thresholds.md).
 LOW_RATE, HIGH_RATE = 0.005, 0.010
@@ -278,6 +273,56 @@ def buyer_average(hist: P.History) -> dict[str, float]:
     return {b: totals[b] / firms[b] for b in totals}
 
 
+def candidates(con, tenders: list[dict], names: dict) -> list[dict]:
+    """Every active regional or mid-size company with MIN_BIDS+ bids, as lead input.
+
+    Built from the data, not from an earlier ranking, so that the list follows
+    the angle rules: a company becomes a lead when it has at least one angle.
+    """
+    status = dict(con.execute("SELECT firm, status FROM company_status").fetchall())
+    orgs = dict(con.execute("SELECT firm, org_id FROM firms").fetchall())
+    bands: dict[str, dict] = {}
+    wins: Counter = Counter()
+    bids: Counter = Counter()
+    for t in tenders:
+        band = D.band_of(len(t["tenderers"]))
+        for f in t["tenderers"]:
+            b = bands.setdefault(
+                f, {k: {"bids": 0, "wins": 0} for k in ("2-3", "4-5", "6-9", "10+")}
+            )
+            b[band]["bids"] += 1
+            b[band]["wins"] += int(f == t["winner"])
+            bids[f] += 1
+            wins[f] += int(f == t["winner"])
+    out = []
+    for f, n in bids.items():
+        if n < MIN_BIDS or status.get(f) == "not active":
+            continue
+        if T.group_key(f) in K.NATIONAL_GROUPS:
+            continue
+        name = names.get(f, f)
+        out.append(
+            {
+                "firm": f,
+                "name": name,
+                "slug": slugify(name),
+                "org_id": orgs.get(f),
+                "bids": n,
+                "wins": wins[f],
+                "bands": bands[f],
+            }
+        )
+    return out
+
+
+def slugify(name: str) -> str:
+    import re
+    import unicodedata
+
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
 def main() -> None:
     accounts = json.loads((OUT / "accounts.json").read_text())
     signal = json.loads((OUT / "weekly_signal.json").read_text())
@@ -316,9 +361,15 @@ def main() -> None:
         "tenders": tenders,
         "market": market(tenders),
     }
-    regional = [entry(a, ctx) for a in accounts["regional"]]
+    con = duckdb.connect(str(DB), read_only=True)
+    pool = candidates(con, tenders, names)
+    con.close()
+    leads = [x for x in (entry(a, ctx) for a in pool) if x["angles"]]
+    leads.sort(key=K.sort_key)
+    # All hot and warm leads; the strongest cold ones (by lost bids a year).
+    cold = sorted((x for x in leads if x["class"] == "cold"), key=lambda x: -x["lost_per_year"])
+    regional = [x for x in leads if x["class"] != "cold"] + cold[:MAX_COLD]
     groups = [entry(a, ctx) for a in accounts["groups"]]
-    regional.sort(key=K.sort_key)
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],
