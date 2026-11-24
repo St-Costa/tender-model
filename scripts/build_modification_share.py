@@ -1,10 +1,11 @@
 """Step 8: share of contracts modified, per contractor.
 
-Numerator: distinct 2022-2025 originals modified (from parsed rows,
-buyer-checked, single contractor). Denominator: every German construction
-award notice of 2022-2025 with that winning head (bulk packs for 2022-2023,
-search-API corpora for 2024-2025). Beta-Binomial shrinkage so small
-contractors are not ranked on one contract; 95% posterior intervals.
+Denominator: German construction award notices of 2022-2025 won by a single
+firm (bulk packs for the old forms of 2022-2023, search-API corpora for the
+eForms notices from late October 2023 on). Numerator: those notices that a
+modification published in 2025 links to (the only year of modifications
+downloaded). Each firm is compared with the share expected from its buyers
+(Deutsche Bahn or other). Rules in tender_model.change_share.
 
 Usage: uv run python scripts/build_modification_share.py
 Updates docs/output/change_orders.json with "modification_share".
@@ -16,132 +17,111 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from scipy.stats import beta
-
 from tender_model import ted_api as api
-from tender_model.de_identity import normalize_de_name
+from tender_model.change_share import canon_pub, share_table, sole_winner
+from tender_model.de_identity import company_key, merge_unclassed, normalize_de_name
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "output" / "change_orders.json"
 
-YEARS = {"2022", "2023", "2024", "2025"}
+YEARS = ("2022", "2023", "2024", "2025")
+EFORMS_CORPORA = ("DEU-awards-2023q4.json", "DEU-awards-2024.json", "DEU-awards-2025.json")
+USABLE_BUYER = ("exact", "prefix", "db_group", "tokens", "alias")
 
 
-def canon(pub: str | None) -> str | None:
-    """Canonical publication number: bulk packs pad (000082-2022) while the
-    search API does not (82-2022)."""
-    if not pub or "-" not in pub:
-        return None
-    num, year = pub.rsplit("-", 1)
-    return f"{int(num):d}-{year}" if num.isdigit() else pub
+def buyer_group(name: str | None) -> str:
+    s = (name or "").lower()
+    db = s.startswith("db ") or "deutsche bahn" in s or "infrago" in s
+    return "deutsche_bahn" if db else "other"
+
+
+def key_of(name: str) -> tuple[str, bool]:
+    norm = normalize_de_name(name)
+    return company_key(norm["head"], norm["form_class"]), norm["consortium"]
 
 
 def main() -> None:
-    denom = json.loads((RAW / "deu_denominator.json").read_text())
-    awarded: Counter = Counter()
-    names: dict[str, str] = {}
-    den_by_pub: dict[str, list] = {}
-    for a in denom:
-        den_by_pub.setdefault(canon(a["pub"]) or a["pub"], []).append(a)
-    for a in denom:
-        for c in a["contractors"]:
-            if c.get("consortium"):
-                continue
-            key = f"{c['head']}|{c['class']}"
-            awarded[key] += 1
-            names.setdefault(key, c["name"])
-    # eForms years (2024-2025) come from the search-API corpora, already
-    # filtered to construction awards.
-    den_eforms: set[str] = set()
-    for fname in ("DEU-awards-2024.json", "DEU-awards-2025.json"):
-        p = RAW / fname
-        if not p.exists():
-            continue
-        for a in api.load_raw(p):
-            pub = canon(a.get("publication-number"))
-            if pub:
-                den_eforms.add(pub)
-            for w in api.vals(a, "winner-name"):
-                norm = normalize_de_name(w)
-                key = f"{norm['head']}|{norm['form_class']}"
-                if norm["consortium"]:
-                    continue
-                awarded[key] += 1
-                names.setdefault(key, w)
-    print(f"denominator: {len(denom)} bulk awards, contractor-notices: {sum(awarded.values())}")
+    awarded: dict[str, set[str]] = {}
+    spellings: dict[str, Counter] = {}
+    group: dict[str, str] = {}
+    seen: set[str] = set()
+    n_notices = n_sole = 0
 
-    rows = json.loads((RAW / "change_orders_parsed.json").read_text())
-    usable = [
-        r
-        for r in rows
-        if r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
-        and r.get("contractor")
-        and not r.get("contractor_ambiguous")
-        and (canon(r.get("orig_pub") or r.get("resolved")) or "-").split("-")[1] in YEARS
-    ]
-    modified: dict[str, set] = {}
-    for r in usable:
-        pub = canon(r.get("orig_pub") or r.get("resolved"))
-        if pub is None:
-            continue
-        modified.setdefault(r["company_key"], set()).add(pub)
-    # Restrict to pubs covered by the denominator (coverage check).
-    den_pubs = set(den_by_pub) | den_eforms
-    for k in modified:
-        modified[k] = {p for p in modified[k] if p in den_pubs}
-    n_cov = sum(len(v) for v in modified.values())
-    print(f"modified pubs in denominator coverage: {n_cov}")
+    def add(pub: str, winners: list[str], buyer: str | None) -> None:
+        nonlocal n_notices, n_sole
+        n_notices += 1
+        group[pub] = buyer_group(buyer)
+        key = sole_winner([key_of(w) for w in winners])
+        if key is None:
+            return
+        n_sole += 1
+        awarded.setdefault(key, set()).add(pub)
+        spellings.setdefault(key, Counter())[winners[0]] += 1
 
-    keys = [k for k in set(awarded) | set(modified)]
-    pairs = [(len(modified.get(k, ())), awarded.get(k, 0)) for k in keys]
-    tot_k = sum(k for k, _ in pairs)
-    tot_n = sum(n for _, n in pairs)
-    mean = tot_k / tot_n if tot_n else 0.0
-    # Fixed-strength empirical Bayes: shrink toward the observed mean with
-    # the weight of s awards. Moment-matching fails here (variance dominated
-    # by a few DB-heavy contractors), which would park the prior at 22%.
-    s = 10.0
-    a, b = max(mean * s, 0.05), max((1 - mean) * s, 0.5)
-    n_pubs = len({p for v in modified.values() for p in v})
-    print(f"modified pubs: {n_pubs}, prior a={a:.2f} b={b:.2f}")
+    for a in json.loads((RAW / "deu_denominator.json").read_text()):
+        pub = canon_pub(a["pub"])
+        if pub and pub.split("-")[1] in YEARS and pub not in seen:
+            seen.add(pub)
+            add(pub, [c["name"] for c in a["contractors"]], a.get("buyer"))
+    n_bulk = n_notices
+    for fname in EFORMS_CORPORA:
+        for a in api.load_raw(RAW / fname):
+            pub = canon_pub(a.get("publication-number"))
+            winners = api.vals(a, "winner-name")
+            if pub and pub.split("-")[1] in YEARS and pub not in seen and winners:
+                seen.add(pub)
+                add(pub, winners, (api.vals(a, "buyer-name") or [None])[0])
+    print(f"award notices with a winner: {n_notices} ({n_bulk} bulk), single firm: {n_sole}")
 
-    table = []
-    for k in keys:
-        kk, n = len(modified.get(k, ())), awarded.get(k, 0)
-        if n == 0:
+    modified: dict[str, set[str]] = {}
+    for r in json.loads((RAW / "change_orders_parsed.json").read_text()):
+        if r.get("status") != "ok" or r.get("buyer_match") not in USABLE_BUYER:
             continue
-        lo, hi = beta.ppf([0.025, 0.975], a + kk, b + n - kk)
-        table.append(
-            {
-                "key": k,
-                "display": names.get(k, k),
-                "awarded": n,
-                "modified": kk,
-                "share_shrunk": round((a + kk) / (a + b + n), 4),
-                "ci95": [round(float(lo), 4), round(float(hi), 4)],
-            }
-        )
-    table.sort(key=lambda c: (-c["modified"], -c["share_shrunk"]))
+        if not r.get("contractor") or r.get("contractor_ambiguous") or r.get("consortium"):
+            continue
+        pub = canon_pub(r.get("orig_pub"))
+        if pub and pub.split("-")[1] in YEARS:
+            modified.setdefault(r["company_key"], set()).add(pub)
+
+    merges = merge_unclassed(set(awarded) | set(modified))
+    for src, dst in merges.items():
+        for side in (awarded, modified):
+            if src in side:
+                side.setdefault(dst, set()).update(side.pop(src))
+    print(f"unclassed spellings merged: {len(merges)}")
+    prior, rows, dropped = share_table(awarded, modified, group)
+    n_mod = sum(r["modified"] for r in rows)
+    print(f"modified contracts in the denominator: {n_mod}, outside it: {dropped}")
+    print(f"prior: {prior}")
+    for r in rows:
+        # The most frequent published spelling, after any merge.
+        names = Counter()
+        for k in [r["key"], *[s for s, d in merges.items() if d == r["key"]]]:
+            names.update(spellings.get(k, Counter()))
+        r["display"] = names.most_common(1)[0][0] if names else r["key"]
 
     payload = json.loads(OUT.read_text())
-    n_eforms = sum(
-        len(api.load_raw(RAW / f))
-        for f in ("DEU-awards-2024.json", "DEU-awards-2025.json")
-        if (RAW / f).exists()
-    )
     payload["modification_share"] = {
-        "years": sorted(YEARS),
-        "awards_denominator": len(denom) + n_eforms,
-        "prior": {"a": round(a, 3), "b": round(b, 3)},
-        "contractors": table[:40],
+        "award_years": list(YEARS),
+        "modification_years": ["2025"],
+        "awards_denominator": n_sole,
+        "awards_with_winner": n_notices,
+        "modified_in_denominator": n_mod,
+        "modified_outside_denominator": dropped,
+        "prior": prior,
+        "contractors_with_awards": len(rows),
+        "contractors": rows[:40],
+        # Firms whose 95% interval excludes the share expected from their
+        # buyers, most modified first.
+        "notable": [r for r in rows if r["verdict"] != "as_expected"],
     }
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
-    print(f"contractors with denominator: {len(table)}")
-    for c in table[:10]:
+    for c in rows[:12]:
         print(
-            f" {c['display'][:45]:45} {c['modified']:3}/{c['awarded']:3} "
-            f"share={c['share_shrunk']:.3f} [{c['ci95'][0]:.3f},{c['ci95'][1]:.3f}]"
+            f" {c['display'][:45]:45} {c['modified']:3}/{c['awarded']:4} "
+            f"share={c['share_shrunk']:.3f} [{c['ci95'][0]:.3f},{c['ci95'][1]:.3f}] "
+            f"expected={c['expected']:.3f} db={c['group_shares'].get('deutsche_bahn', 0):.2f}"
         )
 
 

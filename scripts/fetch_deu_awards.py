@@ -1,9 +1,11 @@
-"""Step 8 extension: download all German construction awards of 2024.
+"""Step 8 denominator: German construction awards from the search API.
 
-Mirrors the DEU-awards-2025.json corpus (search API, sequential, 1.5 s
-pause) so the denominator can cover 2022-2025 instead of 2022-2023.
-Usage: uv run python scripts/fetch_deu_2024.py
-Writes data/raw/DEU-awards-2024.json.
+The bulk packs give the old forms of 2022-2023; eForms notices (mandatory
+from 25 October 2023) need the search API, which returns their winners.
+Mirrors the DEU-awards-2025.json corpus (sequential, 1.5 s pause); existing
+files are kept.
+Usage: uv run python scripts/fetch_deu_awards.py
+Writes data/raw/DEU-awards-2023q4.json and DEU-awards-2024.json.
 """
 
 from __future__ import annotations
@@ -29,14 +31,21 @@ FIELDS = [
 ]
 
 
+RANGES = {
+    "DEU-awards-2023q4.json": ("20231001", "20231231"),
+    "DEU-awards-2024.json": ("20240101", "20241231"),
+}
+
+
 def main() -> None:
-    dest = RAW / "DEU-awards-2024.json"
-    if dest.exists():
-        print(f"{dest} exists, skip")
-        return
-    q = api.build_award_query("DEU", "20240101", "20241231")
-    n = api.fetch_notices(q, dest, max_results=30000, fields=FIELDS)
-    print(f"wrote {dest} ({n} notices)")
+    for fname, (date_from, date_to) in RANGES.items():
+        dest = RAW / fname
+        if dest.exists():
+            print(f"{dest} exists, skip")
+            continue
+        q = api.build_award_query("DEU", date_from, date_to)
+        n = api.fetch_notices(q, dest, max_results=30000, fields=FIELDS)
+        print(f"wrote {dest} ({n} notices)")
 
 
 if __name__ == "__main__":
