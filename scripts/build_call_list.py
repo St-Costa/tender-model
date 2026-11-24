@@ -15,8 +15,7 @@ Per lead:
   on that work in that region), the bidder forecast and the company's win
   rate at that level; the competitor that beat it most often, only if that
   competitor is also likely to bid;
-- pitch and class: tender_model.calls (pitch_of, class_of);
-- angle: the proposition that fits the pitch.
+- angles and class: tender_model.calls (angles, class_of).
 
 Usage:
     uv run python scripts/build_call_list.py
@@ -129,37 +128,50 @@ def entry(a: dict, ctx: dict) -> dict:
     rates = K.win_rates(a["bands"])
     firm = a["firm"]
     mk = ctx["market"]
-    pitch = K.pitch_of(
-        (a["bids"] - a["wins"]) / a["bids"],
-        mk["loss_rate"],
-        rates["crowded"]["rate"],
-        mk["win_rate_crowded"],
-        rates["crowded"]["bids"],
-    )
-    # Among new tenders they may bid on (10%+), prefer one that sharpens the pitch,
-    # then the most likely.
+    per_year = a["bids"] / YEARS
+    lost = a["bids"] - a["wins"]
+    base = {
+        "per_year": per_year,
+        "avg_per_year": mk["tenders_per_year"],
+        "loss_rate": lost / a["bids"],
+        "avg_loss": mk["loss_rate"],
+        "lost_per_year": lost / YEARS,
+        "few_rate": rates["few"]["rate"],
+        "avg_few": mk["win_rate_few"],
+        "crowded_rate": rates["crowded"]["rate"],
+        "avg_crowded": mk["win_rate_crowded"],
+        "crowded_bids": rates["crowded"]["bids"],
+        "streak": K.losing_streak(ctx["outcomes"].get(firm, [])),
+    }
+    # The tender of the week: among those they may bid on (10%+), the one that
+    # gives the strongest angle, then the most likely.
     best = None
     for t in ctx["new"]:
         p, b, c = chance(ctx["hist"], ctx["table"], firm, t)
-        crowded = t["expected_bidders"] >= K.CROWDED - 0.5
-        sharp = p >= K.WARM and (crowded if pitch == "waste" else not crowded)
-        key = (sharp, p)
+        if p < K.WARM:
+            continue
+        now = {
+            "expected_bidders": t["expected_bidders"],
+            "crowded": t["expected_bidders"] >= K.CROWDED - 0.5,
+            "buyer_bids": b,
+            "buyer_wins": ctx["buyer_wins"].get(firm, Counter()).get(t["buyer"].lower(), 0),
+        }
+        found = K.angles(base | {"now": now})
+        tied = bool(found) and found[0]["key"] in K.TIED_TO_TENDER
+        key = (tied, p)
         if best is None or key > best[0]:
-            best = (key, p, b, c, t)
-    best = best[1:] if best else None
-    now = None
-    if best and best[0] >= K.WARM:
-        p, b, c, t = best
-        crowded = t["expected_bidders"] >= K.CROWDED - 0.5
+            best = (key, p, b, c, t, now, found)
+    if best:
+        _, p, b, c, t, now_f, found = best
         rival = None
-        beaten = ctx["beaten_by"].get(firm, Counter())
-        for r, times in beaten.most_common(5):
+        for r, times in ctx["beaten_by"].get(firm, Counter()).most_common(5):
             if times < 2:
                 break
             pr, _, _ = chance(ctx["hist"], ctx["table"], r, t)
-            if pr >= RIVAL_MIN_CHANCE:
+            if pr >= K.WARM:
                 rival = {"name": ctx["names"].get(r, r), "times": times, "chance": pr}
                 break
+        crowded = now_f["crowded"]
         now = {
             "buyer": t["buyer"],
             "url": t["url"],
@@ -168,29 +180,29 @@ def entry(a: dict, ctx: dict) -> dict:
             "chance": p,
             "buyer_bids": b,
             "work_region_bids": c,
-            "work_type": t["work_type"].replace("other construction", "construction"),
-            "region": t["region"],
             "expected_bidders": t["expected_bidders"],
             "crowded": crowded,
             "their_rate": (rates["crowded"] if crowded else rates["few"])["rate"],
-            "avg_rate": ctx["market"]["win_rate_crowded" if crowded else "win_rate_few"],
+            "avg_rate": mk["win_rate_crowded" if crowded else "win_rate_few"],
             "rival": rival,
         }
+    else:
+        now, found = None, K.angles(base | {"now": None})
     return {
         "name": a["name"],
         "slug": a["slug"],
         "org_id": a["org_id"],
-        "class": K.class_of(now["chance"] if now else None, pitch, now["crowded"] if now else None),
-        "pitch": pitch,
+        "class": K.class_of(per_year, mk["tenders_per_year"], found),
+        "angles": found,
         "bids": a["bids"],
-        "per_year": a["bids"] / YEARS,
-        "lost": a["bids"] - a["wins"],
-        "loss_rate": (a["bids"] - a["wins"]) / a["bids"],
+        "per_year": per_year,
+        "lost": lost,
+        "loss_rate": lost / a["bids"],
+        "streak": base["streak"],
         "few": rates["few"],
         "crowded": rates["crowded"],
         "lost_cost": lost_bid_cost(firm, ctx["tenders"]),
         "now": now,
-        "angle": K.ANGLE[pitch],
     }
 
 
@@ -205,10 +217,16 @@ def main() -> None:
     con.close()
     hist = P.History.empty()
     beaten_by: dict[str, Counter] = {}
-    for t in tenders:
-        for f in t["tenderers"]:
+    buyer_wins: dict[str, Counter] = {}
+    outcomes: dict[str, list[bool]] = {}
+    for t in sorted(tenders, key=lambda r: P.order_key(r["id"])):
+        for f in sorted(t["tenderers"]):
             hist.add(f, t["buyer"], P.cell_of(t))
-            if f != t["winner"]:
+            won = f == t["winner"]
+            outcomes.setdefault(f, []).append(won)
+            if won:
+                buyer_wins.setdefault(f, Counter())[t["buyer"]] += 1
+            else:
                 beaten_by.setdefault(f, Counter())[t["winner"]] += 1
     new = [dict(t, buyer=t["buyer"]) for t in signal["tenders"]]
     ctx = {
@@ -216,6 +234,8 @@ def main() -> None:
         "hist": hist,
         "table": table,
         "beaten_by": beaten_by,
+        "buyer_wins": buyer_wins,
+        "outcomes": outcomes,
         "names": names,
         "tenders": tenders,
         "market": market(tenders),
@@ -223,7 +243,7 @@ def main() -> None:
     regional = [entry(a, ctx) for a in accounts["regional"]]
     groups = [entry(a, ctx) for a in accounts["groups"]]
     order = {"hot": 0, "warm": 1, "cold": 2}
-    regional.sort(key=lambda e: (order[e["class"]], -e["bids"]))
+    regional.sort(key=lambda e: (order[e["class"]], -len(e["angles"]), -e["bids"]))
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],

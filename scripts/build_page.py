@@ -251,7 +251,7 @@ def lead_table(rows: list[dict], m: dict) -> str:
             f"<li><b>{c['per_year']:.0f}</b> tenders/yr "
             + (f'(<b class="{k1}">{mult}</b> avg)' if mult != "~" else "(≈ avg)")
             + "</li>",
-            f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost ({c["lost"]}/{c["bids"]})'
+            f'<li><b class="{k2}">{c["loss_rate"]:.0%}</b> lost'
             + avg_sup(f"avg {m['loss_rate']:.0%}")
             + "</li>",
         ]
@@ -273,26 +273,44 @@ def lead_table(rows: list[dict], m: dict) -> str:
                 f"<li>Lost bid cost: <b>{lc['low_msek']:.0f}–{lc['high_msek']:.0f} MSEK</b></li>"
             )
         n = c["now"]
-        dates = e(short_date(n["published"])) + (
-            f", due {e(short_date(n['deadline']))}" if n["deadline"] else ""
-        )
-        kf = tone_vs_avg(n["their_rate"] or 0, n["avg_rate"], True, relative=False)
-        items = [
-            f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
-            f"<li>Bidding chance: {chance_dot(n['chance'])}</li>",
-            f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bids</b> → "
-            f'<b class="{kf}">{(n["their_rate"] or 0):.0%}</b> win rate</li>',
-        ]
-        if n["rival"]:
-            r = n["rival"]
-            items.append(f"<li>{co(r['name'])} (beat them {r['times']}×) may bid too</li>")
+        if n:
+            dates = e(short_date(n["published"])) + (
+                f", due {e(short_date(n['deadline']))}" if n["deadline"] else ""
+            )
+            kf = tone_vs_avg(n["their_rate"] or 0, n["avg_rate"], True, relative=False)
+            items = [
+                f'<li><a href="{e(n["url"])}">New {co(n["buyer"])} tender</a> ({dates})</li>',
+                f"<li>Bidding chance: {chance_dot(n['chance'])}</li>",
+                f"<li>Forecast: <b>~{max(2, round(n['expected_bidders']))} bids</b> → "
+                f'<b class="{kf}">{(n["their_rate"] or 0):.0%}</b> win rate</li>',
+            ]
+            if n["rival"]:
+                r = n["rival"]
+                items.append(
+                    f"<li>{co(r['name'])} (beat them {r['times']}×) may bid too: "
+                    f"{chance_dot(r['chance'])}</li>"
+                )
+            now = f"<ul>{''.join(items)}</ul>"
+        else:
+            now = '<span class="quiet">No new tender they may bid on.</span>'
+        if c["angles"]:
+            first, rest = c["angles"][0], c["angles"][1:]
+            angle = f'<b class="angle-title">{e(first["title"])}</b><span>{e(first["text"])}</span>'
+            if rest:
+                angle += (
+                    '<span class="also">Also: '
+                    + " · ".join(e(a["title"]) for a in rest)
+                    + "</span>"
+                )
+        else:
+            angle = '<span class="quiet">Nothing to call about yet.</span>'
         body.append(
             f'<tr class="{c["class"]}">'
             f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
             f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
             f'<td data-label="Why they are a lead"><ul>{"".join(why)}</ul></td>'
-            f'<td data-label="Why now"><ul>{"".join(items)}</ul></td>'
-            f'<td data-label="Angle" class="angle">{e(c["angle"])}</td></tr>'
+            f'<td data-label="Why now">{now}</td>'
+            f'<td data-label="Angle" class="angle">{angle}</td></tr>'
         )
     return (
         '<table class="leads"><colgroup><col class="c-lead"><col class="c-why">'
@@ -375,18 +393,20 @@ font-size:1.05rem}
 .list{padding:8px 24px 28px}
 table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
 table-layout:fixed}
-table.leads .c-lead{width:17%}table.leads .c-why{width:33%}table.leads .c-now{width:33%}
-table.leads .c-say{width:17%}
+table.leads .c-lead{width:15%}table.leads .c-why{width:28%}table.leads .c-now{width:30%}
+table.leads .c-say{width:27%}
 table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
-table.leads td.angle{font-weight:600}
 .bad{color:var(--red)}.good{color:var(--good)}
 sup.avg{font-size:.62em;color:var(--quiet);margin-left:.3em;vertical-align:.7em;font-weight:400}
 sup.avg b{font-weight:600}
 .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin:0 .3em 0 .1em;
 vertical-align:.05em}
 .dot.high{background:var(--good)}.dot.mid{background:#e0a100}
-.title p.keynote{font-size:.68rem;color:var(--quiet);margin-top:14px;max-width:1100px;
-white-space:normal}
+.title p.keynote{font-size:.72rem;color:var(--muted);margin-top:10px;max-width:none}
+.title p.keynote + p.keynote{margin-top:2px}
+table.leads td.angle{font-weight:400}
+.angle-title{display:block;font-weight:600;margin-bottom:4px}
+.also{display:block;margin-top:8px;font-size:.78rem;color:var(--quiet)}
 .cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 14px}
 i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
 table.leads td.lead .badge{display:block;width:fit-content;margin:8px 0 0 1px}
@@ -532,26 +552,22 @@ def main() -> None:
 <h1>Lead classification</h1>
 <p class="one">Contractors that price many public tenders and lose most of them.</p>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>New tender (&lt; 1 week) they may bid on, and it backs the angle</dd>
-<dt><span class="badge warm">Warm</span></dt><dd>New tender (&lt; 1 week) they may bid on</dd>
-<dt><span class="badge cold">Cold</span></dt><dd>No new tender: listed under the table</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>Strong lead, with an angle tied to a tender published this week</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>Strong lead, no tender-tied angle this week</dd>
+<dt><span class="badge cold">Cold</span></dt><dd>Fewer tenders a year, or nothing to call about</dd>
 </dl>
-<p class="keynote">Bidding chance: how often companies with the same history with this buyer
-and this work bid (a random company: 0.2%) <span class="dot high"></span>20%+
-<span class="dot mid"></span>10–20%. Lost bid cost: estimated with the industry rate, 0.5–1%
-of contract value.</p>
+<p class="keynote">Bidding chance: <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
+<span class="quiet">(a random company: 0.2%)</span></p>
+<p class="keynote">Lost bid cost: estimated with the industry rate, 0.5–1% of contract value</p>
 </section>
 
 <section class="list">
-{lead_table([c for c in regional if c["class"] != "cold"], calls["market"])}
-<p class="cold-list"><span class="badge cold">Cold</span> No new tender this week:
-{", ".join(e(c["name"]) for c in regional if c["class"] == "cold")}.</p>
+{lead_table(regional, calls["market"])}
 <p class="note">Since January 2024, Swedish public construction tenders above the EU threshold,
 where every bidder is published. Avg: companies with 5+ bids ({calls["market"]["companies"]}).
-Hot backs the angle: for "decide whether to bid", a tender forecast at 6+ bids (a likely loss);
-for "bid more", one forecast at 5 or fewer (a likely win). Bidding chance tested on late 2026
-(AUC {calls["propensity_test"]["auc_table"]:.2f}); bid forecast tested on 1,020 tenders.
-Bankruptcy-checked {e(short_date(calls["status_date"]))}. Method:
+Strong lead: 1.5× the average tenders a year (about 8) and at least one angle. Bidding chance
+tested on late 2026 (AUC {calls["propensity_test"]["auc_table"]:.2f}); bid forecast tested on
+1,020 tenders. Bankruptcy-checked {e(short_date(calls["status_date"]))}. Method:
 <a href="#why">why these companies</a>.</p>
 </section>
 </div>

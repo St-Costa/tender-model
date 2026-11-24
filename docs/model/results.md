@@ -149,18 +149,26 @@ the same number, and that is correct, not a rounding artefact.
 **How the lead list uses it.** A new tender counts as a reason to call this
 week when the chance is 10% or more: about fifty times a random company
 (0.2%), and pairs scored 10–20% on the test half bid 16% of the time. The
-dot is green at 20%+ and amber at 10–20%. The class then depends on the
-company's own record (`tender_model.calls`):
+dot is green at 20%+ and amber at 10–20%.
 
-- the pitch is "decide whether to bid" when the company loses more than the
-  average or does worse than the average in tenders with six or more bids,
-  and "bid more tenders with the same team" when it wins more than the
-  average (the two cases in Brickanta's own customer stories: deciding
-  quickly which tenders to bid on, and building more with the same team);
-- hot: the new tender backs the pitch (forecast at 6+ bids, a likely loss,
-  for the first; forecast at 5 or fewer, a likely win, for the second);
-- warm: a new tender they may bid on that does not back the pitch;
-- cold: no new tender at 10% or more; listed under the table.
+**Sales angles** (`tender_model.calls.angles`). Each is a fact from the data
+paired with something Brickanta says it does; a lead gets every angle its
+numbers support, strongest first:
+
+| Angle | When | Offer |
+|---|---|---|
+| Long shot ahead | a tender they may bid on is forecast at 6+ bids, and they win less than the average in such tenders (5+ such bids) | a bid/no-bid check before pricing |
+| Good odds ahead | a tender they may bid on is forecast at 5 or fewer bids, and they win at least the average in such tenders | a risk and contract check, so the win pays |
+| Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | bring what this buyer asked for before into the new bid |
+| Losing streak | their last 5+ bids lost | screen tenders before pricing |
+| Many lost bids | loss rate at least 5 points above the average | screen tenders before pricing |
+| High volume | 3× the average tenders a year | read tenders first, so the team can price more |
+
+**Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
+and at least one angle. Hot: a strong lead whose strongest angle is tied to a
+tender published this week (the first three). Warm: a strong lead without
+such an angle. Cold: the rest. Among the tenders a lead may bid on, the one
+giving a tender-tied angle is preferred, then the most likely.
 
 A competitor is shown when it beat the company at least twice and has a
 10%+ chance of bidding on the same tender.

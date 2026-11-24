@@ -20,63 +20,37 @@
   },
   "regional": [
     {
-      "name": "Bygg Dialog AB",
-      "slug": "bygg-dialog-ab",
-      "org_id": "556705-6097",
-      "class": "hot",
-      "pitch": "capacity",
-      "bids": 74,
-      "per_year": 25.55345316934721,
-      "lost": 52,
-      "loss_rate": 0.7027027027027027,
-      "few": {
-        "wins": 17,
-        "bids": 46,
-        "rate": 0.3695652173913043
-      },
-      "crowded": {
-        "wins": 5,
-        "bids": 28,
-        "rate": 0.17857142857142858
-      },
-      "lost_cost": {
-        "lost": 52,
-        "median_contract_msek": 200.0,
-        "low_msek": 52.0,
-        "high_msek": 104.0
-      },
-      "now": {
-        "buyer": "Fastighetskontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-29",
-        "chance": 0.11790247872365112,
-        "buyer_bids": 1,
-        "work_region_bids": 5,
-        "work_type": "construction",
-        "region": "Stockholm",
-        "expected_bidders": 1.9,
-        "crowded": false,
-        "their_rate": 0.3695652173913043,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "Skanska Sverige AB",
-          "times": 13,
-          "chance": 0.306162422308131
-        }
-      },
-      "angle": "Bid more tenders with the same team"
-    },
-    {
       "name": "Byggpartner i Dalarna AB",
       "slug": "byggpartner-i-dalarna-ab",
       "org_id": "556531-9984",
       "class": "hot",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "text": "~6 bids expected; they win 0% of those. Offer a bid/no-bid check before pricing."
+        },
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "7 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 14 lost bids a year. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "16 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 46,
       "per_year": 15.88457899716178,
       "lost": 40,
       "loss_rate": 0.8695652173913043,
+      "streak": 0,
       "few": {
         "wins": 6,
         "bids": 25,
@@ -101,8 +75,6 @@
         "chance": 0.306162422308131,
         "buyer_bids": 7,
         "work_region_bids": 11,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
         "expected_bidders": 6.0,
         "crowded": true,
         "their_rate": 0.0,
@@ -112,19 +84,35 @@
           "times": 7,
           "chance": 0.20102727878904003
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     },
     {
       "name": "JSB Construction AB",
       "slug": "jsb-construction-ab",
       "org_id": "556401-1756",
       "class": "hot",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "3 bids for this buyer, 0 won. Offer to bring what this buyer asked for before into the new bid."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 15 lost bids a year. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "16 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 46,
       "per_year": 15.88457899716178,
       "lost": 43,
       "loss_rate": 0.9347826086956522,
+      "streak": 3,
       "few": {
         "wins": 3,
         "bids": 20,
@@ -142,85 +130,51 @@
         "high_msek": 41.495
       },
       "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
-        "chance": 0.11790247872365112,
-        "buyer_bids": 1,
-        "work_region_bids": 4,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.0,
-        "avg_rate": 0.13161346742457367,
+        "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
+        "url": "https://ted.europa.eu/en/notice/-/detail/795738-2026",
+        "published": "2026-11-16",
+        "deadline": "2027-01-22",
+        "chance": 0.20102727878904003,
+        "buyer_bids": 3,
+        "work_region_bids": 8,
+        "expected_bidders": 4.5,
+        "crowded": false,
+        "their_rate": 0.15,
+        "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Skanska Sverige AB",
           "times": 2,
-          "chance": 0.20102727878904003
+          "chance": 0.1919535734253524
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "In3prenör AB",
-      "slug": "in3prenor-ab",
-      "org_id": "556241-2964",
-      "class": "hot",
-      "pitch": "capacity",
-      "bids": 29,
-      "per_year": 10.01419110690634,
-      "lost": 20,
-      "loss_rate": 0.6896551724137931,
-      "few": {
-        "wins": 7,
-        "bids": 17,
-        "rate": 0.4117647058823529
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 12,
-        "rate": 0.16666666666666666
-      },
-      "lost_cost": {
-        "lost": 20,
-        "median_contract_msek": 200.0,
-        "low_msek": 20.0,
-        "high_msek": 40.0
-      },
-      "now": {
-        "buyer": "Fastighetskontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-29",
-        "chance": 0.306162422308131,
-        "buyer_bids": 4,
-        "work_region_bids": 12,
-        "work_type": "construction",
-        "region": "Stockholm",
-        "expected_bidders": 1.9,
-        "crowded": false,
-        "their_rate": 0.4117647058823529,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "Arcona Aktiebolag",
-          "times": 4,
-          "chance": 0.306162422308131
-        }
-      },
-      "angle": "Bid more tenders with the same team"
+      }
     },
     {
       "name": "HMB Construction AB",
       "slug": "hmb-construction-ab",
       "org_id": "556483-0957",
       "class": "hot",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "6 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+        },
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 7 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 7 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
       "bids": 24,
       "per_year": 8.287606433301798,
       "lost": 20,
       "loss_rate": 0.8333333333333334,
+      "streak": 7,
       "few": {
         "wins": 2,
         "bids": 10,
@@ -245,8 +199,6 @@
         "chance": 0.306162422308131,
         "buyer_bids": 6,
         "work_region_bids": 6,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
         "expected_bidders": 6.0,
         "crowded": true,
         "their_rate": 0.14285714285714285,
@@ -256,111 +208,134 @@
           "times": 3,
           "chance": 0.15536406530386465
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     },
     {
-      "name": "ED Bygg Sverige AB",
-      "slug": "ed-bygg-sverige-ab",
-      "org_id": "556484-8918",
+      "name": "Bygg Dialog AB",
+      "slug": "bygg-dialog-ab",
+      "org_id": "556705-6097",
       "class": "hot",
-      "pitch": "waste",
-      "bids": 15,
-      "per_year": 5.179754020813624,
-      "lost": 12,
-      "loss_rate": 0.8,
+      "angles": [
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "text": "~2 bids expected; they win 37% of those. Offer a risk and contract check so the win pays."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "26 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
+      "bids": 74,
+      "per_year": 25.55345316934721,
+      "lost": 52,
+      "loss_rate": 0.7027027027027027,
+      "streak": 0,
       "few": {
-        "wins": 1,
-        "bids": 5,
-        "rate": 0.2
+        "wins": 17,
+        "bids": 46,
+        "rate": 0.3695652173913043
       },
       "crowded": {
-        "wins": 2,
-        "bids": 10,
-        "rate": 0.2
+        "wins": 5,
+        "bids": 28,
+        "rate": 0.17857142857142858
       },
       "lost_cost": {
-        "lost": 12,
+        "lost": 52,
         "median_contract_msek": 200.0,
-        "low_msek": 12.0,
-        "high_msek": 24.0
-      },
-      "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
-        "chance": 0.20102727878904003,
-        "buyer_bids": 3,
-        "work_region_bids": 9,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.2,
-        "avg_rate": 0.13161346742457367,
-        "rival": null
-      },
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "SH Bygg Sten & Anläggning AB",
-      "slug": "sh-bygg-sten-anlaggning-ab",
-      "org_id": "556051-9232",
-      "class": "warm",
-      "pitch": "waste",
-      "bids": 45,
-      "per_year": 15.539262062440871,
-      "lost": 37,
-      "loss_rate": 0.8222222222222222,
-      "few": {
-        "wins": 6,
-        "bids": 21,
-        "rate": 0.2857142857142857
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 24,
-        "rate": 0.08333333333333333
-      },
-      "lost_cost": {
-        "lost": 37,
-        "median_contract_msek": 72.537066,
-        "low_msek": 13.41935721,
-        "high_msek": 26.83871442
+        "low_msek": 52.0,
+        "high_msek": 104.0
       },
       "now": {
         "buyer": "Fastighetskontoret",
         "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
         "published": "2026-11-23",
         "deadline": "2026-12-29",
-        "chance": 0.20102727878904003,
-        "buyer_bids": 2,
-        "work_region_bids": 14,
-        "work_type": "construction",
-        "region": "Stockholm",
+        "chance": 0.11790247872365112,
+        "buyer_bids": 1,
+        "work_region_bids": 5,
         "expected_bidders": 1.9,
         "crowded": false,
-        "their_rate": 0.2857142857142857,
+        "their_rate": 0.3695652173913043,
         "avg_rate": 0.3043368633383762,
         "rival": {
-          "name": "In3prenör AB",
+          "name": "Skanska Sverige AB",
+          "times": 13,
+          "chance": 0.306162422308131
+        }
+      }
+    },
+    {
+      "name": "In3prenör AB",
+      "slug": "in3prenor-ab",
+      "org_id": "556241-2964",
+      "class": "hot",
+      "angles": [
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "text": "~2 bids expected; they win 41% of those. Offer a risk and contract check so the win pays."
+        }
+      ],
+      "bids": 29,
+      "per_year": 10.01419110690634,
+      "lost": 20,
+      "loss_rate": 0.6896551724137931,
+      "streak": 0,
+      "few": {
+        "wins": 7,
+        "bids": 17,
+        "rate": 0.4117647058823529
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 12,
+        "rate": 0.16666666666666666
+      },
+      "lost_cost": {
+        "lost": 20,
+        "median_contract_msek": 200.0,
+        "low_msek": 20.0,
+        "high_msek": 40.0
+      },
+      "now": {
+        "buyer": "Fastighetskontoret",
+        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+        "published": "2026-11-23",
+        "deadline": "2026-12-29",
+        "chance": 0.306162422308131,
+        "buyer_bids": 4,
+        "work_region_bids": 12,
+        "expected_bidders": 1.9,
+        "crowded": false,
+        "their_rate": 0.4117647058823529,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Arcona Aktiebolag",
           "times": 4,
           "chance": 0.306162422308131
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     },
     {
       "name": "Arcona Aktiebolag",
       "slug": "arcona-aktiebolag",
       "org_id": "556066-3196",
-      "class": "warm",
-      "pitch": "waste",
+      "class": "hot",
+      "angles": [
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "9 bids for this buyer, 2 won. Offer to bring what this buyer asked for before into the new bid."
+        }
+      ],
       "bids": 29,
       "per_year": 10.01419110690634,
       "lost": 22,
       "loss_rate": 0.7586206896551724,
+      "streak": 3,
       "few": {
         "wins": 3,
         "bids": 19,
@@ -385,8 +360,6 @@
         "chance": 0.306162422308131,
         "buyer_bids": 9,
         "work_region_bids": 13,
-        "work_type": "construction",
-        "region": "Stockholm",
         "expected_bidders": 1.9,
         "crowded": false,
         "their_rate": 0.15789473684210525,
@@ -396,19 +369,82 @@
           "times": 3,
           "chance": 0.15536406530386465
         }
+      }
+    },
+    {
+      "name": "SH Bygg Sten & Anläggning AB",
+      "slug": "sh-bygg-sten-anlaggning-ab",
+      "org_id": "556051-9232",
+      "class": "warm",
+      "angles": [
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 13 lost bids a year. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "16 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
+      "bids": 45,
+      "per_year": 15.539262062440871,
+      "lost": 37,
+      "loss_rate": 0.8222222222222222,
+      "streak": 4,
+      "few": {
+        "wins": 6,
+        "bids": 21,
+        "rate": 0.2857142857142857
       },
-      "angle": "Decide whether to bid, before pricing"
+      "crowded": {
+        "wins": 2,
+        "bids": 24,
+        "rate": 0.08333333333333333
+      },
+      "lost_cost": {
+        "lost": 37,
+        "median_contract_msek": 72.537066,
+        "low_msek": 13.41935721,
+        "high_msek": 26.83871442
+      },
+      "now": {
+        "buyer": "Fastighetskontoret",
+        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+        "published": "2026-11-23",
+        "deadline": "2026-12-29",
+        "chance": 0.20102727878904003,
+        "buyer_bids": 2,
+        "work_region_bids": 14,
+        "expected_bidders": 1.9,
+        "crowded": false,
+        "their_rate": 0.2857142857142857,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "In3prenör AB",
+          "times": 4,
+          "chance": 0.306162422308131
+        }
+      }
     },
     {
       "name": "Byggmästar´n i Skåne AB",
       "slug": "byggmastar-n-i-skane-ab",
       "org_id": "556463-5273",
       "class": "warm",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 7 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
       "bids": 26,
       "per_year": 8.978240302743615,
       "lost": 21,
       "loss_rate": 0.8076923076923077,
+      "streak": 0,
       "few": {
         "wins": 1,
         "bids": 6,
@@ -433,26 +469,145 @@
         "chance": 0.1919535734253524,
         "buyer_bids": 1,
         "work_region_bids": 15,
-        "work_type": "buildings",
-        "region": "South Sweden",
         "expected_bidders": 4.6,
         "crowded": false,
         "their_rate": 0.16666666666666666,
         "avg_rate": 0.3043368633383762,
         "rival": null
+      }
+    },
+    {
+      "name": "Bravida Sverige AB",
+      "slug": "bravida-sverige-ab",
+      "org_id": "556197-4188",
+      "class": "warm",
+      "angles": [
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 7 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
+      "bids": 23,
+      "per_year": 7.94228949858089,
+      "lost": 20,
+      "loss_rate": 0.8695652173913043,
+      "streak": 0,
+      "few": {
+        "wins": 3,
+        "bids": 15,
+        "rate": 0.2
       },
-      "angle": "Decide whether to bid, before pricing"
+      "crowded": {
+        "wins": 0,
+        "bids": 8,
+        "rate": 0.0
+      },
+      "lost_cost": {
+        "lost": 20,
+        "median_contract_msek": 47.7,
+        "low_msek": 4.77,
+        "high_msek": 9.54
+      },
+      "now": null
+    },
+    {
+      "name": "MTA Bygg & Anläggning AB",
+      "slug": "mta-bygg-anlaggning-ab",
+      "org_id": "556794-4847",
+      "class": "cold",
+      "angles": [
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 8 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 6 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
+      "bids": 21,
+      "per_year": 7.251655629139074,
+      "lost": 18,
+      "loss_rate": 0.8571428571428571,
+      "streak": 8,
+      "few": {
+        "wins": 0,
+        "bids": 2,
+        "rate": 0.0
+      },
+      "crowded": {
+        "wins": 3,
+        "bids": 19,
+        "rate": 0.15789473684210525
+      },
+      "lost_cost": {
+        "lost": 18,
+        "median_contract_msek": 100.0,
+        "low_msek": 9.0,
+        "high_msek": 18.0
+      },
+      "now": null
+    },
+    {
+      "name": "Peterson & Hansson Bygg AB",
+      "slug": "peterson-hansson-bygg-ab",
+      "org_id": "556089-1839",
+      "class": "cold",
+      "angles": [
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 13 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 6 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
+      "bids": 20,
+      "per_year": 6.9063386944181655,
+      "lost": 17,
+      "loss_rate": 0.85,
+      "streak": 13,
+      "few": {
+        "wins": 0,
+        "bids": 1,
+        "rate": 0.0
+      },
+      "crowded": {
+        "wins": 3,
+        "bids": 19,
+        "rate": 0.15789473684210525
+      },
+      "lost_cost": {
+        "lost": 17,
+        "median_contract_msek": 125.0,
+        "low_msek": 10.625,
+        "high_msek": 21.25
+      },
+      "now": null
     },
     {
       "name": "Tuna Entreprenad AB",
       "slug": "tuna-entreprenad-ab",
       "org_id": "556743-2520",
-      "class": "warm",
-      "pitch": "capacity",
+      "class": "cold",
+      "angles": [
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "8 bids for this buyer, 2 won. Offer to bring what this buyer asked for before into the new bid."
+        }
+      ],
       "bids": 20,
       "per_year": 6.9063386944181655,
       "lost": 13,
       "loss_rate": 0.65,
+      "streak": 2,
       "few": {
         "wins": 4,
         "bids": 5,
@@ -477,8 +632,6 @@
         "chance": 0.15536406530386465,
         "buyer_bids": 8,
         "work_region_bids": 3,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
         "expected_bidders": 6.0,
         "crowded": true,
         "their_rate": 0.2,
@@ -488,19 +641,60 @@
           "times": 2,
           "chance": 0.306162422308131
         }
+      }
+    },
+    {
+      "name": "Betbygg Sverige AB",
+      "slug": "betbygg-sverige-ab",
+      "org_id": "559123-6640",
+      "class": "cold",
+      "angles": [
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 6 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
+      "bids": 18,
+      "per_year": 6.215704824976348,
+      "lost": 17,
+      "loss_rate": 0.9444444444444444,
+      "streak": 3,
+      "few": {
+        "wins": 1,
+        "bids": 5,
+        "rate": 0.2
       },
-      "angle": "Bid more tenders with the same team"
+      "crowded": {
+        "wins": 0,
+        "bids": 13,
+        "rate": 0.0
+      },
+      "lost_cost": {
+        "lost": 17,
+        "median_contract_msek": 182.845,
+        "low_msek": 15.541825000000001,
+        "high_msek": 31.083650000000002
+      },
+      "now": null
     },
     {
       "name": "Wästbygg Entreprenad AB",
       "slug": "wastbygg-entreprenad-ab",
       "org_id": "556083-0829",
-      "class": "warm",
-      "pitch": "waste",
+      "class": "cold",
+      "angles": [
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 5 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
       "bids": 15,
       "per_year": 5.179754020813624,
       "lost": 14,
       "loss_rate": 0.9333333333333333,
+      "streak": 4,
       "few": {
         "wins": 0,
         "bids": 2,
@@ -525,8 +719,6 @@
         "chance": 0.1919535734253524,
         "buyer_bids": 1,
         "work_region_bids": 7,
-        "work_type": "buildings",
-        "region": "South Sweden",
         "expected_bidders": 4.6,
         "crowded": false,
         "their_rate": 0.0,
@@ -536,222 +728,25 @@
           "times": 2,
           "chance": 0.1919535734253524
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "Floden Byggnads AB",
-      "slug": "floden-byggnads-ab",
-      "org_id": "556080-7389",
-      "class": "cold",
-      "pitch": "waste",
-      "bids": 38,
-      "per_year": 13.122043519394515,
-      "lost": 30,
-      "loss_rate": 0.7894736842105263,
-      "few": {
-        "wins": 5,
-        "bids": 14,
-        "rate": 0.35714285714285715
-      },
-      "crowded": {
-        "wins": 3,
-        "bids": 24,
-        "rate": 0.125
-      },
-      "lost_cost": {
-        "lost": 30,
-        "median_contract_msek": 173.0,
-        "low_msek": 25.95,
-        "high_msek": 51.9
-      },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
-      "slug": "ssea-svensk-samverkansentreprenadaktiebolag",
-      "org_id": "559021-0794",
-      "class": "cold",
-      "pitch": "waste",
-      "bids": 25,
-      "per_year": 8.632923368022707,
-      "lost": 20,
-      "loss_rate": 0.8,
-      "few": {
-        "wins": 3,
-        "bids": 13,
-        "rate": 0.23076923076923078
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 12,
-        "rate": 0.16666666666666666
-      },
-      "lost_cost": {
-        "lost": 20,
-        "median_contract_msek": 250.0,
-        "low_msek": 25.0,
-        "high_msek": 50.0
-      },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "Bravida Sverige AB",
-      "slug": "bravida-sverige-ab",
-      "org_id": "556197-4188",
-      "class": "cold",
-      "pitch": "waste",
-      "bids": 23,
-      "per_year": 7.94228949858089,
-      "lost": 20,
-      "loss_rate": 0.8695652173913043,
-      "few": {
-        "wins": 3,
-        "bids": 15,
-        "rate": 0.2
-      },
-      "crowded": {
-        "wins": 0,
-        "bids": 8,
-        "rate": 0.0
-      },
-      "lost_cost": {
-        "lost": 20,
-        "median_contract_msek": 47.7,
-        "low_msek": 4.77,
-        "high_msek": 9.54
-      },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "MTA Bygg & Anläggning AB",
-      "slug": "mta-bygg-anlaggning-ab",
-      "org_id": "556794-4847",
-      "class": "cold",
-      "pitch": "waste",
-      "bids": 21,
-      "per_year": 7.251655629139074,
-      "lost": 18,
-      "loss_rate": 0.8571428571428571,
-      "few": {
-        "wins": 0,
-        "bids": 2,
-        "rate": 0.0
-      },
-      "crowded": {
-        "wins": 3,
-        "bids": 19,
-        "rate": 0.15789473684210525
-      },
-      "lost_cost": {
-        "lost": 18,
-        "median_contract_msek": 100.0,
-        "low_msek": 9.0,
-        "high_msek": 18.0
-      },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "Peterson & Hansson Bygg AB",
-      "slug": "peterson-hansson-bygg-ab",
-      "org_id": "556089-1839",
-      "class": "cold",
-      "pitch": "waste",
-      "bids": 20,
-      "per_year": 6.9063386944181655,
-      "lost": 17,
-      "loss_rate": 0.85,
-      "few": {
-        "wins": 0,
-        "bids": 1,
-        "rate": 0.0
-      },
-      "crowded": {
-        "wins": 3,
-        "bids": 19,
-        "rate": 0.15789473684210525
-      },
-      "lost_cost": {
-        "lost": 17,
-        "median_contract_msek": 125.0,
-        "low_msek": 10.625,
-        "high_msek": 21.25
-      },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "Betbygg Sverige AB",
-      "slug": "betbygg-sverige-ab",
-      "org_id": "559123-6640",
-      "class": "cold",
-      "pitch": "waste",
-      "bids": 18,
-      "per_year": 6.215704824976348,
-      "lost": 17,
-      "loss_rate": 0.9444444444444444,
-      "few": {
-        "wins": 1,
-        "bids": 5,
-        "rate": 0.2
-      },
-      "crowded": {
-        "wins": 0,
-        "bids": 13,
-        "rate": 0.0
-      },
-      "lost_cost": {
-        "lost": 17,
-        "median_contract_msek": 182.845,
-        "low_msek": 15.541825000000001,
-        "high_msek": 31.083650000000002
-      },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
-    },
-    {
-      "name": "Lagans Byggnads Aktiebolag",
-      "slug": "lagans-byggnads-aktiebolag",
-      "org_id": "556491-7408",
-      "class": "cold",
-      "pitch": "capacity",
-      "bids": 18,
-      "per_year": 6.215704824976348,
-      "lost": 12,
-      "loss_rate": 0.6666666666666666,
-      "few": {
-        "wins": 0,
-        "bids": 4,
-        "rate": 0.0
-      },
-      "crowded": {
-        "wins": 6,
-        "bids": 14,
-        "rate": 0.42857142857142855
-      },
-      "lost_cost": {
-        "lost": 12,
-        "median_contract_msek": 90.0,
-        "low_msek": 5.4,
-        "high_msek": 10.8
-      },
-      "now": null,
-      "angle": "Bid more tenders with the same team"
+      }
     },
     {
       "name": "Tage & Söner i Varberg AB",
       "slug": "tage-soner-i-varberg-ab",
       "org_id": "556158-2536",
       "class": "cold",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 4 lost bids a year. Offer to screen tenders before pricing."
+        }
+      ],
       "bids": 13,
       "per_year": 4.489120151371807,
       "lost": 11,
       "loss_rate": 0.8461538461538461,
+      "streak": 2,
       "few": {
         "wins": 1,
         "bids": 5,
@@ -768,19 +763,148 @@
         "low_msek": 5.08061125,
         "high_msek": 10.1612225
       },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
+      "now": null
+    },
+    {
+      "name": "Floden Byggnads AB",
+      "slug": "floden-byggnads-ab",
+      "org_id": "556080-7389",
+      "class": "cold",
+      "angles": [],
+      "bids": 38,
+      "per_year": 13.122043519394515,
+      "lost": 30,
+      "loss_rate": 0.7894736842105263,
+      "streak": 1,
+      "few": {
+        "wins": 5,
+        "bids": 14,
+        "rate": 0.35714285714285715
+      },
+      "crowded": {
+        "wins": 3,
+        "bids": 24,
+        "rate": 0.125
+      },
+      "lost_cost": {
+        "lost": 30,
+        "median_contract_msek": 173.0,
+        "low_msek": 25.95,
+        "high_msek": 51.9
+      },
+      "now": null
+    },
+    {
+      "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
+      "slug": "ssea-svensk-samverkansentreprenadaktiebolag",
+      "org_id": "559021-0794",
+      "class": "cold",
+      "angles": [],
+      "bids": 25,
+      "per_year": 8.632923368022707,
+      "lost": 20,
+      "loss_rate": 0.8,
+      "streak": 0,
+      "few": {
+        "wins": 3,
+        "bids": 13,
+        "rate": 0.23076923076923078
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 12,
+        "rate": 0.16666666666666666
+      },
+      "lost_cost": {
+        "lost": 20,
+        "median_contract_msek": 250.0,
+        "low_msek": 25.0,
+        "high_msek": 50.0
+      },
+      "now": null
+    },
+    {
+      "name": "Lagans Byggnads Aktiebolag",
+      "slug": "lagans-byggnads-aktiebolag",
+      "org_id": "556491-7408",
+      "class": "cold",
+      "angles": [],
+      "bids": 18,
+      "per_year": 6.215704824976348,
+      "lost": 12,
+      "loss_rate": 0.6666666666666666,
+      "streak": 4,
+      "few": {
+        "wins": 0,
+        "bids": 4,
+        "rate": 0.0
+      },
+      "crowded": {
+        "wins": 6,
+        "bids": 14,
+        "rate": 0.42857142857142855
+      },
+      "lost_cost": {
+        "lost": 12,
+        "median_contract_msek": 90.0,
+        "low_msek": 5.4,
+        "high_msek": 10.8
+      },
+      "now": null
+    },
+    {
+      "name": "ED Bygg Sverige AB",
+      "slug": "ed-bygg-sverige-ab",
+      "org_id": "556484-8918",
+      "class": "cold",
+      "angles": [],
+      "bids": 15,
+      "per_year": 5.179754020813624,
+      "lost": 12,
+      "loss_rate": 0.8,
+      "streak": 1,
+      "few": {
+        "wins": 1,
+        "bids": 5,
+        "rate": 0.2
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 10,
+        "rate": 0.2
+      },
+      "lost_cost": {
+        "lost": 12,
+        "median_contract_msek": 200.0,
+        "low_msek": 12.0,
+        "high_msek": 24.0
+      },
+      "now": {
+        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
+        "published": "2026-11-18",
+        "deadline": "2027-01-14",
+        "chance": 0.20102727878904003,
+        "buyer_bids": 3,
+        "work_region_bids": 9,
+        "expected_bidders": 6.0,
+        "crowded": true,
+        "their_rate": 0.2,
+        "avg_rate": 0.13161346742457367,
+        "rival": null
+      }
     },
     {
       "name": "Arka Energy AB",
       "slug": "arka-energy-ab",
       "org_id": "559320-9223",
       "class": "cold",
-      "pitch": "waste",
+      "angles": [],
       "bids": 10,
       "per_year": 3.4531693472090828,
       "lost": 8,
       "loss_rate": 0.8,
+      "streak": 0,
       "few": {
         "wins": 1,
         "bids": 4,
@@ -797,8 +921,7 @@
         "low_msek": 0.04,
         "high_msek": 0.08
       },
-      "now": null,
-      "angle": "Decide whether to bid, before pricing"
+      "now": null
     }
   ],
   "groups": [
@@ -807,11 +930,33 @@
       "slug": "ncc-sverige-ab",
       "org_id": "556613-4929",
       "class": "hot",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "text": "~6 bids expected; they win 6% of those. Offer a bid/no-bid check before pricing."
+        },
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "5 bids for this buyer, 0 won. Offer to bring what this buyer asked for before into the new bid."
+        },
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 10 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "64 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 185,
       "per_year": 63.883632923368026,
       "lost": 146,
       "loss_rate": 0.7891891891891892,
+      "streak": 10,
       "few": {
         "wins": 35,
         "bids": 119,
@@ -836,8 +981,6 @@
         "chance": 0.306162422308131,
         "buyer_bids": 5,
         "work_region_bids": 13,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
         "expected_bidders": 6.0,
         "crowded": true,
         "their_rate": 0.06060606060606061,
@@ -847,19 +990,40 @@
           "times": 21,
           "chance": 0.20102727878904003
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     },
     {
       "name": "Skanska Sverige AB",
       "slug": "skanska-sverige-ab",
       "org_id": "556033-9086",
       "class": "hot",
-      "pitch": "capacity",
+      "angles": [
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "text": "~5 bids expected; they win 35% of those. Offer a risk and contract check so the win pays."
+        },
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "7 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+        },
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 7 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "60 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 175,
       "per_year": 60.43046357615894,
       "lost": 126,
       "loss_rate": 0.72,
+      "streak": 7,
       "few": {
         "wins": 37,
         "bids": 105,
@@ -884,8 +1048,6 @@
         "chance": 0.306162422308131,
         "buyer_bids": 7,
         "work_region_bids": 11,
-        "work_type": "construction",
-        "region": "South Sweden",
         "expected_bidders": 4.8,
         "crowded": false,
         "their_rate": 0.3523809523809524,
@@ -895,19 +1057,45 @@
           "times": 15,
           "chance": 0.306162422308131
         }
-      },
-      "angle": "Bid more tenders with the same team"
+      }
     },
     {
       "name": "Peab Sverige AB",
       "slug": "peab-sverige-ab",
       "org_id": "556099-9202",
       "class": "hot",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "text": "~6 bids expected; they win 9% of those. Offer a bid/no-bid check before pricing."
+        },
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "text": "10 bids for this buyer, 1 won. Offer to bring what this buyer asked for before into the new bid."
+        },
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 8 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "text": "About 52 lost bids a year. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "65 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 187,
       "per_year": 64.57426679280985,
       "lost": 151,
       "loss_rate": 0.8074866310160428,
+      "streak": 8,
       "few": {
         "wins": 28,
         "bids": 101,
@@ -932,8 +1120,6 @@
         "chance": 0.306162422308131,
         "buyer_bids": 10,
         "work_region_bids": 9,
-        "work_type": "buildings",
-        "region": "East Middle Sweden",
         "expected_bidders": 6.0,
         "crowded": true,
         "their_rate": 0.09302325581395349,
@@ -943,19 +1129,35 @@
           "times": 15,
           "chance": 0.20102727878904003
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     },
     {
       "name": "Veidekke Entreprenad AB",
       "slug": "veidekke-entreprenad-ab",
       "org_id": "556508-6583",
-      "class": "warm",
-      "pitch": "waste",
+      "class": "hot",
+      "angles": [
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "text": "~2 bids expected; they win 31% of those. Offer a risk and contract check so the win pays."
+        },
+        {
+          "key": "losing_streak",
+          "title": "Losing streak",
+          "text": "Lost their last 10 bids. Offer to screen tenders before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "18 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 53,
       "per_year": 18.30179754020814,
       "lost": 42,
       "loss_rate": 0.7924528301886793,
+      "streak": 10,
       "few": {
         "wins": 10,
         "bids": 32,
@@ -980,8 +1182,6 @@
         "chance": 0.1919535734253524,
         "buyer_bids": 1,
         "work_region_bids": 9,
-        "work_type": "construction",
-        "region": "Stockholm",
         "expected_bidders": 1.9,
         "crowded": false,
         "their_rate": 0.3125,
@@ -991,19 +1191,25 @@
           "times": 9,
           "chance": 0.306162422308131
         }
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     },
     {
       "name": "Peab Anläggning AB",
       "slug": "peab-anlaggning-ab",
       "org_id": "556568-6721",
-      "class": "hot",
-      "pitch": "waste",
+      "class": "warm",
+      "angles": [
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "55 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 160,
       "per_year": 55.250709555345324,
       "lost": 128,
       "loss_rate": 0.8,
+      "streak": 3,
       "few": {
         "wins": 26,
         "bids": 116,
@@ -1021,33 +1227,46 @@
         "high_msek": 88.4295744
       },
       "now": {
-        "buyer": "Norrtälje Vatten & Avfall AB",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812004-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-22",
-        "chance": 0.1919535734253524,
-        "buyer_bids": 1,
-        "work_region_bids": 23,
-        "work_type": "construction",
-        "region": "Stockholm",
-        "expected_bidders": 5.5,
-        "crowded": true,
-        "their_rate": 0.13636363636363635,
-        "avg_rate": 0.13161346742457367,
-        "rival": null
-      },
-      "angle": "Decide whether to bid, before pricing"
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
+        "published": "2026-11-18",
+        "deadline": null,
+        "chance": 0.306162422308131,
+        "buyer_bids": 58,
+        "work_region_bids": 7,
+        "expected_bidders": 3.7,
+        "crowded": false,
+        "their_rate": 0.22413793103448276,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Svevia AB",
+          "times": 17,
+          "chance": 0.15536406530386465
+        }
+      }
     },
     {
       "name": "Svevia AB",
       "slug": "svevia-ab",
       "org_id": "556768-9848",
       "class": "hot",
-      "pitch": "waste",
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "text": "~6 bids expected; they win 7% of those. Offer a bid/no-bid check before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "text": "59 tenders a year: reading time caps how many they can price. Offer to read them first."
+        }
+      ],
       "bids": 171,
       "per_year": 59.04919583727531,
       "lost": 128,
       "loss_rate": 0.7485380116959064,
+      "streak": 4,
       "few": {
         "wins": 41,
         "bids": 141,
@@ -1072,15 +1291,12 @@
         "chance": 0.11790247872365112,
         "buyer_bids": 1,
         "work_region_bids": 4,
-        "work_type": "roads and rail",
-        "region": "Stockholm",
         "expected_bidders": 5.8,
         "crowded": true,
         "their_rate": 0.06666666666666667,
         "avg_rate": 0.13161346742457367,
         "rival": null
-      },
-      "angle": "Decide whether to bid, before pricing"
+      }
     }
   ]
 }

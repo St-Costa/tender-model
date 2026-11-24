@@ -1,63 +1,134 @@
-"""Rules of the lead list.
+"""Rules of the lead list: sales angles and lead classes.
 
-A lead is a contractor that prices many public tenders and loses most of
-them. Its class says whether there is a reason to call this week, from the
-chance that it bids on a tender published this week (tender_model.propensity):
+A lead is a contractor that prices many public tenders. Each lead gets the
+sales angles its own numbers support (`angles`), strongest first, and a
+class (`class_of`):
 
-- cold: no new tender they bid on with 10% or more chance;
-- hot: such a tender, and it sharpens the pitch (see class_of);
-- warm: such a tender that does not.
+- hot: a strong lead with an angle tied to a tender published this week;
+- warm: a strong lead without such an angle this week;
+- cold: a weaker lead (fewer than 1.5 times the average number of tenders a
+  year, or no angle to call with).
 
-The 10% threshold: docs/model/results.md, section 2b.
-
-Every statement is a fact about past bids or about a tender published this
-week; the only forecast is the number of bidders (crowding model).
+Every angle is a fact about past bids or about a tender published this week,
+paired with something Brickanta does (assess a tender before pricing, check
+risks and contract, keep what was learned from earlier projects, read the
+documents so the team can price more). Thresholds are documented in
+docs/model/results.md.
 """
 
 from __future__ import annotations
 
-# Long shot: six or more bidders (1/n below c/M at the base scenario).
+# Long shot: six or more bids (1/n below c/M at the base scenario).
 CROWDED = 6
-# Chance that a company bids on a new tender (propensity table): hot / warm.
+# A new tender is a reason to call when the chance the lead bids is 10%+.
 WARM = 0.10
+# A strong lead prices at least 1.5 times the average number of tenders a year
+# (about 8 a year) and has at least one angle.
+STRONG_VOLUME = 1.5
+TIED_TO_TENDER = {"long_shot", "good_odds", "known_buyer"}
 
 
-def pitch_of(
-    loss_rate: float,
-    avg_loss: float,
-    crowded_rate: float | None,
-    avg_crowded: float,
-    crowded_bids: int,
-) -> str:
-    """Which proposition fits the company's own record.
+def win_rates(bands: dict[str, dict]) -> dict[str, dict]:
+    """Wins and bids with up to five bids ("few") and with six or more ("crowded")."""
+    few_w = bands["2-3"]["wins"] + bands["4-5"]["wins"]
+    few_b = bands["2-3"]["bids"] + bands["4-5"]["bids"]
+    many_w = bands["6-9"]["wins"] + bands["10+"]["wins"]
+    many_b = bands["6-9"]["bids"] + bands["10+"]["bids"]
+    return {
+        "few": {"wins": few_w, "bids": few_b, "rate": few_w / few_b if few_b else None},
+        "crowded": {"wins": many_w, "bids": many_b, "rate": many_w / many_b if many_b else None},
+    }
 
-    "waste": it loses more than the average company, or does worse than the
-    average in tenders with six or more bids (with at least five such bids).
-    Brickanta's bid/no-bid check: decide whether to bid before pricing.
-    "capacity": it wins more than the average. Brickanta reads the tender,
-    so the same team can price more of them.
+
+def losing_streak(outcomes: list[bool]) -> int:
+    """Bids lost in a row at the end of a history ordered oldest first (True = won)."""
+    n = 0
+    for won in reversed(outcomes):
+        if won:
+            break
+        n += 1
+    return n
+
+
+def angles(f: dict) -> list[dict]:
+    """Sales angles supported by a lead's facts, strongest first.
+
+    `f` keys: per_year, avg_per_year, loss_rate, avg_loss, lost_per_year,
+    few_rate, avg_few, crowded_rate, avg_crowded, crowded_bids, streak, and
+    `now` (None, or expected_bidders, crowded, buyer_bids, buyer_wins).
     """
-    worse_crowded = crowded_bids >= 5 and crowded_rate is not None and crowded_rate < avg_crowded
-    return "waste" if loss_rate >= avg_loss or worse_crowded else "capacity"
+    out = []
+    now = f.get("now")
+    crowded_rate = f["crowded_rate"]
+    if (
+        now
+        and now["crowded"]
+        and f["crowded_bids"] >= 5
+        and crowded_rate is not None
+        and crowded_rate < f["avg_crowded"]
+    ):
+        out.append(
+            {
+                "key": "long_shot",
+                "title": "Long shot ahead",
+                "text": f"~{round(now['expected_bidders'])} bids expected; they win "
+                f"{crowded_rate:.0%} of those. Offer a bid/no-bid check before pricing.",
+            }
+        )
+    if now and not now["crowded"] and f["few_rate"] is not None and f["few_rate"] >= f["avg_few"]:
+        out.append(
+            {
+                "key": "good_odds",
+                "title": "Good odds ahead",
+                "text": f"~{max(2, round(now['expected_bidders']))} bids expected; they win "
+                f"{f['few_rate']:.0%} of those. Offer a risk and contract check so the win pays.",
+            }
+        )
+    if now and now["buyer_bids"] >= 3 and now["buyer_wins"] * 4 <= now["buyer_bids"]:
+        out.append(
+            {
+                "key": "known_buyer",
+                "title": "Known buyer, few wins",
+                "text": f"{now['buyer_bids']} bids for this buyer, {now['buyer_wins']} won. "
+                "Offer to bring what this buyer asked for before into the new bid.",
+            }
+        )
+    if f["streak"] >= 5:
+        out.append(
+            {
+                "key": "losing_streak",
+                "title": "Losing streak",
+                "text": f"Lost their last {f['streak']} bids. Offer to screen tenders "
+                "before pricing.",
+            }
+        )
+    if f["loss_rate"] >= f["avg_loss"] + 0.05:
+        out.append(
+            {
+                "key": "many_lost",
+                "title": "Many lost bids",
+                "text": f"About {f['lost_per_year']:.0f} lost bids a year. Offer to screen "
+                "tenders before pricing.",
+            }
+        )
+    if f["per_year"] >= 3 * f["avg_per_year"]:
+        out.append(
+            {
+                "key": "high_volume",
+                "title": "High volume",
+                "text": f"{f['per_year']:.0f} tenders a year: reading time caps how many they "
+                "can price. Offer to read them first.",
+            }
+        )
+    return out
 
 
-def class_of(chance: float | None, pitch: str, crowded: bool | None) -> str:
-    """Hot: a new tender they may well bid on that sharpens the pitch; warm: a new
-    tender they may bid on; cold: none (chance below 10%).
-
-    The tender sharpens the pitch when it is forecast crowded for a "waste"
-    lead (a likely loss), or forecast thin for a "capacity" lead (a likely win).
-    """
-    if chance is None or chance < WARM:
+def class_of(per_year: float, avg_per_year: float, found: list[dict]) -> str:
+    if per_year < STRONG_VOLUME * avg_per_year or not found:
         return "cold"
-    sharp = crowded if pitch == "waste" else not crowded
-    return "hot" if sharp else "warm"
-
-
-ANGLE = {
-    "waste": "Decide whether to bid, before pricing",
-    "capacity": "Bid more tenders with the same team",
-}
+    if found and found[0]["key"] in TIED_TO_TENDER:
+        return "hot"
+    return "warm"
 
 
 def tone_vs_avg(value: float, avg: float, higher_is_good: bool, relative: bool) -> str:
@@ -78,30 +149,3 @@ def times_avg(value: float, avg: float) -> str:
     if abs(r - 1) < 0.10:
         return "~"
     return f"{r:.0f}×" if r >= 2 else f"{r:.1f}×"
-
-
-def win_rates(bands: dict[str, dict]) -> dict[str, dict]:
-    """Wins and bids with up to five bidders ("few") and with six or more ("crowded")."""
-    few_w = bands["2-3"]["wins"] + bands["4-5"]["wins"]
-    few_b = bands["2-3"]["bids"] + bands["4-5"]["bids"]
-    many_w = bands["6-9"]["wins"] + bands["10+"]["wins"]
-    many_b = bands["6-9"]["bids"] + bands["10+"]["bids"]
-    return {
-        "few": {"wins": few_w, "bids": few_b, "rate": few_w / few_b if few_b else None},
-        "crowded": {"wins": many_w, "bids": many_b, "rate": many_w / many_b if many_b else None},
-    }
-
-
-def angle(expected_bidders: float | None, crowded_rate: float | None) -> str:
-    """The proposition for the call, in one line (not a script).
-
-    With a crowded tender coming, the angle is a go/no-go check before
-    pricing; with a thin field, it is getting the bid right; with nothing
-    new, it is fewer wasted bids overall.
-    """
-    if expected_bidders is None:
-        return "Fewer wasted bids: assess every tender before pricing it."
-    if expected_bidders >= CROWDED - 0.5:
-        rate = f" (they win {crowded_rate:.0%} of those)" if crowded_rate is not None else ""
-        return f"Go/no-go check before pricing: a crowded tender{rate}."
-    return "A tender worth winning: check requirements and risks before pricing."
