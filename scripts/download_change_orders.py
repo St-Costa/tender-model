@@ -22,7 +22,7 @@ import urllib.request
 from pathlib import Path
 
 from tender_model import ted_api as api
-from tender_model.eforms_original import AWARD_TYPES, UUID, is_eforms_xml, notice_type
+from tender_model.eforms_original import AWARD_TYPES, UUID, api_form, is_eforms_xml, notice_type
 from tender_model.radar import prev_links
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +87,7 @@ def search(query: str, limit: int = 5) -> list[dict]:
 
 
 def fetch_one(pub: str) -> dict | None:
+    pub = api_form(pub)
     hits = [n for n in search(f'publication-number="{pub}"') if n.get("publication-number") == pub]
     return hits[0] if hits else None
 
@@ -104,8 +105,15 @@ def fetch_procedure_awards(proc: str) -> dict[str, dict]:
 def main() -> None:
     rows = json.loads(LINKS.read_text())
     pubs = sorted({r["resolved"] for r in rows if r.get("resolved")})
+    # F20 modifications name their contractor; their originals before 2022
+    # (not in the bulk packs) are not worth a per-notice download.
+    eforms_linked = {r["resolved"] for r in rows if r.get("resolved") and r.get("source") != "f20"}
     print(f"unique resolved pubs: {len(pubs)}")
-    old = [p for p in pubs if int(p.split("-")[1]) <= 2023]
+    old = [
+        p
+        for p in pubs
+        if int(p.split("-")[1]) <= 2023 and (p in eforms_linked or int(p.split("-")[1]) >= 2022)
+    ]
     new = [p for p in pubs if int(p.split("-")[1]) >= 2024]
     print(f"pre-eForms (XML): {len(old)}, eForms (API): {len(new)}")
 
@@ -136,7 +144,9 @@ def main() -> None:
     eforms_pubs = list(new) + [p for p in old if is_eforms_xml_file(XML_DIR / f"{p}.xml")]
     print(f"eForms originals: {len(eforms_pubs)} ({len(eforms_pubs) - len(new)} from 2023)")
     corpora = {p for p in have_2025} | {
-        a.get("publication-number") for a in api.load_raw(RAW / "DEU-awards-2024.json")
+        a.get("publication-number")
+        for f in ("DEU-awards-2023q4.json", "DEU-awards-2024.json")
+        for a in api.load_raw(RAW / f)
     }
     uuid_map: dict = json.loads(UUID_OUT.read_text()) if UUID_OUT.exists() else {}
     for r in rows:
@@ -147,7 +157,7 @@ def main() -> None:
     queue = list(eforms_pubs)
     seen: set[str] = set()
     while queue:
-        pub = queue.pop()
+        pub = api_form(queue.pop())
         if pub in seen or pub in corpora:
             continue
         seen.add(pub)
@@ -185,7 +195,8 @@ def main() -> None:
     # A chain can end at an old-form award (2023 or earlier), whose winner
     # the search API does not return: fetch its XML like the direct links.
     for pub, n in sorted(eforms.items()):
-        dest = XML_DIR / f"{pub}.xml"
+        num, year = pub.split("-")
+        dest = XML_DIR / f"{int(num):06d}-{year}.xml"
         if (
             int(pub.split("-")[1]) <= 2023
             and notice_type(n) in AWARD_TYPES

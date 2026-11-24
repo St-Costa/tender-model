@@ -19,26 +19,13 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from tender_model.de_buyers import SAME_BUYER, buyer_key, is_deutsche_bahn
 from tender_model.de_identity import merge_unclassed
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "output" / "change_orders.json"
 BRIEFS = ROOT / "docs" / "output" / "change-orders"
-
-
-def is_db(name: str | None) -> bool:
-    return bool(name) and (name.startswith("DB ") or "Deutsche Bahn" in name)
-
-
-def buyer_head(name: str | None) -> str:
-    s = re.sub(r"\s+", " ", (name or "").lower()).strip()
-    s = re.sub(r"^bezeichnung:\s*", "", s)  # data-entry artifact
-    s = re.sub(r"\s*\(.*?\)\s*", " ", s)
-    # DB sub-unit suffixes name the same buyer ("db infrago ag" =
-    # "… – geschäftsbereich fahrweg" in the mods).
-    s = re.sub(r"\s*[–-]\s*geschäftsbereich.*$", "", s)
-    return s.strip(" .")
 
 
 def aggregate(ok: list[dict]):
@@ -59,7 +46,7 @@ def aggregate(ok: list[dict]):
     )
     for r in ok:
         ck = r.get("orig_pub") or r.get("resolved")
-        bkey = buyer_head(r.get("mod_buyer"))
+        bkey = buyer_key(r.get("mod_buyer"))
         b = by_buyer[bkey]
         b["contracts"].add(ck)
         b["mods"] += 1
@@ -74,7 +61,7 @@ def aggregate(ok: list[dict]):
             c["causes"][r["cause"]] += 1
             c["consortium"] = r.get("consortium", False)
             c["buyers"][r.get("mod_buyer")] += 1
-            if is_db(r.get("mod_buyer")):
+            if is_deutsche_bahn(r.get("mod_buyer")):
                 c["db_mods"] += 1
             if r.get("growth_used") is not None:
                 c["growths"].append((r["growth_source"], r["growth_used"]))
@@ -128,12 +115,7 @@ def tables(by_contractor, by_buyer):
 
 def main() -> None:
     rows = json.loads((RAW / "change_orders_parsed.json").read_text())
-    ok = [
-        r
-        for r in rows
-        if r.get("status") == "ok"
-        and r.get("buyer_match") in ("exact", "prefix", "db_group", "tokens", "alias")
-    ]
+    ok = [r for r in rows if r.get("status") == "ok" and r.get("buyer_match") in SAME_BUYER]
     print(f"parsed: {len(rows)}, usable: {len(ok)}")
     merges = merge_unclassed({r["company_key"] for r in ok if r.get("company_key")})
     for r in ok:
@@ -147,11 +129,20 @@ def main() -> None:
     by_contractor, by_buyer = aggregate(ok)
     contractors, buyers = tables(by_contractor, by_buyer)
 
-    ok_nodb = [r for r in ok if not is_db(r.get("mod_buyer"))]
+    ok_nodb = [r for r in ok if not is_deutsche_bahn(r.get("mod_buyer"))]
     by_c_nodb, by_b_nodb = aggregate(ok_nodb)
     contractors_nodb, buyers_nodb = tables(by_c_nodb, by_b_nodb)
 
+    # One record per modification (some link two notices), every status.
+    per_mod = {r["mod"]: r for r in rows}
+    by_year = Counter(m.split("-")[1] for m in per_mod)
     payload = {
+        "modifications_total": len(per_mod),
+        "modifications_by_year": dict(sorted(by_year.items())),
+        "modifications_db": sum(
+            1 for r in per_mod.values() if is_deutsche_bahn(r.get("mod_buyer"))
+        ),
+        "causes_all": dict(Counter(r["cause"] for r in per_mod.values()).most_common()),
         "modifications_usable": len(ok),
         "contracts_modified": len(contracts),
         "contracts_single_mod": sum(
@@ -160,7 +151,7 @@ def main() -> None:
             if n == 1
         ),
         "unattributed_contractor": unattributed,
-        "db_share": round(sum(1 for r in ok if is_db(r.get("mod_buyer"))) / len(ok), 3)
+        "db_share": round(sum(1 for r in ok if is_deutsche_bahn(r.get("mod_buyer"))) / len(ok), 3)
         if ok
         else 0,
         "contractors": contractors[:50],

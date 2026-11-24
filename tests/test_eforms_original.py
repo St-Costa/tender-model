@@ -35,6 +35,12 @@ def test_award_is_itself():
     assert resolve("1-2024") == ("1-2024", "direct")
 
 
+def test_padded_numbers_find_the_api_record():
+    # Cached XML and bulk packs pad (000001-2024), the API does not.
+    assert resolve("000001-2024") == ("1-2024", "direct")
+    assert resolve("000004-2024") == ("1-2024", "via_procedure")
+
+
 def test_modification_chain_is_followed():
     # Regression: an earlier modification was read as the award, so its
     # value (a change or a copy) became the "original value".

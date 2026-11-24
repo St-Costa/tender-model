@@ -34,6 +34,13 @@ EFORMS_ROOT = re.compile(
 )
 
 
+def api_form(pub: str) -> str:
+    """The search API writes publication numbers unpadded (97-2024); cached
+    XML files and bulk packs pad them (000097-2024)."""
+    num, _, year = pub.partition("-")
+    return f"{int(num)}-{year}" if num.isdigit() else pub
+
+
 def is_eforms_xml(data: bytes) -> bool:
     """eForms XML (late October 2023 onwards) rather than the old TED forms."""
     return bool(EFORMS_ROOT.search(data[:5000]))
@@ -67,6 +74,7 @@ def resolve_award(
     route = "direct"
     seen: set[str] = set()
     for _ in range(MAX_HOPS):
+        pub = api_form(pub)
         if pub in seen:
             return None, "link_cycle"
         seen.add(pub)
