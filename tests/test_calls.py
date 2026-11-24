@@ -147,6 +147,8 @@ def test_class_of():
     assert class_of(16, 5.2, angles(facts(now=None))) == "warm"
     assert class_of(16, 5.2, []) == "cold"  # nothing to call about
     assert class_of(8, 5.2, hot) == "hot"
+    good = [{"key": "good_odds"}]
+    assert class_of(16, 5.2, good) == "warm"  # good odds alone is not hot
     assert class_of(7, 5.2, hot) == "cold"
 
 

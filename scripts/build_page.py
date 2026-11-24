@@ -383,7 +383,7 @@ STYLE = """
 --quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
 --grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
 *{box-sizing:border-box}
-html{font-size:28px}
+html{font-size:25px}
 body{margin:0;background:var(--bg);color:var(--fg);
 font:1rem/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,h4,.bar,.badge,th,.legend{font-family:Tektur,Geist,system-ui,sans-serif}
@@ -564,9 +564,8 @@ def main() -> None:
 
 <section class="title">
 <h1>Lead classification</h1>
-<p class="one">Contractors that price many public tenders and lose most of them.</p>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>Strong lead, with an angle tied to a tender published this week</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>Strong lead, likely to lose a tender published this week, or a buyer they keep losing with</dd>
 <dt><span class="badge warm">Warm</span></dt><dd>Strong lead, no tender-tied angle this week</dd>
 <dt><span class="badge cold">Cold</span></dt><dd>Fewer tenders a year, or nothing to call about</dd>
 </dl>

@@ -159,8 +159,8 @@ angle has its own offer; a lead gets every angle its numbers support:
 | Angle | When | Offer | Where Brickanta says it |
 |---|---|---|---|
 | Long shot ahead | at the forecast crowding of a tender they may bid on (6+ bids or fewer), their win rate is below the average (5+ earlier bids at that level) | a bid/no-bid report before pricing | product, "Decide Whether to Bid" |
-| Good odds ahead | same, win rate at or above the average | a contract check before signing, so the win pays | Spentab: compares the proposed contract with the rest of the contract documents before signing |
-| Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | reuse what this buyer required in past tenders | product, "Take Project Experience With You" |
+| Good odds ahead | same, win rate at or above the average | a contract check before signing, to protect margins | Spentab: compares the proposed contract with the rest of the contract documents before signing |
+| Known buyer, few wins | the new tender's buyer: 3+ earlier bids, at most a quarter won | load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid | product, "Take Project Experience With You" |
 | Winning less this year | 2026 win rate at least 10 points below 2024–2025 (5+ bids in each) | a drawings-vs-specifications check, so errors don't reach the price | Spentab: contradictions surface before they reach the estimate |
 | Many lost bids | loss rate at least 5 points above the average | a qualification check (requirements against their references) before pricing | changelog, 6 Nov 2026: requirements compared with what the company can show |
 | High volume | 3× the average tenders a year | read each tender as it lands, so the team prices more | Spentab: reads each tender as soon as it lands in SharePoint |
@@ -171,8 +171,8 @@ shot), thin and strong (good odds); with fewer than 5 earlier bids at that
 level, no tender angle (tested in `tests/test_calls.py`).
 
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
-and at least one angle. Hot: a strong lead whose strongest angle is tied to a
-tender published this week (the first three). Warm: a strong lead without
+and at least one angle. Hot: a strong lead whose strongest angle is a long shot
+this week or a buyer they keep losing with (good odds alone stays warm). Warm: a strong lead without
 such an angle. Cold: the rest. Among the tenders a lead may bid on, the one
 giving a tender-tied angle is preferred, then the most likely.
 

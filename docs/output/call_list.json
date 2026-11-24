@@ -34,8 +34,8 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/7 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 1/7 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "many_lost",
@@ -117,8 +117,8 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 2/9 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 2/9 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         }
       ],
       "bids": 29,
@@ -188,8 +188,8 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 0/3 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 0/3 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "many_lost",
@@ -409,14 +409,14 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/6 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 1/6 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~6 bids expected with win rate 14%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "offer": "Offer a contract check before signing, to protect margins."
         },
         {
           "key": "winning_less",
@@ -487,13 +487,13 @@
       "name": "In3prenör AB",
       "slug": "in3prenor-ab",
       "org_id": "556241-2964",
-      "class": "hot",
+      "class": "warm",
       "angles": [
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~2 bids expected with win rate 41%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "offer": "Offer a contract check before signing, to protect margins."
         }
       ],
       "bids": 29,
@@ -552,13 +552,13 @@
       "name": "Bygg Dialog AB",
       "slug": "bygg-dialog-ab",
       "org_id": "556705-6097",
-      "class": "hot",
+      "class": "warm",
       "angles": [
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~6 bids expected with win rate 18%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "offer": "Offer a contract check before signing, to protect margins."
         },
         {
           "key": "high_volume",
@@ -674,14 +674,14 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 2/8 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 2/8 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~6 bids expected with win rate 20%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "offer": "Offer a contract check before signing, to protect margins."
         }
       ],
       "bids": 20,
@@ -746,7 +746,7 @@
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~6 bids expected with win rate 20%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "offer": "Offer a contract check before signing, to protect margins."
         },
         {
           "key": "winning_less",
@@ -1225,8 +1225,8 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 0/5 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 0/5 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "high_volume",
@@ -1296,14 +1296,14 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/7 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 1/7 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~5 bids expected with win rate 35%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "offer": "Offer a contract check before signing, to protect margins."
         },
         {
           "key": "high_volume",
@@ -1379,8 +1379,8 @@
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/10 won.",
-          "offer": "Offer to reuse what this buyer required in past tenders."
+          "fact": "For this buyer: 1/10 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
           "key": "many_lost",
@@ -1454,10 +1454,16 @@
       "class": "hot",
       "angles": [
         {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "fact": "For this buyer: 3/12 bids won.",
+          "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
+        },
+        {
           "key": "good_odds",
           "title": "Good odds ahead",
-          "fact": "~2 bids expected with win rate 31%.",
-          "offer": "Offer a contract check before signing, so the win pays."
+          "fact": "~4 bids expected with win rate 31%.",
+          "offer": "Offer a contract check before signing, to protect margins."
         },
         {
           "key": "winning_less",
@@ -1504,23 +1510,23 @@
         "high_msek": 57.12
       },
       "now": {
-        "buyer": "Fastighetskontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-29",
-        "chance": 0.1919535734253524,
-        "buyer_bids": 1,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 2.6551724137931036,
-        "work_region_bids": 9,
-        "expected_bidders": 1.9,
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
+        "published": "2026-11-18",
+        "deadline": null,
+        "chance": 0.15536406530386465,
+        "buyer_bids": 12,
+        "buyer_wins": 3,
+        "buyer_avg_bids": 5.711538461538462,
+        "work_region_bids": 4,
+        "expected_bidders": 3.7,
         "crowded": false,
         "their_rate": 0.3125,
         "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Skanska Sverige AB",
           "times": 9,
-          "chance": 0.306162422308131
+          "chance": 0.15536406530386465
         }
       }
     },

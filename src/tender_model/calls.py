@@ -4,7 +4,8 @@ A lead is a contractor that prices many public tenders. Each lead gets the
 sales angles its own numbers support (`angles`), strongest first, and a
 class (`class_of`):
 
-- hot: a strong lead with an angle tied to a tender published this week;
+- hot: a strong lead whose strongest angle is a long shot this week or a
+  buyer they keep losing with;
 - warm: a strong lead without such an angle this week;
 - cold: a weaker lead (fewer than 1.5 times the average number of tenders a
   year, or no angle to call with).
@@ -25,7 +26,9 @@ WARM = 0.10
 # A strong lead prices at least 1.5 times the average number of tenders a year
 # (about 8 a year) and has at least one angle.
 STRONG_VOLUME = 1.5
-TIED_TO_TENDER = {"long_shot", "good_odds", "known_buyer"}
+# Angles that make a strong lead hot: a tender this week where they are likely
+# to lose, or a buyer they keep losing with. "Good odds" stays warm.
+TIED_TO_TENDER = {"long_shot", "known_buyer"}
 # Strength of each angle, for ordering leads within a class.
 ANGLE_ORDER = [
     "long_shot",
@@ -88,7 +91,7 @@ def angles(f: dict) -> list[dict]:
                         "key": "good_odds",
                         "title": "Good odds ahead",
                         "fact": fact,
-                        "offer": "Offer a contract check before signing, so the win pays.",
+                        "offer": "Offer a contract check before signing, to protect margins.",
                     }
                 )
         if now["buyer_bids"] >= 3 and now["buyer_wins"] * 4 <= now["buyer_bids"]:
@@ -96,8 +99,9 @@ def angles(f: dict) -> list[dict]:
                 {
                     "key": "known_buyer",
                     "title": "Known buyer, few wins",
-                    "fact": f"For this buyer: {now['buyer_wins']}/{now['buyer_bids']} won.",
-                    "offer": "Offer to reuse what this buyer required in past tenders.",
+                    "fact": f"For this buyer: {now['buyer_wins']}/{now['buyer_bids']} bids won.",
+                    "offer": "Offer to load their past bids for this buyer into Brickanta, "
+                    "so what the buyer asked for before is checked in the new bid.",
                 }
             )
     rec, ear = f["recent"], f["earlier"]
