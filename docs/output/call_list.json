@@ -38,6 +38,12 @@
           "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
+          "key": "quality_scored",
+          "title": "Quality-scored tenders",
+          "fact": "52% of their tenders scored on quality.",
+          "offer": "Offer requirement extraction: every requirement listed with its source."
+        },
+        {
           "key": "many_lost",
           "title": "Many lost bids",
           "fact": "~14 lost bids a year.",
@@ -59,6 +65,12 @@
         "bids": 24,
         "wins": 4,
         "rate": 0.16666666666666666
+      },
+      "last_win": {
+        "buyer": "Kopparstaden AB",
+        "date": "2026-06-22",
+        "date_text": "22 Jun",
+        "days_ago": 154
       },
       "earlier": {
         "bids": 22,
@@ -130,6 +142,12 @@
         "bids": 11,
         "wins": 2,
         "rate": 0.18181818181818182
+      },
+      "last_win": {
+        "buyer": "Fastighetskontoret",
+        "date": "2026-04-10",
+        "date_text": "10 Apr",
+        "days_ago": 227
       },
       "earlier": {
         "bids": 18,
@@ -214,6 +232,12 @@
         "wins": 2,
         "rate": 0.13333333333333333
       },
+      "last_win": {
+        "buyer": "Fastighetskontoret",
+        "date": "2026-04-07",
+        "date_text": "7 Apr",
+        "days_ago": 230
+      },
       "earlier": {
         "bids": 31,
         "wins": 1,
@@ -269,6 +293,12 @@
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 6 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
           "key": "many_lost",
           "title": "Many lost bids",
           "fact": "~13 lost bids a year.",
@@ -290,6 +320,12 @@
         "bids": 21,
         "wins": 6,
         "rate": 0.2857142857142857
+      },
+      "last_win": {
+        "buyer": "Uppsala kommun",
+        "date": "2026-06-15",
+        "date_text": "15 Jun",
+        "days_ago": 161
       },
       "earlier": {
         "bids": 24,
@@ -361,6 +397,12 @@
         "bids": 5,
         "wins": 1,
         "rate": 0.2
+      },
+      "last_win": {
+        "buyer": "Båstads Kommun",
+        "date": "2026-04-29",
+        "date_text": "29 Apr",
+        "days_ago": 208
       },
       "earlier": {
         "bids": 21,
@@ -441,6 +483,12 @@
         "wins": 1,
         "rate": 0.1
       },
+      "last_win": {
+        "buyer": "Telge Inköp AB",
+        "date": "2025-10-30",
+        "date_text": "30 Oct",
+        "days_ago": 389
+      },
       "earlier": {
         "bids": 14,
         "wins": 3,
@@ -487,13 +535,31 @@
       "name": "In3prenör AB",
       "slug": "in3prenor-ab",
       "org_id": "556241-2964",
-      "class": "warm",
+      "class": "hot",
       "angles": [
+        {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract with Enköpings kommun on 25 Sep.",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~2 bids expected with win rate 41%.",
           "offer": "Offer a contract check before signing, to protect margins."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 5 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
+          "key": "quality_scored",
+          "title": "Quality-scored tenders",
+          "fact": "76% of their tenders scored on quality.",
+          "offer": "Offer requirement extraction: every requirement listed with its source."
         }
       ],
       "bids": 29,
@@ -505,6 +571,12 @@
         "bids": 10,
         "wins": 5,
         "rate": 0.5
+      },
+      "last_win": {
+        "buyer": "Enköpings kommun",
+        "date": "2026-09-25",
+        "date_text": "25 Sep",
+        "days_ago": 59
       },
       "earlier": {
         "bids": 19,
@@ -552,13 +624,31 @@
       "name": "Bygg Dialog AB",
       "slug": "bygg-dialog-ab",
       "org_id": "556705-6097",
-      "class": "warm",
+      "class": "hot",
       "angles": [
+        {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract with Östersunds kommun on 14 Oct.",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
         {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~6 bids expected with win rate 18%.",
           "offer": "Offer a contract check before signing, to protect margins."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 10 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
+          "key": "quality_scored",
+          "title": "Quality-scored tenders",
+          "fact": "74% of their tenders scored on quality.",
+          "offer": "Offer requirement extraction: every requirement listed with its source."
         },
         {
           "key": "high_volume",
@@ -576,6 +666,12 @@
         "bids": 30,
         "wins": 10,
         "rate": 0.3333333333333333
+      },
+      "last_win": {
+        "buyer": "Östersunds kommun",
+        "date": "2026-10-14",
+        "date_text": "14 Oct",
+        "days_ago": 40
       },
       "earlier": {
         "bids": 44,
@@ -620,6 +716,58 @@
       }
     },
     {
+      "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
+      "slug": "ssea-svensk-samverkansentreprenadaktiebolag",
+      "org_id": "559021-0794",
+      "class": "warm",
+      "angles": [
+        {
+          "key": "quality_scored",
+          "title": "Quality-scored tenders",
+          "fact": "56% of their tenders scored on quality.",
+          "offer": "Offer requirement extraction: every requirement listed with its source."
+        }
+      ],
+      "bids": 25,
+      "per_year": 8.632923368022707,
+      "lost": 20,
+      "loss_rate": 0.8,
+      "lost_per_year": 6.9063386944181655,
+      "recent": {
+        "bids": 7,
+        "wins": 3,
+        "rate": 0.42857142857142855
+      },
+      "last_win": {
+        "buyer": "Fastighetskontoret",
+        "date": "2026-09-11",
+        "date_text": "11 Sep",
+        "days_ago": 73
+      },
+      "earlier": {
+        "bids": 18,
+        "wins": 2,
+        "rate": 0.1111111111111111
+      },
+      "few": {
+        "wins": 3,
+        "bids": 13,
+        "rate": 0.23076923076923078
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 12,
+        "rate": 0.16666666666666666
+      },
+      "lost_cost": {
+        "lost": 20,
+        "median_contract_msek": 250.0,
+        "low_msek": 25.0,
+        "high_msek": 50.0
+      },
+      "now": null
+    },
+    {
       "name": "Bravida Sverige AB",
       "slug": "bravida-sverige-ab",
       "org_id": "556197-4188",
@@ -641,6 +789,12 @@
         "bids": 8,
         "wins": 2,
         "rate": 0.25
+      },
+      "last_win": {
+        "buyer": "Specialfastigheter Sverige AB",
+        "date": "2026-06-09",
+        "date_text": "9 Jun",
+        "days_ago": 167
       },
       "earlier": {
         "bids": 15,
@@ -693,6 +847,12 @@
         "bids": 12,
         "wins": 4,
         "rate": 0.3333333333333333
+      },
+      "last_win": {
+        "buyer": "Västerås stad",
+        "date": "2026-06-22",
+        "date_text": "22 Jun",
+        "days_ago": 154
       },
       "earlier": {
         "bids": 8,
@@ -765,6 +925,12 @@
         "wins": 1,
         "rate": 0.14285714285714285
       },
+      "last_win": {
+        "buyer": "Norrköpings kommun",
+        "date": "2025-06-16",
+        "date_text": "16 Jun",
+        "days_ago": 525
+      },
       "earlier": {
         "bids": 8,
         "wins": 2,
@@ -825,6 +991,12 @@
         "bids": 4,
         "wins": 0,
         "rate": 0.0
+      },
+      "last_win": {
+        "buyer": "Jönköpings kommun",
+        "date": "2025-10-03",
+        "date_text": "3 Oct",
+        "days_ago": 416
       },
       "earlier": {
         "bids": 11,
@@ -891,6 +1063,12 @@
         "wins": 0,
         "rate": 0.0
       },
+      "last_win": {
+        "buyer": "Kommunfastigheter i Laholm AB",
+        "date": "2024-08-28",
+        "date_text": "28 Aug",
+        "days_ago": 817
+      },
       "earlier": {
         "bids": 18,
         "wins": 3,
@@ -936,6 +1114,12 @@
         "bids": 3,
         "wins": 0,
         "rate": 0.0
+      },
+      "last_win": {
+        "buyer": "Bostadsstiftelsen Signalisten i Solna",
+        "date": "2025-09-12",
+        "date_text": "12 Sep",
+        "days_ago": 437
       },
       "earlier": {
         "bids": 15,
@@ -983,6 +1167,12 @@
         "wins": 0,
         "rate": 0.0
       },
+      "last_win": {
+        "buyer": "Kommunfastigheter i Laholm AB",
+        "date": "2024-09-26",
+        "date_text": "26 Sep",
+        "days_ago": 788
+      },
       "earlier": {
         "bids": 17,
         "wins": 3,
@@ -1029,6 +1219,12 @@
         "wins": 1,
         "rate": 0.16666666666666666
       },
+      "last_win": {
+        "buyer": "Värnamo kommun",
+        "date": "2025-06-17",
+        "date_text": "17 Jun",
+        "days_ago": 524
+      },
       "earlier": {
         "bids": 7,
         "wins": 1,
@@ -1068,6 +1264,12 @@
         "wins": 2,
         "rate": 0.2222222222222222
       },
+      "last_win": {
+        "buyer": "Varbergs Bostadsaktiebolag",
+        "date": "2026-09-08",
+        "date_text": "8 Sep",
+        "days_ago": 76
+      },
       "earlier": {
         "bids": 29,
         "wins": 6,
@@ -1092,45 +1294,6 @@
       "now": null
     },
     {
-      "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
-      "slug": "ssea-svensk-samverkansentreprenadaktiebolag",
-      "org_id": "559021-0794",
-      "class": "cold",
-      "angles": [],
-      "bids": 25,
-      "per_year": 8.632923368022707,
-      "lost": 20,
-      "loss_rate": 0.8,
-      "lost_per_year": 6.9063386944181655,
-      "recent": {
-        "bids": 7,
-        "wins": 3,
-        "rate": 0.42857142857142855
-      },
-      "earlier": {
-        "bids": 18,
-        "wins": 2,
-        "rate": 0.1111111111111111
-      },
-      "few": {
-        "wins": 3,
-        "bids": 13,
-        "rate": 0.23076923076923078
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 12,
-        "rate": 0.16666666666666666
-      },
-      "lost_cost": {
-        "lost": 20,
-        "median_contract_msek": 250.0,
-        "low_msek": 25.0,
-        "high_msek": 50.0
-      },
-      "now": null
-    },
-    {
       "name": "Lagans Byggnads Aktiebolag",
       "slug": "lagans-byggnads-aktiebolag",
       "org_id": "556491-7408",
@@ -1145,6 +1308,12 @@
         "bids": 4,
         "wins": 0,
         "rate": 0.0
+      },
+      "last_win": {
+        "buyer": "Tranemo kommun",
+        "date": "2025-11-21",
+        "date_text": "21 Nov",
+        "days_ago": 367
       },
       "earlier": {
         "bids": 14,
@@ -1184,6 +1353,12 @@
         "bids": 0,
         "wins": 0,
         "rate": null
+      },
+      "last_win": {
+        "buyer": "Nora Fastigheter AB",
+        "date": "2025-04-25",
+        "date_text": "25 Apr",
+        "days_ago": 577
       },
       "earlier": {
         "bids": 10,
@@ -1229,6 +1404,18 @@
           "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract with Specialfastigheter Sverige AB on 2 Oct.",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 17 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
           "key": "high_volume",
           "title": "High volume",
           "fact": "64 tenders a year.",
@@ -1244,6 +1431,12 @@
         "bids": 78,
         "wins": 17,
         "rate": 0.21794871794871795
+      },
+      "last_win": {
+        "buyer": "Specialfastigheter Sverige AB",
+        "date": "2026-10-02",
+        "date_text": "2 Oct",
+        "days_ago": 52
       },
       "earlier": {
         "bids": 107,
@@ -1300,10 +1493,22 @@
           "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract with Uppsala kommun skol- och omsorgsfastigheter AB on 29 Sep.",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
+        {
           "key": "good_odds",
           "title": "Good odds ahead",
           "fact": "~5 bids expected with win rate 35%.",
           "offer": "Offer a contract check before signing, to protect margins."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 14 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
         },
         {
           "key": "high_volume",
@@ -1321,6 +1526,12 @@
         "bids": 58,
         "wins": 14,
         "rate": 0.2413793103448276
+      },
+      "last_win": {
+        "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+        "date": "2026-09-29",
+        "date_text": "29 Sep",
+        "days_ago": 55
       },
       "earlier": {
         "bids": 117,
@@ -1383,6 +1594,12 @@
           "offer": "Offer to load their past bids for this buyer into Brickanta, so what the buyer asked for before is checked in the new bid."
         },
         {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 11 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
           "key": "many_lost",
           "title": "Many lost bids",
           "fact": "~52 lost bids a year.",
@@ -1404,6 +1621,12 @@
         "bids": 52,
         "wins": 11,
         "rate": 0.21153846153846154
+      },
+      "last_win": {
+        "buyer": "Specialfastigheter Sverige AB",
+        "date": "2026-04-24",
+        "date_text": "24 Apr",
+        "days_ago": 213
       },
       "earlier": {
         "bids": 135,
@@ -1488,6 +1711,12 @@
         "wins": 2,
         "rate": 0.08695652173913043
       },
+      "last_win": {
+        "buyer": "Region Stockholm - Förvaltning för utbyggd tunnelbana",
+        "date": "2026-06-05",
+        "date_text": "5 Jun",
+        "days_ago": 171
+      },
       "earlier": {
         "bids": 30,
         "wins": 9,
@@ -1543,6 +1772,18 @@
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract with Trafikverket Myndighet on 9 Oct.",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 18 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
           "key": "high_volume",
           "title": "High volume",
           "fact": "55 tenders a year.",
@@ -1558,6 +1799,12 @@
         "bids": 69,
         "wins": 18,
         "rate": 0.2608695652173913
+      },
+      "last_win": {
+        "buyer": "Trafikverket Myndighet",
+        "date": "2026-10-09",
+        "date_text": "9 Oct",
+        "days_ago": 45
       },
       "earlier": {
         "bids": 91,
@@ -1614,6 +1861,12 @@
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 17 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
           "key": "high_volume",
           "title": "High volume",
           "fact": "59 tenders a year.",
@@ -1629,6 +1882,12 @@
         "bids": 75,
         "wins": 17,
         "rate": 0.22666666666666666
+      },
+      "last_win": {
+        "buyer": "Exploateringskontoret",
+        "date": "2026-06-09",
+        "date_text": "9 Jun",
+        "days_ago": 167
       },
       "earlier": {
         "bids": 96,

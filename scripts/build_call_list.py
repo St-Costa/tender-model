@@ -24,6 +24,7 @@ Writes docs/output/call_list.json.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import statistics
 from collections import Counter
@@ -48,6 +49,8 @@ RIVAL_MIN_CHANCE = 0.10
 LOW_RATE, HIGH_RATE = 0.005, 0.010
 # "This year": tenders published in 2026 (to 23 Nov), against 2024-2025.
 CURRENT_YEAR = 2026
+# Last day of the award data.
+DATA_END = dt.date(2026, 11, 23)
 
 
 def load(con) -> tuple[list[dict], dict]:
@@ -56,7 +59,8 @@ def load(con) -> tuple[list[dict], dict]:
     for tid, firm in con.execute("SELECT tender_id, firm FROM bids").fetchall():
         bids.setdefault(tid, []).append(firm)
     rows = con.execute(
-        "SELECT publication_number, buyer, cpv, nuts, winner, value FROM tenders"
+        "SELECT publication_number, buyer, cpv, nuts, winner, value, criterion, decision_date"
+        " FROM tenders"
     ).fetchall()
     tenders = [
         {
@@ -67,8 +71,11 @@ def load(con) -> tuple[list[dict], dict]:
             "winner": winner,
             "value": value,
             "tenderers": bids[pub],
+            "buyer_name": store.clean_display(buyer) if buyer else "",
+            "quality": criterion in ("quality", "cost"),
+            "decided": (ddate or "")[:10] or None,
         }
-        for pub, buyer, cpv, nuts, winner, value in rows
+        for pub, buyer, cpv, nuts, winner, value, criterion, ddate in rows
     ]
     return tenders, names
 
@@ -150,6 +157,9 @@ def entry(a: dict, ctx: dict) -> dict:
         "crowded_rate": rates["crowded"]["rate"],
         "avg_crowded": mk["win_rate_crowded"],
         "crowded_bids": rates["crowded"]["bids"],
+        "bids": a["bids"],
+        "quality_share": ctx["quality_share"].get(firm, 0.0),
+        "last_win": ctx["last_win"].get(firm),
         "recent": period(ctx["outcomes"].get(firm, []), recent=True),
         "earlier": period(ctx["outcomes"].get(firm, []), recent=False),
     }
@@ -212,11 +222,45 @@ def entry(a: dict, ctx: dict) -> dict:
         "loss_rate": lost / a["bids"],
         "lost_per_year": lost / YEARS,
         "recent": base["recent"],
+        "last_win": base["last_win"],
         "earlier": base["earlier"],
         "few": rates["few"],
         "crowded": rates["crowded"],
         "lost_cost": lost_bid_cost(firm, ctx["tenders"]),
         "now": now,
+    }
+
+
+def quality_share(tenders: list[dict]) -> dict[str, float]:
+    """Share of each company's bids in tenders scored on quality or cost, not price only."""
+    q: Counter = Counter()
+    n: Counter = Counter()
+    for t in tenders:
+        for f in t["tenderers"]:
+            n[f] += 1
+            q[f] += int(t["quality"])
+    return {f: q[f] / n[f] for f in n}
+
+
+def last_wins(tenders: list[dict]) -> dict[str, dict]:
+    """Each company's most recent win with a decision date, and how long ago."""
+    out: dict[str, dict] = {}
+    for t in tenders:
+        if not t["decided"]:
+            continue
+        d = dt.date.fromisoformat(t["decided"])
+        prev = out.get(t["winner"])
+        if prev is None or d > prev["d"]:
+            out[t["winner"]] = {"d": d, "buyer": t["buyer_name"]}
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    return {
+        f: {
+            "buyer": v["buyer"],
+            "date": v["d"].isoformat(),
+            "date_text": f"{v['d'].day} {months[v['d'].month - 1]}",
+            "days_ago": (DATA_END - v["d"]).days,
+        }
+        for f, v in out.items()
     }
 
 
@@ -260,6 +304,8 @@ def main() -> None:
         "beaten_by": beaten_by,
         "buyer_wins": buyer_wins,
         "outcomes": outcomes,
+        "quality_share": quality_share(tenders),
+        "last_win": last_wins(tenders),
         # Average earlier bids per buyer among companies that bid for it at least once.
         "buyer_avg": buyer_average(hist),
         "names": names,

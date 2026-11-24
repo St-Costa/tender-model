@@ -282,7 +282,8 @@ def lead_table(rows: list[dict], m: dict) -> str:
             if n["buyer_bids"]:
                 kb = tone_vs_avg(n["buyer_bids"], n["buyer_avg_bids"] or 1, True, relative=True)
                 items.append(
-                    f'<li><b class="{kb}">{n["buyer_bids"]}</b> earlier bids for this buyer, '
+                    f'<li><b class="{kb}">{n["buyer_bids"]}</b> earlier '
+                    f"{'bid' if n['buyer_bids'] == 1 else 'bids'} for this buyer, "
                     f"{n['buyer_wins']} won"
                     + avg_sup(f"avg {round(n['buyer_avg_bids'])}")
                     + "</li>"
@@ -301,6 +302,10 @@ def lead_table(rows: list[dict], m: dict) -> str:
             now = f"<ul>{''.join(items)}</ul>"
         else:
             now = '<span class="quiet">No new tender they may bid on.</span>'
+        if any(a["key"] == "just_won" for a in c["angles"]):
+            w = c["last_win"]
+            won = f"<li>Won a contract with {co(w['buyer'])} ({e(w['date_text'])})</li>"
+            now = f"<ul>{won}{now[4:]}" if now.startswith("<ul>") else f"<ul>{won}</ul>"
         if c["angles"]:
             first, rest = c["angles"][0], c["angles"][1:]
             angle = (
@@ -383,27 +388,27 @@ STYLE = """
 --quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
 --grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
 *{box-sizing:border-box}
-html{font-size:25px}
+html{font-size:22.5px}
 body{margin:0;background:var(--bg);color:var(--fg);
 font:1rem/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,h4,.bar,.badge,th,.legend{font-family:Tektur,Geist,system-ui,sans-serif}
 a{color:var(--fg);text-decoration-color:var(--red);text-underline-offset:3px}
-.frame{width:min(94vw,2000px);margin:0 auto;border-left:1px solid var(--line);
+.frame{width:min(94vw,1800px);margin:0 auto;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);
+.bar{display:flex;align-items:center;gap:9px;padding:13px 22px;border-bottom:1px solid var(--line);
 font-size:.95rem}
-.bar .mark{width:14px;height:14px;background:var(--red);transform:skewY(-20deg)}
+.bar .mark{width:13px;height:13px;background:var(--red);transform:skewY(-20deg)}
 .bar .week{margin-left:auto;color:var(--muted);text-align:right}
-.title{padding:40px 24px 28px;border-bottom:1px solid var(--line)}
-.title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 14px;font-weight:600;
+.title{padding:36px 22px 25px;border-bottom:1px solid var(--line)}
+.title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 13px;font-weight:600;
 letter-spacing:-.01em}
 .title p.one{white-space:nowrap;overflow-wrap:normal;max-width:none}
-.key{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:22px 0 0;align-items:center;
+.key{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;margin:20px 0 0;align-items:center;
 font-size:1.05rem}
-.key dt{margin:0}.key dd{margin:0}.key .badge{font-size:.95rem;padding:4px 12px}
-.title p{margin:0;max-width:900px;font-size:1.08rem;color:var(--muted)}
-.list{padding:8px 24px 28px}
-table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
+.key dt{margin:0}.key dd{margin:0}.key .badge{font-size:.95rem;padding:4px 11px}
+.title p{margin:0;max-width:810px;font-size:1.08rem;color:var(--muted)}
+.list{padding:7px 22px 25px}
+table.leads{width:100%;border-collapse:collapse;margin:7px 0 13px;font-size:.98rem;
 table-layout:fixed}
 table.leads .c-lead{width:15%}table.leads .c-why{width:28%}table.leads .c-now{width:30%}
 table.leads .c-say{width:27%}
@@ -415,78 +420,78 @@ sup.avg b{font-weight:600}
 .dot{display:inline-block;width:.62em;height:.62em;border-radius:50%;margin:0 .3em 0 .1em;
 vertical-align:.05em}
 .dot.high{background:var(--good)}.dot.mid{background:#e0a100}
-.title p.keynote{font-size:.72rem;color:var(--muted);margin-top:10px;max-width:none}
+.title p.keynote{font-size:.72rem;color:var(--muted);margin-top:9px;max-width:none}
 .title p.keynote + p.keynote{margin-top:2px}
 table.leads td.angle{font-weight:400}
 .angle-title{display:block;font-weight:600;margin-bottom:4px}
-.also{display:block;margin-top:8px;font-size:.78rem;color:var(--quiet)}
+.also{display:block;margin-top:7px;font-size:.78rem;color:var(--quiet)}
 .angle .fact,.angle .offer{display:block}.angle .offer{margin-top:4px;color:var(--muted)}
-.cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 14px}
+.cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 13px}
 i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
-table.leads td.lead .badge{display:block;width:fit-content;margin:8px 0 0 1px}
+table.leads td.lead .badge{display:block;width:fit-content;margin:7px 0 0 1px}
 
 table.leads td b{font-weight:600}
 .fc{display:block;margin-top:4px;font-weight:600}
 .fc.crowded{color:var(--red)}.fc.good{color:var(--good)}.fc.average{color:var(--fg)}
 table.leads th{font-weight:500;font-size:.85rem;color:var(--muted);text-align:left;
-padding:12px 10px;border-bottom:1px solid var(--fg)}
-table.leads td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;
+padding:11px 9px;border-bottom:1px solid var(--fg)}
+table.leads td{padding:13px 9px;border-bottom:1px solid var(--line);vertical-align:top;
 text-align:left}
 table.leads td.lead{font-family:Tektur,Geist,sans-serif;font-weight:600;font-size:1.02rem;
-overflow-wrap:anywhere;padding-right:16px}
+overflow-wrap:anywhere;padding-right:14px}
 table.leads td.lead a{text-decoration:none}
 table.leads td.lead a:hover{color:var(--red)}
 table.leads tr.cold td{color:var(--muted)}
 .quiet{color:var(--quiet)}
 .badge{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.06em;
-text-transform:uppercase;padding:3px 8px;border-radius:3px;line-height:1.3}
+text-transform:uppercase;padding:3px 7px;border-radius:3px;line-height:1.3}
 .badge.hot{background:var(--red);color:#fff}
 .badge.warm{background:var(--navy);color:var(--bg)}
 .badge.cold{border:1px solid var(--quiet);color:var(--quiet)}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;
-color:var(--muted);margin:6px 0}
-.legend .badge{margin-left:8px}.legend .badge:first-child{margin-left:0}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;font-size:.85rem;
+color:var(--muted);margin:5px 0}
+.legend .badge{margin-left:7px}.legend .badge:first-child{margin-left:0}
 .title p.legend{max-width:none;font-family:Geist,system-ui,sans-serif;font-size:.68rem;
-color:var(--muted);margin-top:18px}
-.note{font-size:.82rem;color:var(--quiet);max-width:760px;margin:8px 0 0}
-main{width:min(94vw,2000px);margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
+color:var(--muted);margin-top:16px}
+.note{font-size:.82rem;color:var(--quiet);max-width:684px;margin:7px 0 0}
+main{width:min(94vw,1800px);margin:0 auto;padding:0 22px 58px;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
-h2{font-size:1.5rem;font-weight:600;margin:0 -24px 10px;padding:28px 24px 0;
+h2{font-size:1.5rem;font-weight:600;margin:0 -24px 9px;padding:25px 22px 0;
 border-top:1px solid var(--line)}
-h3{font-size:1.1rem;font-weight:600;margin:26px 0 6px}h4{font-size:.95rem;margin:14px 0 4px}
-p{margin:8px 0}.muted{color:var(--muted);font-size:.9rem}
+h3{font-size:1.1rem;font-weight:600;margin:23px 0 5px}h4{font-size:.95rem;margin:13px 0 4px}
+p{margin:7px 0}.muted{color:var(--muted);font-size:.9rem}
 .lead{font-size:1.05rem}
-.findings{display:grid;gap:10px;margin:18px 0;padding:0;list-style:none}
+.findings{display:grid;gap:9px;margin:16px 0;padding:0;list-style:none}
 .findings li{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--red);
-padding:14px 16px}
+padding:13px 14px}
 .findings b{display:block;margin-bottom:2px}
-table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
-th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:7px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
 th{font-weight:500;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
 table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
-svg{width:100%;max-width:864px;height:auto;display:block;margin:16px auto}
+svg{width:100%;max-width:778px;height:auto;display:block;margin:14px auto}
 main .legend{justify-content:center}
-svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:14px}
-svg .axis{fill:var(--muted);font-size:15px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
+svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:13px}
+svg .axis{fill:var(--muted);font-size:14px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
 svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.8}
 svg .bar-a{fill:var(--accent2)}svg .bar-b{fill:var(--accent)}
-details.brief{background:var(--paper);border:1px solid var(--line);margin:8px 0;padding:0 14px}
-details.brief summary{cursor:pointer;padding:10px 0;display:flex;justify-content:space-between;
-gap:12px;flex-wrap:wrap;font-family:Tektur,Geist,sans-serif}
-details.brief[open]{padding-bottom:12px}
+details.brief{background:var(--paper);border:1px solid var(--line);margin:7px 0;padding:0 13px}
+details.brief summary{cursor:pointer;padding:9px 0;display:flex;justify-content:space-between;
+gap:11px;flex-wrap:wrap;font-family:Tektur,Geist,sans-serif}
+details.brief[open]{padding-bottom:11px}
 details.brief:target{outline:2px solid var(--red)}
 .pass{color:var(--good);font-weight:600}
-footer{margin-top:48px;color:var(--muted);font-size:.85rem}
-@media (max-width:720px){.title p.one{white-space:normal}table.leads thead{display:none}
-table.leads tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:43px;color:var(--muted);font-size:.85rem}
+@media (max-width:648px){.title p.one{white-space:normal}table.leads thead{display:none}
+table.leads tr{display:block;padding:13px 0;border-bottom:1px solid var(--line)}
 table.leads td{display:block;border:0;padding:3px 0}
 table.leads{table-layout:auto}table.leads colgroup{display:none}
-table.leads td.lead{display:inline-block;margin-right:8px}
+table.leads td.lead{display:inline-block;margin-right:7px}
 
 table.leads td[data-label]::before{content:attr(data-label);display:block;font-family:Tektur,sans-serif;
-font-size:.72rem;color:var(--quiet);text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
-.title,.list,.bar{padding-left:16px;padding-right:16px}main{padding:0 16px 48px}
-h2{margin:0 -16px 10px;padding:24px 16px 0}}
+font-size:.72rem;color:var(--quiet);text-transform:uppercase;letter-spacing:.05em;margin-top:5px}
+.title,.list,.bar{padding-left:14px;padding-right:14px}main{padding:0 14px 43px}
+h2{margin:0 -16px 9px;padding:22px 14px 0}}
 """
 
 
@@ -565,7 +570,7 @@ def main() -> None:
 <section class="title">
 <h1>Lead classification</h1>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>Strong lead, likely to lose a tender published this week, or a buyer they keep losing with</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>Strong lead, likely to lose a tender published this week, a buyer they keep losing with, or just won a contract</dd>
 <dt><span class="badge warm">Warm</span></dt><dd>Strong lead, no tender-tied angle this week</dd>
 <dt><span class="badge cold">Cold</span></dt><dd>Fewer tenders a year, or nothing to call about</dd>
 </dl>

@@ -164,6 +164,13 @@ angle has its own offer; a lead gets every angle its numbers support:
 | Winning less this year | 2026 win rate at least 10 points below 2024–2025 (5+ bids in each) | a drawings-vs-specifications check, so errors don't reach the price | Spentab: contradictions surface before they reach the estimate |
 | Many lost bids | loss rate at least 5 points above the average | a qualification check (requirements against their references) before pricing | changelog, 6 Nov 2026: requirements compared with what the company can show |
 | High volume | 3× the average tenders a year | read each tender as it lands, so the team prices more | Spentab: reads each tender as soon as it lands in SharePoint |
+| Just won | a contract won in the last 60 days (decision date) | subcontract packages drafted from the tender documents | product, "Work Packages That Follow Your Process" (procurement packages, subcontract drafts) |
+| Busy year | 5+ contracts won in 2026 | change-order (ÄTA) tracking: agreed vs changed, with sources | Brickanta: changes and ÄTA (what was planned vs what changed) |
+| Quality-scored tenders | half or more of their bids (10+) in tenders scored on quality or cost, not price only | requirement extraction: every requirement listed with its source | Brickanta: requirements extracted from the documents and tracked to delivery |
+
+Considered and left out: "big contract won" (contract review with case-law
+search) because the largest award values are often framework ceilings, so
+the signal is not reliable.
 
 The tender angle is symmetric so that no combination is left out: crowded
 and weak (long shot), crowded and strong (good odds), thin and weak (long
@@ -172,12 +179,14 @@ level, no tender angle (tested in `tests/test_calls.py`).
 
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
 and at least one angle. Hot: a strong lead whose strongest angle is a long shot
-this week or a buyer they keep losing with (good odds alone stays warm). Warm: a strong lead without
+this week, a buyer they keep losing with, or a contract won in the last 60 days
+(good odds alone stays warm). Warm: a strong lead without
 such an angle. Cold: the rest. Among the tenders a lead may bid on, the one
 giving a tender-tied angle is preferred, then the most likely.
 
-**Order.** Within a class, by strongest angle (long shot, known buyer, good
-odds, winning less, many lost bids, high volume), then bidding chance, then
+**Order.** Within a class, by strongest angle (long shot, known buyer, just
+won, good odds, winning less, busy year, quality-scored, many lost bids, high
+volume), then bidding chance, then
 lost bids a year.
 
 **Why a count, not a share, for "known buyer".** The offer is to reuse what

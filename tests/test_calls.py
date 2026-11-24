@@ -165,3 +165,22 @@ def test_times_avg():
     assert times_avg(7.5, 5.2) == "1.4×"
     assert times_avg(3, 5.2) == "0.6×"
     assert times_avg(5.4, 5.2) == "~"
+
+
+def test_new_angles():
+    f = facts(
+        now=None,
+        loss_rate=0.70,
+        per_year=8,
+        bids=30,
+        quality_share=0.74,
+        recent={"bids": 20, "wins": 6, "rate": 0.30},
+        earlier={"bids": 20, "wins": 6, "rate": 0.30},
+        last_win={"buyer": "Locum AB", "date_text": "25 Sep", "days_ago": 59},
+    )
+    assert keys(f) == ["just_won", "busy_year", "quality_scored"]
+    assert angles(f)[0]["fact"] == "Won a contract with Locum AB on 25 Sep."
+    assert class_of(8, 5.2, angles(f)) == "hot"  # a fresh win is a reason to call now
+    old = f | {"last_win": {"buyer": "X", "date_text": "1 Aug", "days_ago": 61}}
+    assert "just_won" not in keys(old)
+    assert "quality_scored" not in keys(f | {"bids": 9})  # too few bids to say

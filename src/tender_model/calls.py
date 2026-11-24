@@ -4,8 +4,8 @@ A lead is a contractor that prices many public tenders. Each lead gets the
 sales angles its own numbers support (`angles`), strongest first, and a
 class (`class_of`):
 
-- hot: a strong lead whose strongest angle is a long shot this week or a
-  buyer they keep losing with;
+- hot: a strong lead whose strongest angle is a long shot this week, a
+  buyer they keep losing with, or a contract won in the last 60 days;
 - warm: a strong lead without such an angle this week;
 - cold: a weaker lead (fewer than 1.5 times the average number of tenders a
   year, or no angle to call with).
@@ -28,13 +28,21 @@ WARM = 0.10
 STRONG_VOLUME = 1.5
 # Angles that make a strong lead hot: a tender this week where they are likely
 # to lose, or a buyer they keep losing with. "Good odds" stays warm.
-TIED_TO_TENDER = {"long_shot", "known_buyer"}
+TIED_TO_TENDER = {"long_shot", "known_buyer", "just_won"}
+# A win this recent means they are buying subcontracts now.
+JUST_WON_DAYS = 60
+BUSY_YEAR_WINS = 5
+QUALITY_SHARE = 0.5
+QUALITY_MIN_BIDS = 10
 # Strength of each angle, for ordering leads within a class.
 ANGLE_ORDER = [
     "long_shot",
     "known_buyer",
+    "just_won",
     "good_odds",
     "winning_less",
+    "busy_year",
+    "quality_scored",
     "many_lost",
     "high_volume",
 ]
@@ -59,8 +67,9 @@ def angles(f: dict) -> list[dict]:
     Brickanta states on its site; sources in docs/model/results.md). `f` keys:
     per_year, avg_per_year, loss_rate, avg_loss, lost_per_year, few_rate,
     few_bids, avg_few, crowded_rate, crowded_bids, avg_crowded, recent and
-    earlier ({bids, wins, rate}), and `now` (None, or expected_bidders,
-    crowded, buyer_bids, buyer_wins).
+    earlier ({bids, wins, rate}), last_win (None, or buyer, date, days_ago),
+    quality_share, bids, and `now` (None, or expected_bidders, crowded,
+    buyer_bids, buyer_wins).
 
     The tender angle is symmetric so that no combination is left out: at the
     forecast level of crowding (6+ bids or fewer), a win rate below the
@@ -104,6 +113,16 @@ def angles(f: dict) -> list[dict]:
                     "so what the buyer asked for before is checked in the new bid.",
                 }
             )
+    win = f.get("last_win")
+    if win and win["days_ago"] <= JUST_WON_DAYS:
+        out.append(
+            {
+                "key": "just_won",
+                "title": "Just won",
+                "fact": f"Won a contract with {win['buyer']} on {win['date_text']}.",
+                "offer": "Offer subcontract packages drafted from the tender documents.",
+            }
+        )
     rec, ear = f["recent"], f["earlier"]
     if rec["bids"] >= 5 and ear["bids"] >= 5 and rec["rate"] <= ear["rate"] - 0.10:
         out.append(
@@ -113,6 +132,24 @@ def angles(f: dict) -> list[dict]:
                 "fact": f"Won {rec['wins']}/{rec['bids']} bids this year "
                 f"(was {ear['wins']}/{ear['bids']} in 2024–25).",
                 "offer": "Offer a drawings-vs-specs check, so errors don't reach the price.",
+            }
+        )
+    if rec["wins"] >= BUSY_YEAR_WINS:
+        out.append(
+            {
+                "key": "busy_year",
+                "title": "Busy year",
+                "fact": f"Won {rec['wins']} contracts this year.",
+                "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources.",
+            }
+        )
+    if f.get("bids", 0) >= QUALITY_MIN_BIDS and f.get("quality_share", 0) >= QUALITY_SHARE:
+        out.append(
+            {
+                "key": "quality_scored",
+                "title": "Quality-scored tenders",
+                "fact": f"{f['quality_share']:.0%} of their tenders scored on quality.",
+                "offer": "Offer requirement extraction: every requirement listed with its source.",
             }
         )
     if f["loss_rate"] >= f["avg_loss"] + 0.05:
