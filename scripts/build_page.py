@@ -289,14 +289,17 @@ def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
         lc = c["lost_cost"]
         if lc and lc["high_msek"] >= 1:
             if lc["share_low"] is not None:
-                kc = (
-                    "bad"
-                    if lc["share_low"] > m["share_high"]
-                    else ("good" if lc["share_high"] < m["share_low"] else "")
-                )
+
+                def tone(x: float) -> str:
+                    if x > m["share_high"]:
+                        return "bad"
+                    return "warn" if x >= m["share_low"] else "good"
+
+                f = ".1%" if lc["share_high"] < 0.10 else ".0%"
+                lo, hi = lc["share_low"], lc["share_high"]
                 share = (
-                    f' (<b class="{kc}">{pct_range(lc["share_low"], lc["share_high"])}</b>'
-                    " of value won)"
+                    f' (<b class="{tone(lo)}">{format(lo, f).rstrip("%")}</b>-'
+                    f'<b class="{tone(hi)}">{hi:{f}}</b> of value won)'
                 )
             else:
                 share = " (no wins)"
@@ -451,7 +454,7 @@ table-layout:fixed}
 table.leads .c-lead{width:15%}table.leads .c-why{width:28%}table.leads .c-now{width:30%}
 table.leads .c-say{width:27%}
 table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
-.bad{color:var(--red)}.good{color:var(--good)}
+.bad{color:var(--red)}.good{color:var(--good)}.warn{color:#c76b00}
 sup.avg{font-size:.62em;color:var(--quiet);margin-left:.3em;vertical-align:.7em;font-weight:400;
 white-space:nowrap}
 sup.avg b{font-weight:600}
@@ -614,7 +617,7 @@ def main() -> None:
 </dl>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: 0.2%)</span></p>
-<p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; red above 5% of value won, more than contractors usually earn</p>
+<p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>
 
