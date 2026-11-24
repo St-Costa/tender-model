@@ -175,37 +175,33 @@ def discount_chart(bins: list[dict], slope: float, intercept: float) -> str:
 
 
 def brief_html(a: dict) -> str:
+    """Full record of one company, short: bullets and one small table."""
     ls, loss = a["long_shots"], a["expected_loss_sek"]
     rows = "".join(
-        f"<tr><td>{e(k)}</td><td>{b['bids']}</td><td>{b['wins']}</td><td>{b['expected']}</td></tr>"
+        f"<tr><td>{e(k)}</td><td>{b['bids']}</td><td>{b['wins']}</td></tr>"
         for k, b in a["bands"].items()
         if b["bids"]
     )
-    buyers = "".join(
-        f"<li>{e(b['buyer'])}: {b['bids']} bids, {b['wins']} won</li>" for b in a["top_buyers"]
-    )
+    buyers = ", ".join(f"{e(b['buyer'])} ({b['bids']})" for b in a["top_buyers"])
+    comps = ", ".join(f"{e(c['name'])} ({c['times']})" for c in a["competitors"][:3])
     recent = "".join(
-        f"<li>{e(r['date'] or '')} · {e(r['buyer'])}: {r['bidders']} bidders, "
-        f"{msek(r['value_sek']) + ' MSEK' if r['value_sek'] else 'value not published'}, "
-        f"{'won' if r['won'] else 'lost'} · "
-        f'<a href="{e(r["url"])}">notice {e(r["id"])}</a></li>'
+        f'<li><a href="{e(r["url"])}">{e(r["buyer"])}</a>, {e(r["date"] or "")}: '
+        f"{r['bidders']} bidders, {'won' if r['won'] else 'lost'}</li>"
         for r in a["recent_long_shots"]
     )
-    comps = ", ".join(f"{e(c['name'])} ({c['times']})" for c in a["competitors"])
-    org = f"org. nr {e(a['org_id'])} · " if a["org_id"] else ""
+    org = f" · org. nr {e(a['org_id'])}" if a["org_id"] else ""
     return f"""<details class="brief" id="brief-{e(a["slug"])}"><summary><span>{e(a["name"])}</span>
-<span class="muted">{ls["bids"]} long shots · {msek(loss["base"])} MSEK</span></summary>
-<p class="muted">{org}{e(a["segment"])}</p>
-<p><strong>{a["bids"]} tenders entered, {a["wins"]} won</strong> ({a["expected_wins"]} expected
-at 1 in n). <strong>{ls["bids"]} were long shots</strong> (six or more bidders); it won
-{ls["wins"]} of them ({ls["expected_wins"]} expected). Their cost beyond the margin they could
-be expected to bring: <strong>{msek(loss["base"])} MSEK</strong> at the base assumptions
-({msek(loss["optimistic"])} optimistic, {msek(loss["conservative"])} conservative).</p>
-<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th>
-<th>Expected</th></tr></thead><tbody>{rows}</tbody></table>
-<h4>Most frequent buyers</h4><ul>{buyers}</ul>
-<h4>Most frequent competitors</h4><p>{comps}.</p>
-<h4>Most recent long shots</h4><ul>{recent}</ul>
+<span class="muted">{a["bids"]} tenders · won {a["wins"]} · {ls["bids"]} against 6+ bidders</span></summary>
+<p class="muted">{e(a["segment"])}{org}</p>
+<ul>
+<li>Bid cost not earned back: <b>≈{loss["base"] / 1e6:.0f} MSEK</b>
+({loss["optimistic"] / 1e6:.0f}–{loss["conservative"] / 1e6:.0f} under other assumptions)</li>
+<li>Buyers they bid for most: {buyers}</li>
+<li>Competitors met most: {comps}</li>
+</ul>
+<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th></tr></thead>
+<tbody>{rows}</tbody></table>
+<h4>Recent tenders with 6+ bidders</h4><ul>{recent}</ul>
 </details>"""
 
 
@@ -229,40 +225,76 @@ def emphasise(text: str) -> str:
     return re.sub(r"(lost \d+)", r"<b>\1</b>", out)
 
 
+def tone(rate: float | None, kind: str, compare: float | None = None) -> str:
+    from tender_model.calls import rate_tone
+
+    if rate is None:
+        return "–"
+    return f'<span class="{rate_tone(rate, kind, compare)}">{rate:.0%}</span>'
+
+
 def lead_table(rows: list[dict]) -> str:
     body = []
     for c in rows:
-        now = (
-            f'{e(c["now_text"])} <a href="{e(c["now_url"])}">View tender</a>'
-            if c["now_text"]
-            else '<span class="quiet">No new tender this week. Call later.</span>'
-        )
+        why = [
+            f"<li><b>{c['per_year']}</b> tenders a year ({c['bids']} since 2024)</li>",
+            f"<li>Lost {c['lost']} of {c['bids']}: <b>{tone(c['loss_rate'], 'loss')}</b></li>",
+            f"<li>Win rate: <b>{tone(c['few']['rate'], 'few')}</b> with up to 5 bidders, "
+            f"<b>{tone(c['crowded']['rate'], 'crowded', c['few']['rate'])}</b> with 6+</li>",
+            f"<li><b>≈{c['cost_msek']:.0f} MSEK</b> bid cost not earned back</li>",
+        ]
+        if c["rival"]:
+            why.append(
+                f"<li>Loses most often to {e(c['rival']['name'])} ({c['rival']['times']}×)</li>"
+            )
+        n = c["now"]
+        if n:
+            link = f'<a href="{e(n["url"])}">published a tender</a>'
+            dates = f"on {e(short_date(n['published']))}" + (
+                f", deadline {e(short_date(n['deadline']))}" if n["deadline"] else ""
+            )
+            if n["strength"] == 2:
+                first = f"<li>{e(n['buyer'])} {link} {dates}</li>"
+                habit = f"<li>They bid for {e(n['buyer'])} {n['earlier_bids']} times before</li>"
+            else:
+                first = f"<li>{e(n['buyer'])} {link} {dates}</li>"
+                habit = (
+                    f"<li>Their usual work: {e(n['work_type'])} in {e(n['region'])} "
+                    f"({n['earlier_bids']} bids before)</li>"
+                )
+            kind = "crowded" if n["crowded"] else "few"
+            fc = (
+                f"<li>Forecast: <b>about {max(2, round(n['expected_bidders']))} bidders</b>; "
+                f"at that level they win <b>{tone(n['their_rate'], kind, c['few']['rate'] if n['crowded'] else None)}</b></li>"
+            )
+            now = f"<ul>{first}{habit}{fc}</ul>"
+        else:
+            now = '<span class="quiet">No new tender this week.</span>'
         body.append(
             f'<tr class="{c["class"]}">'
             f'<td class="lead"><a href="#brief-{e(c["slug"])}">{e(c["name"])}</a>'
             f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
-            f'<td data-label="Why they are a lead">{emphasise(c["fit_text"])}</td>'
+            f'<td data-label="Why they are a lead"><ul>{"".join(why)}</ul></td>'
             f'<td data-label="Why now">{now}</td>'
-            f'<td data-label="What to say" class="say">“{e(c["say"])}”</td></tr>'
+            f'<td data-label="Angle" class="angle">{e(c["angle"])}</td></tr>'
         )
     return (
         '<table class="leads"><colgroup><col class="c-lead"><col class="c-why">'
         '<col class="c-now"><col class="c-say"></colgroup><thead><tr><th>Lead</th>'
-        "<th>Why they are a lead</th><th>Why now</th><th>What to say</th></tr></thead>"
+        "<th>Why they are a lead</th><th>Why now</th><th>Angle</th></tr></thead>"
         f"<tbody>{''.join(body)}</tbody></table>"
     )
 
 
 def groups_table(rows: list[dict]) -> str:
     body = "".join(
-        f"<tr><td>{e(c['name'])}</td><td>{c['long_shots']}</td><td>{c['long_shot_wins']}</td>"
-        f"<td>{c['cost_msek']:.0f}</td>"
-        f"<td>{e(c['this_week'][0]['buyer']) if c['this_week'] else '–'}</td></tr>"
+        f"<tr><td>{e(c['name'])}</td><td>{c['per_year']}</td><td>{c['loss_rate']:.0%}</td>"
+        f"<td>{c['cost_msek']:.0f}</td></tr>"
         for c in rows
     )
     return (
-        '<div class="scroll"><table><thead><tr><th>Company</th><th>Bids with 6+</th>'
-        "<th>Won</th><th>MSEK</th><th>Tender this week from</th></tr></thead>"
+        '<div class="scroll"><table><thead><tr><th>Company</th><th>Tenders a year</th>'
+        "<th>Lost</th><th>MSEK not earned back</th></tr></thead>"
         f"<tbody>{body}</tbody></table></div>"
     )
 
@@ -304,12 +336,12 @@ STYLE = """
 --quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
 --grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
 *{box-sizing:border-box}
-html{font-size:20px}
+html{font-size:28px}
 body{margin:0;background:var(--bg);color:var(--fg);
-font:18px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+font:1rem/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,h4,.bar,.badge,th,.legend{font-family:Tektur,Geist,system-ui,sans-serif}
 a{color:var(--fg);text-decoration-color:var(--red);text-underline-offset:3px}
-.frame{max-width:1360px;margin:0 auto;border-left:1px solid var(--line);
+.frame{width:min(94vw,2000px);margin:0 auto;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);
 font-size:.95rem}
@@ -322,10 +354,13 @@ letter-spacing:-.01em}
 .list{padding:8px 24px 28px}
 table.leads{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:.98rem;
 table-layout:fixed}
-table.leads .c-lead{width:20%}table.leads .c-why{width:22%}table.leads .c-now{width:27%}
-table.leads .c-say{width:31%}
+table.leads .c-lead{width:17%}table.leads .c-why{width:33%}table.leads .c-now{width:33%}
+table.leads .c-say{width:17%}
+table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
+table.leads td.angle{font-weight:600}
+.bad{color:var(--red)}.good{color:var(--good)}
 table.leads td.lead .badge{display:table;margin-top:6px}
-table.leads td.say{font-style:italic;color:var(--fg)}
+
 table.leads td b{font-weight:600}
 .fc{display:block;margin-top:4px;font-weight:600}
 .fc.crowded{color:var(--red)}.fc.good{color:var(--good)}.fc.average{color:var(--fg)}
@@ -347,8 +382,10 @@ text-transform:uppercase;padding:3px 8px;border-radius:3px;line-height:1.3}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.85rem;
 color:var(--muted);margin:6px 0}
 .legend .badge{margin-left:8px}.legend .badge:first-child{margin-left:0}
+.title p.legend{max-width:none;font-family:Geist,system-ui,sans-serif;font-size:.68rem;
+color:var(--muted);margin-top:18px}
 .note{font-size:.82rem;color:var(--quiet);max-width:760px;margin:8px 0 0}
-main{max-width:1360px;margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
+main{width:min(94vw,2000px);margin:0 auto;padding:0 24px 64px;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 h2{font-size:1.5rem;font-weight:600;margin:0 -24px 10px;padding:28px 24px 0;
 border-top:1px solid var(--line)}
@@ -363,7 +400,8 @@ table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
 th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 th{font-weight:500;color:var(--muted)}td:not(:first-child),th:not(:first-child){text-align:right}
 table.compact{width:auto}td.date{white-space:nowrap}.scroll{overflow-x:auto}
-svg{width:100%;max-width:720px;height:auto;display:block;margin:12px 0}
+svg{width:100%;max-width:864px;height:auto;display:block;margin:16px auto}
+main .legend{justify-content:center}
 svg .grid{stroke:var(--grid);stroke-width:1}svg .tick{fill:var(--muted);font-size:14px}
 svg .axis{fill:var(--muted);font-size:15px}svg .ref{stroke:var(--muted);stroke-dasharray:5 4}
 svg .fit{stroke:var(--accent2);stroke-width:2}svg .dot{fill:var(--accent);fill-opacity:.8}
@@ -462,19 +500,20 @@ def main() -> None:
 
 <section class="title">
 <h1>Lead classification</h1>
-<p>Contractors that price many public tenders and lose most of them: days of estimator work
-that Brickanta's tender assessment saves. Hot leads have a new tender this week that they are
-probably pricing right now.</p>
+<p>Contractors that price many public tenders and lose most of them. Brickanta assesses a
+tender before it is priced, so fewer estimator days go to tenders they will not win.</p>
+<p class="legend"><span class="badge hot">Hot</span> a buyer they bid for before published a
+tender this week <span class="badge warm">Warm</span> a tender in their usual work and region
+was published <span class="badge cold">Cold</span> nothing new this week</p>
 </section>
 
 <section class="list">
 {lead_table(regional)}
-<p class="legend"><span class="badge hot">Hot</span> a buyer they keep bidding for published a
-tender this week <span class="badge warm">Warm</span> a new tender in their usual work and region
-<span class="badge cold">Cold</span> nothing new this week</p>
-<p class="note">Source: every Swedish public construction tender above the EU threshold since
-January 2024, where all bidders are published. Companies checked against Bolagsverket for
-bankruptcy on {e(short_date(calls["status_date"]))}.</p>
+<p class="note">Since January 2024, Swedish public construction tenders above the EU threshold
+(every bidder is published). Forecast: number of bidders predicted from the tender itself on
+the day it is published (tested on 1,020 tenders). Bid cost not earned back: on bids against
+6+ competitors, bid cost (0.6% of contract value) minus the margin they could expect (3% of
+value × chance of winning, 1 in n). Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
 </section>
 </div>
 

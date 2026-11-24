@@ -1,18 +1,19 @@
-"""Call list: for each listed company, why to call, what to say, and why now.
+"""Lead list: who to call, why they are a lead, why now, and the angle.
 
 Joins the account list (docs/output/accounts.json), this week's tenders
-(docs/output/weekly_signal.json) and bidding history (data/ted.duckdb):
+(docs/output/weekly_signal.json) and bidding history (data/ted.duckdb).
+Rules in tender_model.calls.
 
-- why: the company's own record on crowded tenders, in one sentence;
-- contrast: its win rate with few bidders against six or more, when it says
-  something (e.g. 13 of 18 vs 5 of 28);
-- this week: newly published tenders from a buyer it has bid for at least
-  twice, or of the kind of work in the region where it bid at least three
-  times;
-- opener: a question about how it chooses tenders, built from its numbers.
+Per lead:
 
-Nothing here is a prediction about the company; every sentence is a fact
-about past bids or a tender published this week.
+- record: tenders priced since 2024, losses, win rate with up to five and
+  with six or more bidders, bid cost not earned back (expected loss on long
+  shots, base scenario), the competitor that beat it most often;
+- this week: the best-matching tender published this week (link,
+  publication date, deadline), how often the lead bid for that buyer or that
+  kind of work, the forecast number of bidders, and the lead's own win rate
+  at that level of crowding;
+- angle: the proposition for the call in one line.
 
 Usage:
     uv run python scripts/build_call_list.py
@@ -30,32 +31,36 @@ import duckdb
 from tender_model import calls as K
 from tender_model import crowding as C
 from tender_model import db as store
-from tender_model import decision as D
 
 ROOT = Path(__file__).resolve().parents[1]
-# January 2024 to 23 November 2026, in years.
-YEARS = 2 + 327 / 365
 DB = ROOT / "data" / "ted.duckdb"
 OUT = ROOT / "docs" / "output"
+# January 2024 to 23 November 2026, in years.
+YEARS = 2 + 327 / 365
 
 
-def history(con) -> tuple[dict[str, Counter], dict[str, Counter]]:
-    """Per firm: bids by buyer (lower-cased display) and by (work type, NUTS2)."""
+def history(con) -> tuple[dict[str, Counter], dict[str, Counter], dict[str, Counter], dict]:
+    """Per firm: bids by buyer, by (work type, NUTS2), winners that beat it; display names."""
+    names = dict(con.execute("SELECT firm, display_name FROM firms").fetchall())
     by_buyer: dict[str, Counter] = {}
     by_cell: dict[str, Counter] = {}
+    beaten_by: dict[str, Counter] = {}
     rows = con.execute(
-        "SELECT b.firm, t.buyer, t.cpv, t.nuts FROM bids b"
+        "SELECT b.firm, t.buyer, t.cpv, t.nuts, t.winner FROM bids b"
         " JOIN tenders t ON t.publication_number = b.tender_id"
     ).fetchall()
-    for firm, buyer, cpv, nuts in rows:
+    for firm, buyer, cpv, nuts, winner in rows:
         if buyer:
             by_buyer.setdefault(firm, Counter())[store.clean_display(buyer).lower()] += 1
         by_cell.setdefault(firm, Counter())[(C.cpv_group(cpv), (nuts or "")[:4])] += 1
-    return by_buyer, by_cell
+        if winner != firm:
+            beaten_by.setdefault(firm, Counter())[winner] += 1
+    return by_buyer, by_cell, beaten_by, names
 
 
-def hooks(firm: str, tenders: list[dict], by_buyer, by_cell) -> list[dict]:
-    out = []
+def best_tender(firm: str, tenders: list[dict], by_buyer, by_cell) -> dict | None:
+    """This week's tender that concerns the firm most: own buyer first, then own work."""
+    found = []
     for t in tenders:
         buyer_bids = by_buyer.get(firm, Counter()).get(t["buyer"].lower(), 0)
         nuts2 = (t["nuts"] or "")[:4]
@@ -65,109 +70,57 @@ def hooks(firm: str, tenders: list[dict], by_buyer, by_cell) -> list[dict]:
             if nuts2.startswith("SE") and len(nuts2) == 4
             else 0
         )
-        match = K.match_reason(buyer_bids, cell_bids, t["work_type"], t["region"])
-        if match is None:
-            continue
-        reason, strength, earlier = match
-        out.append(
-            {
-                "title": t["title"] or t["id"],
-                "buyer": t["buyer"],
-                "url": t["url"],
-                "deadline": t["deadline"],
-                "expected_bidders": t["expected_bidders"],
-                "p_six_or_more": t["p_six_or_more"],
-                "reason": reason,
-                "strength": strength,
-                "work_type": t["work_type"],
-                "region": t["region"],
-                "earlier_bids": earlier,
-            }
-        )
-    out.sort(key=lambda h: (-h["strength"], -h["earlier_bids"], -h["expected_bidders"]))
-    return out[:3]
+        match = K.match_reason(buyer_bids, cell_bids)
+        if match:
+            found.append((match[0], match[1], t))
+    if not found:
+        return None
+    strength, earlier, t = sorted(found, key=lambda m: (-m[0], -m[1]))[0]
+    return {"strength": strength, "earlier_bids": earlier, "tender": t}
 
 
-def bid_cost(con) -> dict[str, float]:
-    """Per firm: preparation cost of its bids with six or more bidders, SEK.
-
-    Bid cost = c x contract value per bid (base scenario, c = 0.6%).
-    """
-    rows = con.execute(
-        "SELECT b.firm, t.value, t.n_bidders FROM bids b"
-        " JOIN tenders t ON t.publication_number = b.tender_id"
-    ).fetchall()
-    out: dict[str, float] = {}
-    for firm, value, n in rows:
-        if value and D.BASE.is_long_shot(n):
-            out[firm] = out.get(firm, 0.0) + D.BASE.c * value
-    return out
-
-
-def short_date(iso: str) -> str:
-    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-    _, m, d = iso.split("-")
-    return f"{int(d)} {months[int(m) - 1]}"
-
-
-def now_text(h: dict) -> str:
-    """Why now: a live tender they are probably working on, and its deadline."""
-    deadline = f" Deadline {short_date(h['deadline'])}." if h["deadline"] else ""
-    if h["strength"] == 2:
-        return (
-            f"{h['buyer']} just published a tender. They bid on {h['earlier_bids']} "
-            f"of this buyer's tenders before.{deadline}"
-        )
-    work = h["work_type"].replace("other construction", "construction")
-    return (
-        f"A new {work} tender in {h['region']}, the work they bid on "
-        f"({h['earlier_bids']} times before).{deadline}"
-    )
-
-
-def entry(a: dict, tenders, by_buyer, by_cell, costs) -> dict:
-    ls = a["long_shots"]
-    msek = a["expected_loss_sek"]["base"] / 1e6
-    a_hooks = hooks(a["firm"], tenders, by_buyer, by_cell)
+def entry(a: dict, tenders, by_buyer, by_cell, beaten_by, names) -> dict:
+    rates = K.win_rates(a["bands"])
+    rival = None
+    if beaten_by.get(a["firm"]):
+        r, times = beaten_by[a["firm"]].most_common(1)[0]
+        if times >= 2:
+            rival = {"name": names.get(r, r), "times": times}
+    hit = best_tender(a["firm"], tenders, by_buyer, by_cell)
+    now = None
+    if hit:
+        t = hit["tender"]
+        crowded = t["expected_bidders"] >= K.CROWDED - 0.5
+        band = rates["crowded"] if crowded else rates["few"]
+        now = {
+            "buyer": t["buyer"],
+            "url": t["url"],
+            "published": t["published"],
+            "deadline": t["deadline"],
+            "strength": hit["strength"],
+            "earlier_bids": hit["earlier_bids"],
+            "work_type": t["work_type"].replace("other construction", "construction"),
+            "region": t["region"],
+            "expected_bidders": t["expected_bidders"],
+            "crowded": crowded,
+            "their_rate": band["rate"],
+            "their_rate_bids": band["bids"],
+        }
     return {
         "name": a["name"],
         "slug": a["slug"],
         "org_id": a["org_id"],
-        "segment": a["segment"],
-        "status": a["status"],
-        "why": (
-            f"Bid on {ls['bids']} tenders with six or more competitors since 2024 "
-            f"and won {ls['wins']}."
-        ),
-        "contrast": K.contrast(a["bands"]),
-        "class": K.lead_class(a_hooks[0]["strength"] if a_hooks else None),
-        "why_text": K.why_text(a["bands"]),
-        "fit_text": K.fit_text(a["bids"], a["wins"], YEARS),
-        "say": K.opener(
-            a_hooks[0]["buyer"] if a_hooks else None,
-            a_hooks[0]["earlier_bids"] if a_hooks else None,
-            a_hooks[0]["strength"] if a_hooks else None,
-        ),
-        "now_text": now_text(a_hooks[0]) if a_hooks else None,
-        "now_url": a_hooks[0]["url"] if a_hooks else None,
-        "now_verdict": (
-            K.verdict(a_hooks[0]["expected_bidders"], a_hooks[0]["p_six_or_more"])
-            if a_hooks
-            else None
-        ),
-        "bid_cost_msek": round(costs.get(a["firm"], 0.0) / 1e6, 1),
-        "cost_msek": round(msek, 1),
+        "class": K.lead_class(hit["strength"] if hit else None),
         "bids": a["bids"],
-        "wins": a["wins"],
-        "long_shots": ls["bids"],
-        "long_shot_wins": ls["wins"],
-        "this_week": a_hooks,
-        "opener": (
-            f"You have bid on {ls['bids']} public tenders with six or more competitors "
-            f"since 2024 and won {ls['wins']}. How do you decide which tenders are worth "
-            "the bid cost?"
-        ),
-        "top_buyer": a["top_buyers"][0]["buyer"] if a["top_buyers"] else None,
+        "per_year": round(a["bids"] / YEARS),
+        "lost": a["bids"] - a["wins"],
+        "loss_rate": (a["bids"] - a["wins"]) / a["bids"],
+        "few": rates["few"],
+        "crowded": rates["crowded"],
+        "cost_msek": round(a["expected_loss_sek"]["base"] / 1e6, 1),
+        "rival": rival,
+        "now": now,
+        "angle": K.angle(now["expected_bidders"] if now else None, rates["crowded"]["rate"]),
     }
 
 
@@ -175,14 +128,13 @@ def main() -> None:
     accounts = json.loads((OUT / "accounts.json").read_text())
     signal = json.loads((OUT / "weekly_signal.json").read_text())
     con = duckdb.connect(str(DB), read_only=True)
-    by_buyer, by_cell = history(con)
-    costs = bid_cost(con)
+    by_buyer, by_cell, beaten_by, names = history(con)
     con.close()
 
     tenders = signal["tenders"]
-    regional = [entry(a, tenders, by_buyer, by_cell, costs) for a in accounts["regional"]]
-    groups = [entry(a, tenders, by_buyer, by_cell, costs) for a in accounts["groups"]]
-    # HOT first, then WARM, then COLD; within a class, by what the long shots cost.
+    args = (tenders, by_buyer, by_cell, beaten_by, names)
+    regional = [entry(a, *args) for a in accounts["regional"]]
+    groups = [entry(a, *args) for a in accounts["groups"]]
     order = {"hot": 0, "warm": 1, "cold": 2}
     regional.sort(key=lambda e: (order[e["class"]], -e["bids"]))
     payload = {
@@ -192,11 +144,8 @@ def main() -> None:
         "groups": groups,
     }
     (OUT / "call_list.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
-    with_hook = sum(1 for e in regional if e["this_week"])
-    print(f"{len(regional)} regional ({with_hook} with a tender this week), {len(groups)} groups")
-    for e in regional[:8]:
-        hook = e["this_week"][0]["title"][:50] if e["this_week"] else "-"
-        print(f"  {e['name'][:40]:40} {e['cost_msek']:6.1f}  {hook}")
+    counts = Counter(e["class"] for e in regional)
+    print(f"{len(regional)} leads: {dict(counts)}; {len(groups)} groups")
 
 
 if __name__ == "__main__":
