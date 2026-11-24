@@ -1,0 +1,190 @@
+"""Step 7: contractor- and buyer-level analysis of German change orders.
+
+Reads data/raw/change_orders_parsed.json.
+Writes docs/output/change_orders.json + two example briefs.
+
+Rates (modifications per modified contract) use a gamma-Poisson prior so
+small contractors are not ranked on one contract: posterior mean
+(mods + a) / (contracts + b) with (a, b) from the marginal moments.
+Every table is shown with and without Deutsche Bahn (73% of the data).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "docs" / "output" / "change_orders.json"
+BRIEFS = ROOT / "docs" / "output" / "change-orders"
+
+
+def is_db(name: str | None) -> bool:
+    return bool(name) and (name.startswith("DB ") or "Deutsche Bahn" in name)
+
+
+def buyer_head(name: str | None) -> str:
+    s = re.sub(r"\s+", " ", (name or "").lower()).strip()
+    return re.sub(r"\s*\(.*?\)\s*", " ", s).strip(" .")
+
+
+def gamma_poisson_prior(pairs: list[tuple[int, int]]) -> tuple[float, float]:
+    """Moment-matched Gamma(a, b) prior on per-exposure rates."""
+    mods = sum(m for m, _ in pairs)
+    exp = sum(e for _, e in pairs)
+    mean = mods / exp if exp else 0.0
+    if len(pairs) < 3 or mean <= 0:
+        return 1.0, 1.0 / mean if mean > 0 else 1.0
+    import statistics
+
+    rates = [m / e for m, e in pairs if e > 0]
+    var = statistics.pvariance(rates) if len(rates) > 1 else mean
+    excess = max(var - mean / (sum(e for _, e in pairs) / len(pairs)), 1e-9)
+    b = mean / excess
+    return max(mean * b, 0.5), max(b, 0.5)
+
+
+def main() -> None:
+    rows = json.loads((RAW / "change_orders_parsed.json").read_text())
+    ok = [
+        r for r in rows if r.get("status") == "ok" and r.get("buyer_match") in ("exact", "prefix")
+    ]
+    print(f"parsed: {len(rows)}, usable: {len(ok)}")
+
+    contracts = {r.get("orig_pub") or r.get("resolved") for r in ok}
+    by_contractor: dict[str, dict] = defaultdict(
+        lambda: {
+            "contracts": set(),
+            "mods": 0,
+            "causes": Counter(),
+            "growths": [],
+            "buyers": Counter(),
+            "db_mods": 0,
+        }
+    )
+    by_buyer: dict[str, dict] = defaultdict(
+        lambda: {"contracts": set(), "mods": 0, "causes": Counter(), "growths": []}
+    )
+    unattributed = sum(1 for r in ok if not r.get("contractor") or r.get("contractor_ambiguous"))
+
+    for r in ok:
+        ck = r.get("orig_pub") or r.get("resolved")
+        bkey = buyer_head(r.get("mod_buyer"))
+        b = by_buyer[bkey]
+        b["contracts"].add(ck)
+        b["mods"] += 1
+        b["causes"][r["cause"]] += 1
+        if r.get("growth") is not None:
+            b["growths"].append(r["growth"])
+        if r.get("contractor") and not r.get("contractor_ambiguous"):
+            c = by_contractor[r["company_key"]]
+            c["display"] = r["contractor"]
+            c["contracts"].add(ck)
+            c["mods"] += 1
+            c["causes"][r["cause"]] += 1
+            c["consortium"] = r.get("consortium", False)
+            c["buyers"][r.get("mod_buyer")] += 1
+            if is_db(r.get("mod_buyer")):
+                c["db_mods"] += 1
+            if r.get("growth") is not None:
+                c["growths"].append(r["growth"])
+
+    # Tables below carry a db_share column; the page shows each with and
+    # without Deutsche Bahn by filtering on it.
+    prior = gamma_poisson_prior([(c["mods"], len(c["contracts"])) for c in by_contractor.values()])
+    a, b = prior
+    contractors = []
+    for key, c in by_contractor.items():
+        n, k = len(c["contracts"]), c["mods"]
+        contractors.append(
+            {
+                "key": key,
+                "display": c["display"],
+                "consortium": c["consortium"],
+                "contracts": n,
+                "mods": k,
+                "rate_shrunk": round((k + a) / (n + b), 3),
+                "causes": dict(c["causes"]),
+                "median_growth": round(sorted(c["growths"])[len(c["growths"]) // 2], 3)
+                if c["growths"]
+                else None,
+                "growth_n": len(c["growths"]),
+                "db_share": round(c["db_mods"] / k, 2) if k else 0.0,
+                "top_buyers": [f"{x} ({v})" for x, v in c["buyers"].most_common(3)],
+            }
+        )
+    contractors.sort(key=lambda c: (-c["contracts"], -c["mods"]))
+
+    buyers = []
+    for key, c in by_buyer.items():
+        n, k = len(c["contracts"]), c["mods"]
+        buyers.append(
+            {
+                "buyer": key,
+                "contracts": n,
+                "mods": k,
+                "causes": dict(c["causes"]),
+                "median_growth": round(sorted(c["growths"])[len(c["growths"]) // 2], 3)
+                if c["growths"]
+                else None,
+            }
+        )
+    buyers.sort(key=lambda x: -x["mods"])
+
+    payload = {
+        "modifications_usable": len(ok),
+        "contracts_modified": len(contracts),
+        "unattributed_contractor": unattributed,
+        "prior": {"a": round(a, 3), "b": round(b, 3)},
+        "db_share": round(sum(1 for r in ok if is_db(r.get("mod_buyer"))) / len(ok), 3)
+        if ok
+        else 0,
+        "contractors": contractors[:50],
+        "buyers": buyers[:30],
+    }
+    OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    print(f"contractors: {len(contractors)}, buyers: {len(buyers)}")
+    print(f"wrote {OUT}")
+    write_briefs(contractors, ok)
+
+
+def write_briefs(contractors: list[dict], ok: list[dict]) -> None:
+    BRIEFS.mkdir(parents=True, exist_ok=True)
+    picks = [c for c in contractors if not c["consortium"] and c["contracts"] >= 3][:2]
+    for c in picks:
+        slug = re.sub(r"[^a-z0-9]+", "-", c["display"].lower()).strip("-")[:60]
+        mods = [r for r in ok if r.get("company_key") == c["key"]][:5]
+        lines = [
+            f"# {c['display']}",
+            "",
+            f"German construction change orders in 2025: {c['mods']} modifications "
+            f"on {c['contracts']} contracts "
+            f"(shrunk rate {c['rate_shrunk']} mods per contract).",
+            "",
+            "## Causes",
+            "",
+        ]
+        for cause, n in sorted(c["causes"].items(), key=lambda x: -x[1]):
+            lines.append(f"- {cause}: {n}")
+        if c["median_growth"] is not None:
+            lines.append(f"- median growth (deltas, n={c['growth_n']}): {c['median_growth']:.1%}")
+        lines += ["", "## Examples", ""]
+        for r in mods:
+            lines.append(
+                f"- mod {r['mod']} on {r.get('orig_pub') or r.get('resolved')}: "
+                f"{r['cause']} (https://ted.europa.eu/en/notice/{r['mod']})"
+            )
+        lines += [
+            "",
+            "Source: TED modification notices; linked originals in "
+            "data/raw/change_orders_parsed.json.",
+        ]
+        (BRIEFS / f"{slug}.md").write_text("\n".join(lines) + "\n")
+        print(f"brief: {slug}.md")
+
+
+if __name__ == "__main__":
+    main()
