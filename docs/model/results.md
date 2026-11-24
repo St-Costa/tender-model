@@ -169,33 +169,35 @@ the direction and the log shape; it does not account for the whole size.
 
 ## 6. Change orders in Germany (appendix)
 
-7,597 construction contract modifications in 2025, each with the buyer's
-declared reason: 5,561 additional works by the same contractor, 1,933
-unforeseen circumstances, the rest rare. Deutsche Bahn group companies
-publish 5,515 (73%).
+Figures from `docs/output/change_orders.json`; `tests/test_docs_numbers.py`
+fails if this section drifts from it.
 
-Linked to the contract they change ([change-orders/plan.md](../change-orders/plan.md)):
-6,731 modifications reach the original award (1,444 contracts, buyer
-checked on both notices); 1,994 are on awards with several firms or no
-published winner and are not attributed to a firm. 41% of changed
-contracts have a single change order. Where the amount is stated (791
-modifications), the median change adds 1.5% to the contract value.
+39,179 construction contract modifications published in 2022–2025 (10,548,
+11,471, 9,563 and 7,597 by year), each with the buyer's declared reason;
+Deutsche Bahn group companies publish 29,977. Linked to the contract they
+change ([change-orders/plan.md](../change-orders/plan.md)): 33,434 reach the
+original award (3,978 contracts); 10,453 are on awards with several firms
+or no published winner and are not attributed to a firm. 1,612 of the
+changed contracts have a single change order. Where the amount can be read
+(9,476 modifications), the median change adds 0.9% to the contract value.
 
 **The buyer, not the contractor, decides how often a contract is seen to
-change.** Of 83,142 single-firm awards of 2022–2025, 929 have a change
-order published in 2025: 4.2% of Deutsche Bahn awards against 0.7% for all
-other buyers. Comparing each firm with the share its own buyer mix
-predicts (exact binomial test, Benjamini–Hochberg at 5% over the 554 firms
-with at least 20 awards), three firms differ: EUROPTEN Deutschland above
-(9 of 41 against 3.3% expected), Leonhard Weiss (22 of 1,830 against 3.6%)
-and Ed. Züblin (4 of 868 against 3.1%) below. Both firms below carry many
-change orders on a few large contracts (Leonhard Weiss: 372 on 35). Without
-the correction a raw ranking would have flagged dozens of firms, most of
-them by chance.
+change.** Of 70,305 single-firm awards of 2022–2025, 1,633 have a published
+change order: 33.9% of Deutsche Bahn awards against 1.6% for all other
+buyers. By award year, Deutsche Bahn 137 of 270 (2022), 139 of 292 (2023),
+186 of 466 (2024), 71 of 542 (2025); other buyers 442 of 15,773, 300 of
+16,554, 254 of 16,169, 104 of 20,239. Recent contracts had less time.
 
-Limits: only modifications published in 2025 (shares are lower bounds);
-buyers decide whether to publish at all; two buyer groups only; contracts
-from one framework treated as independent.
+Each firm is compared with the share its own buyers predict (each buyer's
+rate from its other contracts, the firm's own left out), with a
+quasi-binomial test and Benjamini–Hochberg at 5% over the 427 firms with at
+least 20 awards: **no firm differs from its buyers**. The same holds with
+the Deutsche Bahn / other split only, with a threshold of 10 awards (1,376
+firms), and without leaving the firm out. An earlier version named three
+firms; all three came from errors since fixed (Review in the plan).
+
+Limits: buyers decide whether to publish a modification at all; recent
+contracts had less time to be modified; firms are matched by name.
 
 ## What this means for a sales team
 
