@@ -39,6 +39,10 @@
       "name": "Bygg Dialog AB",
       "org_id": "556705-6097",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "bygg-dialog-ab",
       "bids": 74,
       "wins": 22,
@@ -153,6 +157,10 @@
       "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
       "org_id": "559021-0794",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "ssea-svensk-samverkansentreprenadaktiebolag",
       "bids": 25,
       "wins": 5,
@@ -267,6 +275,10 @@
       "name": "Byggpartner i Dalarna AB",
       "org_id": "556531-9984",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "byggpartner-i-dalarna-ab",
       "bids": 46,
       "wins": 6,
@@ -381,6 +393,10 @@
       "name": "Tuna Entreprenad AB",
       "org_id": "556743-2520",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "tuna-entreprenad-ab",
       "bids": 20,
       "wins": 7,
@@ -495,6 +511,10 @@
       "name": "In3prenör AB",
       "org_id": "556241-2964",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "in3prenor-ab",
       "bids": 29,
       "wins": 9,
@@ -609,6 +629,10 @@
       "name": "JSB Construction AB",
       "org_id": "556401-1756",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "jsb-construction-ab",
       "bids": 46,
       "wins": 3,
@@ -723,6 +747,10 @@
       "name": "Floden Byggnads AB",
       "org_id": "556080-7389",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "floden-byggnads-ab",
       "bids": 38,
       "wins": 8,
@@ -833,124 +861,14 @@
       ]
     },
     {
-      "firm": "serneke sverige",
-      "name": "Serneke Sverige AB",
-      "org_id": "556621-6908",
-      "segment": "regional / mid-size",
-      "slug": "serneke-sverige-ab",
-      "bids": 23,
-      "wins": 2,
-      "expected_wins": 4.4,
-      "bands": {
-        "2-3": {
-          "bids": 4,
-          "wins": 0,
-          "expected": 1.5
-        },
-        "4-5": {
-          "bids": 3,
-          "wins": 0,
-          "expected": 0.8
-        },
-        "6-9": {
-          "bids": 11,
-          "wins": 1,
-          "expected": 1.7
-        },
-        "10+": {
-          "bids": 5,
-          "wins": 1,
-          "expected": 0.5
-        }
-      },
-      "long_shots": {
-        "bids": 16,
-        "wins": 2,
-        "expected_wins": 2.2,
-        "with_value": 15
-      },
-      "expected_loss_sek": {
-        "optimistic": 250909,
-        "base": 6745276,
-        "conservative": 28592697
-      },
-      "top_buyers": [
-        {
-          "buyer": "Lunds Kommuns Fastighets AB",
-          "bids": 2,
-          "wins": 1
-        },
-        {
-          "buyer": "AB Ängelholmshem",
-          "bids": 2,
-          "wins": 0
-        },
-        {
-          "buyer": "Laholmshem AB",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Peab Sverige AB",
-          "times": 15
-        },
-        {
-          "name": "Byggmästar´n i Skåne AB",
-          "times": 9
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "times": 7
-        },
-        {
-          "name": "Henrik Anderssons Byggnads AB",
-          "times": 7
-        },
-        {
-          "name": "Wästbygg Entreprenad AB",
-          "times": 6
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "127934-2025",
-          "lot": null,
-          "date": "2025-01-24",
-          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
-          "bidders": 7,
-          "value_sek": 21200000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/127934-2025"
-        },
-        {
-          "id": "96022-2025",
-          "lot": null,
-          "date": "2025-01-15",
-          "buyer": "Uddevallahem, Bostadsstiftelsen",
-          "bidders": 8,
-          "value_sek": 132000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/96022-2025"
-        },
-        {
-          "id": "230767-2025",
-          "lot": null,
-          "date": "2025-01-14",
-          "buyer": "MKB Fastighets Aktiebolag",
-          "bidders": 6,
-          "value_sek": 159000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/230767-2025"
-        }
-      ]
-    },
-    {
       "firm": "byggmästarn i skåne",
       "name": "Byggmästar´n i Skåne AB",
       "org_id": "556463-5273",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "byggmastar-n-i-skane-ab",
       "bids": 26,
       "wins": 5,
@@ -1065,6 +983,10 @@
       "name": "Bravida Sverige AB",
       "org_id": "556197-4188",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "bravida-sverige-ab",
       "bids": 23,
       "wins": 3,
@@ -1179,6 +1101,10 @@
       "name": "Wästbygg Entreprenad AB",
       "org_id": "556083-0829",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "wastbygg-entreprenad-ab",
       "bids": 15,
       "wins": 1,
@@ -1289,124 +1215,14 @@
       ]
     },
     {
-      "firm": "henrik anderssons byggnads",
-      "name": "Henrik Anderssons Byggnads AB",
-      "org_id": "556251-2037",
-      "segment": "regional / mid-size",
-      "slug": "henrik-anderssons-byggnads-ab",
-      "bids": 18,
-      "wins": 2,
-      "expected_wins": 2.6,
-      "bands": {
-        "2-3": {
-          "bids": 1,
-          "wins": 0,
-          "expected": 0.3
-        },
-        "4-5": {
-          "bids": 1,
-          "wins": 0,
-          "expected": 0.2
-        },
-        "6-9": {
-          "bids": 12,
-          "wins": 0,
-          "expected": 1.7
-        },
-        "10+": {
-          "bids": 4,
-          "wins": 2,
-          "expected": 0.4
-        }
-      },
-      "long_shots": {
-        "bids": 16,
-        "wins": 2,
-        "expected_wins": 2.0,
-        "with_value": 16
-      },
-      "expected_loss_sek": {
-        "optimistic": 181818,
-        "base": 5712186,
-        "conservative": 19785605
-      },
-      "top_buyers": [
-        {
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bids": 8,
-          "wins": 0
-        },
-        {
-          "buyer": "AB Ängelholmslokaler",
-          "bids": 3,
-          "wins": 0
-        },
-        {
-          "buyer": "AB Ängelholmshem",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Peab Sverige AB",
-          "times": 12
-        },
-        {
-          "name": "Byggmästar´n i Skåne AB",
-          "times": 9
-        },
-        {
-          "name": "Floden Byggnads AB",
-          "times": 9
-        },
-        {
-          "name": "MTA Bygg & Anläggning AB",
-          "times": 8
-        },
-        {
-          "name": "Peterson & Hansson Bygg AB",
-          "times": 8
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "749980-2024",
-          "lot": "LOT-2",
-          "date": "2024-10-16",
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bidders": 9,
-          "value_sek": 60000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/749980-2024"
-        },
-        {
-          "id": "749980-2024",
-          "lot": "LOT-1",
-          "date": "2024-10-16",
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bidders": 9,
-          "value_sek": 60000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/749980-2024"
-        },
-        {
-          "id": "749571-2024",
-          "lot": "LOT-3",
-          "date": "2024-09-26",
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bidders": 7,
-          "value_sek": 150000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/749571-2024"
-        }
-      ]
-    },
-    {
       "firm": "betbygg sverige",
       "name": "Betbygg Sverige AB",
       "org_id": "559123-6640",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "betbygg-sverige-ab",
       "bids": 18,
       "wins": 1,
@@ -1521,6 +1337,10 @@
       "name": "Peterson & Hansson Bygg AB",
       "org_id": "556089-1839",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "peterson-hansson-bygg-ab",
       "bids": 20,
       "wins": 3,
@@ -1635,6 +1455,10 @@
       "name": "Arka Energy AB",
       "org_id": "559320-9223",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "arka-energy-ab",
       "bids": 10,
       "wins": 2,
@@ -1749,6 +1573,10 @@
       "name": "MTA Bygg & Anläggning AB",
       "org_id": "556794-4847",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "mta-bygg-anlaggning-ab",
       "bids": 21,
       "wins": 3,
@@ -1863,6 +1691,10 @@
       "name": "Arcona Aktiebolag",
       "org_id": "556066-3196",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "arcona-aktiebolag",
       "bids": 29,
       "wins": 7,
@@ -1977,6 +1809,10 @@
       "name": "SH Bygg Sten & Anläggning AB",
       "org_id": "556051-9232",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "sh-bygg-sten-anlaggning-ab",
       "bids": 45,
       "wins": 8,
@@ -2091,6 +1927,10 @@
       "name": "Tage & Söner i Varberg AB",
       "org_id": "556158-2536",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "tage-soner-i-varberg-ab",
       "bids": 13,
       "wins": 2,
@@ -2205,6 +2045,10 @@
       "name": "HMB Construction AB",
       "org_id": "556483-0957",
       "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "hmb-construction-ab",
       "bids": 24,
       "wins": 4,
@@ -2313,6 +2157,242 @@
           "url": "https://ted.europa.eu/en/notice/-/detail/409282-2026"
         }
       ]
+    },
+    {
+      "firm": "ed bygg sverige",
+      "name": "ED Bygg Sverige AB",
+      "org_id": "556484-8918",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "ed-bygg-sverige-ab",
+      "bids": 15,
+      "wins": 3,
+      "expected_wins": 2.6,
+      "bands": {
+        "2-3": {
+          "bids": 0,
+          "wins": 0,
+          "expected": 0.0
+        },
+        "4-5": {
+          "bids": 5,
+          "wins": 1,
+          "expected": 1.2
+        },
+        "6-9": {
+          "bids": 9,
+          "wins": 1,
+          "expected": 1.2
+        },
+        "10+": {
+          "bids": 1,
+          "wins": 1,
+          "expected": 0.1
+        }
+      },
+      "long_shots": {
+        "bids": 10,
+        "wins": 2,
+        "expected_wins": 1.3,
+        "with_value": 10
+      },
+      "expected_loss_sek": {
+        "optimistic": 72727,
+        "base": 4243891,
+        "conservative": 19906376
+      },
+      "top_buyers": [
+        {
+          "buyer": "Lejonfastigheter AB",
+          "bids": 3,
+          "wins": 1
+        },
+        {
+          "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+          "bids": 3,
+          "wins": 1
+        },
+        {
+          "buyer": "Inköpssamverkan Motala",
+          "bids": 2,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Peab Sverige AB",
+          "times": 8
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "times": 7
+        },
+        {
+          "name": "NCC Sverige AB",
+          "times": 7
+        },
+        {
+          "name": "Åhlin & Ekeroth Byggnads AB",
+          "times": 6
+        },
+        {
+          "name": "Byggpartner i Dalarna AB",
+          "times": 5
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "162130-2026",
+          "lot": null,
+          "date": "2026-02-09",
+          "buyer": "Inköpssamverkan Motala",
+          "bidders": 6,
+          "value_sek": 249400000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/162130-2026"
+        },
+        {
+          "id": "97079-2026",
+          "lot": null,
+          "date": "2026-01-26",
+          "buyer": "Kinda kommun",
+          "bidders": 9,
+          "value_sek": 150000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/97079-2026"
+        },
+        {
+          "id": "854826-2025",
+          "lot": null,
+          "date": "2025-09-23",
+          "buyer": "Inköpssamverkan Motala",
+          "bidders": 7,
+          "value_sek": 234760000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/854826-2025"
+        }
+      ]
+    },
+    {
+      "firm": "lagans byggnads",
+      "name": "Lagans Byggnads Aktiebolag",
+      "org_id": "556491-7408",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "lagans-byggnads-aktiebolag",
+      "bids": 18,
+      "wins": 6,
+      "expected_wins": 3.1,
+      "bands": {
+        "2-3": {
+          "bids": 2,
+          "wins": 0,
+          "expected": 1.0
+        },
+        "4-5": {
+          "bids": 2,
+          "wins": 0,
+          "expected": 0.5
+        },
+        "6-9": {
+          "bids": 9,
+          "wins": 5,
+          "expected": 1.2
+        },
+        "10+": {
+          "bids": 5,
+          "wins": 1,
+          "expected": 0.4
+        }
+      },
+      "long_shots": {
+        "bids": 14,
+        "wins": 6,
+        "expected_wins": 1.6,
+        "with_value": 14
+      },
+      "expected_loss_sek": {
+        "optimistic": 301818,
+        "base": 4013459,
+        "conservative": 13339188
+      },
+      "top_buyers": [
+        {
+          "buyer": "Kommunfastigheter i Laholm AB",
+          "bids": 5,
+          "wins": 2
+        },
+        {
+          "buyer": "Laholmshem AB",
+          "bids": 4,
+          "wins": 0
+        },
+        {
+          "buyer": "Markaryds kommun",
+          "bids": 2,
+          "wins": 2
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Peab Sverige AB",
+          "times": 8
+        },
+        {
+          "name": "Floden Byggnads AB",
+          "times": 8
+        },
+        {
+          "name": "Peterson & Hansson Bygg AB",
+          "times": 8
+        },
+        {
+          "name": "Henrik Anderssons Byggnads AB",
+          "times": 7
+        },
+        {
+          "name": "MTA Bygg & Anläggning AB",
+          "times": 7
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "807763-2025",
+          "lot": null,
+          "date": "2025-11-21",
+          "buyer": "Tranemo kommun",
+          "bidders": 7,
+          "value_sek": 91000000.0,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/807763-2025"
+        },
+        {
+          "id": "102849-2026",
+          "lot": "LOT-2",
+          "date": "2025-10-24",
+          "buyer": "Laholmshem AB",
+          "bidders": 12,
+          "value_sek": 90000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
+        },
+        {
+          "id": "102849-2026",
+          "lot": "LOT-1",
+          "date": "2025-10-24",
+          "buyer": "Laholmshem AB",
+          "bidders": 12,
+          "value_sek": 90000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
+        }
+      ]
     }
   ],
   "groups": [
@@ -2321,6 +2401,10 @@
       "name": "NCC Sverige AB",
       "org_id": "556613-4929",
       "segment": "national group",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "ncc-sverige-ab",
       "bids": 185,
       "wins": 39,
@@ -2435,6 +2519,10 @@
       "name": "Skanska Sverige AB",
       "org_id": "556033-9086",
       "segment": "national group",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "skanska-sverige-ab",
       "bids": 175,
       "wins": 49,
@@ -2549,6 +2637,10 @@
       "name": "Peab Sverige AB",
       "org_id": "556099-9202",
       "segment": "national group",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "peab-sverige-ab",
       "bids": 187,
       "wins": 36,
@@ -2663,6 +2755,10 @@
       "name": "Veidekke Entreprenad AB",
       "org_id": "556508-6583",
       "segment": "national group",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "veidekke-entreprenad-ab",
       "bids": 53,
       "wins": 11,
@@ -2777,6 +2873,10 @@
       "name": "Peab Anläggning AB",
       "org_id": "556568-6721",
       "segment": "national group",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "peab-anlaggning-ab",
       "bids": 160,
       "wins": 32,
@@ -2891,6 +2991,10 @@
       "name": "Svevia AB",
       "org_id": "556768-9848",
       "segment": "national group",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
       "slug": "svevia-ab",
       "bids": 171,
       "wins": 43,
@@ -3290,5 +3394,43 @@
       "wins": 14,
       "expected": 15.6
     }
-  ]
+  ],
+  "excluded_not_active": [
+    {
+      "name": "Serneke Sverige AB",
+      "org_id": "556621-6908",
+      "reason": "bankruptcy",
+      "since": "2025-01-07",
+      "long_shots": 16
+    },
+    {
+      "name": "Henrik Anderssons Byggnads AB",
+      "org_id": "556251-2037",
+      "reason": "bankruptcy",
+      "since": "2024-11-11",
+      "long_shots": 16
+    },
+    {
+      "name": "Tage & Söner Byggnads AB",
+      "org_id": "556118-4440",
+      "reason": "bankruptcy",
+      "since": "2025-12-23",
+      "long_shots": 11
+    },
+    {
+      "name": "Install Infra I Norr AB",
+      "org_id": "559219-0218",
+      "reason": "ongoing procedure (FUOL)",
+      "since": "2026-09-02",
+      "long_shots": 9
+    },
+    {
+      "name": "EMC SYD AB",
+      "org_id": "556698-8530",
+      "reason": "deregistered after bankruptcy",
+      "since": "2026-10-06",
+      "long_shots": 6
+    }
+  ],
+  "status_date": "2026-11-23"
 }

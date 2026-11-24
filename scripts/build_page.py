@@ -224,6 +224,15 @@ def account_table(accounts: list[dict]) -> str:
     )
 
 
+def excluded_text(rows: list[dict]) -> str:
+    if not rows:
+        return "none"
+    return "; ".join(
+        f"{e(r['name'])} ({e(r['reason'])}{', since ' + e(r['since']) if r['since'] else ''})"
+        for r in rows
+    )
+
+
 def signal_table(tenders: list[dict], limit: int = 10) -> str:
     rows = "".join(
         f'<tr><td><a href="{e(t["url"])}">{e(t["title"] or t["id"])}</a>'
@@ -424,6 +433,8 @@ margin they could be expected to bring: a lower bound, because tenders below the
 threshold are not in the data.</p>
 <h3>Regional and mid-size companies</h3>
 {account_table(acc["regional"])}
+<p class="muted">Checked against Bolagsverket's register of {e(acc["status_date"])}; left out
+because they are not active: {excluded_text(acc["excluded_not_active"])}.</p>
 <h3>National groups</h3>
 <p class="muted">Listed apart: a group-level sale, decided differently.</p>
 {account_table(acc["groups"])}
@@ -468,7 +479,8 @@ linked to an award from the same year, so contractor-level figures need older aw
 <li>Only tenders above the EU threshold are on TED; most of a small firm's bidding is below it.</li>
 <li>Losing bid amounts are redacted in Swedish notices, so the Swedish analysis uses who bid
 and who won, not prices.</li>
-<li>Company status (bankruptcy, reorganisation) is not checked yet.</li>
+<li>Company status is checked against Bolagsverket's register of {e(acc["status_date"])};
+a company that went bankrupt after that date is not caught.</li>
 <li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
 scenarios.</li>
 <li>Nothing here says whether a company would buy software.</li>

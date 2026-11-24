@@ -171,7 +171,7 @@ In this repository, committing is part of finishing a unit of work — you do no
 
 ## Architecture notes
 
-TED API → `data/raw/` (cached JSON and XML) → `scripts/build_dataset.py`: filters, multi-lot recovery, company identity (`resolve_firms`) → DuckDB (`tenders`, `bids`, `firms`, `notices_se`, `europe`) → model scripts writing `docs/model/*.json` (validation, crowding test, forward test, hierarchical fit, Europe) → output scripts writing `docs/output/` (accounts and briefs, weekly signal and forecasts, change orders) → `scripts/build_page.py` → `docs/output/index.html`.
+TED API → `data/raw/` (cached JSON and XML) → `scripts/build_dataset.py`: filters, multi-lot recovery, company identity (`resolve_firms`) → DuckDB (`tenders`, `bids`, `firms`, `notices_se`, `europe`; `company_status` from Bolagsverket's bulk file via `scripts/company_status.py`) → model scripts writing `docs/model/*.json` (validation, crowding test, forward test, hierarchical fit, Europe) → output scripts writing `docs/output/` (accounts and briefs, weekly signal and forecasts, change orders) → `scripts/build_page.py` → `docs/output/index.html`.
 
 - **Generated files are the source of every number.** Docs and the page read `docs/model/*.json` and `docs/output/*.json`; never type a figure that a script can produce.
 - **Features of the bid-win model must vary between bidders of a tender.** A term shared by all bidders cancels in the softmax and is not identified (two were found and removed).

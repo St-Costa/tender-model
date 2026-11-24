@@ -84,11 +84,11 @@ pipeline; no number is typed by hand.
 ## Limits
 
 Only tenders above the EU threshold; losing prices redacted in Sweden;
-company status not yet checked; costs depend on bid cost and margin;
+company status as of Bolagsverket's weekly file; costs depend on bid cost and margin;
 nothing here measures whether a firm would buy software.
 
 ## Next
 
 Score the forward test and the stored crowding forecasts as awards arrive;
-wire the company-status check (Bolagsverket); download older German awards
+download older German awards
 so change orders can be attributed to contractors.

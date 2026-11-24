@@ -35,4 +35,4 @@ Bygg Dialog AB (23), NCC Sverige AB (21), Skanska Sverige AB (17), Peab Sverige 
 
 ---
 
-Source: TED award notices; every bidder is published in Swedish notices. Below-threshold tenders are not in TED, so the costs are a lower bound. Company status (bankruptcy, reorganisation) is not checked. Assumptions: [thresholds](../../model/thresholds.md). Method: [results](../../model/results.md).
+Source: TED award notices; every bidder is published in Swedish notices. Below-threshold tenders are not in TED, so the costs are a lower bound. Company status: active in Bolagsverket's register of 2026-11-23. Assumptions: [thresholds](../../model/thresholds.md). Method: [results](../../model/results.md).

@@ -24,6 +24,7 @@
 | Decision and briefs | Account list ranked by avoidable bid cost | Done, from the 1/n rule rather than a fitted model |
 | Variant radar | Demo with contractor-level briefs | Reduced to an appendix: only 1.3% of 2025 modifications link to 2025 awards |
 | Page | Static page refreshed weekly | Done |
+| Company status | Exclude bankrupt and reorganising firms | Done with Bolagsverket's bulk file: five listed firms left out, three of them bankrupt |
 
 ## Five-minute walkthrough
 
@@ -38,7 +39,6 @@
 ## Next
 
 - Score the forward test (first reading at 150 new awards) and the stored crowding forecasts.
-- Wire the company-status check ([company-status.md](data/company-status.md)).
 - Download German awards from 2023–2024 so change orders can be attributed to contractors.
 - Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
 

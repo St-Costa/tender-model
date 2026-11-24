@@ -10,6 +10,7 @@ are rebuilt from the cache.
 uv run python scripts/build_dataset.py --download-only   # award + modification notices → data/raw/
 uv run python scripts/recover_multilot.py                # XML of multi-lot notices → data/raw/xml/
 uv run python scripts/build_dataset.py --skip-download   # → data/ted.duckdb
+uv run python scripts/company_status.py                  # Bolagsverket bulk file → table company_status
 uv run python scripts/validate_model.py                  # → docs/model/validation.json
 uv run python scripts/run_crowding_test.py               # → docs/model/crowding.json
 uv run python scripts/forward_test.py                    # → docs/model/forward_test.json
@@ -45,6 +46,7 @@ network. Everything else reads `data/`.
 | `bids` | bidder in a usable tender: resolved firm, normalised name, published spelling, organisation number | bid-win model, accounts |
 | `firms` | resolved company: display name, organisation number, bids, wins | every output that shows a name |
 | `notices_se` | Swedish award notice, any kind, with ex-ante fields and the number of tenders received | crowding model |
+| `company_status` | company: active / not active / unknown in Bolagsverket's register, reason, date | account list |
 | `europe` | 2025 award notice in seven countries: bidders, lowest/highest/winning bid, estimate | Europe |
 
 ## Usable-tender filter (Swedish bid-win model)
@@ -94,9 +96,9 @@ table.
 
 ## Company status
 
-Bankruptcy and reorganisation are not checked yet. The source is chosen
-(Bolagsverket high-value datasets, SCB as cross-check):
-[company-status.md](company-status.md). Until it is wired, every brief says so.
+Checked against Bolagsverket's bulk file (downloaded by hand to
+`data/raw/registry/`); companies that are not active are left off the
+account list. Rules and codes: [company-status.md](company-status.md).
 
 ## TED etiquette
 

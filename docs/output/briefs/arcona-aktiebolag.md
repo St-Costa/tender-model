@@ -34,4 +34,4 @@ In3prenör AB (10), MVB Öst AB (8), NCC Sverige AB (7), Skanska Sverige AB (7),
 
 ---
 
-Source: TED award notices; every bidder is published in Swedish notices. Below-threshold tenders are not in TED, so the costs are a lower bound. Company status (bankruptcy, reorganisation) is not checked. Assumptions: [thresholds](../../model/thresholds.md). Method: [results](../../model/results.md).
+Source: TED award notices; every bidder is published in Swedish notices. Below-threshold tenders are not in TED, so the costs are a lower bound. Company status: active in Bolagsverket's register of 2026-11-23. Assumptions: [thresholds](../../model/thresholds.md). Method: [results](../../model/results.md).

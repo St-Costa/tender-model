@@ -61,9 +61,19 @@ def msek(x: float) -> str:
 
 def load(con) -> tuple[list[dict], dict[str, dict]]:
     firms = {
-        f: {"display": d, "org_id": o}
+        f: {"display": d, "org_id": o, "status": "unknown", "reason": "", "since": None}
         for f, d, o in con.execute("SELECT firm, display_name, org_id FROM firms").fetchall()
     }
+    # Company status from Bolagsverket (scripts/company_status.py), if built.
+    tables = {
+        t for (t,) in con.execute("SELECT table_name FROM information_schema.tables").fetchall()
+    }
+    if "company_status" not in tables:
+        raise SystemExit("run scripts/company_status.py first (company status gate)")
+    for f, status, reason, since, file_date in con.execute(
+        "SELECT firm, status, reason, since, file_date FROM company_status"
+    ).fetchall():
+        firms[f] |= {"status": status, "reason": reason, "since": since, "file_date": file_date}
     bids: dict[str, list[str]] = {}
     for tid, firm in con.execute("SELECT tender_id, firm FROM bids").fetchall():
         bids.setdefault(tid, []).append(firm)
@@ -115,6 +125,10 @@ def account(firm: str, records: list[dict], firms: dict[str, dict]) -> dict:
         "name": firms[firm]["display"],
         "org_id": firms[firm]["org_id"],
         "segment": segment(firm),
+        "status": firms[firm]["status"],
+        "status_reason": firms[firm]["reason"],
+        "status_since": firms[firm]["since"],
+        "status_date": firms[firm].get("file_date"),
         "slug": slug(firms[firm]["display"]),
         "bids": len(mine),
         "wins": sum(r["winner"] == firm for r in mine),
@@ -201,7 +215,8 @@ def brief_md(a: dict) -> str:
         "",
         "Source: TED award notices; every bidder is published in Swedish notices. "
         "Below-threshold tenders are not in TED, so the costs are a lower bound. "
-        "Company status (bankruptcy, reorganisation) is not checked. Assumptions: "
+        f"Company status: {a['status']} in Bolagsverket's register of {a['status_date']}. "
+        "Assumptions: "
         "[thresholds](../../model/thresholds.md). Method: "
         "[results](../../model/results.md).",
         "",
@@ -217,7 +232,21 @@ def main() -> None:
     counts = Counter(f for r in records for f in r["tenderers"])
     accounts = [account(f, records, firms) for f, k in counts.items() if k >= MIN_BIDS]
     accounts.sort(key=lambda a: -a["expected_loss_sek"]["base"])
-    listed = [a for a in accounts if a["long_shots"]["bids"] >= MIN_LONG_SHOTS]
+    habit = [a for a in accounts if a["long_shots"]["bids"] >= MIN_LONG_SHOTS]
+    # Status gate: a company that is bankrupt, in reorganisation, in liquidation
+    # or deregistered is never listed; it is reported apart.
+    listed = [a for a in habit if a["status"] != "not active"]
+    excluded = [
+        {
+            "name": a["name"],
+            "org_id": a["org_id"],
+            "reason": a["status_reason"],
+            "since": a["status_since"],
+            "long_shots": a["long_shots"]["bids"],
+        }
+        for a in habit
+        if a["status"] == "not active"
+    ]
     regional = [a for a in listed if a["segment"] == "regional / mid-size"][:TOP_REGIONAL]
     groups = [a for a in listed if a["segment"] == "national group"][:TOP_GROUPS]
 
@@ -255,6 +284,8 @@ def main() -> None:
         "regional": regional,
         "groups": groups,
         "wins_vs_expected": scatter,
+        "excluded_not_active": excluded,
+        "status_date": next(iter(firms.values())).get("file_date"),
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "accounts.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
