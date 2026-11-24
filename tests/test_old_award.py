@@ -20,6 +20,8 @@ def test_f03_award_contractor_value_tenders():
     assert out["n_tenders"] == 5
     assert out["n_awarded"] == 1
     assert out["oj_refs"] == ["2021/S 090-888888"]
+    assert out["oj_self"] == ["2021/S 100-999999"]
+    assert out["contracting_buyer"] == "Landkreis Oberhavel"
 
 
 def test_f06_without_contractor_is_award_without_name():

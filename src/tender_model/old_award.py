@@ -102,10 +102,24 @@ def parse_old_award(xml_bytes: bytes) -> dict:
             n_awarded += 1
         elif local(el.tag) == "NO_AWARDED_CONTRACT":
             n_unsuccessful += 1
+    contracting_buyer: str | None = None
+    for el in root.iter():
+        if local(el.tag) in ("ADDRESS_CONTRACTING_BODY", "ADDRESS_CONTRACTING_BODY_ADDITIONAL"):
+            for x in el.iter():
+                if local(x.tag) == "OFFICIALNAME" and (x.text or "").strip():
+                    contracting_buyer = (x.text or "").strip()
+                    break
+            if contracting_buyer:
+                break
     oj_refs = [
         (el.text or "").strip()
         for el in root.iter()
         if local(el.tag) == "NOTICE_NUMBER_OJ" and (el.text or "").strip()
+    ]
+    oj_self = [
+        (el.text or "").strip()
+        for el in root.iter()
+        if local(el.tag) == "NO_DOC_OJS" and (el.text or "").strip()
     ]
     return {
         "doc_id": root.attrib.get("DOC_ID", ""),
@@ -121,4 +135,6 @@ def parse_old_award(xml_bytes: bytes) -> dict:
         "n_awarded": n_awarded,
         "n_unsuccessful": n_unsuccessful,
         "oj_refs": oj_refs,
+        "oj_self": oj_self[:1],
+        "contracting_buyer": contracting_buyer,
     }
