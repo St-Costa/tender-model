@@ -135,3 +135,18 @@ def test_extended_row_order():
     assert named["nuts_SE23"] == 1.0 and named["cpv_45233"] == 1.0
     assert named["cpv_roads_rail"] == 1.0 and named["stockholm"] == 0.0
     assert sum(named[f"nuts_{r}"] for r in C.REGIONS) == 1.0
+
+
+def test_interval_covers_the_central_mass():
+    import numpy as np
+
+    from tender_model.crowding import NBModel, nb_logpmf
+
+    model = NBModel(
+        beta=np.array([np.log(5.0)]), alpha=0.2, median_log_estimate=0.0, features=["c"]
+    )
+    lo, hi = model.interval(np.ones((1, 1)), 0.8)
+    ns = np.arange(0, 201, dtype=float)
+    p = np.exp(nb_logpmf(ns, np.full_like(ns, 5.0), 0.2))
+    assert lo[0] < 5 < hi[0]
+    assert p[lo[0] : hi[0] + 1].sum() >= 0.8

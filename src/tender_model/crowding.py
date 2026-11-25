@@ -111,6 +111,20 @@ class NBModel:
             below += np.exp(nb_logpmf(np.full_like(mu, j), mu, self.alpha))
         return 1.0 - below
 
+    def interval(
+        self, X: np.ndarray, level: float, n_max: int = 200
+    ) -> tuple[np.ndarray, np.ndarray]:
+        """Central predictive interval [lo, hi] of the count, per row."""
+        mu = self.mean(X)
+        ns = np.arange(0, n_max + 1, dtype=float)
+        tail = (1 - level) / 2
+        lo, hi = np.empty(len(mu), dtype=int), np.empty(len(mu), dtype=int)
+        for i, m in enumerate(mu):
+            cdf = np.cumsum(np.exp(nb_logpmf(ns, np.full_like(ns, m), self.alpha)))
+            lo[i] = int(np.searchsorted(cdf, tail))
+            hi[i] = int(np.searchsorted(cdf, 1 - tail))
+        return lo, hi
+
     def expected_inverse(self, X: np.ndarray, n_max: int = 200) -> np.ndarray:
         """E[1/n | n >= 1]: the ex-ante win chance when winning is about 1/n."""
         mu = self.mean(X)

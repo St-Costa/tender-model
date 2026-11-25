@@ -74,6 +74,36 @@ def main() -> None:
             }
         )
 
+    # Descriptive views of the same 2026 test, for the page (not used to decide).
+    lo, hi = model.interval(X_te, 0.8)
+    inside = (y_te >= lo) & (y_te <= hi)
+    p6_bands = []
+    for b_lo, b_hi in ((0.0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 1.01)):
+        m = (p6_model >= b_lo) & (p6_model < b_hi)
+        p6_bands.append(
+            {
+                "band": [b_lo, min(b_hi, 1.0)],
+                "tenders": int(m.sum()),
+                "predicted": float(p6_model[m].mean()) if m.any() else None,
+                "observed": float(crowded[m].mean()) if m.any() else None,
+            }
+        )
+    cap = 12
+    grid = np.zeros((cap + 1, cap + 1), dtype=int)
+    for pm, yy in zip(np.minimum(np.rint(mu_model), cap), np.minimum(y_te, cap), strict=True):
+        grid[int(pm), int(yy)] += 1
+    views = {
+        "p6_calibration": p6_bands,
+        "interval80": {
+            "coverage": float(inside.mean()),
+            "tenders": [
+                {"mu": round(float(m), 2), "lo": int(a), "hi": int(b), "n": int(y)}
+                for m, a, b, y in zip(mu_model, lo, hi, y_te, strict=True)
+            ],
+        },
+        "predicted_vs_actual": {"cap": cap, "counts": grid.tolist()},
+    }
+
     result = {
         "spec": "docs/model/preregistration.md#test-1-how-many-firms-will-bid-crowding-model",
         "train_notices": len(train),
@@ -97,6 +127,7 @@ def main() -> None:
         "coefficients": dict(zip(model.features, map(float, model.beta), strict=True)),
         "alpha": model.alpha,
         "median_log_estimate": med,
+        "views": views,
     }
     OUT.write_text(json.dumps(result, indent=2))
     print(
