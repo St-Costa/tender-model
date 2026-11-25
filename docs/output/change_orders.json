@@ -2289,39 +2289,12 @@
           "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
           "contracts": [
             {
-              "pub": "609688-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2027-05-07",
-              "end": "2027-12-31",
-              "own_rate": false
-            },
-            {
               "pub": "805212-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-12-14",
+              "signed": "2026-11-06",
               "end": "2028-07-31",
-              "own_rate": false
-            },
-            {
-              "pub": "570036-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2026-11-16",
-              "end": "2028-03-31",
-              "own_rate": false
-            },
-            {
-              "pub": "351418-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2026-10-27",
-              "end": "2027-06-26",
               "own_rate": false
             },
             {
@@ -2329,8 +2302,35 @@
               "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
               "group": "other",
               "rate": 0.2261,
-              "start": "2026-09-28",
+              "signed": "2026-09-28",
               "end": "2027-09-27",
+              "own_rate": true
+            },
+            {
+              "pub": "609688-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-20",
+              "end": "2027-12-31",
+              "own_rate": false
+            },
+            {
+              "pub": "570036-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-07-24",
+              "end": "2028-03-31",
+              "own_rate": false
+            },
+            {
+              "pub": "549748-2026",
+              "buyer": "DB Energie GmbH (Bukr 31)",
+              "group": "deutsche_bahn",
+              "rate": 0.309,
+              "signed": "2026-07-24",
+              "end": "2028-06-30",
               "own_rate": true
             }
           ],
@@ -2349,7 +2349,7 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2027-03-01",
+              "signed": "2026-11-13",
               "end": "2027-12-31",
               "own_rate": false
             },
@@ -2358,17 +2358,8 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2027-02-26",
+              "signed": "2026-11-11",
               "end": "2027-08-26",
-              "own_rate": false
-            },
-            {
-              "pub": "343930-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2027-02-19",
-              "end": "2027-04-30",
               "own_rate": false
             },
             {
@@ -2376,17 +2367,26 @@
               "buyer": "DB Netz AG (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4868,
-              "start": "2026-11-20",
+              "signed": "2026-11-05",
               "end": "2027-09-30",
               "own_rate": true
             },
             {
-              "pub": "620820-2026",
+              "pub": "721664-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-11-18",
-              "end": "2028-12-31",
+              "signed": "2026-10-14",
+              "end": "2027-12-23",
+              "own_rate": false
+            },
+            {
+              "pub": "681271-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-09-29",
+              "end": "2026-11-27",
               "own_rate": false
             }
           ],
@@ -2401,39 +2401,21 @@
           "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
           "contracts": [
             {
-              "pub": "681075-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2027-01-04",
-              "end": "2027-04-30",
-              "own_rate": false
-            },
-            {
-              "pub": "403070-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2027-01-01",
-              "end": "2028-04-30",
-              "own_rate": false
-            },
-            {
               "pub": "741552-2026",
               "buyer": "DB Fernverkehr AG (Bukr 13)",
               "group": "deutsche_bahn",
               "rate": 0.3243,
-              "start": "2026-11-09",
+              "signed": "2026-10-23",
               "end": "2028-03-01",
               "own_rate": true
             },
             {
-              "pub": "365819-2026",
+              "pub": "681075-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-10-05",
-              "end": "2027-12-31",
+              "signed": "2026-08-28",
+              "end": "2027-04-30",
               "own_rate": false
             },
             {
@@ -2441,9 +2423,27 @@
               "buyer": "DB Energie GmbH (Bukr 31)",
               "group": "deutsche_bahn",
               "rate": 0.309,
-              "start": "2026-09-22",
+              "signed": "2026-08-24",
               "end": "2028-06-30",
               "own_rate": true
+            },
+            {
+              "pub": "625286-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-19",
+              "end": "2032-12-10",
+              "own_rate": false
+            },
+            {
+              "pub": "591508-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-19",
+              "end": "2028-07-02",
+              "own_rate": false
             }
           ],
           "display": "Rail Power Systems GmbH"
@@ -2461,7 +2461,7 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-10-27",
+              "signed": "2026-09-18",
               "end": "2027-04-30",
               "own_rate": false
             },
@@ -2470,7 +2470,7 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-06-08",
+              "signed": "2026-04-28",
               "end": "2027-04-30",
               "own_rate": false
             },
@@ -2479,7 +2479,7 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-04-01",
+              "signed": "2026-03-03",
               "end": "2027-12-17",
               "own_rate": false
             },
@@ -2488,7 +2488,7 @@
               "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
               "group": "other",
               "rate": 0.2261,
-              "start": "2025-11-17",
+              "signed": "2025-11-17",
               "end": "2027-04-02",
               "own_rate": true
             },
@@ -2497,7 +2497,7 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2025-02-28",
+              "signed": "2025-01-28",
               "end": "2026-12-31",
               "own_rate": false
             }
@@ -2517,7 +2517,7 @@
               "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
               "group": "other",
               "rate": 0.2261,
-              "start": "2026-05-29",
+              "signed": "2026-05-29",
               "end": "2028-02-04",
               "own_rate": true
             },
@@ -2526,17 +2526,8 @@
               "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
               "group": "other",
               "rate": 0.2261,
-              "start": "2025-09-27",
+              "signed": "2025-09-27",
               "end": "2027-09-01",
-              "own_rate": true
-            },
-            {
-              "pub": "439455-2026",
-              "buyer": "Landkreis Berchtesgadener Land",
-              "group": "other",
-              "rate": 0.0163,
-              "start": "2027-12-01",
-              "end": "2028-01-15",
               "own_rate": true
             },
             {
@@ -2544,7 +2535,7 @@
               "buyer": "Stadt Bad Rappenau",
               "group": "other",
               "rate": 0.0228,
-              "start": "2027-08-02",
+              "signed": "2027-08-02",
               "end": "2027-08-31",
               "own_rate": false
             },
@@ -2553,8 +2544,17 @@
               "buyer": "Stadt Heilbronn Rechtsamt - Zentrales Vergabemanagement -",
               "group": "other",
               "rate": 0.0228,
-              "start": "2027-08-01",
+              "signed": "2027-08-01",
               "end": "2028-05-01",
+              "own_rate": false
+            },
+            {
+              "pub": "801083-2026",
+              "buyer": "Große Kreisstadt Freital, Stadtbauamt, Sachgebiet Vergabe- und Auftragswesen",
+              "group": "other",
+              "rate": 0.0228,
+              "signed": "2027-03-30",
+              "end": "2027-10-22",
               "own_rate": false
             }
           ],
@@ -2573,17 +2573,8 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2027-02-05",
+              "signed": "2026-10-14",
               "end": "2027-07-13",
-              "own_rate": false
-            },
-            {
-              "pub": "168755-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "start": "2026-10-16",
-              "end": "2026-12-17",
               "own_rate": false
             },
             {
@@ -2591,8 +2582,17 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-09-21",
+              "signed": "2026-07-23",
               "end": "2026-12-06",
+              "own_rate": false
+            },
+            {
+              "pub": "168755-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-02-23",
+              "end": "2026-12-17",
               "own_rate": false
             },
             {
@@ -2600,7 +2600,7 @@
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
-              "start": "2026-02-05",
+              "signed": "2026-01-12",
               "end": "2027-07-31",
               "own_rate": false
             }

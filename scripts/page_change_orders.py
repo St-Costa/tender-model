@@ -12,8 +12,6 @@ from __future__ import annotations
 import html
 import re
 
-from tender_model.change_leads import HIGH_RATE
-
 
 def e(x) -> str:
     return html.escape(str(x))
@@ -85,46 +83,42 @@ def cause_list(causes: dict) -> str:
     return "<ul>" + "".join(f"<li>{label}: {p}%</li>" for label, p in shown) + "</ul>"
 
 
-NOTE = 'style="font-size:.72rem;color:var(--muted);margin:9px 0 0"'  # the call list's keynote
 CLASS_LABEL = {"hot": "Hot", "warm": "Warm", "cold": "Cold"}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def day(iso: str | None) -> str:
-    """ "2025-11-20" -> "20 Nov '25", as in the call list above."""
+def month(iso: str | None) -> str:
+    """ "2025-11-20" -> "Nov '25"."""
     if not iso:
         return ""
-    y, m, d = iso[:10].split("-")
-    return f"{int(d)} {MONTHS[int(m) - 1]} '{y[2:]}"
-
-
-def avg_note(c: dict) -> str:
-    """A buyer without contracts in the mature years gets its group's rate."""
-    if c["own_rate"]:
-        return ""
-    return " (DB avg)" if c.get("group") == "deutsche_bahn" else " (avg)"
+    y, m = iso[:7].split("-")
+    return f"{MONTHS[int(m) - 1]} '{y[2:]}"
 
 
 def lead_rows(leads: dict) -> str:
+    year = leads["recent_year"]
     rows = []
     for r in leads["rows"]:
         items = []
         for c in r["contracts"]:
-            when = day(c.get("start")) + (f", due {day(c['end'])}" if c.get("end") else "")
+            when = month(c.get("signed")) + (f", due {month(c['end'])}" if c.get("end") else "")
             items.append(
                 f"<li>({e(when)}) "
                 f'<a href="https://ted.europa.eu/en/notice/{e(c["pub"])}">'
                 f"{e(short(c['buyer'], 26))}</a>"
-                f" · <b>{pct(c['rate'])}</b> contract changes"
-                f"{avg_note(c)}</li>"
+                f" · <b>{pct(c['rate'])}</b> contract changes</li>"
             )
         share = r["expected"] / r["open_contracts"] if r["open_contracts"] else 0
+        why = (
+            f"<li><b>{num(r['recent_changes'])}</b> change orders in {year}</li>"
+            f"<li><b>{round(r['expected'])}/{r['open_contracts']}</b> ({pct(share)}) "
+            "open contracts likely to change</li>"
+        )
         rows.append(
             f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
             f'<span class="badge {r["class"]}">{CLASS_LABEL[r["class"]]}</span></td>'
-            f'<td data-label="Open contracts likely to change">'
-            f"<b>{round(r['expected'])}/{r['open_contracts']}</b> ({pct(share)})</td>"
-            f'<td data-label="Most likely to change"><ul>{"".join(items)}</ul></td></tr>'
+            f'<td data-label="Why they are a lead"><ul>{why}</ul></td>'
+            f'<td data-label="Contracts likely to change"><ul>{"".join(items)}</ul></td></tr>'
         )
     return "".join(rows)
 
@@ -138,7 +132,6 @@ def change_order_section(co: dict) -> str:
     leads = ms["leads"]
     years = sorted(co["modifications_by_year"])
     mature = "–".join(leads["mature_years"])
-    open_ = "–".join(leads["open_years"])
     contractor_bars = hbars(
         [
             (short(c["display"]), c["mods"], num(c["mods"]))
@@ -207,19 +200,15 @@ So can bidders on these buyers' new tenders.</p>
 <figcaption>Share of {mature} contracts with a change order; buyers with
 {min_mature}+ contracts.</figcaption></figure>
 </div>
-<h3>Who will handle change orders</h3>
+<h3>Lead classification on change orders</h3>
 <dl class="key">
-<dt><span class="badge hot">Hot</span></dt><dd>Change orders in {leads["recent_year"]} · more
-expected on open contracts</dd>
+<dt><span class="badge hot">Hot</span></dt><dd>Already handling change orders
+({leads["recent_year"]}) · open contracts likely to change</dd>
 <dt><span class="badge warm">Warm</span></dt><dd>Only one of the two</dd>
 </dl>
-<p {NOTE}><b>Open contracts likely to change:</b> won in {open_} and still running, each
-counted by how often its buyer changes contracts</p>
-<p {NOTE}><b>Contract changes:</b> share of the buyer's {mature} contracts with a change
-order (avg: a buyer with no {mature} contracts, such as DB InfraGO, DB Netz's successor)</p>
-<p {NOTE}><b>Listed:</b> buyers changing {pct(HIGH_RATE)}+ of contracts first, newest first</p>
-<table class="leads"><colgroup><col style="width:22%"><col style="width:18%"><col>
-</colgroup><thead><tr><th>Lead</th><th>Open contracts likely to change</th>
-<th>Most likely to change, newest first</th></tr></thead><tbody>{lead_rows(leads)}</tbody></table>
+<table class="leads"><colgroup><col style="width:22%"><col style="width:26%"><col>
+</colgroup><thead><tr><th>Lead</th><th>Why they are a lead</th>
+<th>Contracts likely to change (signed, due)</th></tr></thead><tbody>{lead_rows(leads)}</tbody>
+</table>
 <p class="muted">{num(leads["classes"].get("hot", 0))} hot and
 {num(leads["classes"].get("warm", 0))} warm contractors in all; three of each shown.</p>"""
