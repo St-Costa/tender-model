@@ -20,6 +20,11 @@
         "base": 50279748.196366124,
         "conservative": 195507436.5712116
       },
+      "lost_bid_cost_eur": {
+        "optimistic": 64399961.62905557,
+        "base": 96599942.44358335,
+        "conservative": 160999904.0726389
+      },
       "loss_per_long_shot_bid_eur": 2279.433683759458
     },
     "ESP": {
@@ -32,6 +37,11 @@
         "optimistic": 81418830.54528001,
         "base": 266328320.12364,
         "conservative": 643171870.8714
+      },
+      "lost_bid_cost_eur": {
+        "optimistic": 270122795.67368,
+        "base": 405184193.51052,
+        "conservative": 675306989.1842
       },
       "loss_per_long_shot_bid_eur": 53074.59548099641
     },
@@ -46,6 +56,11 @@
         "base": 8952199.614060001,
         "conservative": 80774174.8802
       },
+      "lost_bid_cost_eur": {
+        "optimistic": 15023538.33364,
+        "base": 22535307.500460003,
+        "conservative": 37558845.8341
+      },
       "loss_per_long_shot_bid_eur": 7266.395790633118
     },
     "SWE": {
@@ -58,6 +73,11 @@
         "optimistic": 1424872.6253490078,
         "base": 15906908.885796642,
         "conservative": 131958377.54262635
+      },
+      "lost_bid_cost_eur": {
+        "optimistic": 25476435.435118504,
+        "base": 38214653.15267776,
+        "conservative": 63691088.58779626
       },
       "loss_per_long_shot_bid_eur": 18474.923212307367
     },
@@ -72,6 +92,11 @@
         "base": 6352629.72984,
         "conservative": 118159125.94309999
       },
+      "lost_bid_cost_eur": {
+        "optimistic": 12045707.82288,
+        "base": 18068561.73432,
+        "conservative": 30114269.5572
+      },
       "loss_per_long_shot_bid_eur": 14503.720844383563
     },
     "POL": {
@@ -85,6 +110,11 @@
         "base": 30644081.70193174,
         "conservative": 89813249.91039461
       },
+      "lost_bid_cost_eur": {
+        "optimistic": 37771559.72292379,
+        "base": 56657339.584385686,
+        "conservative": 94428899.3073095
+      },
       "loss_per_long_shot_bid_eur": 31755.52507972201
     },
     "NLD": {
@@ -97,6 +127,11 @@
         "optimistic": 0.0,
         "base": 2376503.94054,
         "conservative": 35799849.8946
+      },
+      "lost_bid_cost_eur": {
+        "optimistic": 7092453.8746,
+        "base": 10638680.811900001,
+        "conservative": 17731134.6865
       },
       "loss_per_long_shot_bid_eur": 15843.3596036
     }

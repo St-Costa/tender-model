@@ -81,3 +81,17 @@ def test_contract_value_skips_placeholders():
 def test_parse_usable_raises_with_reason():
     with pytest.raises(ValueError, match="framework"):
         parse_usable(dict(BASE, **{"framework-agreement-lot": ["framework"]}))
+
+
+def test_split_lot_values_shares_the_notice_value_among_its_lots():
+    from tender_model.tenders import split_lot_values
+
+    rows = [
+        {"id": "1-2026#LOT-1", "value": 90e6},
+        {"id": "1-2026#LOT-2", "value": 90e6},
+        {"id": "2-2026", "value": 50e6},
+        {"id": "3-2026#LOT-1", "value": None},
+        {"id": "3-2026#LOT-2", "value": None},
+    ]
+    split_lot_values(rows)
+    assert [r["value"] for r in rows] == [45e6, 45e6, 50e6, None, None]

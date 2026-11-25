@@ -6,7 +6,7 @@ org. nr 559123-6640 · regional / mid-size · public construction tenders above 
 
 **13 of those bids were long shots** (six or more bidders, so a win chance of about 1 in 6 or less). It won 0 of them (1.5 expected).
 
-At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **5.5 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.5 and 20.8 MSEK.
+At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **5.1 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.4 and 20.1 MSEK.
 
 ## By number of bidders
 
@@ -30,8 +30,8 @@ Peab Sverige AB (10), Serneke Sverige AB (6), Byggmästar´n i Skåne AB (5), He
 ## Most recent long shots
 
 - 2026-01-30, Aktiebolaget Karlsborgsbostäder: 7 bidders, 92.0 MSEK, lost ([notice 147214-2026](https://ted.europa.eu/en/notice/-/detail/147214-2026))
-- 2025-10-24, Laholmshem AB: 12 bidders, 90.0 MSEK, lost ([notice 102849-2026, lot LOT-2](https://ted.europa.eu/en/notice/-/detail/102849-2026))
-- 2025-10-24, Laholmshem AB: 12 bidders, 90.0 MSEK, lost ([notice 102849-2026, lot LOT-1](https://ted.europa.eu/en/notice/-/detail/102849-2026))
+- 2025-10-24, Laholmshem AB: 12 bidders, 45.0 MSEK, lost ([notice 102849-2026, lot LOT-2](https://ted.europa.eu/en/notice/-/detail/102849-2026))
+- 2025-10-24, Laholmshem AB: 12 bidders, 45.0 MSEK, lost ([notice 102849-2026, lot LOT-1](https://ted.europa.eu/en/notice/-/detail/102849-2026))
 
 ---
 

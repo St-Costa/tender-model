@@ -207,11 +207,11 @@ def tone_vs_avg(value: float, avg: float, higher_is_good: bool, relative: bool) 
 
 
 def times_avg(value: float, avg: float) -> str:
-    """A count against the average, as a multiple: "3x", "0.6x", or "~" near 1."""
+    """A count against the average, as a multiple: "15x", "2.2x", "0.6x", or "~" near 1."""
     r = value / avg
     if abs(r - 1) < 0.10:
         return "~"
-    return f"{r:.0f}×" if r >= 2 else f"{r:.1f}×"
+    return f"{r:.0f}×" if r >= 10 else f"{r:.1f}×"
 
 
 def urgency_days(deadline_days: int | None, won_days_ago: int | None, keys: set[str]) -> int | None:

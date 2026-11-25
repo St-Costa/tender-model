@@ -55,3 +55,11 @@ def test_bidders_loss_counts_only_long_shots_for_every_bidder():
     # 4 bidders is not a long shot at the base scenario: adds nothing.
     assert bidders_loss([(10, 100.0), (4, 100.0)], BASE) == pytest.approx(3.0)
     assert bidders_loss([(10, 0.0)], BASE) == 0.0
+
+
+def test_lost_bid_cost_counts_only_losing_bids_on_crowded_tenders():
+    from tender_model.decision import lost_bid_cost
+
+    tenders = [(6, 100.0), (8, 50.0), (3, 1000.0), (7, None)]
+    # 5 losers x 1% x 100 + 7 losers x 1% x 50; the 3-bidder and no-value tenders add nothing
+    assert lost_bid_cost(tenders, 0.01, 6) == pytest.approx(5.0 + 3.5)

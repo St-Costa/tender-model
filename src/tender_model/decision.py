@@ -47,6 +47,15 @@ class Scenario:
         return (self.c - self.m / n) * value
 
 
+def lost_bid_cost(tenders: list[tuple[int, float]], c: float, crowded_from: int) -> float:
+    """Cost of preparing the losing bids on crowded tenders: sum of (n - 1) * c * value.
+
+    Needs only the bid cost c, not the margin: on a tender with n bidders, n - 1
+    prepared a bid and lost it. Tenders without a value add nothing.
+    """
+    return sum((n - 1) * c * v for n, v in tenders if n >= crowded_from and v and v > 0)
+
+
 def bidders_loss(tenders: list[tuple[int, float]], s: Scenario) -> float:
     """Net expected loss of all bidders on long shots: sum of n * (c - M/n) * value.
 

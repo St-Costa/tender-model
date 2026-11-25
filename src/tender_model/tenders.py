@@ -203,3 +203,26 @@ def group_key(normalised_name: str) -> str:
     up when presenting accounts.
     """
     return normalised_name.split(" ")[0] if normalised_name else ""
+
+
+def notice_of(publication_number: str) -> str:
+    """Notice id of a tender record: "102849-2026#LOT-1" -> "102849-2026"."""
+    return publication_number.split("#")[0]
+
+
+def split_lot_values(records: list[dict], id_key: str = "id") -> list[dict]:
+    """Share a multi-lot notice's value evenly among its lots, in place.
+
+    Lots recovered from one notice all carry the notice-level value (the
+    procedure estimate or total), so summing or taking medians over lots
+    counts it once per lot. An even split is the only per-lot figure the API
+    gives reliably (lot estimates are not aligned with lots).
+    """
+    from collections import Counter
+
+    lots = Counter(notice_of(r[id_key]) for r in records)
+    for r in records:
+        k = lots[notice_of(r[id_key])]
+        if k > 1 and r.get("value"):
+            r["value"] = r["value"] / k
+    return records

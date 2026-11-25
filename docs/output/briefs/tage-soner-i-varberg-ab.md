@@ -6,7 +6,7 @@ org. nr 556158-2536 · regional / mid-size · public construction tenders above 
 
 **8 of those bids were long shots** (six or more bidders, so a win chance of about 1 in 6 or less). It won 1 of them (1.0 expected).
 
-At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **4.5 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.5 and 17.2 MSEK.
+At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **4.2 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.4 and 16.5 MSEK.
 
 ## By number of bidders
 
@@ -30,8 +30,8 @@ Peab Sverige AB (8), Floden Byggnads AB (7), Hedin Construction AB (5), Lagans B
 ## Most recent long shots
 
 - 2025-12-12, Akademiska Hus Aktiebolag: 8 bidders, 80.0 MSEK, lost ([notice 114727-2026](https://ted.europa.eu/en/notice/-/detail/114727-2026))
-- 2025-10-24, Laholmshem AB: 12 bidders, 90.0 MSEK, lost ([notice 102849-2026, lot LOT-2](https://ted.europa.eu/en/notice/-/detail/102849-2026))
-- 2025-10-24, Laholmshem AB: 12 bidders, 90.0 MSEK, lost ([notice 102849-2026, lot LOT-1](https://ted.europa.eu/en/notice/-/detail/102849-2026))
+- 2025-10-24, Laholmshem AB: 12 bidders, 45.0 MSEK, lost ([notice 102849-2026, lot LOT-2](https://ted.europa.eu/en/notice/-/detail/102849-2026))
+- 2025-10-24, Laholmshem AB: 12 bidders, 45.0 MSEK, lost ([notice 102849-2026, lot LOT-1](https://ted.europa.eu/en/notice/-/detail/102849-2026))
 
 ---
 

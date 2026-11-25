@@ -11,6 +11,11 @@
     "auc_logistic_2024_2025": 0.8892316942689952,
     "auc_activity_only": 0.8099807438170231
   },
+  "simple_rule": {
+    "rule": "earlier bid for the same buyer",
+    "pairs": 12229,
+    "bid_rate": 0.04857306402812986
+  },
   "calibration_test": [
     {
       "band": [

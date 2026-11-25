@@ -6,7 +6,7 @@ org. nr 556197-4188 · regional / mid-size · public construction tenders above 
 
 **8 of those bids were long shots** (six or more bidders, so a win chance of about 1 in 6 or less). It won 0 of them (1.0 expected).
 
-At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **6.7 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.5 and 56.3 MSEK.
+At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **3.4 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.2 and 47.3 MSEK.
 
 ## By number of bidders
 
@@ -30,8 +30,8 @@ Elajo El & Energiteknik AB (4), Assemblin El AB (4), Arka Energy AB (3), Energil
 ## Most recent long shots
 
 - 2026-03-27, Falköpings kommun: 7 bidders, 9.2 MSEK, lost ([notice 246438-2026](https://ted.europa.eu/en/notice/-/detail/246438-2026))
-- 2024-08-28, Nodra AB: 6 bidders, 10.0 MSEK, lost ([notice 593088-2024, lot LOT-2](https://ted.europa.eu/en/notice/-/detail/593088-2024))
-- 2024-08-28, Nodra AB: 6 bidders, 10.0 MSEK, lost ([notice 593088-2024, lot LOT-1](https://ted.europa.eu/en/notice/-/detail/593088-2024))
+- 2024-08-28, Nodra AB: 6 bidders, 5.0 MSEK, lost ([notice 593088-2024, lot LOT-2](https://ted.europa.eu/en/notice/-/detail/593088-2024))
+- 2024-08-28, Nodra AB: 6 bidders, 5.0 MSEK, lost ([notice 593088-2024, lot LOT-1](https://ted.europa.eu/en/notice/-/detail/593088-2024))
 
 ---
 

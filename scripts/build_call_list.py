@@ -76,6 +76,7 @@ def load(con) -> tuple[list[dict], dict]:
         }
         for pub, buyer, cpv, nuts, winner, value, criterion, ddate in rows
     ]
+    T.split_lot_values(tenders)
     return tenders, names
 
 

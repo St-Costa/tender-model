@@ -7,9 +7,9 @@
     "long_shot_tenders": 301,
     "long_shot_bids": 2287,
     "expected_loss_sek": {
-      "optimistic": 34811905,
-      "base": 789636299,
-      "conservative": 5479238619
+      "optimistic": 27897645,
+      "base": 706025955,
+      "conservative": 4827444537
     },
     "firms_with_min_bids": 305
   },
@@ -77,8 +77,8 @@
       },
       "expected_loss_sek": {
         "optimistic": 932121,
-        "base": 50968111,
-        "conservative": 273004661
+        "base": 49168111,
+        "conservative": 255471328
       },
       "top_buyers": [
         {
@@ -155,6 +155,7 @@
           "date": "2026-10-14",
           "buyer": "Östersunds kommun",
           "bidders": 3,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026"
         },
@@ -162,6 +163,7 @@
           "date": "2026-09-29",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
         },
@@ -169,6 +171,7 @@
           "date": "2026-06-25",
           "buyer": "Åtvidabergs Vatten AB",
           "bidders": 2,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/596616-2026"
         },
@@ -176,6 +179,7 @@
           "date": "2026-06-23",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/676657-2026"
         }
@@ -256,8 +260,8 @@
       },
       "expected_loss_sek": {
         "optimistic": 72727,
-        "base": 40127959,
-        "conservative": 202317778
+        "base": 38327959,
+        "conservative": 194317778
       },
       "top_buyers": [
         {
@@ -329,6 +333,7 @@
           "date": "2026-09-11",
           "buyer": "Fastighetskontoret",
           "bidders": 3,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/671880-2026"
         },
@@ -336,6 +341,7 @@
           "date": "2026-05-06",
           "buyer": "Upphandlingscenter Falun Borlänge-regionen",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/398097-2026"
         },
@@ -343,6 +349,7 @@
           "date": "2026-04-27",
           "buyer": "MKB Fastighets Aktiebolag",
           "bidders": 8,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/425156-2026"
         },
@@ -350,6 +357,7 @@
           "date": "2026-03-31",
           "buyer": "Region Norrbotten",
           "bidders": 3,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/283601-2026"
         }
@@ -430,8 +438,8 @@
       },
       "expected_loss_sek": {
         "optimistic": 162004,
-        "base": 29607179,
-        "conservative": 114289655
+        "base": 27807179,
+        "conservative": 108289655
       },
       "top_buyers": [
         {
@@ -508,6 +516,7 @@
           "date": "2026-10-21",
           "buyer": "Region Örebro Län",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
         },
@@ -515,6 +524,7 @@
           "date": "2026-09-29",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
         },
@@ -522,6 +532,7 @@
           "date": "2026-09-25",
           "buyer": "Räddningstjänsten Mälardalen",
           "bidders": 6,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
         },
@@ -529,6 +540,7 @@
           "date": "2026-09-25",
           "buyer": "Enköpings kommun",
           "bidders": 3,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/704485-2026"
         }
@@ -687,6 +699,7 @@
           "date": "2026-09-22",
           "buyer": "Fortifikationsverket",
           "bidders": 13,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/771861-2026"
         },
@@ -694,6 +707,7 @@
           "date": "2026-06-22",
           "buyer": "Västerås stad",
           "bidders": 4,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/537329-2026"
         },
@@ -701,6 +715,7 @@
           "date": "2026-05-29",
           "buyer": "Region Västmanland",
           "bidders": 3,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/418086-2026"
         },
@@ -708,6 +723,7 @@
           "date": "2026-05-07",
           "buyer": "Region Västmanland",
           "bidders": 6,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/343783-2026"
         }
@@ -788,8 +804,8 @@
       },
       "expected_loss_sek": {
         "optimistic": 0,
-        "base": 20808333,
-        "conservative": 139790552
+        "base": 19008333,
+        "conservative": 132590552
       },
       "top_buyers": [
         {
@@ -866,6 +882,7 @@
           "date": "2026-09-29",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
         },
@@ -873,6 +890,7 @@
           "date": "2026-09-25",
           "buyer": "Räddningstjänsten Mälardalen",
           "bidders": 6,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
         },
@@ -880,6 +898,7 @@
           "date": "2026-09-25",
           "buyer": "Enköpings kommun",
           "bidders": 3,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/704485-2026"
         },
@@ -887,6 +906,7 @@
           "date": "2026-03-05",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/320590-2026"
         }
@@ -966,9 +986,9 @@
         "with_value": 26
       },
       "expected_loss_sek": {
-        "optimistic": 594926,
-        "base": 8584355,
-        "conservative": 39153954
+        "optimistic": 514926,
+        "base": 8184355,
+        "conservative": 38167288
       },
       "top_buyers": [
         {
@@ -1045,6 +1065,7 @@
           "date": "2026-06-30",
           "buyer": "Jönköping Energi AB",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/575623-2026"
         },
@@ -1052,6 +1073,7 @@
           "date": "2026-05-13",
           "buyer": "Hörby kommun",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/439976-2026"
         },
@@ -1059,6 +1081,7 @@
           "date": "2026-04-07",
           "buyer": "Fastighetskontoret",
           "bidders": 5,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/356657-2026"
         },
@@ -1066,6 +1089,7 @@
           "date": "2026-04-07",
           "buyer": "Kristianstads kommun",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/319882-2026"
         }
@@ -1100,538 +1124,6 @@
           "value_sek": 61800000.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/66684-2026"
-        }
-      ]
-    },
-    {
-      "firm": "floden byggnads",
-      "name": "Floden Byggnads AB",
-      "org_id": "556080-7389",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "floden-byggnads-ab",
-      "bids": 38,
-      "wins": 8,
-      "expected_wins": 7.0,
-      "bands": {
-        "2-3": {
-          "bids": 6,
-          "wins": 2,
-          "expected": 2.2
-        },
-        "4-5": {
-          "bids": 8,
-          "wins": 3,
-          "expected": 1.8
-        },
-        "6-9": {
-          "bids": 18,
-          "wins": 3,
-          "expected": 2.6
-        },
-        "10+": {
-          "bids": 6,
-          "wins": 0,
-          "expected": 0.5
-        }
-      },
-      "long_shots": {
-        "bids": 24,
-        "wins": 3,
-        "expected_wins": 3.1,
-        "with_value": 24
-      },
-      "expected_loss_sek": {
-        "optimistic": 866667,
-        "base": 7747290,
-        "conservative": 40893582
-      },
-      "top_buyers": [
-        {
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bids": 9,
-          "wins": 0
-        },
-        {
-          "buyer": "Laholmshem AB",
-          "bids": 7,
-          "wins": 3
-        },
-        {
-          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
-          "bids": 5,
-          "wins": 1
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Peab Sverige AB",
-          "times": 23
-        },
-        {
-          "name": "Peterson & Hansson Bygg AB",
-          "times": 18
-        },
-        {
-          "name": "MTA Bygg & Anläggning AB",
-          "times": 16
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "times": 10
-        },
-        {
-          "name": "Henrik Anderssons Byggnads AB",
-          "times": 9
-        }
-      ],
-      "work": [
-        {
-          "work": "Buildings",
-          "bids": 27,
-          "wins": 6
-        },
-        {
-          "work": "General construction",
-          "bids": 8,
-          "wins": 2
-        },
-        {
-          "work": "Roofing, special trades",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "Skanska Sverige AB",
-          "times": 3
-        },
-        {
-          "name": "Peterson & Hansson Bygg AB",
-          "times": 3
-        },
-        {
-          "name": "B. Sjögren i Halmstad Aktiebolag",
-          "times": 3
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-09-22",
-          "buyer": "Kungsbacka kommun",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
-        },
-        {
-          "date": "2026-09-08",
-          "buyer": "Varbergs Bostadsaktiebolag",
-          "bidders": 4,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/663132-2026"
-        },
-        {
-          "date": "2026-06-12",
-          "buyer": "Kungsbacka kommun",
-          "bidders": 3,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/787516-2026"
-        },
-        {
-          "date": "2026-06-05",
-          "buyer": "Mölndals stad",
-          "bidders": 8,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "438535-2026",
-          "lot": null,
-          "date": "2026-06-05",
-          "buyer": "Mölndals stad",
-          "bidders": 8,
-          "value_sek": 76000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
-        },
-        {
-          "id": "399486-2026",
-          "lot": null,
-          "date": "2026-03-02",
-          "buyer": "Västra Götalandsregionen",
-          "bidders": 7,
-          "value_sek": 54600000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/399486-2026"
-        },
-        {
-          "id": "102849-2026",
-          "lot": "LOT-2",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        }
-      ]
-    },
-    {
-      "firm": "byggmästarn i skåne",
-      "name": "Byggmästar´n i Skåne AB",
-      "org_id": "556463-5273",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "byggmastar-n-i-skane-ab",
-      "bids": 26,
-      "wins": 5,
-      "expected_wins": 4.5,
-      "bands": {
-        "2-3": {
-          "bids": 2,
-          "wins": 1,
-          "expected": 1.0
-        },
-        "4-5": {
-          "bids": 4,
-          "wins": 0,
-          "expected": 0.9
-        },
-        "6-9": {
-          "bids": 13,
-          "wins": 3,
-          "expected": 1.9
-        },
-        "10+": {
-          "bids": 7,
-          "wins": 1,
-          "expected": 0.6
-        }
-      },
-      "long_shots": {
-        "bids": 20,
-        "wins": 4,
-        "expected_wins": 2.5,
-        "with_value": 20
-      },
-      "expected_loss_sek": {
-        "optimistic": 392727,
-        "base": 6737820,
-        "conservative": 24093269
-      },
-      "top_buyers": [
-        {
-          "buyer": "Laholmshem AB",
-          "bids": 4,
-          "wins": 2
-        },
-        {
-          "buyer": "Lunds Kommuns Fastighets AB",
-          "bids": 2,
-          "wins": 1
-        },
-        {
-          "buyer": "AB Ängelholmshem",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Peab Sverige AB",
-          "times": 14
-        },
-        {
-          "name": "JSB Construction AB",
-          "times": 11
-        },
-        {
-          "name": "Henrik Anderssons Byggnads AB",
-          "times": 9
-        },
-        {
-          "name": "Serneke Sverige AB",
-          "times": 9
-        },
-        {
-          "name": "Thage i Skåne AB",
-          "times": 9
-        }
-      ],
-      "work": [
-        {
-          "work": "Buildings",
-          "bids": 22,
-          "wins": 4
-        },
-        {
-          "work": "General construction",
-          "bids": 4,
-          "wins": 1
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "Lagans Byggnads Aktiebolag",
-          "times": 3
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "times": 2
-        },
-        {
-          "name": "MTA Bygg och Anläggning Skåne AB",
-          "times": 2
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-05-13",
-          "buyer": "Hörby kommun",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/439976-2026"
-        },
-        {
-          "date": "2026-04-29",
-          "buyer": "Båstads Kommun",
-          "bidders": 2,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/459452-2026"
-        },
-        {
-          "date": "2026-04-27",
-          "buyer": "MKB Fastighets Aktiebolag",
-          "bidders": 8,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/425156-2026"
-        },
-        {
-          "date": "2025-09-02",
-          "buyer": "Landskrona kommun",
-          "bidders": 6,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/690997-2025"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "425156-2026",
-          "lot": null,
-          "date": "2026-04-27",
-          "buyer": "MKB Fastighets Aktiebolag",
-          "bidders": 8,
-          "value_sek": 130000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/425156-2026"
-        },
-        {
-          "id": "690997-2025",
-          "lot": null,
-          "date": "2025-09-02",
-          "buyer": "Landskrona kommun",
-          "bidders": 6,
-          "value_sek": 135000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/690997-2025"
-        },
-        {
-          "id": "447074-2025",
-          "lot": null,
-          "date": "2025-06-04",
-          "buyer": "Serviceförvaltningen (SEF)",
-          "bidders": 9,
-          "value_sek": 70000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/447074-2025"
-        }
-      ]
-    },
-    {
-      "firm": "bravida sverige",
-      "name": "Bravida Sverige AB",
-      "org_id": "556197-4188",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "bravida-sverige-ab",
-      "bids": 23,
-      "wins": 3,
-      "expected_wins": 5.0,
-      "bands": {
-        "2-3": {
-          "bids": 4,
-          "wins": 1,
-          "expected": 1.5
-        },
-        "4-5": {
-          "bids": 11,
-          "wins": 2,
-          "expected": 2.5
-        },
-        "6-9": {
-          "bids": 5,
-          "wins": 0,
-          "expected": 0.8
-        },
-        "10+": {
-          "bids": 3,
-          "wins": 0,
-          "expected": 0.3
-        }
-      },
-      "long_shots": {
-        "bids": 8,
-        "wins": 0,
-        "expected_wins": 1.0,
-        "with_value": 8
-      },
-      "expected_loss_sek": {
-        "optimistic": 545455,
-        "base": 6659074,
-        "conservative": 56275522
-      },
-      "top_buyers": [
-        {
-          "buyer": "Halmstads Energi och Miljö AB",
-          "bids": 3,
-          "wins": 0
-        },
-        {
-          "buyer": "Norrköpings kommun",
-          "bids": 2,
-          "wins": 0
-        },
-        {
-          "buyer": "Täby kommun",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Elajo El & Energiteknik AB",
-          "times": 4
-        },
-        {
-          "name": "Assemblin El AB",
-          "times": 4
-        },
-        {
-          "name": "Arka Energy AB",
-          "times": 3
-        },
-        {
-          "name": "Energilagret Nordic Group AB",
-          "times": 3
-        },
-        {
-          "name": "Fyrstads Entek AB",
-          "times": 3
-        }
-      ],
-      "work": [
-        {
-          "work": "Finishing",
-          "bids": 6,
-          "wins": 0
-        },
-        {
-          "work": "General construction",
-          "bids": 6,
-          "wins": 0
-        },
-        {
-          "work": "Other",
-          "bids": 6,
-          "wins": 0
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "Solifokus Sverige AB",
-          "times": 3
-        },
-        {
-          "name": "Assemblin El AB",
-          "times": 3
-        },
-        {
-          "name": "PLW Elteknik AB",
-          "times": 2
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-06-09",
-          "buyer": "Specialfastigheter Sverige AB",
-          "bidders": 4,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/566456-2026"
-        },
-        {
-          "date": "2026-06-05",
-          "buyer": "Jönköpings kommun",
-          "bidders": 3,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/421596-2026"
-        },
-        {
-          "date": "2026-05-26",
-          "buyer": "Jönköpings kommun",
-          "bidders": 2,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/401991-2026"
-        },
-        {
-          "date": "2026-05-12",
-          "buyer": "Uddevalla kommun",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/420229-2026"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "246438-2026",
-          "lot": null,
-          "date": "2026-03-27",
-          "buyer": "Falköpings kommun",
-          "bidders": 7,
-          "value_sek": 9156800.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/246438-2026"
-        },
-        {
-          "id": "593088-2024",
-          "lot": "LOT-2",
-          "date": "2024-08-28",
-          "buyer": "Nodra AB",
-          "bidders": 6,
-          "value_sek": 10000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/593088-2024"
-        },
-        {
-          "id": "593088-2024",
-          "lot": "LOT-1",
-          "date": "2024-08-28",
-          "buyer": "Nodra AB",
-          "bidders": 6,
-          "value_sek": 10000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/593088-2024"
         }
       ]
     },
@@ -1751,6 +1243,7 @@
           "date": "2026-09-25",
           "buyer": "Räddningstjänsten Mälardalen",
           "bidders": 6,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
         },
@@ -1758,6 +1251,7 @@
           "date": "2026-05-13",
           "buyer": "Hörby kommun",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/439976-2026"
         },
@@ -1765,6 +1259,7 @@
           "date": "2025-10-03",
           "buyer": "Jönköpings kommun",
           "bidders": 6,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/787226-2025"
         },
@@ -1772,6 +1267,7 @@
           "date": "2025-06-13",
           "buyer": "Trelleborgs kommun",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/504242-2025"
         }
@@ -1806,6 +1302,367 @@
           "value_sek": 70000000.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/447074-2025"
+        }
+      ]
+    },
+    {
+      "firm": "byggmästarn i skåne",
+      "name": "Byggmästar´n i Skåne AB",
+      "org_id": "556463-5273",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "byggmastar-n-i-skane-ab",
+      "bids": 26,
+      "wins": 5,
+      "expected_wins": 4.5,
+      "bands": {
+        "2-3": {
+          "bids": 2,
+          "wins": 1,
+          "expected": 1.0
+        },
+        "4-5": {
+          "bids": 4,
+          "wins": 0,
+          "expected": 0.9
+        },
+        "6-9": {
+          "bids": 13,
+          "wins": 3,
+          "expected": 1.9
+        },
+        "10+": {
+          "bids": 7,
+          "wins": 1,
+          "expected": 0.6
+        }
+      },
+      "long_shots": {
+        "bids": 20,
+        "wins": 4,
+        "expected_wins": 2.5,
+        "with_value": 20
+      },
+      "expected_loss_sek": {
+        "optimistic": 232727,
+        "base": 5480678,
+        "conservative": 20735174
+      },
+      "top_buyers": [
+        {
+          "buyer": "Laholmshem AB",
+          "bids": 4,
+          "wins": 2
+        },
+        {
+          "buyer": "Lunds Kommuns Fastighets AB",
+          "bids": 2,
+          "wins": 1
+        },
+        {
+          "buyer": "AB Ängelholmshem",
+          "bids": 2,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Peab Sverige AB",
+          "times": 14
+        },
+        {
+          "name": "JSB Construction AB",
+          "times": 11
+        },
+        {
+          "name": "Henrik Anderssons Byggnads AB",
+          "times": 9
+        },
+        {
+          "name": "Serneke Sverige AB",
+          "times": 9
+        },
+        {
+          "name": "Thage i Skåne AB",
+          "times": 9
+        }
+      ],
+      "work": [
+        {
+          "work": "Buildings",
+          "bids": 22,
+          "wins": 4
+        },
+        {
+          "work": "General construction",
+          "bids": 4,
+          "wins": 1
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "Lagans Byggnads Aktiebolag",
+          "times": 3
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "times": 2
+        },
+        {
+          "name": "MTA Bygg och Anläggning Skåne AB",
+          "times": 2
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-05-13",
+          "buyer": "Hörby kommun",
+          "bidders": 5,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/439976-2026"
+        },
+        {
+          "date": "2026-04-29",
+          "buyer": "Båstads Kommun",
+          "bidders": 2,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/459452-2026"
+        },
+        {
+          "date": "2026-04-27",
+          "buyer": "MKB Fastighets Aktiebolag",
+          "bidders": 8,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/425156-2026"
+        },
+        {
+          "date": "2025-09-02",
+          "buyer": "Landskrona kommun",
+          "bidders": 6,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/690997-2025"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "425156-2026",
+          "lot": null,
+          "date": "2026-04-27",
+          "buyer": "MKB Fastighets Aktiebolag",
+          "bidders": 8,
+          "value_sek": 130000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/425156-2026"
+        },
+        {
+          "id": "690997-2025",
+          "lot": null,
+          "date": "2025-09-02",
+          "buyer": "Landskrona kommun",
+          "bidders": 6,
+          "value_sek": 135000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/690997-2025"
+        },
+        {
+          "id": "447074-2025",
+          "lot": null,
+          "date": "2025-06-04",
+          "buyer": "Serviceförvaltningen (SEF)",
+          "bidders": 9,
+          "value_sek": 70000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/447074-2025"
+        }
+      ]
+    },
+    {
+      "firm": "floden byggnads",
+      "name": "Floden Byggnads AB",
+      "org_id": "556080-7389",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "floden-byggnads-ab",
+      "bids": 38,
+      "wins": 8,
+      "expected_wins": 7.0,
+      "bands": {
+        "2-3": {
+          "bids": 6,
+          "wins": 2,
+          "expected": 2.2
+        },
+        "4-5": {
+          "bids": 8,
+          "wins": 3,
+          "expected": 1.8
+        },
+        "6-9": {
+          "bids": 18,
+          "wins": 3,
+          "expected": 2.6
+        },
+        "10+": {
+          "bids": 6,
+          "wins": 0,
+          "expected": 0.5
+        }
+      },
+      "long_shots": {
+        "bids": 24,
+        "wins": 3,
+        "expected_wins": 3.1,
+        "with_value": 24
+      },
+      "expected_loss_sek": {
+        "optimistic": 726667,
+        "base": 5196290,
+        "conservative": 31536915
+      },
+      "top_buyers": [
+        {
+          "buyer": "Kommunfastigheter i Laholm AB",
+          "bids": 9,
+          "wins": 0
+        },
+        {
+          "buyer": "Laholmshem AB",
+          "bids": 7,
+          "wins": 3
+        },
+        {
+          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
+          "bids": 5,
+          "wins": 1
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Peab Sverige AB",
+          "times": 23
+        },
+        {
+          "name": "Peterson & Hansson Bygg AB",
+          "times": 18
+        },
+        {
+          "name": "MTA Bygg & Anläggning AB",
+          "times": 16
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "times": 10
+        },
+        {
+          "name": "Henrik Anderssons Byggnads AB",
+          "times": 9
+        }
+      ],
+      "work": [
+        {
+          "work": "Buildings",
+          "bids": 27,
+          "wins": 6
+        },
+        {
+          "work": "General construction",
+          "bids": 8,
+          "wins": 2
+        },
+        {
+          "work": "Roofing, special trades",
+          "bids": 2,
+          "wins": 0
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "Skanska Sverige AB",
+          "times": 3
+        },
+        {
+          "name": "Peterson & Hansson Bygg AB",
+          "times": 3
+        },
+        {
+          "name": "B. Sjögren i Halmstad Aktiebolag",
+          "times": 3
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-09-22",
+          "buyer": "Kungsbacka kommun",
+          "bidders": 5,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
+        },
+        {
+          "date": "2026-09-08",
+          "buyer": "Varbergs Bostadsaktiebolag",
+          "bidders": 4,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/663132-2026"
+        },
+        {
+          "date": "2026-06-12",
+          "buyer": "Kungsbacka kommun",
+          "bidders": 3,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/787516-2026"
+        },
+        {
+          "date": "2026-06-05",
+          "buyer": "Mölndals stad",
+          "bidders": 8,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "438535-2026",
+          "lot": null,
+          "date": "2026-06-05",
+          "buyer": "Mölndals stad",
+          "bidders": 8,
+          "value_sek": 76000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
+        },
+        {
+          "id": "399486-2026",
+          "lot": null,
+          "date": "2026-03-02",
+          "buyer": "Västra Götalandsregionen",
+          "bidders": 7,
+          "value_sek": 54600000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/399486-2026"
+        },
+        {
+          "id": "102849-2026",
+          "lot": "LOT-2",
+          "date": "2025-10-24",
+          "buyer": "Laholmshem AB",
+          "bidders": 12,
+          "value_sek": 45000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
         }
       ]
     },
@@ -1851,9 +1708,9 @@
         "with_value": 12
       },
       "expected_loss_sek": {
-        "optimistic": 500260,
-        "base": 5459151,
-        "conservative": 20823299
+        "optimistic": 440260,
+        "base": 5144151,
+        "conservative": 20073299
       },
       "top_buyers": [
         {
@@ -1930,6 +1787,7 @@
           "date": "2026-01-30",
           "buyer": "Aktiebolaget Karlsborgsbostäder",
           "bidders": 7,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/147214-2026"
         },
@@ -1937,13 +1795,7 @@
           "date": "2025-10-24",
           "buyer": "Laholmshem AB",
           "bidders": 12,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
+          "lots": 2,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
         },
@@ -1951,8 +1803,17 @@
           "date": "2025-09-12",
           "buyer": "Bostadsstiftelsen Signalisten i Solna",
           "bidders": 2,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/826250-2025"
+        },
+        {
+          "date": "2025-07-01",
+          "buyer": "Helsingborgshem AB",
+          "bidders": 3,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/514164-2025"
         }
       ],
       "recent_long_shots": [
@@ -1972,7 +1833,7 @@
           "date": "2025-10-24",
           "buyer": "Laholmshem AB",
           "bidders": 12,
-          "value_sek": 90000000.0,
+          "value_sek": 45000000.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
         },
@@ -1982,720 +1843,9 @@
           "date": "2025-10-24",
           "buyer": "Laholmshem AB",
           "bidders": 12,
-          "value_sek": 90000000.0,
+          "value_sek": 45000000.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        }
-      ]
-    },
-    {
-      "firm": "peterson & hansson bygg",
-      "name": "Peterson & Hansson Bygg AB",
-      "org_id": "556089-1839",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "peterson-hansson-bygg-ab",
-      "bids": 20,
-      "wins": 3,
-      "expected_wins": 2.7,
-      "bands": {
-        "2-3": {
-          "bids": 0,
-          "wins": 0,
-          "expected": 0.0
-        },
-        "4-5": {
-          "bids": 1,
-          "wins": 0,
-          "expected": 0.2
-        },
-        "6-9": {
-          "bids": 15,
-          "wins": 3,
-          "expected": 2.2
-        },
-        "10+": {
-          "bids": 4,
-          "wins": 0,
-          "expected": 0.3
-        }
-      },
-      "long_shots": {
-        "bids": 19,
-        "wins": 3,
-        "expected_wins": 2.5,
-        "with_value": 19
-      },
-      "expected_loss_sek": {
-        "optimistic": 280000,
-        "base": 4972776,
-        "conservative": 19901527
-      },
-      "top_buyers": [
-        {
-          "buyer": "Laholmshem AB",
-          "bids": 9,
-          "wins": 0
-        },
-        {
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bids": 9,
-          "wins": 3
-        },
-        {
-          "buyer": "Halmstads kommun",
-          "bids": 1,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "MTA Bygg & Anläggning AB",
-          "times": 18
-        },
-        {
-          "name": "Floden Byggnads AB",
-          "times": 18
-        },
-        {
-          "name": "Peab Sverige AB",
-          "times": 12
-        },
-        {
-          "name": "Mmb i Båstad ab",
-          "times": 9
-        },
-        {
-          "name": "Tage & Söner Byggnads AB",
-          "times": 8
-        }
-      ],
-      "work": [
-        {
-          "work": "Buildings",
-          "bids": 19,
-          "wins": 3
-        },
-        {
-          "work": "General construction",
-          "bids": 1,
-          "wins": 0
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "B. Sjögren i Halmstad Aktiebolag",
-          "times": 3
-        },
-        {
-          "name": "MTA Bygg & Anläggning AB",
-          "times": 3
-        },
-        {
-          "name": "Floden Byggnads AB",
-          "times": 3
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-09-22",
-          "buyer": "Kungsbacka kommun",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
-        },
-        {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "date": "2025-03-11",
-          "buyer": "Halmstads kommun",
-          "bidders": 6,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/230011-2025"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "102849-2026",
-          "lot": "LOT-2",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "id": "102849-2026",
-          "lot": "LOT-1",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "id": "230011-2025",
-          "lot": null,
-          "date": "2025-03-11",
-          "buyer": "Halmstads kommun",
-          "bidders": 6,
-          "value_sek": 354490500.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/230011-2025"
-        }
-      ]
-    },
-    {
-      "firm": "arka energy",
-      "name": "Arka Energy AB",
-      "org_id": "559320-9223",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "arka-energy-ab",
-      "bids": 10,
-      "wins": 2,
-      "expected_wins": 1.9,
-      "bands": {
-        "2-3": {
-          "bids": 2,
-          "wins": 1,
-          "expected": 0.8
-        },
-        "4-5": {
-          "bids": 2,
-          "wins": 0,
-          "expected": 0.4
-        },
-        "6-9": {
-          "bids": 3,
-          "wins": 1,
-          "expected": 0.4
-        },
-        "10+": {
-          "bids": 3,
-          "wins": 0,
-          "expected": 0.3
-        }
-      },
-      "long_shots": {
-        "bids": 6,
-        "wins": 1,
-        "expected_wins": 0.7,
-        "with_value": 6
-      },
-      "expected_loss_sek": {
-        "optimistic": 545455,
-        "base": 4914472,
-        "conservative": 12308964
-      },
-      "top_buyers": [
-        {
-          "buyer": "Halmstads Energi och Miljö AB",
-          "bids": 3,
-          "wins": 0
-        },
-        {
-          "buyer": "Håbohus Aktiebolag",
-          "bids": 1,
-          "wins": 0
-        },
-        {
-          "buyer": "Aktiebolaget Upplands-Brohus",
-          "bids": 1,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Rec Indovent AB",
-          "times": 6
-        },
-        {
-          "name": "Oddes AB",
-          "times": 5
-        },
-        {
-          "name": "Bravida Sverige AB",
-          "times": 3
-        },
-        {
-          "name": "Elajo El & Energiteknik AB",
-          "times": 3
-        },
-        {
-          "name": "Energilagret Nordic Group AB",
-          "times": 3
-        }
-      ],
-      "work": [
-        {
-          "work": "Roofing, special trades",
-          "bids": 6,
-          "wins": 2
-        },
-        {
-          "work": "Finishing",
-          "bids": 3,
-          "wins": 0
-        },
-        {
-          "work": "General construction",
-          "bids": 1,
-          "wins": 0
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "Solifokus Sverige AB",
-          "times": 3
-        },
-        {
-          "name": "Oddes AB",
-          "times": 3
-        },
-        {
-          "name": "Rec Indovent AB",
-          "times": 1
-        }
-      ],
-      "recent": [
-        {
-          "date": "2025-05-23",
-          "buyer": "Karlskogahem AB",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/372824-2025"
-        },
-        {
-          "date": "2025-04-25",
-          "buyer": "Nora Fastigheter AB",
-          "bidders": 2,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/550298-2025"
-        },
-        {
-          "date": "2024-09-10",
-          "buyer": "AB Ängelholmshem",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/588414-2024"
-        },
-        {
-          "date": "2024-09-09",
-          "buyer": "Aktiebolaget Upplands-Brohus",
-          "bidders": 3,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/584550-2024"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "590506-2024",
-          "lot": null,
-          "date": "2024-09-06",
-          "buyer": "AB Ängelholmslokaler",
-          "bidders": 9,
-          "value_sek": 1000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/590506-2024"
-        },
-        {
-          "id": "590411-2024",
-          "lot": null,
-          "date": "2024-09-06",
-          "buyer": "Halmstads Fastighetsaktiebolag",
-          "bidders": 7,
-          "value_sek": 1000000.0,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/590411-2024"
-        },
-        {
-          "id": "521039-2024",
-          "lot": null,
-          "date": "2024-08-15",
-          "buyer": "Håbohus Aktiebolag",
-          "bidders": 6,
-          "value_sek": 1000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/521039-2024"
-        }
-      ]
-    },
-    {
-      "firm": "mta bygg & anläggning",
-      "name": "MTA Bygg & Anläggning AB",
-      "org_id": "556794-4847",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "mta-bygg-anlaggning-ab",
-      "bids": 21,
-      "wins": 3,
-      "expected_wins": 3.2,
-      "bands": {
-        "2-3": {
-          "bids": 2,
-          "wins": 0,
-          "expected": 0.7
-        },
-        "4-5": {
-          "bids": 0,
-          "wins": 0,
-          "expected": 0.0
-        },
-        "6-9": {
-          "bids": 15,
-          "wins": 3,
-          "expected": 2.2
-        },
-        "10+": {
-          "bids": 4,
-          "wins": 0,
-          "expected": 0.3
-        }
-      },
-      "long_shots": {
-        "bids": 19,
-        "wins": 3,
-        "expected_wins": 2.5,
-        "with_value": 19
-      },
-      "expected_loss_sek": {
-        "optimistic": 280000,
-        "base": 4689621,
-        "conservative": 17776240
-      },
-      "top_buyers": [
-        {
-          "buyer": "Laholmshem AB",
-          "bids": 9,
-          "wins": 0
-        },
-        {
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bids": 9,
-          "wins": 3
-        },
-        {
-          "buyer": "Helsingborgshem AB",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Peterson & Hansson Bygg AB",
-          "times": 18
-        },
-        {
-          "name": "Floden Byggnads AB",
-          "times": 16
-        },
-        {
-          "name": "Peab Sverige AB",
-          "times": 13
-        },
-        {
-          "name": "Mmb i Båstad ab",
-          "times": 9
-        },
-        {
-          "name": "Tage & Söner Byggnads AB",
-          "times": 8
-        }
-      ],
-      "work": [
-        {
-          "work": "Buildings",
-          "bids": 19,
-          "wins": 3
-        },
-        {
-          "work": "General construction",
-          "bids": 1,
-          "wins": 0
-        },
-        {
-          "work": "Roofing, special trades",
-          "bids": 1,
-          "wins": 0
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "Peterson & Hansson Bygg AB",
-          "times": 3
-        },
-        {
-          "name": "B. Sjögren i Halmstad Aktiebolag",
-          "times": 3
-        },
-        {
-          "name": "Floden Byggnads AB",
-          "times": 3
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-04-24",
-          "buyer": "Helsingborgshem AB",
-          "bidders": 3,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/326720-2026"
-        },
-        {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "date": "2025-10-08",
-          "buyer": "Perstorps kommun",
-          "bidders": 6,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/847249-2025"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "102849-2026",
-          "lot": "LOT-2",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "id": "102849-2026",
-          "lot": "LOT-1",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "id": "847249-2025",
-          "lot": null,
-          "date": "2025-10-08",
-          "buyer": "Perstorps kommun",
-          "bidders": 6,
-          "value_sek": 71335000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/847249-2025"
-        }
-      ]
-    },
-    {
-      "firm": "arcona",
-      "name": "Arcona Aktiebolag",
-      "org_id": "556066-3196",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "arcona-aktiebolag",
-      "bids": 29,
-      "wins": 7,
-      "expected_wins": 6.3,
-      "bands": {
-        "2-3": {
-          "bids": 6,
-          "wins": 2,
-          "expected": 2.2
-        },
-        "4-5": {
-          "bids": 13,
-          "wins": 1,
-          "expected": 2.8
-        },
-        "6-9": {
-          "bids": 10,
-          "wins": 4,
-          "expected": 1.4
-        },
-        "10+": {
-          "bids": 0,
-          "wins": 0,
-          "expected": 0.0
-        }
-      },
-      "long_shots": {
-        "bids": 10,
-        "wins": 4,
-        "expected_wins": 1.4,
-        "with_value": 10
-      },
-      "expected_loss_sek": {
-        "optimistic": 0,
-        "base": 4615833,
-        "conservative": 35465690
-      },
-      "top_buyers": [
-        {
-          "buyer": "Fastighetskontoret",
-          "bids": 9,
-          "wins": 2
-        },
-        {
-          "buyer": "Locum AB",
-          "bids": 6,
-          "wins": 1
-        },
-        {
-          "buyer": "Huddinge Samhällsfastigheter AB",
-          "bids": 3,
-          "wins": 3
-        }
-      ],
-      "competitors": [
-        {
-          "name": "In3prenör AB",
-          "times": 10
-        },
-        {
-          "name": "MVB Öst AB",
-          "times": 8
-        },
-        {
-          "name": "NCC Sverige AB",
-          "times": 7
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "times": 7
-        },
-        {
-          "name": "Bygg Dialog AB",
-          "times": 7
-        }
-      ],
-      "work": [
-        {
-          "work": "Buildings",
-          "bids": 11,
-          "wins": 5
-        },
-        {
-          "work": "Roofing, special trades",
-          "bids": 9,
-          "wins": 1
-        },
-        {
-          "work": "Finishing",
-          "bids": 3,
-          "wins": 0
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "WINGE Byggnadsaktiebolag",
-          "times": 3
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "times": 2
-        },
-        {
-          "name": "Bygg R1 AB",
-          "times": 2
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-04-16",
-          "buyer": "Locum AB",
-          "bidders": 3,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/654006-2026"
-        },
-        {
-          "date": "2026-04-10",
-          "buyer": "Fastighetskontoret",
-          "bidders": 3,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/287254-2026"
-        },
-        {
-          "date": "2026-04-07",
-          "buyer": "Fastighetskontoret",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/356657-2026"
-        },
-        {
-          "date": "2026-03-11",
-          "buyer": "Fastighetskontoret",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/254846-2026"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "320590-2026",
-          "lot": null,
-          "date": "2026-03-05",
-          "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-          "bidders": 8,
-          "value_sek": 250000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/320590-2026"
-        },
-        {
-          "id": "76434-2026",
-          "lot": null,
-          "date": "2025-12-19",
-          "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-          "bidders": 8,
-          "value_sek": 60000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/76434-2026"
-        },
-        {
-          "id": "80297-2026",
-          "lot": null,
-          "date": "2025-05-15",
-          "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-          "bidders": 6,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/80297-2026"
         }
       ]
     },
@@ -2743,7 +1893,7 @@
       "expected_loss_sek": {
         "optimistic": 203081,
         "base": 4529261,
-        "conservative": 27810558
+        "conservative": 26563696
       },
       "top_buyers": [
         {
@@ -2820,6 +1970,7 @@
           "date": "2026-09-22",
           "buyer": "Fortifikationsverket",
           "bidders": 13,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/771861-2026"
         },
@@ -2827,6 +1978,7 @@
           "date": "2026-09-21",
           "buyer": "Fastighetskontoret",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/728164-2026"
         },
@@ -2834,6 +1986,7 @@
           "date": "2026-06-22",
           "buyer": "Västerås stad",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/537329-2026"
         },
@@ -2841,6 +1994,7 @@
           "date": "2026-06-15",
           "buyer": "Uppsala kommun",
           "bidders": 2,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/645355-2026"
         }
@@ -2875,180 +2029,6 @@
           "value_sek": 54039300.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/660536-2026"
-        }
-      ]
-    },
-    {
-      "firm": "tage & söner i varberg",
-      "name": "Tage & Söner i Varberg AB",
-      "org_id": "556158-2536",
-      "segment": "regional / mid-size",
-      "status": "active",
-      "status_reason": "",
-      "status_since": null,
-      "status_date": "2026-11-23",
-      "slug": "tage-soner-i-varberg-ab",
-      "bids": 13,
-      "wins": 2,
-      "expected_wins": 2.3,
-      "bands": {
-        "2-3": {
-          "bids": 2,
-          "wins": 0,
-          "expected": 0.7
-        },
-        "4-5": {
-          "bids": 3,
-          "wins": 1,
-          "expected": 0.7
-        },
-        "6-9": {
-          "bids": 5,
-          "wins": 1,
-          "expected": 0.7
-        },
-        "10+": {
-          "bids": 3,
-          "wins": 0,
-          "expected": 0.3
-        }
-      },
-      "long_shots": {
-        "bids": 8,
-        "wins": 1,
-        "expected_wins": 1.0,
-        "with_value": 8
-      },
-      "expected_loss_sek": {
-        "optimistic": 465455,
-        "base": 4491424,
-        "conservative": 17237006
-      },
-      "top_buyers": [
-        {
-          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
-          "bids": 3,
-          "wins": 0
-        },
-        {
-          "buyer": "Halmstads kommun",
-          "bids": 2,
-          "wins": 1
-        },
-        {
-          "buyer": "Akademiska Hus Aktiebolag",
-          "bids": 2,
-          "wins": 0
-        }
-      ],
-      "competitors": [
-        {
-          "name": "Peab Sverige AB",
-          "times": 8
-        },
-        {
-          "name": "Floden Byggnads AB",
-          "times": 7
-        },
-        {
-          "name": "Hedin Construction AB",
-          "times": 5
-        },
-        {
-          "name": "Lagans Byggnads Aktiebolag",
-          "times": 5
-        },
-        {
-          "name": "Peterson & Hansson Bygg AB",
-          "times": 4
-        }
-      ],
-      "work": [
-        {
-          "work": "Buildings",
-          "bids": 9,
-          "wins": 1
-        },
-        {
-          "work": "General construction",
-          "bids": 4,
-          "wins": 1
-        }
-      ],
-      "beaten_by": [
-        {
-          "name": "Leeman Entreprenad AB",
-          "times": 2
-        },
-        {
-          "name": "Hedin Construction AB",
-          "times": 1
-        },
-        {
-          "name": "Lagans Byggnads Aktiebolag",
-          "times": 1
-        }
-      ],
-      "recent": [
-        {
-          "date": "2026-09-22",
-          "buyer": "Kungsbacka kommun",
-          "bidders": 5,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
-        },
-        {
-          "date": "2026-06-12",
-          "buyer": "Kungsbacka kommun",
-          "bidders": 3,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/787516-2026"
-        },
-        {
-          "date": "2025-12-12",
-          "buyer": "Akademiska Hus Aktiebolag",
-          "bidders": 8,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/114727-2026"
-        },
-        {
-          "date": "2025-11-14",
-          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
-          "bidders": 3,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/815273-2025"
-        }
-      ],
-      "recent_long_shots": [
-        {
-          "id": "114727-2026",
-          "lot": null,
-          "date": "2025-12-12",
-          "buyer": "Akademiska Hus Aktiebolag",
-          "bidders": 8,
-          "value_sek": 80000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/114727-2026"
-        },
-        {
-          "id": "102849-2026",
-          "lot": "LOT-2",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
-        },
-        {
-          "id": "102849-2026",
-          "lot": "LOT-1",
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
-          "value_sek": 90000000.0,
-          "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
         }
       ]
     },
@@ -3173,6 +2153,7 @@
           "date": "2026-10-21",
           "buyer": "Region Örebro Län",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
         },
@@ -3180,6 +2161,7 @@
           "date": "2026-09-29",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
         },
@@ -3187,6 +2169,7 @@
           "date": "2026-06-22",
           "buyer": "Kopparstaden AB",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026"
         },
@@ -3194,6 +2177,7 @@
           "date": "2026-06-22",
           "buyer": "Kopparstaden AB",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/622134-2026"
         }
@@ -3352,6 +2336,7 @@
           "date": "2026-05-11",
           "buyer": "Fortifikationsverket",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/629213-2026"
         },
@@ -3359,6 +2344,7 @@
           "date": "2026-03-06",
           "buyer": "AB Stångåstaden",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/242408-2026"
         },
@@ -3366,6 +2352,7 @@
           "date": "2026-02-09",
           "buyer": "Inköpssamverkan Motala",
           "bidders": 6,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/162130-2026"
         },
@@ -3373,6 +2360,7 @@
           "date": "2026-01-26",
           "buyer": "Kinda kommun",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/97079-2026"
         }
@@ -3411,66 +2399,66 @@
       ]
     },
     {
-      "firm": "lagans byggnads",
-      "name": "Lagans Byggnads Aktiebolag",
-      "org_id": "556491-7408",
+      "firm": "tage & söner i varberg",
+      "name": "Tage & Söner i Varberg AB",
+      "org_id": "556158-2536",
       "segment": "regional / mid-size",
       "status": "active",
       "status_reason": "",
       "status_since": null,
       "status_date": "2026-11-23",
-      "slug": "lagans-byggnads-aktiebolag",
-      "bids": 18,
-      "wins": 6,
-      "expected_wins": 3.1,
+      "slug": "tage-soner-i-varberg-ab",
+      "bids": 13,
+      "wins": 2,
+      "expected_wins": 2.3,
       "bands": {
         "2-3": {
           "bids": 2,
           "wins": 0,
-          "expected": 1.0
+          "expected": 0.7
         },
         "4-5": {
-          "bids": 2,
-          "wins": 0,
-          "expected": 0.5
+          "bids": 3,
+          "wins": 1,
+          "expected": 0.7
         },
         "6-9": {
-          "bids": 9,
-          "wins": 5,
-          "expected": 1.2
-        },
-        "10+": {
           "bids": 5,
           "wins": 1,
-          "expected": 0.4
+          "expected": 0.7
+        },
+        "10+": {
+          "bids": 3,
+          "wins": 0,
+          "expected": 0.3
         }
       },
       "long_shots": {
-        "bids": 14,
-        "wins": 6,
-        "expected_wins": 1.6,
-        "with_value": 14
+        "bids": 8,
+        "wins": 1,
+        "expected_wins": 1.0,
+        "with_value": 8
       },
       "expected_loss_sek": {
-        "optimistic": 301818,
-        "base": 4013459,
-        "conservative": 13339188
+        "optimistic": 405455,
+        "base": 4176424,
+        "conservative": 16487006
       },
       "top_buyers": [
         {
-          "buyer": "Kommunfastigheter i Laholm AB",
-          "bids": 5,
-          "wins": 2
-        },
-        {
-          "buyer": "Laholmshem AB",
-          "bids": 4,
+          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
+          "bids": 3,
           "wins": 0
         },
         {
-          "buyer": "Markaryds kommun",
+          "buyer": "Halmstads kommun",
           "bids": 2,
-          "wins": 2
+          "wins": 1
+        },
+        {
+          "buyer": "Akademiska Hus Aktiebolag",
+          "bids": 2,
+          "wins": 0
         }
       ],
       "competitors": [
@@ -3480,87 +2468,91 @@
         },
         {
           "name": "Floden Byggnads AB",
-          "times": 8
+          "times": 7
+        },
+        {
+          "name": "Hedin Construction AB",
+          "times": 5
+        },
+        {
+          "name": "Lagans Byggnads Aktiebolag",
+          "times": 5
         },
         {
           "name": "Peterson & Hansson Bygg AB",
-          "times": 8
-        },
-        {
-          "name": "Henrik Anderssons Byggnads AB",
-          "times": 7
-        },
-        {
-          "name": "MTA Bygg & Anläggning AB",
-          "times": 7
+          "times": 4
         }
       ],
       "work": [
         {
           "work": "Buildings",
-          "bids": 16,
-          "wins": 5
+          "bids": 9,
+          "wins": 1
         },
         {
           "work": "General construction",
-          "bids": 2,
+          "bids": 4,
           "wins": 1
         }
       ],
       "beaten_by": [
         {
-          "name": "MTA Bygg & Anläggning AB",
-          "times": 3
-        },
-        {
-          "name": "Henrik Anderssons Byggnads AB",
+          "name": "Leeman Entreprenad AB",
           "times": 2
         },
         {
-          "name": "Tage & Söner i Varberg AB",
-          "times": 2
+          "name": "Hedin Construction AB",
+          "times": 1
+        },
+        {
+          "name": "Lagans Byggnads Aktiebolag",
+          "times": 1
         }
       ],
       "recent": [
         {
-          "date": "2026-04-29",
-          "buyer": "Båstads Kommun",
-          "bidders": 2,
+          "date": "2026-09-22",
+          "buyer": "Kungsbacka kommun",
+          "bidders": 5,
+          "lots": 1,
           "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/459452-2026"
+          "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
         },
         {
-          "date": "2025-11-21",
-          "buyer": "Tranemo kommun",
-          "bidders": 7,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/807763-2025"
+          "date": "2026-06-12",
+          "buyer": "Kungsbacka kommun",
+          "bidders": 3,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/787516-2026"
         },
         {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
+          "date": "2025-12-12",
+          "buyer": "Akademiska Hus Aktiebolag",
+          "bidders": 8,
+          "lots": 1,
           "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
+          "url": "https://ted.europa.eu/en/notice/-/detail/114727-2026"
         },
         {
-          "date": "2025-10-24",
-          "buyer": "Laholmshem AB",
-          "bidders": 12,
+          "date": "2025-11-14",
+          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
+          "bidders": 3,
+          "lots": 1,
           "won": false,
-          "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
+          "url": "https://ted.europa.eu/en/notice/-/detail/815273-2025"
         }
       ],
       "recent_long_shots": [
         {
-          "id": "807763-2025",
+          "id": "114727-2026",
           "lot": null,
-          "date": "2025-11-21",
-          "buyer": "Tranemo kommun",
-          "bidders": 7,
-          "value_sek": 91000000.0,
-          "won": true,
-          "url": "https://ted.europa.eu/en/notice/-/detail/807763-2025"
+          "date": "2025-12-12",
+          "buyer": "Akademiska Hus Aktiebolag",
+          "bidders": 8,
+          "value_sek": 80000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/114727-2026"
         },
         {
           "id": "102849-2026",
@@ -3568,7 +2560,7 @@
           "date": "2025-10-24",
           "buyer": "Laholmshem AB",
           "bidders": 12,
-          "value_sek": 90000000.0,
+          "value_sek": 45000000.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
         },
@@ -3578,9 +2570,1097 @@
           "date": "2025-10-24",
           "buyer": "Laholmshem AB",
           "bidders": 12,
-          "value_sek": 90000000.0,
+          "value_sek": 45000000.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/102849-2026"
+        }
+      ]
+    },
+    {
+      "firm": "brixly",
+      "name": "Brixly",
+      "org_id": "556351-9163",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "brixly",
+      "bids": 34,
+      "wins": 5,
+      "expected_wins": 7.3,
+      "bands": {
+        "2-3": {
+          "bids": 5,
+          "wins": 3,
+          "expected": 2.0
+        },
+        "4-5": {
+          "bids": 15,
+          "wins": 1,
+          "expected": 3.4
+        },
+        "6-9": {
+          "bids": 12,
+          "wins": 1,
+          "expected": 1.7
+        },
+        "10+": {
+          "bids": 2,
+          "wins": 0,
+          "expected": 0.1
+        }
+      },
+      "long_shots": {
+        "bids": 14,
+        "wins": 1,
+        "expected_wins": 1.9,
+        "with_value": 13
+      },
+      "expected_loss_sek": {
+        "optimistic": 586667,
+        "base": 3698455,
+        "conservative": 20102495
+      },
+      "top_buyers": [
+        {
+          "buyer": "Uddevalla kommun",
+          "bids": 3,
+          "wins": 0
+        },
+        {
+          "buyer": "Tjörns Bostads AB",
+          "bids": 2,
+          "wins": 0
+        },
+        {
+          "buyer": "Aktiebolaget Skövdebostäder",
+          "bids": 2,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Rune Adielsson Byggnads Aktiebolag",
+          "times": 16
+        },
+        {
+          "name": "Peab Sverige AB",
+          "times": 10
+        },
+        {
+          "name": "Hansson och Söner Entreprenad AB",
+          "times": 8
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "times": 8
+        },
+        {
+          "name": "Floden Byggnads AB",
+          "times": 7
+        }
+      ],
+      "work": [
+        {
+          "work": "Buildings",
+          "bids": 18,
+          "wins": 3
+        },
+        {
+          "work": "General construction",
+          "bids": 11,
+          "wins": 2
+        },
+        {
+          "work": "Finishing",
+          "bids": 2,
+          "wins": 0
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "GBJ Bygg Väst AB",
+          "times": 3
+        },
+        {
+          "name": "Peab Sverige AB",
+          "times": 3
+        },
+        {
+          "name": "Hansson och Söner Entreprenad AB",
+          "times": 2
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-10-09",
+          "buyer": "Trafikverket Myndighet",
+          "bidders": 4,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/753193-2026"
+        },
+        {
+          "date": "2026-09-22",
+          "buyer": "Kungsbacka kommun",
+          "bidders": 5,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
+        },
+        {
+          "date": "2026-09-08",
+          "buyer": "Västra Götalandsregionen",
+          "bidders": 2,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026"
+        },
+        {
+          "date": "2026-06-30",
+          "buyer": "Jönköping Energi AB",
+          "bidders": 4,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/575623-2026"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "438535-2026",
+          "lot": null,
+          "date": "2026-06-05",
+          "buyer": "Mölndals stad",
+          "bidders": 8,
+          "value_sek": 76000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
+        },
+        {
+          "id": "442778-2026",
+          "lot": null,
+          "date": "2026-06-03",
+          "buyer": "Falköpings kommun",
+          "bidders": 7,
+          "value_sek": 275000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/442778-2026"
+        },
+        {
+          "id": "360331-2026",
+          "lot": null,
+          "date": "2026-03-31",
+          "buyer": "Uddevalla kommun",
+          "bidders": 8,
+          "value_sek": 62000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/360331-2026"
+        }
+      ]
+    },
+    {
+      "firm": "rune adielsson byggnads",
+      "name": "Rune Adielsson Byggnads Aktiebolag",
+      "org_id": "556380-0753",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "rune-adielsson-byggnads-aktiebolag",
+      "bids": 27,
+      "wins": 3,
+      "expected_wins": 5.2,
+      "bands": {
+        "2-3": {
+          "bids": 5,
+          "wins": 3,
+          "expected": 1.8
+        },
+        "4-5": {
+          "bids": 6,
+          "wins": 0,
+          "expected": 1.2
+        },
+        "6-9": {
+          "bids": 14,
+          "wins": 0,
+          "expected": 2.0
+        },
+        "10+": {
+          "bids": 2,
+          "wins": 0,
+          "expected": 0.1
+        }
+      },
+      "long_shots": {
+        "bids": 16,
+        "wins": 0,
+        "expected_wins": 2.1,
+        "with_value": 16
+      },
+      "expected_loss_sek": {
+        "optimistic": 586667,
+        "base": 3641556,
+        "conservative": 15442196
+      },
+      "top_buyers": [
+        {
+          "buyer": "Västra Götalandsregionen",
+          "bids": 4,
+          "wins": 1
+        },
+        {
+          "buyer": "Uddevalla kommun",
+          "bids": 3,
+          "wins": 0
+        },
+        {
+          "buyer": "Göteborgs Stad, Stadsfastighetsförvaltningen",
+          "bids": 3,
+          "wins": 1
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Brixly",
+          "times": 16
+        },
+        {
+          "name": "Peab Sverige AB",
+          "times": 11
+        },
+        {
+          "name": "Hansson och Söner Entreprenad AB",
+          "times": 7
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "times": 7
+        },
+        {
+          "name": "Bygg Dialog AB",
+          "times": 7
+        }
+      ],
+      "work": [
+        {
+          "work": "General construction",
+          "bids": 11,
+          "wins": 0
+        },
+        {
+          "work": "Buildings",
+          "bids": 8,
+          "wins": 1
+        },
+        {
+          "work": "Installation",
+          "bids": 3,
+          "wins": 0
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "Peab Sverige AB",
+          "times": 4
+        },
+        {
+          "name": "Hansson och Söner Entreprenad AB",
+          "times": 2
+        },
+        {
+          "name": "GBJ Bygg Väst AB",
+          "times": 2
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-06-05",
+          "buyer": "Mölndals stad",
+          "bidders": 8,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
+        },
+        {
+          "date": "2026-03-31",
+          "buyer": "Uddevalla kommun",
+          "bidders": 8,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/360331-2026"
+        },
+        {
+          "date": "2026-03-02",
+          "buyer": "Västra Götalandsregionen",
+          "bidders": 7,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/399486-2026"
+        },
+        {
+          "date": "2026-02-17",
+          "buyer": "Aktiebolaget Skövdebostäder",
+          "bidders": 5,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/170026-2026"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "438535-2026",
+          "lot": null,
+          "date": "2026-06-05",
+          "buyer": "Mölndals stad",
+          "bidders": 8,
+          "value_sek": 76000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
+        },
+        {
+          "id": "360331-2026",
+          "lot": null,
+          "date": "2026-03-31",
+          "buyer": "Uddevalla kommun",
+          "bidders": 8,
+          "value_sek": 62000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/360331-2026"
+        },
+        {
+          "id": "399486-2026",
+          "lot": null,
+          "date": "2026-03-02",
+          "buyer": "Västra Götalandsregionen",
+          "bidders": 7,
+          "value_sek": 54600000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/399486-2026"
+        }
+      ]
+    },
+    {
+      "firm": "bravida sverige",
+      "name": "Bravida Sverige AB",
+      "org_id": "556197-4188",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "bravida-sverige-ab",
+      "bids": 23,
+      "wins": 3,
+      "expected_wins": 5.0,
+      "bands": {
+        "2-3": {
+          "bids": 4,
+          "wins": 1,
+          "expected": 1.5
+        },
+        "4-5": {
+          "bids": 11,
+          "wins": 2,
+          "expected": 2.5
+        },
+        "6-9": {
+          "bids": 5,
+          "wins": 0,
+          "expected": 0.8
+        },
+        "10+": {
+          "bids": 3,
+          "wins": 0,
+          "expected": 0.3
+        }
+      },
+      "long_shots": {
+        "bids": 8,
+        "wins": 0,
+        "expected_wins": 1.0,
+        "with_value": 8
+      },
+      "expected_loss_sek": {
+        "optimistic": 181818,
+        "base": 3376347,
+        "conservative": 47267871
+      },
+      "top_buyers": [
+        {
+          "buyer": "Halmstads Energi och Miljö AB",
+          "bids": 3,
+          "wins": 0
+        },
+        {
+          "buyer": "Norrköpings kommun",
+          "bids": 2,
+          "wins": 0
+        },
+        {
+          "buyer": "Täby kommun",
+          "bids": 2,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Elajo El & Energiteknik AB",
+          "times": 4
+        },
+        {
+          "name": "Assemblin El AB",
+          "times": 4
+        },
+        {
+          "name": "Arka Energy AB",
+          "times": 3
+        },
+        {
+          "name": "Energilagret Nordic Group AB",
+          "times": 3
+        },
+        {
+          "name": "Fyrstads Entek AB",
+          "times": 3
+        }
+      ],
+      "work": [
+        {
+          "work": "Finishing",
+          "bids": 6,
+          "wins": 0
+        },
+        {
+          "work": "General construction",
+          "bids": 6,
+          "wins": 0
+        },
+        {
+          "work": "Other",
+          "bids": 6,
+          "wins": 0
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "Solifokus Sverige AB",
+          "times": 3
+        },
+        {
+          "name": "Assemblin El AB",
+          "times": 3
+        },
+        {
+          "name": "PLW Elteknik AB",
+          "times": 2
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-06-09",
+          "buyer": "Specialfastigheter Sverige AB",
+          "bidders": 4,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/566456-2026"
+        },
+        {
+          "date": "2026-06-05",
+          "buyer": "Jönköpings kommun",
+          "bidders": 3,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/421596-2026"
+        },
+        {
+          "date": "2026-05-26",
+          "buyer": "Jönköpings kommun",
+          "bidders": 2,
+          "lots": 1,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/401991-2026"
+        },
+        {
+          "date": "2026-05-12",
+          "buyer": "Uddevalla kommun",
+          "bidders": 5,
+          "lots": 2,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/420229-2026"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "246438-2026",
+          "lot": null,
+          "date": "2026-03-27",
+          "buyer": "Falköpings kommun",
+          "bidders": 7,
+          "value_sek": 9156800.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/246438-2026"
+        },
+        {
+          "id": "593088-2024",
+          "lot": "LOT-2",
+          "date": "2024-08-28",
+          "buyer": "Nodra AB",
+          "bidders": 6,
+          "value_sek": 5000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/593088-2024"
+        },
+        {
+          "id": "593088-2024",
+          "lot": "LOT-1",
+          "date": "2024-08-28",
+          "buyer": "Nodra AB",
+          "bidders": 6,
+          "value_sek": 5000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/593088-2024"
+        }
+      ]
+    },
+    {
+      "firm": "grk sverige",
+      "name": "GRK Sverige AB",
+      "org_id": "556859-2918",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "grk-sverige-ab",
+      "bids": 46,
+      "wins": 11,
+      "expected_wins": 10.1,
+      "bands": {
+        "2-3": {
+          "bids": 10,
+          "wins": 4,
+          "expected": 3.5
+        },
+        "4-5": {
+          "bids": 16,
+          "wins": 2,
+          "expected": 3.7
+        },
+        "6-9": {
+          "bids": 18,
+          "wins": 5,
+          "expected": 2.7
+        },
+        "10+": {
+          "bids": 2,
+          "wins": 0,
+          "expected": 0.2
+        }
+      },
+      "long_shots": {
+        "bids": 20,
+        "wins": 5,
+        "expected_wins": 2.9,
+        "with_value": 20
+      },
+      "expected_loss_sek": {
+        "optimistic": 54667,
+        "base": 3286099,
+        "conservative": 40640408
+      },
+      "top_buyers": [
+        {
+          "buyer": "Trafikverket Myndighet",
+          "bids": 29,
+          "wins": 7
+        },
+        {
+          "buyer": "Luleå kommun",
+          "bids": 6,
+          "wins": 1
+        },
+        {
+          "buyer": "Umeå kommun",
+          "bids": 5,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "NYAB Infrastruktur AB",
+          "times": 20
+        },
+        {
+          "name": "Anläggning & Kabel Entreprenad i Malmö AB",
+          "times": 14
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "times": 12
+        },
+        {
+          "name": "Veidekke Entreprenad AB",
+          "times": 9
+        },
+        {
+          "name": "NCC Sverige AB",
+          "times": 9
+        }
+      ],
+      "work": [
+        {
+          "work": "General construction",
+          "bids": 26,
+          "wins": 6
+        },
+        {
+          "work": "Roads, rail, pipelines",
+          "bids": 12,
+          "wins": 1
+        },
+        {
+          "work": "Engineering structures",
+          "bids": 6,
+          "wins": 3
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "NYAB Infrastruktur AB",
+          "times": 7
+        },
+        {
+          "name": "Nåiden Infra AB",
+          "times": 3
+        },
+        {
+          "name": "Sveab Järnväg AB",
+          "times": 2
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-10-01",
+          "buyer": "Umeå kommun",
+          "bidders": 4,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/788163-2026"
+        },
+        {
+          "date": "2026-09-10",
+          "buyer": "Trafikverket Myndighet",
+          "bidders": 3,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/662323-2026"
+        },
+        {
+          "date": "2026-06-30",
+          "buyer": "Umeå Hamn AB",
+          "bidders": 4,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/490090-2026"
+        },
+        {
+          "date": "2026-06-01",
+          "buyer": "Trafikverket Myndighet",
+          "bidders": 5,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/457547-2026"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "435439-2026",
+          "lot": null,
+          "date": "2026-05-29",
+          "buyer": "Telge Inköp AB",
+          "bidders": 6,
+          "value_sek": 48900000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/435439-2026"
+        },
+        {
+          "id": "332822-2026",
+          "lot": null,
+          "date": "2026-04-07",
+          "buyer": "Trafikverket Myndighet",
+          "bidders": 9,
+          "value_sek": 56487438.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/332822-2026"
+        },
+        {
+          "id": "207344-2026",
+          "lot": null,
+          "date": "2026-02-26",
+          "buyer": "Trafikverket Myndighet",
+          "bidders": 6,
+          "value_sek": 55750000.0,
+          "won": true,
+          "url": "https://ted.europa.eu/en/notice/-/detail/207344-2026"
+        }
+      ]
+    },
+    {
+      "firm": "sjötorpshus",
+      "name": "SjötorpsHus AB",
+      "org_id": "556575-0691",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "sjotorpshus-ab",
+      "bids": 13,
+      "wins": 1,
+      "expected_wins": 2.3,
+      "bands": {
+        "2-3": {
+          "bids": 2,
+          "wins": 1,
+          "expected": 0.7
+        },
+        "4-5": {
+          "bids": 2,
+          "wins": 0,
+          "expected": 0.4
+        },
+        "6-9": {
+          "bids": 8,
+          "wins": 0,
+          "expected": 1.2
+        },
+        "10+": {
+          "bids": 1,
+          "wins": 0,
+          "expected": 0.1
+        }
+      },
+      "long_shots": {
+        "bids": 9,
+        "wins": 0,
+        "expected_wins": 1.2,
+        "with_value": 9
+      },
+      "expected_loss_sek": {
+        "optimistic": 285714,
+        "base": 2920360,
+        "conservative": 12950120
+      },
+      "top_buyers": [
+        {
+          "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+          "bids": 2,
+          "wins": 0
+        },
+        {
+          "buyer": "Nässjö kommun",
+          "bids": 1,
+          "wins": 0
+        },
+        {
+          "buyer": "Lejonfastigheter AB",
+          "bids": 1,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Peab Sverige AB",
+          "times": 7
+        },
+        {
+          "name": "JSB Construction AB",
+          "times": 5
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "times": 4
+        },
+        {
+          "name": "Betbygg Sverige AB",
+          "times": 3
+        },
+        {
+          "name": "ED Bygg Sverige AB",
+          "times": 3
+        }
+      ],
+      "work": [
+        {
+          "work": "Buildings",
+          "bids": 9,
+          "wins": 1
+        },
+        {
+          "work": "General construction",
+          "bids": 4,
+          "wins": 0
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "Byggkompaniet i Nässjö AB",
+          "times": 1
+        },
+        {
+          "name": "RO-gruppen Östergötland AB",
+          "times": 1
+        },
+        {
+          "name": "HMB Construction AB",
+          "times": 1
+        }
+      ],
+      "recent": [
+        {
+          "date": "2026-03-10",
+          "buyer": "Västerviks Bostads Aktiebolag",
+          "bidders": 3,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/302256-2026"
+        },
+        {
+          "date": "2026-02-09",
+          "buyer": "Inköpssamverkan Motala",
+          "bidders": 6,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/162130-2026"
+        },
+        {
+          "date": "2026-01-26",
+          "buyer": "Kinda kommun",
+          "bidders": 9,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/97079-2026"
+        },
+        {
+          "date": "2025-10-28",
+          "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+          "bidders": 8,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/854097-2025"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "162130-2026",
+          "lot": null,
+          "date": "2026-02-09",
+          "buyer": "Inköpssamverkan Motala",
+          "bidders": 6,
+          "value_sek": 249400000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/162130-2026"
+        },
+        {
+          "id": "97079-2026",
+          "lot": null,
+          "date": "2026-01-26",
+          "buyer": "Kinda kommun",
+          "bidders": 9,
+          "value_sek": 150000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/97079-2026"
+        },
+        {
+          "id": "854097-2025",
+          "lot": null,
+          "date": "2025-10-28",
+          "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+          "bidders": 8,
+          "value_sek": 36970000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/854097-2025"
+        }
+      ]
+    },
+    {
+      "firm": "bab bygg",
+      "name": "BAB bygg AB",
+      "org_id": "556608-9669",
+      "segment": "regional / mid-size",
+      "status": "active",
+      "status_reason": "",
+      "status_since": null,
+      "status_date": "2026-11-23",
+      "slug": "bab-bygg-ab",
+      "bids": 11,
+      "wins": 0,
+      "expected_wins": 1.5,
+      "bands": {
+        "2-3": {
+          "bids": 0,
+          "wins": 0,
+          "expected": 0.0
+        },
+        "4-5": {
+          "bids": 1,
+          "wins": 0,
+          "expected": 0.2
+        },
+        "6-9": {
+          "bids": 5,
+          "wins": 0,
+          "expected": 0.8
+        },
+        "10+": {
+          "bids": 5,
+          "wins": 0,
+          "expected": 0.4
+        }
+      },
+      "long_shots": {
+        "bids": 10,
+        "wins": 0,
+        "expected_wins": 1.2,
+        "with_value": 10
+      },
+      "expected_loss_sek": {
+        "optimistic": 141818,
+        "base": 2875017,
+        "conservative": 8740304
+      },
+      "top_buyers": [
+        {
+          "buyer": "Laholmshem AB",
+          "bids": 4,
+          "wins": 0
+        },
+        {
+          "buyer": "Lunds Kommuns Fastighets AB",
+          "bids": 1,
+          "wins": 0
+        },
+        {
+          "buyer": "Markaryds kommun",
+          "bids": 1,
+          "wins": 0
+        }
+      ],
+      "competitors": [
+        {
+          "name": "Byggmästar´n i Skåne AB",
+          "times": 7
+        },
+        {
+          "name": "MTA Bygg & Anläggning AB",
+          "times": 5
+        },
+        {
+          "name": "Treano Bygg AB",
+          "times": 5
+        },
+        {
+          "name": "Lagans Byggnads Aktiebolag",
+          "times": 4
+        },
+        {
+          "name": "Peterson & Hansson Bygg AB",
+          "times": 4
+        }
+      ],
+      "work": [
+        {
+          "work": "Buildings",
+          "bids": 8,
+          "wins": 0
+        },
+        {
+          "work": "General construction",
+          "bids": 3,
+          "wins": 0
+        }
+      ],
+      "beaten_by": [
+        {
+          "name": "Byggmästar´n i Skåne AB",
+          "times": 2
+        },
+        {
+          "name": "Henrik Anderssons Byggnads AB",
+          "times": 2
+        },
+        {
+          "name": "Serneke Sverige AB",
+          "times": 1
+        }
+      ],
+      "recent": [
+        {
+          "date": "2025-10-08",
+          "buyer": "Perstorps kommun",
+          "bidders": 6,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/847249-2025"
+        },
+        {
+          "date": "2025-06-17",
+          "buyer": "Värnamo kommun",
+          "bidders": 7,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/577993-2025"
+        },
+        {
+          "date": "2024-12-06",
+          "buyer": "Klippans kommun",
+          "bidders": 6,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/8938-2025"
+        },
+        {
+          "date": "2024-10-18",
+          "buyer": "Helsingborgshem AB",
+          "bidders": 4,
+          "lots": 1,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/674408-2024"
+        }
+      ],
+      "recent_long_shots": [
+        {
+          "id": "847249-2025",
+          "lot": null,
+          "date": "2025-10-08",
+          "buyer": "Perstorps kommun",
+          "bidders": 6,
+          "value_sek": 71335000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/847249-2025"
+        },
+        {
+          "id": "577993-2025",
+          "lot": null,
+          "date": "2025-06-17",
+          "buyer": "Värnamo kommun",
+          "bidders": 7,
+          "value_sek": 40936000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/577993-2025"
+        },
+        {
+          "id": "8938-2025",
+          "lot": null,
+          "date": "2024-12-06",
+          "buyer": "Klippans kommun",
+          "bidders": 6,
+          "value_sek": 60000000.0,
+          "won": false,
+          "url": "https://ted.europa.eu/en/notice/-/detail/8938-2025"
         }
       ]
     }
@@ -3628,9 +3708,9 @@
         "with_value": 66
       },
       "expected_loss_sek": {
-        "optimistic": 1211681,
-        "base": 59619573,
-        "conservative": 411171533
+        "optimistic": 1202891,
+        "base": 57438416,
+        "conservative": 381182632
       },
       "top_buyers": [
         {
@@ -3707,6 +3787,7 @@
           "date": "2026-10-21",
           "buyer": "Region Örebro Län",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
         },
@@ -3714,6 +3795,7 @@
           "date": "2026-10-14",
           "buyer": "Östersunds kommun",
           "bidders": 3,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026"
         },
@@ -3721,6 +3803,7 @@
           "date": "2026-10-02",
           "buyer": "Specialfastigheter Sverige AB",
           "bidders": 4,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/776281-2026"
         },
@@ -3728,6 +3811,7 @@
           "date": "2026-09-29",
           "buyer": "Kretslopp och vatten",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
         }
@@ -3808,8 +3892,8 @@
       },
       "expected_loss_sek": {
         "optimistic": 871454,
-        "base": 55838534,
-        "conservative": 461306197
+        "base": 53451391,
+        "conservative": 394506236
       },
       "top_buyers": [
         {
@@ -3886,6 +3970,7 @@
           "date": "2026-10-02",
           "buyer": "Specialfastigheter Sverige AB",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/776281-2026"
         },
@@ -3893,6 +3978,7 @@
           "date": "2026-09-29",
           "buyer": "Kretslopp och vatten",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
         },
@@ -3900,6 +3986,7 @@
           "date": "2026-09-29",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
         },
@@ -3907,6 +3994,7 @@
           "date": "2026-09-22",
           "buyer": "Fortifikationsverket",
           "bidders": 13,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/771861-2026"
         }
@@ -3986,9 +4074,9 @@
         "with_value": 86
       },
       "expected_loss_sek": {
-        "optimistic": 1594981,
-        "base": 46102763,
-        "conservative": 341685469
+        "optimistic": 1534981,
+        "base": 44357477,
+        "conservative": 265140945
       },
       "top_buyers": [
         {
@@ -4065,6 +4153,7 @@
           "date": "2026-10-21",
           "buyer": "Region Örebro Län",
           "bidders": 5,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
         },
@@ -4072,6 +4161,7 @@
           "date": "2026-10-08",
           "buyer": "Lunds kommun",
           "bidders": 3,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/781654-2026"
         },
@@ -4079,6 +4169,7 @@
           "date": "2026-10-02",
           "buyer": "Specialfastigheter Sverige AB",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/776281-2026"
         },
@@ -4086,6 +4177,7 @@
           "date": "2026-09-24",
           "buyer": "Skellefteå kommun",
           "bidders": 6,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/790501-2026"
         }
@@ -4167,7 +4259,7 @@
       "expected_loss_sek": {
         "optimistic": 1118775,
         "base": 9766617,
-        "conservative": 85211887
+        "conservative": 80411887
       },
       "top_buyers": [
         {
@@ -4244,6 +4336,7 @@
           "date": "2026-10-20",
           "buyer": "Trafikverket Myndighet",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/778604-2026"
         },
@@ -4251,6 +4344,7 @@
           "date": "2026-10-01",
           "buyer": "Umeå kommun",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/788163-2026"
         },
@@ -4258,6 +4352,7 @@
           "date": "2026-09-29",
           "buyer": "Kretslopp och vatten",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
         },
@@ -4265,6 +4360,7 @@
           "date": "2026-09-29",
           "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
           "bidders": 8,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
         }
@@ -4344,9 +4440,9 @@
         "with_value": 44
       },
       "expected_loss_sek": {
-        "optimistic": 113323,
-        "base": 5564704,
-        "conservative": 137766307
+        "optimistic": 104533,
+        "base": 5436214,
+        "conservative": 136580183
       },
       "top_buyers": [
         {
@@ -4423,6 +4519,7 @@
           "date": "2026-10-26",
           "buyer": "Stadsmiljöförvaltningen",
           "bidders": 2,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/793770-2026"
         },
@@ -4430,6 +4527,7 @@
           "date": "2026-10-16",
           "buyer": "Trafikverket Myndighet",
           "bidders": 2,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/788853-2026"
         },
@@ -4437,6 +4535,7 @@
           "date": "2026-10-09",
           "buyer": "Trafikverket Myndighet",
           "bidders": 4,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/753193-2026"
         },
@@ -4444,6 +4543,7 @@
           "date": "2026-10-07",
           "buyer": "Trafikverket Myndighet",
           "bidders": 2,
+          "lots": 1,
           "won": true,
           "url": "https://ted.europa.eu/en/notice/-/detail/737295-2026"
         }
@@ -4475,7 +4575,7 @@
           "date": "2026-08-18",
           "buyer": "Göteborgs Begravningssamfällighet",
           "bidders": 13,
-          "value_sek": 9521680.0,
+          "value_sek": 4760840.0,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/750726-2026"
         }
@@ -4524,8 +4624,8 @@
       },
       "expected_loss_sek": {
         "optimistic": 21818,
-        "base": 4359233,
-        "conservative": 91876580
+        "base": 4335647,
+        "conservative": 88123491
       },
       "top_buyers": [
         {
@@ -4602,6 +4702,7 @@
           "date": "2026-09-29",
           "buyer": "Kretslopp och vatten",
           "bidders": 9,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
         },
@@ -4609,6 +4710,7 @@
           "date": "2026-09-04",
           "buyer": "Trafikverket Myndighet",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/661000-2026"
         },
@@ -4616,6 +4718,7 @@
           "date": "2026-06-22",
           "buyer": "Stadsmiljöförvaltningen",
           "bidders": 6,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
         },
@@ -4623,6 +4726,7 @@
           "date": "2026-06-11",
           "buyer": "Swedavia AB",
           "bidders": 4,
+          "lots": 1,
           "won": false,
           "url": "https://ted.europa.eu/en/notice/-/detail/438165-2026"
         }
@@ -4723,12 +4827,6 @@
       "expected": 8.4
     },
     {
-      "name": "Floden Byggnads AB",
-      "bids": 38,
-      "wins": 8,
-      "expected": 7.0
-    },
-    {
       "name": "Serneke Sverige AB",
       "bids": 23,
       "wins": 2,
@@ -4741,34 +4839,16 @@
       "expected": 4.5
     },
     {
-      "name": "Bravida Sverige AB",
-      "bids": 23,
-      "wins": 3,
-      "expected": 5.0
-    },
-    {
       "name": "Peab Anläggning AB",
       "bids": 160,
       "wins": 32,
       "expected": 40.7
     },
     {
-      "name": "Peterson & Hansson Bygg AB",
-      "bids": 20,
-      "wins": 3,
-      "expected": 2.7
-    },
-    {
-      "name": "MTA Bygg & Anläggning AB",
-      "bids": 21,
-      "wins": 3,
-      "expected": 3.2
-    },
-    {
-      "name": "Arcona Aktiebolag",
-      "bids": 29,
-      "wins": 7,
-      "expected": 6.3
+      "name": "Floden Byggnads AB",
+      "bids": 38,
+      "wins": 8,
+      "expected": 7.0
     },
     {
       "name": "SH Bygg Sten & Anläggning AB",
@@ -4777,16 +4857,16 @@
       "expected": 8.7
     },
     {
-      "name": "Svevia AB",
-      "bids": 171,
-      "wins": 43,
-      "expected": 47.8
-    },
-    {
       "name": "HMB Construction AB",
       "bids": 24,
       "wins": 4,
       "expected": 4.1
+    },
+    {
+      "name": "Svevia AB",
+      "bids": 171,
+      "wins": 43,
+      "expected": 47.8
     },
     {
       "name": "Brixly",
@@ -4801,10 +4881,28 @@
       "expected": 5.2
     },
     {
+      "name": "Bravida Sverige AB",
+      "bids": 23,
+      "wins": 3,
+      "expected": 5.0
+    },
+    {
       "name": "GRK Sverige AB",
       "bids": 46,
       "wins": 11,
       "expected": 10.1
+    },
+    {
+      "name": "Arcona Aktiebolag",
+      "bids": 29,
+      "wins": 7,
+      "expected": 6.3
+    },
+    {
+      "name": "Peterson & Hansson Bygg AB",
+      "bids": 20,
+      "wins": 3,
+      "expected": 2.7
     },
     {
       "name": "Rekab Entreprenad AB",
@@ -4817,6 +4915,12 @@
       "bids": 38,
       "wins": 9,
       "expected": 9.0
+    },
+    {
+      "name": "MTA Bygg & Anläggning AB",
+      "bids": 21,
+      "wins": 3,
+      "expected": 3.2
     },
     {
       "name": "NYAB Infrastruktur AB",
@@ -4967,18 +5071,18 @@
       "long_shots": 16
     },
     {
-      "name": "Tage & Söner Byggnads AB",
-      "org_id": "556118-4440",
-      "reason": "bankruptcy",
-      "since": "2025-12-23",
-      "long_shots": 11
-    },
-    {
       "name": "Install Infra I Norr AB",
       "org_id": "559219-0218",
       "reason": "ongoing procedure (FUOL)",
       "since": "2026-09-02",
       "long_shots": 9
+    },
+    {
+      "name": "Tage & Söner Byggnads AB",
+      "org_id": "556118-4440",
+      "reason": "bankruptcy",
+      "since": "2025-12-23",
+      "long_shots": 11
     },
     {
       "name": "EMC SYD AB",

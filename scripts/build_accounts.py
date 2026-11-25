@@ -94,6 +94,7 @@ def load(con) -> tuple[list[dict], dict[str, dict]]:
         }
         for pub, winner, buyer, value, ddate, cpv in rows
     ]
+    T.split_lot_values(records)
     return records, firms
 
 
@@ -150,7 +151,10 @@ def account(firm: str, records: list[dict], firms: dict[str, dict]) -> dict:
     buyers = Counter(r["buyer"] for r in mine if r["buyer"])
     buyer_wins = Counter(r["buyer"] for r in mine if r["buyer"] and r["winner"] == firm)
     recent = sorted(long_shots, key=lambda r: (r["date"] or "", r["id"]), reverse=True)[:3]
-    latest = sorted(mine, key=lambda r: (r["date"] or "", r["id"]), reverse=True)[:4]
+    # One line per notice: the lots of a multi-lot notice share date, buyer and bidders.
+    lots = Counter(T.notice_of(r["id"]) for r in mine)
+    by_notice = {T.notice_of(r["id"]): r for r in sorted(mine, key=lambda r: r["id"], reverse=True)}
+    latest = sorted(by_notice.values(), key=lambda r: (r["date"] or "", r["id"]), reverse=True)[:4]
     work = Counter(work_type(r.get("cpv")) for r in mine)
     work_wins = Counter(work_type(r.get("cpv")) for r in mine if r["winner"] == firm)
     beaten_by = Counter(r["winner"] for r in mine if r["winner"] != firm)
@@ -191,6 +195,7 @@ def account(firm: str, records: list[dict], firms: dict[str, dict]) -> dict:
                 "date": r["date"],
                 "buyer": r["buyer"],
                 "bidders": len(r["tenderers"]),
+                "lots": lots[T.notice_of(r["id"])],
                 "won": r["winner"] == firm,
                 "url": ted_url(r["id"]),
             }

@@ -158,7 +158,8 @@ def test_tone_vs_avg():
 
 
 def test_times_avg():
-    assert times_avg(16, 5.2) == "3×"
+    assert times_avg(16, 5.2) == "3.1×"
+    assert times_avg(79, 5.27) == "15×"
     assert times_avg(7.5, 5.2) == "1.4×"
     assert times_avg(3, 5.2) == "0.6×"
     assert times_avg(5.4, 5.2) == "~"

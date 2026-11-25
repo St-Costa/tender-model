@@ -87,7 +87,7 @@ def scatter_wins(points: list[dict]) -> str:
     for p in points:
         parts.append(
             f'<circle class="dot" cx="{sx(p["expected"]):.1f}" cy="{sy(p["wins"]):.1f}" r="5">'
-            f"<title>{e(p['name'])}: {p['wins']} wins, {p['expected']} if random, "
+            f"<title>{e(p['name'])}: {p['wins']} win{'' if p['wins'] == 1 else 's'}, {p['expected']} if random, "
             f"{p['bids']} bids</title></circle>"
         )
     parts.append(
@@ -520,13 +520,13 @@ def bid_value_bars(c: float, m: float, n_max: int = 12) -> str:
 
 
 def country_bars(rows: list[tuple[str, float, float]]) -> str:
-    """Share of bids that went to long shots, by country, with the euros lost."""
+    """Share of bids on crowded tenders, by country, with what the losing bids cost."""
     w, row, left = 560, 46, 150
     h = row * len(rows) + 10
     sx = lambda v: left + (w - left - 120) * v  # noqa: E731
     parts = [
         f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="cb2-t">',
-        '<title id="cb2-t">Share of bids on long shots by country, and euros lost</title>',
+        '<title id="cb2-t">Share of bids on crowded tenders by country, and cost of the losing bids</title>',
     ]
     for i, (name, share, eur) in enumerate(rows):
         y = 6 + i * row
@@ -615,7 +615,7 @@ def record_html(a: dict) -> str:
     recent = "".join(
         f'<li class="t"><b class="wl {"good" if r["won"] else "bad"}">{"W" if r["won"] else "L"}</b>'
         f'<a href="{e(r["url"])}">{e(r["buyer"])}</a>'
-        f"<span>{r['bidders']} bids, {e(day(r['date']))}</span></li>"
+        f"<span>{r['bidders']} bids{lots_note(r.get('lots', 1))}, {e(day(r['date']))}</span></li>"
         for r in a["recent"]
     )
     return f"""<tr class="rec" id="rec-{e(a["slug"])}"><td colspan="4"><div class="rec-box">
@@ -667,6 +667,10 @@ def avg_sup(text: str) -> str:
 def chance_dot(p: float) -> str:
     level = "high" if p >= 0.20 else "mid"
     return f'<span class="dot {level}"></span><b>{p:.0%}</b>'
+
+
+def lots_note(k: int) -> str:
+    return f" · {k} lots" if k > 1 else ""
 
 
 def lead_name(c: dict) -> str:
@@ -1077,7 +1081,7 @@ def main() -> None:
     }
     ec = load(MODEL / "europe_cost.json")
     eu_loss = {
-        k: sum(v["loss_eur"][k] for v in ec["countries"].values())
+        k: sum(v["lost_bid_cost_eur"][k] for v in ec["countries"].values())
         for k in ("optimistic", "base", "conservative")
     }
     shares = {c: v["share_bids_long_shot"] for c, v in ec["countries"].items()}
@@ -1090,7 +1094,7 @@ def main() -> None:
     )
     country_rows = sorted(
         (
-            (names[c], v["share_bids_long_shot"], v["loss_eur"]["base"])
+            (names[c], v["share_bids_long_shot"], v["lost_bid_cost_eur"]["base"])
             for c, v in ec["countries"].items()
         ),
         key=lambda r: -r[1],
@@ -1167,7 +1171,7 @@ def main() -> None:
 <dt><span class="badge cold">Cold</span></dt><dd>Any of these angles, but under ~8 tenders a year</dd>
 </dl>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
-<span class="quiet">(a random company: 0.2%)</span></p>
+<span class="quiet">(a random company: {base_rate:.1%})</span></p>
 <p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>
@@ -1243,7 +1247,9 @@ tender is published.</p>
                 "Industry data",
                 f"<ul><li>Margin: <b>{pct(base['m'])}</b> of contract value</li>"
                 f"<li>Bid cost: <b>{pct(base['c'], 1)}</b> of contract value</li></ul>"
-                f"Sources: {doc('docs/model/thresholds.md', 'surveys')}",
+                "Sources: bid cost, UK survey of 179 contractors (0.57%) and Swedish contractor"
+                " interviews (0.5–1%); margin, Swedish contractors' median 2–3% "
+                f"({doc('docs/model/thresholds.md', 'details')})",
             ),
             (
                 "So",
@@ -1335,7 +1341,9 @@ tender is published.</p>
                 "out of 10</b> times.<br>"
                 f"By chance a contractor bids on <b>{base_rate:.1%}</b> of tenders; with a green dot "
                 f"<b>{dict((lab, r) for lab, r, _ in dots)['Green dot']:.0%}</b>, with an amber dot "
-                f"<b>{dict((lab, r) for lab, r, _ in dots)['Amber dot']:.0%}</b>.",
+                f"<b>{dict((lab, r) for lab, r, _ in dots)['Amber dot']:.0%}</b>.<br>"
+                "Simple rule (bid for this buyer before): "
+                f"<b>{prop['simple_rule']['bid_rate']:.0%}</b>.",
             ),
         )
     }
@@ -1346,8 +1354,8 @@ table (Jul-Nov 2026)</p>
 <h2>5. Extending to the EU: what crowded tenders cost contractors</h2>
 <p class="say">The lead classification approach was built on Sweden, but can be replicated
 across Europe.<br>For example: {top_countries} put {top_share_lo:.0%}-{top_share_hi:.0%} of their
-bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 those bids lost about
-<b>&euro;{eu_loss["base"] / 1e6:,.0f}M</b> in {len(ec["countries"])} EU countries.</p>
+bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 the losing bids on them cost about
+<b>&euro;{eu_loss["base"] / 1e6:,.0f}M</b> to prepare, in {len(ec["countries"])} EU countries.</p>
 {
         steps(
             (
@@ -1359,14 +1367,16 @@ bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 those bids lost abo
                 + f"Margin {pct(base['m'])}, bid cost {pct(base['c'], 1)} of contract value.",
             ),
             (
-                "Compute EU losses",
-                f"Bids on crowded tenders: <b>{eu_long_share:.0%}</b> of all bids.<br>Net loss: "
-                f"<b>&euro;{eu_loss['base'] / 1e6:,.0f}M</b> (&euro;{eu_loss['optimistic'] / 1e6:,.0f}M-"
-                f"&euro;{eu_loss['conservative'] / 1e6:,.0f}M with other industry figures).",
+                "Cost of the losing bids",
+                f"Bids on crowded tenders: <b>{eu_long_share:.0%}</b> of all bids.<br>"
+                "Losing bidders × bid cost × contract value: "
+                f"<b>&euro;{eu_loss['base'] / 1e6:,.0f}M</b> "
+                f"(&euro;{eu_loss['optimistic'] / 1e6:,.0f}M-&euro;{eu_loss['conservative'] / 1e6:,.0f}M "
+                "at bid cost 0.4-1%).",
             ),
             (
                 "Replicate the lead list",
-                "<b>Works anywhere:</b> crowding forecast and losses.<br>"
+                "<b>Works anywhere:</b> crowding forecast and cost of losing bids.<br>"
                 "<b>Needs extra data:</b> bidder names. TED lists them only in Sweden.",
             ),
         )
@@ -1375,7 +1385,7 @@ bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 those bids lost abo
 <figure><p class="fig-title">Expected value of one bid</p>
 {bid_value_bars(base["c"], base["m"])}</figure>
 <figure><p class="fig-title">Share of bids on crowded tenders, 2025</p>
-<p class="key-in">and euros lost on them</p>
+<p class="key-in">and what the losing bids cost to prepare</p>
 {country_bars(country_rows)}</figure>
 </div>
 

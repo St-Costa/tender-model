@@ -102,6 +102,12 @@ def main() -> None:
             "auc_logistic_2024_2025": P.auc(logit.prob(X[h2]), y[h2]),
             "auc_activity_only": P.auc(base.prob(X[h2][:, [0, 3]]), y[h2]),
         },
+        # The obvious rule a salesperson would use: the company bid for this buyer before.
+        "simple_rule": {
+            "rule": "earlier bid for the same buyer",
+            "pairs": int((buyer[h2] > 0).sum()),
+            "bid_rate": float(y[h2][buyer[h2] > 0].mean()),
+        },
         "calibration_test": bands(p_table, y[h2]),
         "table": {
             "rows_buyer_bids": [P.bucket_label(i, P.BUYER_BUCKETS) for i in range(4)],

@@ -6,7 +6,7 @@ org. nr 556033-9086 · national group · public construction tenders above the E
 
 **70 of those bids were long shots** (six or more bidders, so a win chance of about 1 in 6 or less). It won 12 of them (9.2 expected).
 
-At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **55.8 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.9 and 461.3 MSEK.
+At a bid cost of 0.6% of contract value and a 3% margin, the long shots cost about **53.5 MSEK** more than the margin they could be expected to bring. Under the optimistic and conservative assumptions the figure is 0.9 and 394.5 MSEK.
 
 ## By number of bidders
 

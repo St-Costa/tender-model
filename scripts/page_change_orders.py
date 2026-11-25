@@ -165,7 +165,7 @@ def lead_rows(leads: dict) -> str:
             when = month(c.get("signed")) + (f", due {month(c['end'])}" if c.get("end") else "")
             items.append(
                 f"<li>({e(when)}) "
-                f'<a href="https://ted.europa.eu/en/notice/{e(c["pub"])}">'
+                f'<a href="https://ted.europa.eu/en/notice/-/detail/{e(c["pub"])}">'
                 f"{e(short(c['buyer'], 26))}</a>"
                 f" · <b>{pct(c['rate'])}</b> contract changes</li>"
             )

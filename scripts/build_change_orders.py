@@ -243,7 +243,7 @@ def write_briefs(contractors: list[dict], ok: list[dict]) -> None:
         lines += ["", "## Contracts with the most change orders", ""]
         for pub, n in per_contract.most_common(3):
             lines.append(
-                f"- {api_form(pub)}: {n} (https://ted.europa.eu/en/notice/{api_form(pub)})"
+                f"- {api_form(pub)}: {n} (https://ted.europa.eu/en/notice/-/detail/{api_form(pub)})"
             )
         lines += [
             "",

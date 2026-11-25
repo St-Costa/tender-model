@@ -39,6 +39,10 @@ def country_cost(rows: list[tuple[int, float]], to_eur: float) -> dict:
     long_rows = [(n, v) for n, v in rows if D.BASE.is_long_shot(n)]
     long_bids = sum(n for n, _ in long_rows)
     loss = {s.name: sum(n * s.expected_loss(n, v) for n, v in rows) * to_eur for s in D.SCENARIOS}
+    # Shown on the page: what the losing bids on crowded tenders cost to prepare. It needs
+    # only the bid cost (published surveys), not the margin; "crowded" stays 6+ bidders.
+    crowded = D.BASE.min_bidders()
+    lost = {s.name: D.lost_bid_cost(rows, s.c, crowded) * to_eur for s in D.SCENARIOS}
     return {
         "tenders": len(rows),
         "bids": bids,
@@ -46,6 +50,7 @@ def country_cost(rows: list[tuple[int, float]], to_eur: float) -> dict:
         "long_shot_bids": long_bids,
         "share_bids_long_shot": long_bids / bids if bids else None,
         "loss_eur": loss,
+        "lost_bid_cost_eur": lost,
         "loss_per_long_shot_bid_eur": loss["base"] / long_bids if long_bids else None,
     }
 
