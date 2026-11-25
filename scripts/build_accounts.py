@@ -79,7 +79,7 @@ def load(con) -> tuple[list[dict], dict[str, dict]]:
     for tid, firm in con.execute("SELECT tender_id, firm FROM bids").fetchall():
         bids.setdefault(tid, []).append(firm)
     rows = con.execute(
-        "SELECT publication_number, winner, buyer, value, decision_date FROM tenders"
+        "SELECT publication_number, winner, buyer, value, decision_date, cpv FROM tenders"
     ).fetchall()
     records = [
         {
@@ -90,10 +90,39 @@ def load(con) -> tuple[list[dict], dict[str, dict]]:
             "value": value,
             "date": (ddate or "")[:10] or None,
             "year": T.notice_year(pub),
+            "cpv": cpv,
         }
-        for pub, winner, buyer, value, ddate in rows
+        for pub, winner, buyer, value, ddate, cpv in rows
     ]
     return records, firms
+
+
+# Work type by the first four CPV digits; codes not listed fall under "Other".
+WORK = {
+    "4500": "General construction",
+    "4520": "General construction",
+    "4521": "Buildings",
+    "4522": "Engineering structures",
+    "4523": "Roads, rail, pipelines",
+    "4524": "Water works",
+    "4525": "Plants",
+    "4526": "Roofing, special trades",
+    "4530": "Installation",
+    "4531": "Installation",
+    "4532": "Installation",
+    "4533": "Installation",
+    "4540": "Finishing",
+    "4541": "Finishing",
+    "4542": "Finishing",
+    "4543": "Finishing",
+    "4544": "Finishing",
+    "4545": "Finishing",
+    "4511": "Site preparation",
+}
+
+
+def work_type(cpv: str | None) -> str:
+    return WORK.get((cpv or "")[:4], "Other")
 
 
 def segment(firm: str) -> str:
@@ -121,6 +150,10 @@ def account(firm: str, records: list[dict], firms: dict[str, dict]) -> dict:
     buyers = Counter(r["buyer"] for r in mine if r["buyer"])
     buyer_wins = Counter(r["buyer"] for r in mine if r["buyer"] and r["winner"] == firm)
     recent = sorted(long_shots, key=lambda r: (r["date"] or "", r["id"]), reverse=True)[:3]
+    latest = sorted(mine, key=lambda r: (r["date"] or "", r["id"]), reverse=True)[:4]
+    work = Counter(work_type(r.get("cpv")) for r in mine)
+    work_wins = Counter(work_type(r.get("cpv")) for r in mine if r["winner"] == firm)
+    beaten_by = Counter(r["winner"] for r in mine if r["winner"] != firm)
     return {
         "firm": firm,
         "name": firms[firm]["display"],
@@ -148,6 +181,20 @@ def account(firm: str, records: list[dict], firms: dict[str, dict]) -> dict:
         "competitors": [
             {"name": firms[c]["display"], "times": k}
             for c, k in D.usual_competitors(firm, records, top=5)
+        ],
+        "work": [{"work": w, "bids": k, "wins": work_wins[w]} for w, k in work.most_common(3)],
+        "beaten_by": [
+            {"name": firms[c]["display"], "times": k} for c, k in beaten_by.most_common(3)
+        ],
+        "recent": [
+            {
+                "date": r["date"],
+                "buyer": r["buyer"],
+                "bidders": len(r["tenderers"]),
+                "won": r["winner"] == firm,
+                "url": ted_url(r["id"]),
+            }
+            for r in latest
         ],
         "recent_long_shots": [
             {

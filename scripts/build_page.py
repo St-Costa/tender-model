@@ -1,4 +1,7 @@
-"""Build the project page: one self-contained HTML file, no JavaScript, no CDN.
+"""Build the project page: one self-contained HTML file, no CDN.
+
+One small inline script opens a lead's full record when its row is clicked
+(without JavaScript, the lead's name still links to the record).
 
 Every number on the page is read from the JSON files the pipeline writes
 (docs/model/*.json, docs/output/*.json); nothing is typed by hand. Charts
@@ -52,80 +55,155 @@ def doc(path: str, label: str) -> str:
 
 
 def scatter_wins(points: list[dict]) -> str:
-    """Wins vs wins expected at 1 in n, one dot per firm, with the diagonal."""
-    w, h, pad = 560, 360, 48
-    top = max(max(p["wins"], p["expected"]) for p in points) * 1.08
-    sx = lambda v: pad + (w - pad - 16) * v / top  # noqa: E731
+    """Actual wins against wins if every tender were a lottery, one dot per company."""
+    w, h, pad, left = 560, 400, 56, 64
+    top = math.ceil(max(max(p["wins"], p["expected"]) for p in points) / 10) * 10
+    sx = lambda v: left + (w - left - 16) * v / top  # noqa: E731
     sy = lambda v: h - pad - (h - pad - 16) * v / top  # noqa: E731
-    ticks = [t for t in range(0, int(top) + 1, 10)]
     parts = [
         f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="sc-t">',
-        '<title id="sc-t">Wins against wins expected if every bidder had a 1 in n chance</title>',
+        '<title id="sc-t">Actual wins against wins if every tender were a lottery</title>',
+        # Shade the two halves so "above the line" reads at a glance.
+        f'<polygon class="zone up" points="{sx(0)},{sy(0)} {sx(0)},{sy(top)} {sx(top)},{sy(top)}"/>',
+        f'<polygon class="zone down" points="{sx(0)},{sy(0)} {sx(top)},{sy(0)} {sx(top)},{sy(top)}"/>',
     ]
-    for t in ticks:
-        parts.append(f'<line class="grid" x1="{sx(0)}" x2="{sx(top)}" y1="{sy(t)}" y2="{sy(t)}"/>')
+    for t in range(0, top + 1, 10):
         parts.append(
-            f'<text class="tick" x="{pad - 8}" y="{sy(t) + 4}" text-anchor="end">{t}</text>'
+            f'<text class="tick" x="{left - 8}" y="{sy(t) + 5}" text-anchor="end">{t}</text>'
+            f'<text class="tick" x="{sx(t)}" y="{h - pad + 22}" text-anchor="middle">{t}</text>'
         )
-        parts.append(
-            f'<text class="tick" x="{sx(t)}" y="{h - pad + 18}" text-anchor="middle">{t}</text>'
-        )
-    parts.append(f'<line class="ref" x1="{sx(0)}" y1="{sy(0)}" x2="{sx(top)}" y2="{sy(top)}"/>')
+    parts.append(
+        f'<line class="ref" x1="{sx(0)}" y1="{sy(0)}" x2="{sx(top)}" y2="{sy(top)}"/>'
+        f'<text class="zone-lab" x="{sx(top * 0.04)}" y="{sy(top * 0.93)}">WON MORE THAN RANDOM</text>'
+        f'<circle class="dot" cx="{sx(top * 0.05)}" cy="{sy(top * 0.84)}" r="5"/>'
+        f'<text class="line-lab" x="{sx(top * 0.05) + 10}" y="{sy(top * 0.84) + 5}">one company</text>'
+        f'<text class="zone-lab" x="{sx(top * 0.97)}" y="{sy(top * 0.05)}" text-anchor="end">'
+        "WON LESS THAN RANDOM</text>"
+        f'<text class="line-lab" x="{sx(top * 0.62)}" y="{sy(top * 0.62) - 10}" '
+        f'transform="rotate(-36 {sx(top * 0.62)} {sy(top * 0.62) - 10})">exactly random</text>'
+    )
     for p in points:
         parts.append(
-            f'<circle class="dot" cx="{sx(p["expected"]):.1f}" cy="{sy(p["wins"]):.1f}" r="4.5">'
-            f"<title>{e(p['name'])}: {p['wins']} wins, {p['expected']} expected, "
+            f'<circle class="dot" cx="{sx(p["expected"]):.1f}" cy="{sy(p["wins"]):.1f}" r="5">'
+            f"<title>{e(p['name'])}: {p['wins']} wins, {p['expected']} if random, "
             f"{p['bids']} bids</title></circle>"
         )
     parts.append(
-        f'<text class="axis" x="{(pad + w) / 2}" y="{h - 6}" text-anchor="middle">'
-        "wins expected at 1 in n</text>"
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 8}" text-anchor="middle">'
+        "WINS IF RANDOM (SUM OF 1/N)</text>"
+        f'<text class="axis" x="16" y="{(h - pad) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 16 {(h - pad) / 2})">ACTUAL WINS</text></svg>'
     )
+    return "".join(parts)
+
+
+def model_bars(rows: list[tuple[str, float, bool]]) -> str:
+    """Typical chance each predictor gave the actual winner (higher is better)."""
+    w, row, left = 560, 52, 230
+    h = row * len(rows) + 50
+    top = 0.3
+    sx = lambda v: left + (w - left - 60) * v / top  # noqa: E731
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="mb-t">',
+        '<title id="mb-t">Chance each model gave the actual winner, 2026 tenders</title>',
+    ]
+    for i, (label, v, is_random) in enumerate(rows):
+        y = 10 + i * row
+        cls = "bar-rand" if is_random else "bar-model"
+        parts.append(
+            f'<text class="mlab" x="{left - 12}" y="{y + 25}" text-anchor="end">{e(label)}</text>'
+            f'<rect class="{cls}" x="{left}" y="{y + 6}" width="{sx(v) - left:.1f}" height="28"/>'
+            f'<text class="mval{" inv" if is_random else ""}" x="{sx(v) - 10:.1f}" '
+            f'y="{y + 26}" text-anchor="end">{v:.1%}</text>'
+        )
+    rand = next(v for _, v, r in rows if r)
     parts.append(
-        f'<text class="axis" x="14" y="{(h - pad) / 2}" text-anchor="middle" '
-        f'transform="rotate(-90 14 {(h - pad) / 2})">actual wins</text>'
+        f'<line class="ref" x1="{sx(rand):.1f}" x2="{sx(rand):.1f}" y1="6" y2="{h - 34}"/>'
+        f'<text class="line-lab" x="{sx(rand) + 6:.1f}" y="{h - 38}">random</text>'
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 8}" text-anchor="middle">'
+        "CHANCE GIVEN TO THE ACTUAL WINNER</text></svg>"
     )
-    parts.append("</svg>")
+    return "".join(parts)
+
+
+def pairs(n: int) -> str:
+    return f"{n / 1000:.0f}k" if n >= 10_000 else f"{n / 1000:.1f}k" if n >= 1000 else str(n)
+
+
+def chance_bars(bands: list[dict]) -> str:
+    """Bidding chance predicted vs observed, by band of prediction (test half of 2026)."""
+    w, h, pad, left = 560, 370, 66, 56
+    top = 0.4
+    band = (w - left - 10) / len(bands)
+    sy = lambda v: h - pad - (h - pad - 14) * v / top  # noqa: E731
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="ch-t">',
+        '<title id="ch-t">Bidding chance predicted and observed, second half of 2026</title>',
+    ]
+    for t in (0, 0.1, 0.2, 0.3, 0.4):
+        parts.append(
+            f'<line class="grid" x1="{left}" x2="{w - 10}" y1="{sy(t)}" y2="{sy(t)}"/>'
+            f'<text class="tick" x="{left - 8}" y="{sy(t) + 5}" text-anchor="end">{t:.0%}</text>'
+        )
+    for i, d in enumerate(bands):
+        x0 = left + i * band
+        bw = band * 0.55
+        lo, hi = d["band"]
+        parts.append(
+            f'<rect class="bar-obs" x="{x0 + (band - bw) / 2:.1f}" y="{sy(d["observed"]):.1f}" '
+            f'width="{bw:.1f}" height="{sy(0) - sy(d["observed"]):.1f}"/>'
+            f'<line class="pred" x1="{x0 + band * 0.12:.1f}" x2="{x0 + band * 0.88:.1f}" '
+            f'y1="{sy(d["predicted"]):.1f}" y2="{sy(d["predicted"]):.1f}"/>'
+            f'<text class="mval sm" x="{x0 + band / 2:.1f}" y="{sy(d["observed"]) - 8:.1f}" '
+            f'text-anchor="middle">{d["observed"]:.0%}</text>'
+            f'<text class="tick" x="{x0 + band / 2:.1f}" y="{h - pad + 20}" text-anchor="middle">'
+            f"{lo:.0%}-{hi:.0%}</text>"
+            f'<text class="mval sm" x="{x0 + band / 2:.1f}" y="{h - pad + 36}" text-anchor="middle">'
+            f"{pairs(d['pairs'])} pairs</text>"
+        )
+    parts.append(
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 8}" text-anchor="middle">'
+        "PREDICTED CHANCE OF BIDDING</text>"
+        f'<text class="axis" x="14" y="{(h - pad) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {(h - pad) / 2})">ACTUAL BID RATE</text></svg>'
+    )
     return "".join(parts)
 
 
 def calibration_bars(deciles: list[dict]) -> str:
     """Predicted vs observed mean number of bidders, by decile of prediction."""
-    w, h, pad = 560, 280, 44
+    w, h, pad, left = 560, 360, 56, 48
     top = math.ceil(max(max(d["predicted_mean"], d["observed_mean"]) for d in deciles)) + 1
-    band = (w - pad - 10) / len(deciles)
+    band = (w - left - 10) / len(deciles)
     sy = lambda v: h - pad - (h - pad - 14) * v / top  # noqa: E731
     parts = [
         f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="cb-t">',
-        '<title id="cb-t">Predicted and observed number of bidders by decile, 2026</title>',
+        '<title id="cb-t">Predicted and observed number of bidders by tenth, 2026</title>',
     ]
     for t in range(0, top + 1, 2):
-        parts.append(f'<line class="grid" x1="{pad}" x2="{w - 10}" y1="{sy(t)}" y2="{sy(t)}"/>')
         parts.append(
-            f'<text class="tick" x="{pad - 8}" y="{sy(t) + 4}" text-anchor="end">{t}</text>'
+            f'<line class="grid" x1="{left}" x2="{w - 10}" y1="{sy(t)}" y2="{sy(t)}"/>'
+            f'<text class="tick" x="{left - 8}" y="{sy(t) + 5}" text-anchor="end">{t}</text>'
         )
     for i, d in enumerate(deciles):
-        x0 = pad + i * band
-        bw = band * 0.36
+        x0 = left + i * band
+        bw = band * 0.62
         parts.append(
-            f'<rect class="bar-a" x="{x0 + band * 0.12:.1f}" y="{sy(d["predicted_mean"]):.1f}" '
-            f'width="{bw:.1f}" height="{sy(0) - sy(d["predicted_mean"]):.1f}">'
-            f"<title>predicted {d['predicted_mean']:.1f}</title></rect>"
-        )
-        parts.append(
-            f'<rect class="bar-b" x="{x0 + band * 0.12 + bw + 2:.1f}" y="{sy(d["observed_mean"]):.1f}" '
+            f'<rect class="bar-obs" x="{x0 + (band - bw) / 2:.1f}" y="{sy(d["observed_mean"]):.1f}" '
             f'width="{bw:.1f}" height="{sy(0) - sy(d["observed_mean"]):.1f}">'
             f"<title>observed {d['observed_mean']:.1f} ({d['n_notices']} tenders)</title></rect>"
-        )
-        parts.append(
-            f'<text class="tick" x="{x0 + band / 2:.1f}" y="{h - pad + 16}" '
+            f'<line class="pred" x1="{x0 + band * 0.08:.1f}" x2="{x0 + band * 0.92:.1f}" '
+            f'y1="{sy(d["predicted_mean"]):.1f}" y2="{sy(d["predicted_mean"]):.1f}">'
+            f"<title>predicted {d['predicted_mean']:.1f}</title></line>"
+            f'<text class="tick" x="{x0 + band / 2:.1f}" y="{h - pad + 22}" '
             f'text-anchor="middle">{i + 1}</text>'
         )
     parts.append(
-        f'<text class="axis" x="{(pad + w) / 2}" y="{h - 6}" text-anchor="middle">'
-        "decile of predicted crowding (1 = least crowded)</text>"
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 8}" text-anchor="middle">'
+        "2026 TENDERS SORTED BY FORECAST, 10 GROUPS</text>"
+        f'<text class="axis" x="14" y="{(h - pad) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {(h - pad) / 2})">AVERAGE BIDDERS</text></svg>'
     )
-    parts.append("</svg>")
     return "".join(parts)
 
 
@@ -171,38 +249,85 @@ def discount_chart(bins: list[dict], slope: float, intercept: float) -> str:
     return "".join(parts)
 
 
-# --- sections ---------------------------------------------------------------
+def signed(t: int) -> str:
+    return f"{t:+d}" if t else "0"
 
 
-def brief_html(a: dict) -> str:
-    """Full record of one company, short: bullets and one small table."""
-    ls, loss = a["long_shots"], a["expected_loss_sek"]
+def funnel(f: dict, market: dict) -> str:
+    """From every bidding company to the strong leads. Widths are a funnel shape, not to scale."""
+    hot, warm = f["classes"].get("hot", 0), f["classes"].get("warm", 0)
+    steps = [
+        (f["firms"], f"companies bid on {num(market['tenders'])} tenders"),
+        (f["min_bids"], "companies with 5 or more bids"),
+        (f["active"], "still active (not bankrupt)"),
+        (f["regional"], "national groups apart (one account each)"),
+        (f["leads"], "a pain point in their bids that a Brickanta feature solves"),
+        (hot + warm, "strong leads"),
+    ]
     rows = "".join(
-        f"<tr><td>{e(k)}</td><td>{b['bids']}</td><td>{b['wins']}</td></tr>"
+        f'<div class="step s{i}"><div class="cone"><i style="width:{100 - 15 * i}%">'
+        f"{num(n)}</i></div><span>{label}</span></div>"
+        for i, (n, label) in enumerate(steps)
+    )
+    return f'<div class="funnel">{rows}</div>'
+
+
+def frac(a: str, b: str) -> str:
+    return f"<mfrac><mrow>{a}</mrow><mrow>{b}</mrow></mfrac>"
+
+
+def math_(body: str) -> str:
+    return f'<math display="block" class="eq">{body}</math>'
+
+
+def steps(*cards: tuple[str, str], numbered: bool = True) -> str:
+    """One card per work step, numbered and joined by connectors."""
+    parts = []
+    for i, (head, body) in enumerate(cards, 1):
+        num_badge = f'<span class="no">{i}</span>' if numbered else ""
+        parts.append(
+            f'<div class="stp">{num_badge}<h4>{head}</h4><div class="body">{body}</div></div>'
+        )
+    return f'<div class="steps" style="--n:{len(cards)}">{"".join(parts)}</div>'
+
+
+def record_html(a: dict) -> str:
+    """Full record of one lead, shown in a row under it when the row is clicked."""
+    bars = "".join(
+        f'<div class="band"><span class="k">{e(k)}</span><div class="track">'
+        f'<i class="wins" style="width:{b["wins"] / b["bids"]:.1%}">'
+        f"<em>{b['wins'] or ''}</em></i>"
+        f'<i class="exp" style="left:{min(b["expected"] / b["bids"], 1):.1%}">'
+        f"<em>{b['expected']:.1f}</em></i>"
+        f'<span class="n">{b["bids"]}</span></div></div>'
         for k, b in a["bands"].items()
         if b["bids"]
     )
-    buyers = ", ".join(f"{e(b['buyer'])} ({b['bids']})" for b in a["top_buyers"])
-    comps = ", ".join(f"{e(c['name'])} ({c['times']})" for c in a["competitors"][:3])
-    recent = "".join(
-        f'<li><a href="{e(r["url"])}">{e(r["buyer"])}</a>, {e(r["date"] or "")}: '
-        f"{r['bidders']} bidders, {'won' if r['won'] else 'lost'}</li>"
-        for r in a["recent_long_shots"]
+    work = "".join(
+        f"<li>{e(w['work'])}<span>{w['wins']}/{w['bids']} won</span></li>" for w in a["work"]
     )
-    org = f" · org. nr {e(a['org_id'])}" if a["org_id"] else ""
-    return f"""<details class="brief" id="brief-{e(a["slug"])}"><summary><span>{e(a["name"])}</span>
-<span class="muted">{a["bids"]} tenders · won {a["wins"]} · {ls["bids"]} against 6+ bidders</span></summary>
-<p class="muted">{e(a["segment"])}{org}</p>
-<ul>
-<li>Bid cost not earned back: <b>≈{loss["base"] / 1e6:.0f} MSEK</b>
-({loss["optimistic"] / 1e6:.0f}–{loss["conservative"] / 1e6:.0f} under other assumptions)</li>
-<li>Buyers they bid for most: {buyers}</li>
-<li>Competitors met most: {comps}</li>
-</ul>
-<table class="compact"><thead><tr><th>Bidders</th><th>Bids</th><th>Wins</th></tr></thead>
-<tbody>{rows}</tbody></table>
-<h4>Recent tenders with 6+ bidders</h4><ul>{recent}</ul>
-</details>"""
+    beaten = "".join(
+        f"<li>{co(c['name'])}<span>{c['times']}&times;</span></li>" for c in a["beaten_by"]
+    )
+
+    def day(iso: str | None) -> str:
+        return f"{short_date(iso)} '{iso[2:4]}" if iso else ""
+
+    recent = "".join(
+        f'<li class="t"><b class="wl {"good" if r["won"] else "bad"}">{"W" if r["won"] else "L"}</b>'
+        f'<a href="{e(r["url"])}">{e(r["buyer"])}</a>'
+        f"<span>{r['bidders']} bids, {e(day(r['date']))}</span></li>"
+        for r in a["recent"]
+    )
+    return f"""<tr class="rec" id="rec-{e(a["slug"])}"><td colspan="4"><div class="rec-box">
+<div class="rec-grid">
+<section><h4>By number of bidders</h4>
+<p class="rec-key"><i class="sw bids"></i>bids <i class="sw wins"></i>won
+<i class="sw exp"></i>expected if random</p>{bars}</section>
+<section><h4>Work type</h4><ul>{work}</ul></section>
+<section><h4>Lost most often to</h4><ul>{beaten}</ul></section>
+<section><h4>Latest tenders</h4><ul>{recent}</ul></section>
+</div></div></td></tr>"""
 
 
 def short_date(iso: str | None) -> str:
@@ -245,14 +370,11 @@ def chance_dot(p: float) -> str:
     return f'<span class="dot {level}"></span><b>{p:.0%}</b>'
 
 
-def lead_name(c: dict, briefs: set[str]) -> str:
-    slug = c.get("record", {}).get("slug", c["slug"])
-    if slug in briefs:
-        return f'<a href="#brief-{e(slug)}">{e(c["name"])}</a>'
-    return e(c["name"])
+def lead_name(c: dict) -> str:
+    return f'<a class="toggle" href="#rec-{e(c["record"]["slug"])}">{e(c["name"])}</a>'
 
 
-def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
+def lead_table(rows: list[dict], m: dict) -> str:
     from tender_model.calls import times_avg, tone_vs_avg
 
     body = []
@@ -363,12 +485,13 @@ def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
         else:
             angle = ""
         body.append(
-            f'<tr class="{c["class"]}">'
-            f'<td class="lead">{lead_name(c, briefs)}'
-            f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span></td>'
+            f'<tr class="row {c["class"]}">'
+            f'<td class="lead">{lead_name(c)}'
+            f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span>'
+            "</td>"
             f'<td data-label="Why they are a lead"><ul>{"".join(why)}</ul></td>'
             f'<td data-label="Why now">{now}</td>'
-            f'<td data-label="Angle" class="angle">{angle}</td></tr>'
+            f'<td data-label="Angle" class="angle">{angle}</td></tr>' + record_html(c["record"])
         )
     return (
         '<table class="leads"><colgroup><col class="c-lead"><col class="c-why">'
@@ -378,56 +501,23 @@ def lead_table(rows: list[dict], m: dict, briefs: set[str]) -> str:
     )
 
 
-def groups_table(rows: list[dict]) -> str:
-    body = "".join(
-        f"<tr><td>{e(c['name'])}</td><td>{c['per_year']:.0f}</td><td>{c['loss_rate']:.0%}</td>"
-        f"<td>{(c['lost_cost'] or {}).get('low_msek', 0):.0f}–"
-        f"{(c['lost_cost'] or {}).get('high_msek', 0):.0f}</td></tr>"
-        for c in rows
-    )
-    return (
-        '<div class="scroll"><table><thead><tr><th>Company</th><th>Tenders a year</th>'
-        "<th>Lost</th><th>Est. bid cost on lost tenders, MSEK</th></tr></thead>"
-        f"<tbody>{body}</tbody></table></div>"
-    )
-
-
-def excluded_text(rows: list[dict]) -> str:
-    if not rows:
-        return "none"
-    return "; ".join(
-        f"{e(r['name'])} ({e(r['reason'])}{', since ' + e(r['since']) if r['since'] else ''})"
-        for r in rows
-    )
-
-
-def signal_table(tenders: list[dict], limit: int = 10) -> str:
-    rows = "".join(
-        f'<tr><td><a href="{e(t["url"])}">{e(t["title"] or t["id"])}</a>'
-        f'<div class="muted">{e(t["buyer"])} · {e(t["region"])}</div></td>'
-        f'<td class="date">{t["deadline"] or "–"}</td><td>{t["expected_bidders"]}</td>'
-        f"<td>{pct(t['p_six_or_more'])}</td>"
-        f"<td>{e(', '.join(b['name'] for b in t['frequent_bidders_region'][:2]) or '–')}</td></tr>"
-        for t in tenders[:limit]
-    )
-    return (
-        '<div class="scroll"><table><thead><tr><th>Tender</th><th>Deadline</th>'
-        "<th>Expected bidders</th><th>P(6+)</th><th>Frequent bidders, this work and region</th>"
-        f"</tr></thead><tbody>{rows}</tbody></table></div>"
-    )
-
-
 STYLE = """
 :root{--bg:#fffaf0;--paper:#fffefa;--fg:#262626;--muted:#616161;--quiet:#9b9691;
 --line:#d7d2c8;--navy:#0a142d;--red:#ff1e00;--blue:#0099ff;--cream:#f5f0e6;
 --card:#fffefa;--brand:#0a142d;--accent:#0099ff;--accent2:#ff1e00;--good:#0a7a4f;
---grid:#e6e1d7;--warm:#ff1e00;--quote:#f5f0e6}
+--grid:#e6e1d7;--warm:#ff1e00;--quote:#f5f0e6;
+--barbid:#dfe3ec;--barwin:#9fd3f5;--f0:#e3e7f0;--f1:#c9d0e0;--f2:#aab4cc;--f3:#6c7a9c;
+--f4:#3a4768;--f5:#0a142d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a142d;--paper:#0e1a38;
 --fg:#f5f0e6;--muted:#c8c3b9;--quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;
---brand:#f5f0e6;--accent:#4db8ff;--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}}
+--brand:#f5f0e6;--accent:#4db8ff;--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0;
+--barbid:#26345a;--barwin:#1f6a9e;--f0:#26345a;--f1:#34456f;--f2:#4a5d8a;--f3:#9aa8c7;
+--f4:#c8d0e2;--f5:#f5f0e6}}
 :root[data-theme="dark"]{--bg:#0a142d;--paper:#0e1a38;--fg:#f5f0e6;--muted:#c8c3b9;
 --quiet:#9b9691;--line:#26345a;--cream:#14204a;--card:#0e1a38;--brand:#f5f0e6;--accent:#4db8ff;
---grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0}
+--grid:#1d2a52;--quote:#14204a;--navy:#f5f0e6;--good:#5fd3a0;
+--barbid:#26345a;--barwin:#1f6a9e;--f0:#26345a;--f1:#34456f;--f2:#4a5d8a;--f3:#9aa8c7;
+--f4:#c8d0e2;--f5:#f5f0e6}
 *{box-sizing:border-box}
 html{font-size:22.5px}
 body{margin:0;background:var(--bg);color:var(--fg);
@@ -533,6 +623,121 @@ table.leads td[data-label]::before{content:attr(data-label);display:block;font-f
 font-size:.72rem;color:var(--quiet);text-transform:uppercase;letter-spacing:.05em;margin-top:5px}
 .title,.list,.bar{padding-left:14px;padding-right:14px}main{padding:0 14px 43px}
 h2{margin:0 -16px 9px;padding:22px 14px 0}}
+
+table.leads tr.row{cursor:pointer}
+table.leads tr.row:hover td{background:var(--paper)}
+table.leads tr.row.open td{border-bottom-color:transparent;background:var(--paper)}
+.more{display:block;margin-top:9px;font-family:Geist,system-ui,sans-serif;font-weight:400;
+font-size:.72rem;color:var(--quiet)}
+.more::before{content:"+ "}tr.row.open .more::before{content:"- "}
+tr.rec{display:none}tr.rec.open{display:table-row}html:not(.js) tr.rec:target{display:table-row}
+tr.rec>td{padding:0 9px 18px;background:var(--paper)}
+.rec-box{border-top:1px dashed var(--line);padding-top:13px}
+.rec-head{margin:0 0 13px;font-size:.95rem}.rec-head span{color:var(--muted)}
+.rec-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:24px}
+.rec-grid h4{margin:0 0 7px;font-size:.78rem;font-weight:500;color:var(--muted);
+text-transform:uppercase;letter-spacing:.05em}
+table.leads .rec-grid ul{list-style:none;padding:0;margin:0;font-size:.85rem}
+.rec-grid li{display:flex;justify-content:space-between;gap:9px;padding:5px 0;
+border-bottom:1px solid var(--grid)}
+.rec-grid li span{color:var(--muted);font-size:.78rem;white-space:nowrap;text-align:right}
+.band{display:grid;grid-template-columns:2.6em 1fr;gap:9px;align-items:center;margin:0 0 22px}
+.band .k{font-family:Tektur,sans-serif;font-size:.8rem;color:var(--muted)}
+.band .track{position:relative;height:26px;background:var(--barbid)}
+.band i{position:absolute;left:0;top:0;height:100%;font-style:normal}
+.band em,.band .n{font-style:normal;font-size:.85rem;font-weight:700;line-height:26px;color:var(--fg)}
+.band i.wins{background:var(--barwin)}.band i.wins em{position:absolute;right:7px}
+.band i.exp{width:2px;margin-left:-1px;background:var(--fg);top:-3px;height:32px}
+.band i.exp em{position:absolute;top:30px;left:50%;transform:translateX(-50%);font-size:.75rem;
+line-height:1.2}
+.band .n{position:absolute;right:8px;top:0}
+.rec-key{font-size:.72rem;color:var(--muted);margin:0 0 11px}
+.rec-key .sw{display:inline-block;width:.9em;height:.7em;margin:0 4px 0 9px;vertical-align:-.05em}
+.rec-key .sw:first-child{margin-left:0}.sw.bids{background:var(--barbid)}
+.sw.wins{background:var(--barwin)}.sw.exp{width:2px;background:var(--fg)}
+.rec-grid li.t{justify-content:flex-start;align-items:baseline}
+.rec-grid li.t a{flex:1}
+.wl{font-family:Tektur,sans-serif;width:1.1em}
+.funnel{margin:18px 0 9px;max-width:1300px}
+.step{display:grid;grid-template-columns:minmax(0,1.1fr) 1fr;gap:18px;align-items:center;
+margin:0 0 4px}
+.step .cone{display:flex;justify-content:center}
+.step .cone i{display:block;height:44px;line-height:44px;text-align:center;font-style:normal;
+font-family:Tektur,sans-serif;font-size:1.15rem;font-weight:600}
+.s0 .cone i{background:var(--f0)}.s1 .cone i{background:var(--f1)}.s2 .cone i{background:var(--f2)}
+.s3 .cone i{background:var(--f3);color:var(--bg)}.s4 .cone i{background:var(--f4);color:var(--bg)}
+.s5 .cone i{background:var(--f5);color:var(--bg)}
+.step span{font-size:.95rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:9px 0}
+.pair figure{margin:0}.pair svg{max-width:none;margin:0}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:4px}
+svg.wide{max-width:1100px}
+.legend i{display:inline-block;width:.8em;height:.8em;margin-right:5px;vertical-align:-.05em}
+figure.solo{margin:14px auto;max-width:1100px}figure.solo figcaption{text-align:center}
+svg .note-svg{fill:var(--muted);font-size:12px}
+.flow{display:grid;gap:11px;align-items:stretch;
+margin:16px 0 7px}
+svg .slope{stroke-width:3}svg .slope.up,svg .end.up{stroke:var(--accent);fill:var(--accent)}
+svg .slope.down,svg .end.down{stroke:var(--muted);fill:var(--muted)}
+svg .lab{font-size:15px}svg .lab.up{fill:var(--accent)}svg .lab.down{fill:var(--muted)}
+p.say{font-size:1.1rem;font-weight:500;margin:4px 0 11px}
+.flow .card{background:var(--paper);border:1px solid var(--line);padding:13px 14px}
+.flow .card b{display:block;font-family:Tektur,sans-serif;font-size:1.15rem;margin-bottom:4px}
+.flow .card span{font-size:.88rem;color:var(--muted);display:block}
+.flow .card span b{display:inline;font-family:Geist,sans-serif;font-size:.88rem;color:var(--fg)}
+.flow .card ul{margin:4px 0 0;padding-left:1.1em;font-size:.85rem;color:var(--muted)}
+.flow .card ul b{display:inline;font-family:Geist,sans-serif;font-size:.85rem;color:var(--fg)}
+.fig-title{font-family:Tektur,sans-serif;font-size:1.05rem;font-weight:600;margin:0 0 4px;
+text-align:center}
+.key-in{justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:22px;margin:26px 0 18px;
+position:relative}
+.steps::before{content:"";position:absolute;left:6%;right:6%;top:0;border-top:2px solid var(--f2)}
+.stp{position:relative;background:var(--paper);border:1px solid var(--line);
+border-top:3px solid var(--navy);padding:26px 16px 14px}
+.stp .no{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:28px;height:28px;
+border-radius:50%;background:var(--navy);color:var(--bg);font-family:Tektur,sans-serif;
+font-weight:600;font-size:.85rem;line-height:28px;text-align:center}
+.stp h4{font-family:Tektur,sans-serif;font-size:1rem;font-weight:600;text-align:center;
+margin:0 0 9px;text-transform:none;letter-spacing:0;color:var(--fg)}
+.stp .body{font-size:.86rem;color:var(--muted);line-height:1.45}
+.stp .body b{color:var(--fg);font-weight:600}
+.stp ul{margin:0;padding-left:1.05em}.stp li{margin:0 0 3px}
+.stp .big{display:block;text-align:center;font-family:Geist,sans-serif;font-weight:600;font-size:1.15rem;
+color:var(--fg);margin:6px 0}
+.rule .stp{border-top-color:var(--f2)}
+math.eq{font-size:1.35rem;margin:8px 0 10px;color:var(--fg)}
+.side{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:center;
+margin:14px 0}
+.side figure{margin:0}
+.movers{list-style:none;padding:0;margin:0}
+.movers li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;
+border-bottom:1px solid var(--line);font-size:.92rem}
+.movers b{font-family:Geist,sans-serif;font-weight:600}
+.also{font-size:.9rem;color:var(--muted);margin:4px 0 0}
+@media (max-width:900px){.side{grid-template-columns:1fr}}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.steps::before{display:none}}
+svg .axis{font-family:Tektur,sans-serif;font-size:14px;letter-spacing:.06em;fill:var(--muted)}
+svg .tick{font-size:14px}
+svg .zone.up{fill:var(--accent);fill-opacity:.07}svg .zone.down{fill:var(--navy);fill-opacity:.04}
+svg .zone-lab{font-family:Tektur,sans-serif;font-size:13px;letter-spacing:.06em;fill:var(--muted)}
+svg .line-lab{font-size:13px;fill:var(--muted);font-style:italic}
+svg .dot{fill:var(--navy);fill-opacity:.75}
+svg .bar-model{fill:var(--f2)}svg .bar-rand{fill:var(--navy)}svg .bar-long{fill:var(--barwin)}
+svg .bar-obs{fill:var(--f2)}svg .pred{stroke:var(--navy);stroke-width:3}
+svg .mlab{font-size:15px;fill:var(--fg)}svg .mval{font-size:14px;font-weight:600;fill:var(--fg)}
+svg .mval.inv{fill:var(--bg)}svg .mval.sm{font-size:12px;font-weight:500;fill:var(--muted)}
+.key-in{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin:0 0 2px}
+.key-in i{display:inline-block;width:1em;height:.75em;margin-right:5px;vertical-align:-.05em}
+.flow .arrow{align-self:center;font-size:1.4rem;color:var(--quiet)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0;padding:0;list-style:none}
+.chips.center{justify-content:center}.chips li{border:1px solid var(--line);padding:3px 10px;font-size:.85rem;background:var(--paper)}
+.small{font-size:.8rem;color:var(--muted)}
+@media (max-width:1100px){.rec-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.pair{grid-template-columns:1fr}
+.flow{grid-template-columns:1fr!important}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+@media (max-width:648px){table.leads tr.rec{display:none}table.leads tr.rec.open{display:block}
+tr.rec>td{padding:0 0 13px}.rec-grid{grid-template-columns:1fr}}
 """
 
 
@@ -540,7 +745,6 @@ def main() -> None:
     val = load(MODEL / "validation.json")
     crowd = load(MODEL / "crowding.json")
     europe = load(MODEL / "europe.json")
-    fwd = load(MODEL / "forward_test.json")
     acc = load(OUTPUT / "accounts.json")
     signal = load(OUTPUT / "weekly_signal.json")
     radar = load(OUTPUT / "radar.json")
@@ -548,29 +752,42 @@ def main() -> None:
 
     market = acc["market"]
     base = acc["scenarios"]["base"]
-    vs_u = val["vs_uniform"]["primary_temperature"]
-    pers = val["persistence_2025_2026"]
-    cp = crowd["primary"]
     deciles = crowd["secondary"]["calibration_by_decile"]
     eu = europe["slope_estimators"]["median_country_intercepts"]
     slope = eu["slope"]
-    per_doubling = math.expm1(slope * math.log(2))
     bins = europe["bins"]
     intercept = sum(b["median_log_ratio"] - slope * b["ln_n_median"] for b in bins) / len(bins)
     first_bin, last_bin = bins[0], bins[-1]
-    share_long = market["long_shot_bids"] / market["bids"]
 
+    funnel_counts = calls["funnel"]
+    prop = load(MODEL / "propensity.json")
+    tab = prop["table"]
+    # Typical chance given to the actual winner: exp(-log-loss), a geometric mean.
     ll = val["logloss"]
-    val_rows = "".join(
-        f"<tr><td>{label}</td><td>{ll[key]:.3f}</td></tr>"
-        for label, key in (
-            ("1 in n (every bidder equal)", "uniform_1_in_n"),
-            ("Firm's historical win rate", "historical_win_rate"),
-            ("Firm strength", "strength_only"),
-            ("Firm strength + four features", "primary"),
-            ("Same, recalibrated on 2025", "primary_temperature"),
-        )
+    models = [
+        ("Random (1/n)", math.exp(-ll["uniform_1_in_n"]), True),
+        ("Win-rate model", math.exp(-ll["historical_win_rate"]), False),
+        ("Conditional logit", math.exp(-ll["strength_only"]), False),
+        ("Logit + covariates", math.exp(-ll["primary"]), False),
+        ("Logit + temperature", math.exp(-ll["primary_temperature"]), False),
+    ]
+    best = max(v for _, v, r in models if not r)
+    coef = crowd["coefficients"]
+    effects = [
+        ("Open procedure", coef["open_procedure"]),
+        ("Framework agreement", coef["framework"]),
+        ("No estimate published", coef["estimate_missing"]),
+        ("Engineering structures", coef["cpv_engineering"]),
+        ("Price-only award", coef["price_only"]),
+    ]
+    movers = "".join(
+        f'<li>{e(k)}<b class="{"up" if v > 0 else "down"}">{math.expm1(v):+.0%}</b></li>'
+        for k, v in effects
     )
+    top_bands = [d for d in prop["calibration_test"] if d["band"][0] >= 0.2]
+    hi_pred = "-".join(f"{d['predicted']:.0%}" for d in top_bands)
+    hi_obs = "-".join(f"{d['observed']:.0%}" for d in top_bands)
+    hi_pairs = sum(d["pairs"] for d in top_bands)
     countries = europe["countries"]
     country_rows = "".join(
         f"<tr><td>{c}</td><td>{v['notices_used']}</td>"
@@ -588,7 +805,6 @@ def main() -> None:
         for c in radar["causes"]
         if c["count"] >= 10
     )
-    tenders = signal["tenders"]
     regional = calls["regional"]
 
     page = f"""<!doctype html>
@@ -606,7 +822,9 @@ def main() -> None:
 <body>
 <div class="frame">
 <header class="bar"><span class="mark"></span><span>tender-model</span>
-<span class="week">Week of {e(short_date(signal["from"]))} – {e(short_date(signal["to"]))}</span></header>
+<span class="week">Week of {e(short_date(signal["from"]))} – {
+        e(short_date(signal["to"]))
+    }</span></header>
 
 <section class="title">
 <h1>Lead classification</h1>
@@ -622,91 +840,168 @@ def main() -> None:
 </section>
 
 <section class="list">
-{lead_table(regional, calls["market"], {c["record"]["slug"] for c in regional})}
+{lead_table(regional, calls["market"])}
 
 </section>
 </div>
 
 <main>
 <h2 id="why">Why these companies</h2>
-<p class="muted">The lead list: Swedish public construction tenders above the EU threshold since
-January 2024, where every bidder is published. Averages are over the {calls["market"]["companies"]}
-companies with 5+ bids. A strong lead prices 1.5× the average tenders a year (about 8) and has at
-least one angle. Bidding chance tested on late 2026 (AUC {calls["propensity_test"]["auc_table"]:.2f});
-bid forecast on 1,020 tenders. Bankruptcy-checked {e(short_date(calls["status_date"]))}.</p>
-<p class="lead">Of seven EU countries checked, Sweden is the one that routinely publishes
-every bidder on public construction tenders above the EU threshold (72% of notices, against 8%
-or less elsewhere). {num(market["tenders"])} Swedish tenders and {num(market["bids"])} bids
-from {e(market["period"])}, plus award data from six more countries, show three things.</p>
+<p>Sweden publishes every bidder (72% of notices; other EU countries 8% or less), and
+Brickanta is based in Stockholm.<br>
+Data: <a href="https://docs.ted.europa.eu/api/latest/index.html">TED API</a>,
+{e(market["period"])}.</p>
+{funnel(funnel_counts, market)}
 
-<ul class="findings">
-<li><b>Once you know who is bidding, the winner is close to a lottery.</b>
-A model of each firm's strength does not beat a plain "1 in n" on 2026 tenders
-(log-loss difference {vs_u["logloss_difference"]:+.3f}, 95% interval
-[{vs_u["ci95"][0]:+.3f}, {vs_u["ci95"][1]:+.3f}]). Firms that beat the odds in 2025 did not
-in 2026 (correlation {pers["correlation"]:.2f} over {pers["firms"]} firms).</li>
-<li><b>So the number of bidders is what matters, and it can be forecast on the day a tender
-is published.</b> A model written down before it was tested beats the average on 2026
-<span class="pass">(passed)</span>; the least crowded tenth of tenders drew
-{deciles[0]["observed_mean"]:.1f} bids, the most crowded tenth {deciles[-1]["observed_mean"]:.1f}.</li>
-<li><b>Crowded tenders are expensive for bidders.</b> {pct(share_long)} of all bids went to
-tenders with six or more bidders, where the chance of winning is 1 in 6 or less. Across seven
-EU countries the winning bid falls about {abs(per_doubling) * 100:.0f}% further below the buyer's
-estimate each time the number of bidders doubles.</li>
-</ul>
+<h2>1. Predicting the winner</h2>
+<p class="say">Past wins do not predict the next win.<br>No model beats random: with n bidders,
+each has a ~1/n chance of winning.</p>
+{
+        steps(
+            (
+                "Build the models",
+                "<ul><li><b>Win-rate model:</b> each company's past win rate, rescaled among the "
+                "bidders</li>"
+                "<li><b>Conditional logit</b> (Bradley-Terry): one strength score per company</li>"
+                "<li><b>Conditional logit with covariates:</b> work-type fit, distance from home "
+                "region, past bids with the buyer, rivals' size</li>"
+                "<li><b>Same, with temperature scaling:</b> overconfidence corrected</li></ul>",
+            ),
+            (
+                "Train the models",
+                f"Fitted on 2024 ({val['tenders']['fit']} tenders).<br>Temperature fitted on 2025 "
+                f"({val['tenders']['calibration']} tenders).",
+            ),
+            (
+                "Test on 2026",
+                "2026 was not used to train the models.<br>The models were tested on 2026: "
+                f"<b>{val['tenders']['test']} tenders</b>.",
+            ),
+            (
+                "Compare with 1/n",
+                f"Chance given to the actual winner:<br>best model <b>{best:.1%}</b>, 1/n "
+                f"<b>{models[0][1]:.1%}</b>.<br>No model beats 1/n, so the lead list uses 1/n.",
+            ),
+        )
+    }
+<div class="pair">
+<figure><p class="fig-title">Wins of companies with 20+ bids</p>
+{scatter_wins(acc["wins_vs_expected"])}</figure>
+<figure><p class="fig-title">Model accuracy on 2026 tenders</p>
+{model_bars(models)}</figure>
+</div>
 
-<h2>1. Who wins</h2>
-<p>Each dot is a company with at least 20 bids. If winning were a lottery among the bidders,
-dots would sit on the dashed line. They mostly do: the spread around the line is only a
-little wider than chance alone would produce.</p>
-{scatter_wins(acc["wins_vs_expected"])}
-<p>The bid-win model (a conditional logit with a prior on firm strength, fitted in NumPyro)
-was trained on 2024, recalibrated on 2025 and scored on {val["tenders"]["test"]} tenders from
-2026. Lower log-loss is better:</p>
-<table class="compact"><thead><tr><th>Predictor</th><th>Log-loss</th></tr></thead>
-<tbody>{val_rows}</tbody></table>
-<p class="muted">Within a single year firms differ a little more than chance would allow
-(variance ratio {pers["variance_ratio_first"]:.2f}); those differences do not carry over to
-the next year. Details: {doc("docs/model/results.md", "results")}.
-The model is now frozen and being scored on awards published after
-{e(fwd["freeze_date"])} ({e(fwd["status"])}).</p>
+<h2>2. Forecasting the number of bids in a tender</h2>
+<p class="say">Contractors lose money bidding on crowded tenders.<br>With n bidders the win
+chance is ~1/n, so knowing n tells a contractor if a bid pays.<br>n can be forecast the day a
+tender is published.</p>
+{
+        steps(
+            (
+                "Collect day-one data",
+                "The model only uses what the notice says on publication day:<ul>"
+                "<li>estimated value</li><li>procedure</li><li>framework or not</li>"
+                "<li>award criteria</li><li>place</li><li>work type</li></ul>",
+            ),
+            (
+                "Train the model",
+                f"Trained on 2024-2025 ({num(crowd['train_notices'])} tenders).<br>"
+                "Negative binomial: gives the chance of each number of bidders, and allows for counts "
+                "that vary a lot from tender to tender.",
+            ),
+            (
+                "Test on 2026",
+                f"{num(crowd['test_notices'])} tenders not used in training.<br>Pass rule fixed before "
+                "the test (pre-registered): <b>passed</b>.<br>Error per tender: "
+                f"<b>{crowd['secondary']['mae_model']:.1f}</b> bidders "
+                f"({crowd['secondary']['mae_baseline']:.1f} using the average).",
+            ),
+            (
+                "Output per tender",
+                f"<ul><li>Expected number of bidders</li><li>Chance of {base['min_bidders']}+ "
+                "bidders</li><li>Win chance = average of 1/n</li></ul>",
+            ),
+        )
+    }
+<div class="side">
+<figure><p class="fig-title">Forecast vs actual bidders, 2026</p>
+<p class="key-in"><span><i style="background:var(--navy);height:3px"></i>forecast</span>
+<span><i style="background:var(--f2)"></i>actual</span></p>
+{calibration_bars(deciles)}</figure>
+<div><p class="fig-title">What moves the number of bidders</p>
+<ul class="movers">{movers}</ul></div>
+</div>
 
-<h2>2. How crowded a tender will be</h2>
-<p>Predicted from what is known on publication day: estimated value, procedure, award
-criteria, framework or not, place and type of work. Tested on {num(crowd["test_notices"])}
-tenders from 2026 against the average number of bidders, with the rule fixed in advance
-({doc("docs/model/preregistration.md", "pre-registration")}): log score
-{cp["difference"]:+.3f} per tender, 95% interval [{cp["difference_ci95"][0]:.3f},
-{cp["difference_ci95"][1]:.3f}].</p>
-<div class="legend"><span><i style="background:var(--accent2)"></i>predicted</span>
-<span><i style="background:var(--accent)"></i>observed</span></div>
-{calibration_bars(deciles)}
-
-<h3>This week: {e(signal["from"])} to {e(signal["to"])}</h3>
-<p>{signal["single_lot"]} new Swedish construction tenders, most crowded first. The frequent
-bidders are past behaviour, not a forecast; together with the expected crowding they are
-the reason to call a firm this week.</p>
-{signal_table(tenders)}
-<p class="muted">All {len(tenders)} tenders, with frequent bidders per buyer:
-<a href="weekly_signal.md">weekly_signal.md</a>. Every forecast is stored in
-<code>forecasts/</code> to be scored when the awards are published.</p>
-
-<h2>3. The rule behind the list</h2>
-<p>If the chance of winning is about 1 in n, a bid pays when 1/n is above the bid cost
-divided by the margin. With a bid cost of {pct(base["c"], 1)} of contract value and a
-{pct(base["m"])} margin ({doc("docs/model/thresholds.md", "sources")}), that means fewer
-than {base["min_bidders"]} bidders. Companies with at least five long shots are listed,
-ranked by the cost column: what the long shots cost beyond the
-margin they could be expected to bring: a lower bound, because tenders below the EU
-threshold are not in the data.</p>
-<h3>National groups</h3>
-<p class="muted">Listed apart: a group-level sale, decided differently.</p>
-{groups_table(calls["groups"])}
-<p class="muted">Left out because not active in Bolagsverket's register:
-{excluded_text(acc["excluded_not_active"])}.</p>
-<h3>Full records</h3>
-{"".join(brief_html(c["record"]) for c in regional)}
-{"".join(brief_html(a) for a in acc["groups"])}
+<h3>Why {base["min_bidders"]}+ bidders is a long shot</h3>
+<div class="rule">{
+        steps(
+            (
+                "A bid pays if",
+                math_(
+                    frac("<mn>1</mn>", "<mi>n</mi>") + "<mo>&times;</mo><mtext>margin</mtext>"
+                    "<mo>&ge;</mo><mtext>bid cost</mtext>"
+                ),
+            ),
+            (
+                "Industry data",
+                f"<ul><li>Margin: <b>{pct(base['m'])}</b> of contract value</li>"
+                f"<li>Bid cost: <b>{pct(base['c'], 1)}</b> of contract value</li></ul>"
+                f"Sources: {doc('docs/model/thresholds.md', 'surveys')}",
+            ),
+            (
+                "So",
+                math_(
+                    frac("<mn>1</mn>", "<mi>n</mi>")
+                    + "<mo>&ge;</mo>"
+                    + frac(f"<mn>{base['c'] * 100:.1f}%</mn>", f"<mn>{base['m'] * 100:.0f}%</mn>")
+                    + "<mo>=</mo>"
+                    + frac("<mn>1</mn>", f"<mn>{base['min_bidders'] - 1}</mn>")
+                )
+                + f"With typical industry figures a bid breaks even at about {base['min_bidders'] - 1} "
+                f"bidders. With {base['min_bidders']}+ it loses money on average: a long shot.",
+            ),
+            numbered=False,
+        )
+    }</div>
+<h2>3. Predicting who will bid</h2>
+<p class="say">To detect if a lead will bid on a new tender, I trained a model to predict the
+<i>bidding chance</i>.<br>It ranks the real bidder above a non-bidder
+{round(prop["test"]["auc_table"] * 10)} times in 10.</p>
+{
+        steps(
+            (
+                "Sort companies into groups",
+                "For each new tender, every known company falls into one of 16 groups by:<ul>"
+                f"<li>earlier bids for this buyer ({', '.join(tab['rows_buyer_bids'])})</li>"
+                f"<li>earlier bids on this work type in this region "
+                f"({', '.join(tab['cols_work_region_bids'])})</li></ul>",
+            ),
+            (
+                "Count who bid",
+                "Over the latest year, the share of companies in each group that actually bid. That "
+                f"share is the bidding chance.<br>Example: {tab['rows_buyer_bids'][-1]} bids for the "
+                f"buyer and {tab['cols_work_region_bids'][-1]} on the work in the region: "
+                f"<b>{tab['rate'][-1][-1]:.0%}</b> bid.",
+            ),
+            (
+                "Test on unseen months",
+                "Groups measured on Jan-Jun 2026, checked on Jul-Nov 2026: "
+                f"<b>{num(prop['pairs']['test'])}</b> company-tender pairs, "
+                f"<b>{num(prop['bids_in_test'])}</b> real bids.",
+            ),
+            (
+                "Result",
+                f"Ranks the real bidder above a non-bidder <b>{round(prop['test']['auc_table'] * 10)} times in 10</b>."
+                f"<br>Up to 20%: matches reality.<br>Above 20%: too high (says {hi_pred}, actual "
+                f"{hi_obs}): few pairs ({num(hi_pairs)}) and habits drift between the two halves. "
+                "So the table only says <b>likely</b> above 20%.",
+            ),
+        )
+    }
+<figure class="solo"><p class="fig-title">Predicted vs actual bidding, Jul-Nov 2026</p>
+<p class="key-in"><span><i style="background:var(--navy);height:3px"></i>predicted</span>
+<span><i style="background:var(--f2)"></i>actual</span></p>
+{chance_bars(prop["calibration_test"])}</figure>
 
 <h2>4. Europe: more bidders, lower winning bids</h2>
 <p>Model: bids scatter around the true cost, the lowest wins, so the winning bid falls
@@ -748,15 +1043,34 @@ linked to an award from the same year, so contractor-level figures need older aw
 and who won, not prices.</li>
 <li>Company status is checked against Bolagsverket's register of {e(acc["status_date"])};
 a company that went bankrupt after that date is not caught.</li>
-<li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
-scenarios.</li>
+<li>Lost bid cost is a range from published bid-cost rates, not the company's own figure;
+the long-shot line depends on the assumed bid cost and margin.</li>
 <li>Nothing here says whether a company would buy software.</li>
 </ul>
 
 <footer>Built from public data (TED, the EU procurement journal) by
 {doc("README.md", "tender-model")}. Every figure is generated from the pipeline output; see
 {doc("docs/technical-note.md", "the technical note")}.</footer>
-</main></body>
+</main>
+<script>
+document.documentElement.classList.add("js");
+document.querySelectorAll("table.leads tr.row").forEach(function (r) {{
+  r.addEventListener("click", function (ev) {{
+    var a = ev.target.closest("a");
+    if (a && !a.classList.contains("toggle")) return;
+    ev.preventDefault();
+    var rec = r.nextElementSibling, open = !rec.classList.contains("open");
+    rec.classList.toggle("open", open);
+    r.classList.toggle("open", open);
+  }});
+}});
+var t = location.hash && document.getElementById(location.hash.slice(1));
+if (t && t.classList.contains("rec")) {{
+  t.classList.add("open");
+  t.previousElementSibling.classList.add("open");
+}}
+</script>
+</body>
 </html>
 """
     # No en or em dashes anywhere on the page: plain hyphens.

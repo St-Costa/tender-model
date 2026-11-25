@@ -301,7 +301,7 @@ def buyer_average(hist: P.History) -> dict[str, float]:
     return {b: totals[b] / firms[b] for b in totals}
 
 
-def candidates(con, tenders: list[dict], names: dict) -> list[dict]:
+def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None) -> list[dict]:
     """Every active regional or mid-size company with MIN_BIDS+ bids, as lead input.
 
     Built from the data, not from an earlier ranking, so that the list follows
@@ -323,10 +323,16 @@ def candidates(con, tenders: list[dict], names: dict) -> list[dict]:
             bids[f] += 1
             wins[f] += int(f == t["winner"])
     out = []
+    steps = {"firms": len(bids), "min_bids": 0, "active": 0, "groups": 0}
     for f, n in bids.items():
-        if n < MIN_BIDS or status.get(f) == "not active":
+        if n < MIN_BIDS:
             continue
+        steps["min_bids"] += 1
+        if status.get(f) == "not active":
+            continue
+        steps["active"] += 1
         if T.group_key(f) in K.NATIONAL_GROUPS:
+            steps["groups"] += 1
             continue
         name = names.get(f, f)
         out.append(
@@ -340,6 +346,8 @@ def candidates(con, tenders: list[dict], names: dict) -> list[dict]:
                 "bands": bands[f],
             }
         )
+    if funnel is not None:
+        funnel.update(steps, regional=len(out))
     return out
 
 
@@ -390,7 +398,8 @@ def main() -> None:
         "market": market(tenders),
     }
     con = duckdb.connect(str(DB), read_only=True)
-    pool = candidates(con, tenders, names)
+    funnel: dict = {}
+    pool = candidates(con, tenders, names, funnel)
     con.close()
     # Average lost bid cost over every candidate company (5+ bids, active, regional).
     ctx["lost_costs"] = {a["firm"]: lost_bid_cost(a["firm"], tenders) for a in pool}
@@ -404,6 +413,9 @@ def main() -> None:
     # All hot and warm leads; the strongest cold ones (by lost bids a year).
     cold = sorted((x for x in leads if x["class"] == "cold"), key=lambda x: -x["lost_per_year"])
     regional = [x for x in leads if x["class"] != "cold"] + cold[:MAX_COLD]
+    funnel["leads"] = len(leads)
+    funnel["classes"] = dict(Counter(x["class"] for x in leads))
+    funnel["shown"] = len(regional)
     for a in accounts["groups"]:
         ctx["lost_costs"][a["firm"]] = lost_bid_cost(a["firm"], tenders)
     groups = [entry(a, ctx) for a in accounts["groups"]]
@@ -420,6 +432,7 @@ def main() -> None:
         "propensity_test": prop["test"],
         "regional": regional,
         "groups": groups,
+        "funnel": funnel,
     }
     (OUT / "call_list.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     print(json.dumps(ctx["market"], indent=1))
