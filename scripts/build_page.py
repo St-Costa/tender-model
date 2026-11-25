@@ -130,6 +130,38 @@ def pairs(n: int) -> str:
     return f"{n / 1000:.0f}k" if n >= 10_000 else f"{n / 1000:.1f}k" if n >= 1000 else str(n)
 
 
+def dot_bars(dots: list[tuple[str, float, int]], base_rate: float) -> str:
+    """Actual bid rate of company-tender pairs, grouped by the dot the table shows."""
+    rows = dots[::-1] + [("Any company", base_rate, 0)]
+    w, row, left = 600, 56, 230
+    h = row * len(rows) + 16
+    top = max(r for _, r, _ in rows) * 1.25
+    sx = lambda v: left + (w - left - 20) * v / top  # noqa: E731
+    colour = {"Green dot": "var(--good)", "Amber dot": "#e0a100"}
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="db2-t">',
+        '<title id="db2-t">Actual bid rate by the dot shown in the table</title>',
+    ]
+    for i, (label, rate, n) in enumerate(rows):
+        y = 8 + i * row
+        dot = colour.get(label)
+        if dot:
+            parts.append(f'<circle cx="{left - 168}" cy="{y + 21}" r="7" style="fill:{dot}"/>')
+        parts.append(
+            f'<text class="mlab" x="{left - 150 if dot else left - 168}" y="{y + 26}">{e(label)}</text>'
+            f'<rect class="{"bar-rand" if dot else "bar-model"}" x="{left}" y="{y + 6}" '
+            f'width="{max(sx(rate) - left, 2):.1f}" height="30"/>'
+            f'<text class="mval" x="{sx(rate) + 8:.1f}" y="{y + 26}">{rate:.1%} bid</text>'
+        )
+        if n:
+            parts.append(
+                f'<text class="mval sm" x="{left - 150 if dot else left - 168}" y="{y + 44}">'
+                f"{num(n)} company-tender pairs</text>"
+            )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def chance_bars(bands: list[dict]) -> str:
     """Bidding chance predicted vs observed, by band of prediction (test half of 2026)."""
     w, h, pad, left = 560, 370, 66, 56
@@ -207,44 +239,301 @@ def calibration_bars(deciles: list[dict]) -> str:
     return "".join(parts)
 
 
-def discount_chart(bins: list[dict], slope: float, intercept: float) -> str:
-    """Median winning bid vs estimate by number of bidders, with the fitted line."""
-    w, h, pad = 560, 300, 52
-    xs = [b["ln_n_median"] for b in bins]
-    x_lo, x_hi = 0.5, max(xs) + 0.2
-    y_lo, y_hi = -0.5, 0.05
-    sx = lambda v: pad + (w - pad - 16) * (v - x_lo) / (x_hi - x_lo)  # noqa: E731
-    sy = lambda v: 14 + (h - pad - 14) * (y_hi - v) / (y_hi - y_lo)  # noqa: E731
+def p6_bars(bands: list[dict]) -> str:
+    """Chance of 6+ bidders: forecast vs actual share, by band of forecast."""
+    w, h, pad, left = 560, 370, 66, 56
+    top = 0.8
+    band = (w - left - 10) / len(bands)
+    sy = lambda v: h - pad - (h - pad - 14) * v / top  # noqa: E731
     parts = [
-        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="dc-t">',
-        '<title id="dc-t">Median winning bid relative to the estimate, by number of bidders</title>',
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="p6-t">',
+        '<title id="p6-t">Forecast chance of 6+ bidders against the actual share, 2026</title>',
     ]
-    for t in (0.0, -0.1, -0.2, -0.3, -0.4, -0.5):
-        label = f"{math.expm1(t) * 100:+.0f}%" if t else "0%"
-        parts.append(f'<line class="grid" x1="{pad}" x2="{w - 16}" y1="{sy(t)}" y2="{sy(t)}"/>')
+    for t in (0, 0.2, 0.4, 0.6, 0.8):
         parts.append(
-            f'<text class="tick" x="{pad - 8}" y="{sy(t) + 4}" text-anchor="end">{label}</text>'
+            f'<line class="grid" x1="{left}" x2="{w - 10}" y1="{sy(t)}" y2="{sy(t)}"/>'
+            f'<text class="tick" x="{left - 8}" y="{sy(t) + 5}" text-anchor="end">{t:.0%}</text>'
         )
-    for n in (2, 3, 5, 8, 12, 20):
+    for i, d in enumerate(bands):
+        x0 = left + i * band
+        bw = band * 0.55
+        lo, hi = d["band"]
+        label = f"{lo:.0%}+" if hi >= 1 else f"{lo:.0%}-{hi:.0%}"
         parts.append(
-            f'<text class="tick" x="{sx(math.log(n)):.1f}" y="{h - pad + 18}" '
+            f'<rect class="bar-obs" x="{x0 + (band - bw) / 2:.1f}" y="{sy(d["observed"]):.1f}" '
+            f'width="{bw:.1f}" height="{sy(0) - sy(d["observed"]):.1f}"/>'
+            f'<line class="pred" x1="{x0 + band * 0.12:.1f}" x2="{x0 + band * 0.88:.1f}" '
+            f'y1="{sy(d["predicted"]):.1f}" y2="{sy(d["predicted"]):.1f}"/>'
+            f'<text class="mval sm" x="{x0 + band / 2:.1f}" y="{sy(d["observed"]) - 8:.1f}" '
+            f'text-anchor="middle">{d["observed"]:.0%}</text>'
+            f'<text class="tick" x="{x0 + band / 2:.1f}" y="{h - pad + 20}" '
+            f'text-anchor="middle">{label}</text>'
+            f'<text class="mval sm" x="{x0 + band / 2:.1f}" y="{h - pad + 36}" '
+            f'text-anchor="middle">{d["tenders"]} tenders</text>'
+        )
+    parts.append(
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 8}" text-anchor="middle">'
+        "FORECAST CHANCE OF 6+ BIDDERS</text>"
+        f'<text class="axis" x="14" y="{(h - pad) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {(h - pad) / 2})">ACTUALLY HAD 6+</text></svg>'
+    )
+    return "".join(parts)
+
+
+def interval_strip(tenders: list[dict]) -> str:
+    """Every 2026 tender: 80% forecast range and the actual number of bidders."""
+    w, h, pad, left = 560, 370, 56, 48
+    rows = sorted(tenders, key=lambda t: (t["mu"], t["n"]))
+    top = 16
+    sx = lambda i: left + (w - left - 10) * (i + 0.5) / len(rows)  # noqa: E731
+    sy = lambda v: h - pad - (h - pad - 14) * min(v, top) / top  # noqa: E731
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="is-t">',
+        '<title id="is-t">80% forecast range and actual bidders, every 2026 tender</title>',
+    ]
+    for t in range(0, top + 1, 4):
+        parts.append(
+            f'<line class="grid" x1="{left}" x2="{w - 10}" y1="{sy(t)}" y2="{sy(t)}"/>'
+            f'<text class="tick" x="{left - 8}" y="{sy(t) + 5}" text-anchor="end">{t}</text>'
+        )
+    for i, t in enumerate(rows):
+        parts.append(
+            f'<line class="range" x1="{sx(i):.1f}" x2="{sx(i):.1f}" y1="{sy(t["lo"]):.1f}" '
+            f'y2="{sy(t["hi"]):.1f}"/>'
+        )
+    for i, t in enumerate(rows):
+        cls = "in" if t["lo"] <= t["n"] <= t["hi"] else "out"
+        parts.append(f'<circle class="act {cls}" cx="{sx(i):.1f}" cy="{sy(t["n"]):.1f}" r="1.6"/>')
+    parts.append(
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 8}" text-anchor="middle">'
+        f"{len(rows):,} TENDERS, FROM FEWEST TO MOST FORECAST BIDDERS</text>"
+        f'<text class="axis" x="14" y="{(h - pad) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {(h - pad) / 2})">BIDDERS</text></svg>'
+    )
+    return "".join(parts)
+
+
+def bidders_grid(counts: list[list[int]], cap: int) -> str:
+    """Forecast (rounded) vs actual bidders: share of each forecast row, as a heatmap."""
+    # Forecasts of 8+ are rare: pool them into one row so a handful of tenders
+    # does not look like a pattern.
+    pool = 8
+    merged = {r: counts[r] for r in range(1, pool) if sum(counts[r])}
+    merged[pool] = [sum(counts[r][c] for r in range(pool, cap + 1)) for c in range(cap + 1)]
+    rows = list(merged)
+    cols = list(range(1, cap + 1))
+    cell, left, topm = 36, 70, 30
+    w = left + cell * len(cols) + 10
+    h = topm + cell * len(rows) + 60
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="bg-t">',
+        '<title id="bg-t">Forecast against actual number of bidders, 2026 tenders</title>',
+    ]
+    for j, c in enumerate(cols):
+        label = f"{c}+" if c == cap else str(c)
+        parts.append(
+            f'<text class="tick" x="{left + j * cell + cell / 2}" y="{topm - 8}" '
+            f'text-anchor="middle">{label}</text>'
+        )
+    for i, r in enumerate(rows):
+        total = sum(merged[r])
+        y = topm + i * cell
+        parts.append(
+            f'<text class="tick" x="{left - 10}" y="{y + cell / 2 + 5}" text-anchor="end">'
+            f"{f'{r}+' if r == pool else r}</text>"
+        )
+        for j, c in enumerate(cols):
+            k = merged[r][c]
+            share = k / total
+            x = left + j * cell
+            diag = " diag" if c == r and r < pool else ""
+            parts.append(
+                f'<rect class="cellh{diag}" x="{x + 1}" y="{y + 1}" width="{cell - 2}" '
+                f'height="{cell - 2}" style="fill-opacity:{min(0.08 + share * 2.2, 1):.2f}"/>'
+            )
+            if k:
+                cls = "inv" if 0.08 + share * 2.2 > 0.5 else ""
+                parts.append(
+                    f'<text class="mval sm {cls}" x="{x + cell / 2}" y="{y + cell / 2 + 4}" '
+                    f'text-anchor="middle">{k}</text>'
+                )
+    parts.append(
+        f'<text class="axis" x="{left + cell * len(cols) / 2}" y="{h - 14}" '
+        'text-anchor="middle">ACTUAL BIDDERS</text>'
+        f'<text class="axis" x="14" y="{topm + cell * len(rows) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 14 {topm + cell * len(rows) / 2})">FORECAST</text></svg>'
+    )
+    return "".join(parts)
+
+
+def err_hist(T: list[dict]) -> tuple[str, float, float]:
+    """Actual minus forecast bidders, every 2026 tender."""
+    errs = [t["n"] - round(t["mu"]) for t in T]
+    ks = list(range(-5, 6))
+    cnt = {k: 0 for k in ks}
+    for x in errs:
+        cnt[max(-5, min(5, x))] += 1
+    w, h, pad, left = 560, 340, 70, 30
+    top = max(cnt.values()) * 1.12
+    band = (w - left - 10) / len(ks)
+    sy = lambda c: h - pad - (h - pad - 30) * c / top  # noqa: E731
+    p = [f'<svg viewBox="0 0 {w} {h}">']
+    for i, k in enumerate(ks):
+        x = left + i * band
+        c = cnt[k]
+        cls = "bar-rand" if abs(k) <= 2 else "bar-model"
+        lab = "&le;-5" if k == -5 else "5+" if k == 5 else f"{k:+d}" if k else "exact"
+        p.append(
+            f'<rect class="{cls}" x="{x + 3:.1f}" y="{sy(c):.1f}" width="{band - 6:.1f}" height="{sy(0) - sy(c):.1f}"/>'
+            f'<text class="mval sm" x="{x + band / 2:.1f}" y="{sy(c) - 6:.1f}" text-anchor="middle">{c / len(T):.0%}</text>'
+            f'<text class="tick" x="{x + band / 2:.1f}" y="{h - pad + 20}" text-anchor="middle">{lab}</text>'
+        )
+    # Bracket over the highlighted bars (off by two at most) with their share.
+    near = sum(cnt[k] for k in ks if abs(k) <= 2) / len(T)
+    bx0, bx1 = left + 3 * band + 3, left + 8 * band - 3
+    by = sy(max(cnt[k] for k in ks if abs(k) <= 2)) - 26
+    p.append(
+        f'<path class="brace" d="M{bx0:.1f},{by + 8:.1f} V{by:.1f} H{bx1:.1f} V{by + 8:.1f}"/>'
+        f'<text class="mval" x="{(bx0 + bx1) / 2:.1f}" y="{by - 8:.1f}" text-anchor="middle">'
+        f"{near:.0%} within &plusmn;2</text>"
+    )
+    p.append(
+        f'<text class="mval sm" x="{left + band * 0.5}" y="{h - pad + 38}">fewer than forecast</text>'
+        f'<text class="mval sm" x="{w - 10 - band * 0.5}" y="{h - pad + 38}" text-anchor="end">more than forecast</text>'
+        f'<text class="axis" x="{(w + left) / 2}" y="{h - 8}" text-anchor="middle">ACTUAL BIDDERS MINUS FORECAST</text></svg>'
+    )
+    w1 = sum(1 for x in errs if abs(x) <= 1) / len(errs)
+    w2 = sum(1 for x in errs if abs(x) <= 2) / len(errs)
+    return "".join(p), w1, w2
+
+
+def dumbbell(T: list[dict], every: int = 5) -> str:
+    """Every `every`-th tender, sorted by forecast: range as a band, forecast as a line,
+    actual as dots (red when outside the range)."""
+    rows = sorted(T, key=lambda t: (t["mu"], t["n"]))
+    pick = rows[every // 2 :: every]
+    k = len(pick)
+    w, row, left, top_pad = 560, 3.0, 56, 10
+    h = top_pad + row * k + 60
+    top = 16
+    sx = lambda v: left + (w - left - 20) * min(v, top) / top  # noqa: E731
+    ys = [top_pad + i * row + row / 2 for i in range(k)]
+    p = [
+        f'<svg viewBox="0 0 {w} {h:.0f}" role="img" aria-labelledby="db-t">',
+        f'<title id="db-t">Every {every}th tender of 2026: forecast range and actual bidders</title>',
+    ]
+    for t in range(0, top + 1, 2):
+        p.append(
+            f'<line class="grid" x1="{sx(t)}" x2="{sx(t)}" y1="{top_pad}" y2="{top_pad + row * k}"/>'
+            f'<text class="tick" x="{sx(t)}" y="{top_pad + row * k + 22}" text-anchor="middle">{t}</text>'
+        )
+    edge_lo = " ".join(f"{sx(t['lo']):.1f},{y:.1f}" for t, y in zip(pick, ys, strict=True))
+    edge_hi = " ".join(
+        f"{sx(t['hi']):.1f},{y:.1f}" for t, y in zip(reversed(pick), reversed(ys), strict=True)
+    )
+    line = " ".join(f"{sx(t['mu']):.1f},{y:.1f}" for t, y in zip(pick, ys, strict=True))
+    p.append(
+        f'<polygon class="band80" points="{edge_lo} {edge_hi}"/>'
+        f'<polyline class="fcline" points="{line}"/>'
+    )
+    for t, y in zip(pick, ys, strict=True):
+        inside = t["lo"] <= t["n"] <= t["hi"]
+        p.append(
+            f'<circle class="act {"in" if inside else "out"}" cx="{sx(t["n"]):.1f}" cy="{y:.1f}" r="2.3"/>'
+        )
+    mid = top_pad + row * k / 2
+    p.append(
+        f'<text class="axis" x="{(w + left) / 2}" y="{h - 8:.0f}" text-anchor="middle">NUMBER OF BIDDERS</text>'
+        f'<text class="axis" x="16" y="{mid:.0f}" text-anchor="middle" transform="rotate(-90 16 {mid:.0f})">'
+        f"{k} TENDERS, FEWEST TO MOST FORECAST</text></svg>"
+    )
+    return "".join(p)
+
+
+def flagged(T: list[dict]) -> str:
+    """Tenders forecast quiet vs crowded: share that actually had 6+ bidders."""
+    groups = [
+        ("Forecast: up to 5 bidders", [t for t in T if t["mu"] < 5.5]),
+        ("Forecast: 6+ bidders", [t for t in T if t["mu"] >= 5.5]),
+    ]
+    w = 560
+    h = 200
+    p = [f'<svg viewBox="0 0 {w} {h}">']
+    for i, (lab, g) in enumerate(groups):
+        y = 20 + i * 90
+        crowded = sum(1 for t in g if t["n"] >= 6) / len(g)
+        x0 = 10
+        ww = w - 20
+        p.append(
+            f'<text class="mlab" x="{x0}" y="{y}">{lab} ({len(g)} tenders)</text>'
+            f'<rect class="bar-model" x="{x0}" y="{y + 10}" width="{ww * (1 - crowded):.1f}" height="40"/>'
+            f'<rect class="bar-long" x="{x0 + ww * (1 - crowded):.1f}" y="{y + 10}" width="{ww * crowded:.1f}" height="40"/>'
+            f'<text class="mval" x="{x0 + 10}" y="{y + 36}">{1 - crowded:.0%} had up to 5</text>'
+            f'<text class="mval" x="{x0 + ww - 10}" y="{y + 36}" text-anchor="end">{crowded:.0%} had 6+</text>'
+        )
+    p.append("</svg>")
+    return "".join(p)
+
+
+def bid_value_bars(c: float, m: float, n_max: int = 12) -> str:
+    """Expected value of one bid, as a share of contract value: M/n - c, by bidders n."""
+    w, h, pad, left = 560, 360, 70, 84
+    ns = list(range(2, n_max + 1))
+    vals = [m / n - c for n in ns]
+    y_hi, y_lo = max(vals) * 1.25, min(vals) * 1.6
+    band = (w - left - 10) / len(ns)
+    sy = lambda v: 24 + (h - pad - 24) * (y_hi - v) / (y_hi - y_lo)  # noqa: E731
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="bv-t">',
+        '<title id="bv-t">Expected value of one bid by number of bidders</title>',
+    ]
+    for t in (0.01, 0.005, 0.0, -0.005):
+        if y_lo <= t <= y_hi:
+            parts.append(
+                f'<line class="grid" x1="{left}" x2="{w - 10}" y1="{sy(t):.1f}" y2="{sy(t):.1f}"/>'
+                f'<text class="tick" x="{left - 8}" y="{sy(t) + 5:.1f}" text-anchor="end">'
+                f"{t * 100:+.1f}%</text>".replace("+0.0%", "0%")
+            )
+    for i, (n, v) in enumerate(zip(ns, vals, strict=True)):
+        x = left + i * band
+        y0, y1 = sorted((sy(0), sy(v)))
+        cls = "gain" if v >= 0 else "loss"
+        parts.append(
+            f'<rect class="{cls}" x="{x + 4:.1f}" y="{y0:.1f}" width="{band - 8:.1f}" '
+            f'height="{max(y1 - y0, 1):.1f}"/>'
+            f'<text class="tick" x="{x + band / 2:.1f}" y="{h - pad + 22}" '
             f'text-anchor="middle">{n}</text>'
         )
     parts.append(
-        f'<line class="fit" x1="{sx(x_lo)}" y1="{sy(intercept + slope * x_lo):.1f}" '
-        f'x2="{sx(x_hi)}" y2="{sy(intercept + slope * x_hi):.1f}"/>'
+        f'<line class="axis0" x1="{left}" x2="{w - 10}" y1="{sy(0):.1f}" y2="{sy(0):.1f}"/>'
+        f'<text class="zone-lab" x="{left + 8}" y="{sy(y_hi * 0.9):.1f}">BID PAYS</text>'
+        f'<text class="zone-lab" x="{w - 14}" y="{sy(y_lo * 0.9):.1f}" text-anchor="end">'
+        "BID LOSES MONEY</text>"
+        f'<text class="axis" x="{(left + w) / 2}" y="{h - 14}" text-anchor="middle">'
+        "NUMBER OF BIDDERS</text>"
+        f'<text class="axis" x="16" y="{(h - pad) / 2}" text-anchor="middle" '
+        f'transform="rotate(-90 16 {(h - pad) / 2})">EXPECTED VALUE OF A BID</text></svg>'
     )
-    for b in bins:
+    return "".join(parts)
+
+
+def country_bars(rows: list[tuple[str, float, float]]) -> str:
+    """Share of bids that went to long shots, by country, with the euros lost."""
+    w, row, left = 560, 46, 150
+    h = row * len(rows) + 10
+    sx = lambda v: left + (w - left - 120) * v  # noqa: E731
+    parts = [
+        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="cb2-t">',
+        '<title id="cb2-t">Share of bids on long shots by country, and euros lost</title>',
+    ]
+    for i, (name, share, eur) in enumerate(rows):
+        y = 6 + i * row
         parts.append(
-            f'<circle class="dot" cx="{sx(b["ln_n_median"]):.1f}" '
-            f'cy="{sy(b["median_log_ratio"]):.1f}" r="6">'
-            f"<title>{b['label']} bidders: {math.expm1(b['median_log_ratio']) * 100:+.1f}% "
-            f"({b['notices']} tenders)</title></circle>"
+            f'<text class="mlab" x="{left - 12}" y="{y + 22}" text-anchor="end">{e(name)}</text>'
+            f'<rect class="loss" x="{left}" y="{y + 4}" width="{sx(share) - left:.1f}" height="26"/>'
+            f'<text class="mval" x="{sx(share) + 8:.1f}" y="{y + 22}">{share:.0%}'
+            f'<tspan class="sub"> · &euro;{eur / 1e6:,.0f}M</tspan></text>'
         )
-    parts.append(
-        f'<text class="axis" x="{(pad + w) / 2}" y="{h - 6}" text-anchor="middle">'
-        "number of bidders (log scale)</text>"
-    )
     parts.append("</svg>")
     return "".join(parts)
 
@@ -707,10 +996,10 @@ margin:0 0 9px;text-transform:none;letter-spacing:0;color:var(--fg)}
 color:var(--fg);margin:6px 0}
 .rule .stp{border-top-color:var(--f2)}
 math.eq{font-size:1.35rem;margin:8px 0 10px;color:var(--fg)}
-.side{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:center;
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;
 margin:14px 0}
-.side figure{margin:0}
-.movers{list-style:none;padding:0;margin:0}
+.side figure{margin:0}.side svg{max-width:none;margin:6px 0 0}.col{display:grid;gap:56px}
+.movers{list-style:none;padding:0;margin:0 auto;max-width:420px}
 .movers li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;
 border-bottom:1px solid var(--line);font-size:.92rem}
 .movers b{font-family:Geist,sans-serif;font-weight:600}
@@ -726,7 +1015,10 @@ svg .dot{fill:var(--navy);fill-opacity:.75}
 svg .bar-model{fill:var(--f2)}svg .bar-rand{fill:var(--navy)}svg .bar-long{fill:var(--barwin)}
 svg .bar-obs{fill:var(--f2)}svg .pred{stroke:var(--navy);stroke-width:3}
 svg .mlab{font-size:15px;fill:var(--fg)}svg .mval{font-size:14px;font-weight:600;fill:var(--fg)}
-svg .mval.inv{fill:var(--bg)}svg .mval.sm{font-size:12px;font-weight:500;fill:var(--muted)}
+svg .mval.inv,svg .mval.sm.inv{fill:var(--bg)}
+svg .range{stroke:var(--f1);stroke-width:1.2}svg .act.in{fill:var(--navy)}
+svg .act.out{fill:var(--red)}svg .band80{fill:var(--f1);fill-opacity:.7}svg .gain{fill:var(--f2)}svg .loss{fill:var(--red);fill-opacity:.75}svg .axis0{stroke:var(--fg);stroke-width:1.5}svg .mval .sub{font-weight:400;fill:var(--muted)}svg .brace{fill:none;stroke:var(--navy);stroke-width:1.5}svg .fcline{fill:none;stroke:var(--navy);stroke-width:2}svg .rangebar{stroke:var(--f1);stroke-width:4;stroke-linecap:round}svg .fc{stroke:var(--navy);stroke-width:2}svg .cellh{fill:var(--navy)}
+svg .cellh.diag{stroke:var(--red);stroke-width:1.5}svg .mval.sm{font-size:12px;font-weight:500;fill:var(--muted)}
 .key-in{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin:0 0 2px}
 .key-in i{display:inline-block;width:1em;height:.75em;margin-right:5px;vertical-align:-.05em}
 .flow .arrow{align-self:center;font-size:1.4rem;color:var(--quiet)}
@@ -744,7 +1036,6 @@ tr.rec>td{padding:0 0 13px}.rec-grid{grid-template-columns:1fr}}
 def main() -> None:
     val = load(MODEL / "validation.json")
     crowd = load(MODEL / "crowding.json")
-    europe = load(MODEL / "europe.json")
     acc = load(OUTPUT / "accounts.json")
     signal = load(OUTPUT / "weekly_signal.json")
     radar = load(OUTPUT / "radar.json")
@@ -752,16 +1043,40 @@ def main() -> None:
 
     market = acc["market"]
     base = acc["scenarios"]["base"]
-    deciles = crowd["secondary"]["calibration_by_decile"]
-    eu = europe["slope_estimators"]["median_country_intercepts"]
-    slope = eu["slope"]
-    bins = europe["bins"]
-    intercept = sum(b["median_log_ratio"] - slope * b["ln_n_median"] for b in bins) / len(bins)
-    first_bin, last_bin = bins[0], bins[-1]
-
+    names = {
+        "DEU": "Germany",
+        "FRA": "France",
+        "ESP": "Spain",
+        "SWE": "Sweden",
+        "NLD": "the Netherlands",
+        "POL": "Poland",
+        "BEL": "Belgium",
+    }
+    ec = load(MODEL / "europe_cost.json")
+    eu_loss = {
+        k: sum(v["loss_eur"][k] for v in ec["countries"].values())
+        for k in ("optimistic", "base", "conservative")
+    }
+    shares = {c: v["share_bids_long_shot"] for c, v in ec["countries"].items()}
+    swe_share = shares["SWE"]
+    top = sorted((c for c in shares if c != "SWE"), key=lambda c: -shares[c])[:3]
+    top_countries = ", ".join(names[c] for c in top[:-1]) + " and " + names[top[-1]]
+    top_share_lo, top_share_hi = min(shares[c] for c in top), max(shares[c] for c in top)
+    eu_long_share = sum(v["long_shot_bids"] for v in ec["countries"].values()) / sum(
+        v["bids"] for v in ec["countries"].values()
+    )
+    country_rows = sorted(
+        (
+            (names[c], v["share_bids_long_shot"], v["loss_eur"]["base"])
+            for c, v in ec["countries"].items()
+        ),
+        key=lambda r: -r[1],
+    )
     funnel_counts = calls["funnel"]
     prop = load(MODEL / "propensity.json")
     tab = prop["table"]
+    cv = crowd["views"]
+    hist, w1, w2 = err_hist(cv["interval80"]["tenders"])
     # Typical chance given to the actual winner: exp(-log-loss), a geometric mean.
     ll = val["logloss"]
     models = [
@@ -784,28 +1099,26 @@ def main() -> None:
         f'<li>{e(k)}<b class="{"up" if v > 0 else "down"}">{math.expm1(v):+.0%}</b></li>'
         for k, v in effects
     )
-    top_bands = [d for d in prop["calibration_test"] if d["band"][0] >= 0.2]
-    hi_pred = "-".join(f"{d['predicted']:.0%}" for d in top_bands)
-    hi_obs = "-".join(f"{d['observed']:.0%}" for d in top_bands)
-    hi_pairs = sum(d["pairs"] for d in top_bands)
-    countries = europe["countries"]
-    country_rows = "".join(
-        f"<tr><td>{c}</td><td>{v['notices_used']}</td>"
-        + (
-            f"<td>{v['median_slope']:+.2f} [{v['ci95'][0]:+.2f}, {v['ci95'][1]:+.2f}]</td>"
-            if "median_slope" in v
-            else "<td>too few</td>"
-        )
-        + (f"<td>{v['implied_s']:.2f}</td>" if "implied_s" in v else "<td>–</td>")
-        + f"<td>{pct(v['share_estimate_equals_winner'] or 0)}</td></tr>"
-        for c, v in countries.items()
-    )
+
+    # The table's dots: amber 10-20%, green 20%+. Actual bid rate on the test half.
+    def pooled(lo: float, hi: float) -> tuple[float, int]:
+        sel = [d for d in prop["calibration_test"] if lo <= d["band"][0] < hi]
+        n = sum(d["pairs"] for d in sel)
+        return sum(d["observed"] * d["pairs"] for d in sel) / n, n
+
+    dots = [
+        ("Amber dot", *pooled(0.1, 0.2)),
+        ("Green dot", *pooled(0.2, 1.0)),
+    ]
+    base_rate = prop["bids_in_test"] / prop["pairs"]["test"]
     cause_rows = "".join(
         f"<tr><td>{e(c['description'])}</td><td>{num(c['count'])}</td></tr>"
         for c in radar["causes"]
         if c["count"] >= 10
     )
     leads = calls["leads"]
+    # The page is a quick read: the first three leads of each class, in list order.
+    shown = [c for k in ("hot", "warm", "cold") for c in [x for x in leads if x["class"] == k][:3]]
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -840,7 +1153,7 @@ def main() -> None:
 </section>
 
 <section class="list">
-{lead_table(leads, calls["market"])}
+{lead_table(shown, calls["market"])}
 
 </section>
 </div>
@@ -895,44 +1208,6 @@ each has a ~1/n chance of winning.</p>
 <p class="say">Contractors lose money bidding on crowded tenders.<br>With n bidders the win
 chance is ~1/n, so knowing n tells a contractor if a bid pays.<br>n can be forecast the day a
 tender is published.</p>
-{
-        steps(
-            (
-                "Collect day-one data",
-                "The model only uses what the notice says on publication day:<ul>"
-                "<li>estimated value</li><li>procedure</li><li>framework or not</li>"
-                "<li>award criteria</li><li>place</li><li>work type</li></ul>",
-            ),
-            (
-                "Train the model",
-                f"Trained on 2024-2025 ({num(crowd['train_notices'])} tenders).<br>"
-                "Negative binomial: gives the chance of each number of bidders, and allows for counts "
-                "that vary a lot from tender to tender.<br><br>"
-                "Other models tested did not do better.",
-            ),
-            (
-                "Test on 2026",
-                f"{num(crowd['test_notices'])} tenders not used in training.<br>Pass rule fixed before "
-                "the test (pre-registered): <b>passed</b>.<br>Error per tender: "
-                f"<b>{crowd['secondary']['mae_model']:.1f}</b> bidders "
-                f"({crowd['secondary']['mae_baseline']:.1f} using the average).",
-            ),
-            (
-                "Output per tender",
-                f"<ul><li>Expected number of bidders</li><li>Chance of {base['min_bidders']}+ "
-                "bidders</li><li>Win chance = average of 1/n</li></ul>",
-            ),
-        )
-    }
-<div class="side">
-<figure><p class="fig-title">Forecast vs actual bidders, 2026</p>
-<p class="key-in"><span><i style="background:var(--navy);height:3px"></i>forecast</span>
-<span><i style="background:var(--f2)"></i>actual</span></p>
-{calibration_bars(deciles)}</figure>
-<div><p class="fig-title">What moves the number of bidders</p>
-<ul class="movers">{movers}</ul></div>
-</div>
-
 <h3>Why {base["min_bidders"]}+ bidders is a long shot</h3>
 <div class="rule">{
         steps(
@@ -964,6 +1239,51 @@ tender is published.</p>
             numbered=False,
         )
     }</div>
+
+{
+        steps(
+            (
+                "Collect day-one data",
+                "The model only uses what the notice says on publication day:<ul>"
+                "<li>estimated value</li><li>procedure</li><li>framework or not</li>"
+                "<li>award criteria</li><li>place</li><li>work type</li></ul>",
+            ),
+            (
+                "Train the model",
+                f"Trained on 2024-2025 ({num(crowd['train_notices'])} tenders).<br>"
+                "Negative binomial: gives the chance of each number of bidders, and allows for counts "
+                "that vary a lot from tender to tender.<br><br>"
+                "Other models tested did not do better.",
+            ),
+            (
+                "Test on 2026",
+                f"{num(crowd['test_notices'])} tenders not used in training.<br>Pass rule fixed before "
+                "the test (pre-registered): <b>passed</b>.<br>Error per tender: "
+                f"<b>{crowd['secondary']['mae_model']:.1f}</b> bidders "
+                f"({crowd['secondary']['mae_baseline']:.1f} using the average).",
+            ),
+            (
+                "Output per tender",
+                f"<ul><li>Expected number of bidders</li><li>Chance of {base['min_bidders']}+ "
+                "bidders</li><li>Win chance = average of 1/n</li></ul>",
+            ),
+        )
+    }
+<div class="side">
+<figure><p class="fig-title">Forecast range vs actual bidders, 2026 tenders</p>
+<p class="key-in"><span><i style="background:var(--f1)"></i>forecast range (80%)</span>
+<span><i style="background:var(--navy);height:2px"></i>forecast</span>
+<span><i style="background:var(--navy);border-radius:50%"></i>actual</span>
+<span><i style="background:var(--red);border-radius:50%"></i>outside range</span></p>
+{dumbbell(cv["interval80"]["tenders"])}</figure>
+<div class="col">
+<div><p class="fig-title">What moves the number of bidders</p>
+<ul class="movers">{movers}</ul></div>
+<figure><p class="fig-title">How far off is the forecast?</p>
+{hist}</figure>
+</div>
+</div>
+
 <h2>3. Predicting who will bid</h2>
 <p class="say">To detect if a lead will bid on a new tender, I trained a model to predict the
 <i>bidding chance</i>.<br>It ranks the real bidder above a non-bidder
@@ -978,56 +1298,65 @@ tender is published.</p>
                 f"({', '.join(tab['cols_work_region_bids'])})</li></ul>",
             ),
             (
-                "Count who bid",
-                "Over the latest year, the share of companies in each group that actually bid. That "
-                f"share is the bidding chance.<br>Example: {tab['rows_buyer_bids'][-1]} bids for the "
-                f"buyer and {tab['cols_work_region_bids'][-1]} on the work in the region: "
-                f"<b>{tab['rate'][-1][-1]:.0%}</b> bid.",
+                "Chance of bidding",
+                "The bidding chance is computed for each group as the share of companies that "
+                "actually bid in 2026 so far.",
             ),
             (
-                "Test on unseen months",
-                "Groups measured on Jan-Jun 2026, checked on Jul-Nov 2026: "
-                f"<b>{num(prop['pairs']['test'])}</b> company-tender pairs, "
-                f"<b>{num(prop['bids_in_test'])}</b> real bids.",
+                "With a new tender",
+                "Based on the tender, the contractor falls in one of the groups.<br>Then its bidding "
+                "chance is the bidding chance of that group.",
             ),
             (
-                "Result",
-                f"Ranks the real bidder above a non-bidder <b>{round(prop['test']['auc_table'] * 10)} times in 10</b>."
-                f"<br>Up to 20%: matches reality.<br>Above 20%: too high (says {hi_pred}, actual "
-                f"{hi_obs}): few pairs ({num(hi_pairs)}) and habits drift between the two halves. "
-                "So the table only says <b>likely</b> above 20%.",
+                "Results",
+                "Groups measured on Jan-Jun 2026 and checked on Jul-Nov 2026.<br>"
+                f"Ranks the real bidder above a non-bidder <b>{round(prop['test']['auc_table'] * 10)} "
+                "out of 10</b> times.<br>"
+                f"By chance a contractor bids on <b>{base_rate:.1%}</b> of tenders; with a green dot "
+                f"<b>{dict((lab, r) for lab, r, _ in dots)['Green dot']:.0%}</b>, with an amber dot "
+                f"<b>{dict((lab, r) for lab, r, _ in dots)['Amber dot']:.0%}</b>.",
             ),
         )
     }
-<figure class="solo"><p class="fig-title">Predicted vs actual bidding, Jul-Nov 2026</p>
-<p class="key-in"><span><i style="background:var(--navy);height:3px"></i>predicted</span>
-<span><i style="background:var(--f2)"></i>actual</span></p>
-{chance_bars(prop["calibration_test"])}</figure>
+<figure class="solo"><p class="fig-title">How often companies actually bid, by dot in the
+table (Jul-Nov 2026)</p>
+{dot_bars(dots, base_rate)}</figure>
 
-<h2>4. Europe: more bidders, lower winning bids</h2>
-<p>Model: bids scatter around the true cost, the lowest wins, so the winning bid falls
-further below the buyer's estimate as bidders are added: linearly in the log of the number
-of bidders, with slope −s, where s measures how far apart bids are. Median winning bid
-against the estimate, {num(europe["notices_used"])} award notices from 2025:
-{math.expm1(first_bin["median_log_ratio"]) * 100:+.0f}% with two bidders,
-{math.expm1(last_bin["median_log_ratio"]) * 100:+.0f}% with {e(last_bin["label"])}.</p>
-{discount_chart(bins, slope, intercept)}
-<p>Slope {slope:.3f}, 95% interval [{eu["ci95"][0]:.3f}, {eu["ci95"][1]:.3f}] (median
-regression, one intercept per country). The same s can be measured a second way, from the
-spread between the highest and lowest bid where both are published: it gives
-{europe["s_comparison"]["from_range_min"]:.2f}–{europe["s_comparison"]["from_range_max"]:.2f}
-by country, against {europe["s_comparison"]["from_slope"]:.2f} from the slope. The two agree
-in order of magnitude, but the slope is steeper than the bid spreads alone imply: part of the
-fall is probably in the estimates, not the bids (for example, buyers estimating more
-generously on tenders that attract many bidders). The model explains the direction and the
-log shape; it does not account for the whole size.</p>
-<div class="scroll"><table><thead><tr><th>Country</th><th>Notices</th>
-<th>Slope [95%]</th><th>s from bid range</th><th>Estimate = winning bid</th></tr></thead>
-<tbody>{country_rows}</tbody></table></div>
-<p class="muted">The pattern is clear in Germany, where most of the data is, in France and
-in Spain; in the Netherlands, Poland and Sweden there are too few usable notices to tell. Notices whose "estimate" equals the winning bid (the
-contract value copied after the award) are left out:
-{num(europe["excluded_estimate_equals_winner"])} of them.</p>
+<h2>4. What crowded tenders cost contractors</h2>
+<p class="say">The lead classification approach was built on Sweden, but can be replicated
+across Europe.<br>For example: {top_countries} put {top_share_lo:.0%}-{top_share_hi:.0%} of their
+bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 those bids lost about
+<b>&euro;{eu_loss["base"] / 1e6:,.0f}M</b> in {len(ec["countries"])} EU countries.</p>
+{
+        steps(
+            (
+                "Value of one bid",
+                math_(
+                    frac("<mn>1</mn>", "<mi>n</mi>")
+                    + "<mo>&times;</mo><mtext>margin</mtext><mo>&minus;</mo><mtext>bid cost</mtext>"
+                )
+                + f"Margin {pct(base['m'])}, bid cost {pct(base['c'], 1)} of contract value.",
+            ),
+            (
+                "Compute EU losses",
+                f"Bids on crowded tenders: <b>{eu_long_share:.0%}</b> of all bids.<br>Net loss: "
+                f"<b>&euro;{eu_loss['base'] / 1e6:,.0f}M</b> (&euro;{eu_loss['optimistic'] / 1e6:,.0f}M-"
+                f"&euro;{eu_loss['conservative'] / 1e6:,.0f}M with other industry figures).",
+            ),
+            (
+                "Replicate the lead list",
+                "<b>Works anywhere:</b> crowding forecast and losses.<br>"
+                "<b>Needs extra data:</b> bidder names. TED lists them only in Sweden.",
+            ),
+        )
+    }
+<div class="pair">
+<figure><p class="fig-title">Expected value of one bid</p>
+{bid_value_bars(base["c"], base["m"])}</figure>
+<figure><p class="fig-title">Share of bids on crowded tenders, 2025</p>
+<p class="key-in">and euros lost on them</p>
+{country_bars(country_rows)}</figure>
+</div>
 
 <h2>Appendix: change orders in Germany</h2>
 <p>Germany publishes contract modifications: {num(radar["modifications"])} for construction in
