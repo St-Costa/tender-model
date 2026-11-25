@@ -19,7 +19,7 @@ from pathlib import Path
 
 from tender_model import ted_api as api
 from tender_model.change_checks import check_share
-from tender_model.change_leads import buyer_rates, contractor_leads
+from tender_model.change_leads import buyer_rates, contractor_leads, lead_averages
 from tender_model.change_share import canon_pub, share_table, sole_winner
 from tender_model.de_buyers import SAME_BUYER, buyer_group, buyer_key
 from tender_model.de_corpora import AWARD_FILES, YEARS
@@ -230,6 +230,7 @@ def main() -> None:
             "classes": dict(classes),
             "group_rates": {g: round(v, 4) for g, v in g_rates.items()},
             "as_of": as_of,
+            "averages": lead_averages(leads),
             "rows": [x for x in leads if x["class"] == "hot"][:SHOWN]
             + [x for x in leads if x["class"] == "warm"][:SHOWN],
             "buyers": [

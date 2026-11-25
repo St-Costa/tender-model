@@ -1,6 +1,6 @@
 """German change-order leads: buyer rates from mature contracts, classes."""
 
-from tender_model.change_leads import buyer_rates, contractor_leads, lead_class
+from tender_model.change_leads import buyer_rates, contractor_leads, lead_averages, lead_class
 
 
 def test_buyer_rate_uses_mature_contracts_only():
@@ -82,3 +82,12 @@ def test_finished_contracts_are_not_open():
         {"a": set(awards)}, awards, {"db": 0.5}, {"2025", "2026"}, {}, dates, "2026-11-20"
     )
     assert rows[0]["open_contracts"] == 1 and rows[0]["expected"] == 0.5
+
+
+def test_averages_over_hot_and_warm_leads_only():
+    rows = [
+        {"class": "hot", "recent_changes": 30, "open_contracts": 10, "expected": 4.0},
+        {"class": "warm", "recent_changes": 0, "open_contracts": 10, "expected": 2.0},
+        {"class": "cold", "recent_changes": 0, "open_contracts": 50, "expected": 0.1},
+    ]
+    assert lead_averages(rows) == {"recent_changes": 15.0, "likely_share": 0.3}

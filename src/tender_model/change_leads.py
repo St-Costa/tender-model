@@ -136,3 +136,20 @@ def contractor_leads(
     order = {"hot": 0, "warm": 1, "cold": 2}
     rows.sort(key=lambda x: (order[x["class"]], -x["expected"], -x["recent_changes"]))
     return rows
+
+
+def lead_averages(rows: list[dict]) -> dict:
+    """The average lead (hot and warm): change orders in the latest year and
+    share of open contracts likely to change, to read a lead against."""
+    leads = [r for r in rows if r["class"] in ("hot", "warm")]
+    with_open = [r for r in leads if r["open_contracts"]]
+    return {
+        "recent_changes": round(sum(r["recent_changes"] for r in leads) / len(leads), 2)
+        if leads
+        else 0.0,
+        "likely_share": round(
+            sum(r["expected"] / r["open_contracts"] for r in with_open) / len(with_open), 4
+        )
+        if with_open
+        else 0.0,
+    }
