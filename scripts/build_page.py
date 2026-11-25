@@ -14,6 +14,7 @@ Writes docs/output/index.html. Fails loudly if an input is missing.
 
 from __future__ import annotations
 
+import datetime as dt
 import html
 import json
 import math
@@ -762,6 +763,13 @@ def main() -> None:
     funnel_counts = calls["funnel"]
     prop = load(MODEL / "propensity.json")
     tab = prop["table"]
+    crowd_more = load(MODEL / "crowding_candidates.json")
+    prop_more = load(MODEL / "propensity_candidates.json")
+    floor = crowd_more["error_floor"]["oracle_mae_poisson"]
+    top_fix = prop_more["selected_for_forward"]
+    gap_now = prop_more["scores"]["P0"]["top_gap"]
+    gap_fix = prop_more["scores"][top_fix]["top_gap"] if top_fix else None
+    freeze = dt.date.fromisoformat(load(MODEL / "propensity_forward.json")["freeze_date"])
     # Typical chance given to the actual winner: exp(-log-loss), a geometric mean.
     ll = val["logloss"]
     models = [
@@ -923,6 +931,10 @@ tender is published.</p>
             ),
         )
     }
+<p class="note">Tried to do better: more day-one data (the buyer's past tenders, region, finer
+work type) and a simpler model. Neither beat this one. Even a model that knew each tender's true
+expected number of bidders would still miss by about {floor:.1f} per tender, since who bids
+varies by chance; this one misses by {crowd["secondary"]["mae_model"]:.1f}.</p>
 <div class="side">
 <figure><p class="fig-title">Forecast vs actual bidders, 2026</p>
 <p class="key-in"><span><i style="background:var(--navy);height:3px"></i>forecast</span>
@@ -997,6 +1009,13 @@ tender is published.</p>
                 "So the table only says <b>likely</b> above 20%.",
             ),
         )
+    }
+{
+        f'<p class="note">Fix being tested: merging the four top groups cuts the overestimate '
+        f"from {gap_now * 100:+.0f} to {gap_fix * 100:+.0f} points on Jul-Nov 2026. It replaces "
+        f"the table only if it holds on tenders published after {freeze:%-d %b %Y}.</p>"
+        if top_fix
+        else ""
     }
 <figure class="solo"><p class="fig-title">Predicted vs actual bidding, Jul-Nov 2026</p>
 <p class="key-in"><span><i style="background:var(--navy);height:3px"></i>predicted</span>
