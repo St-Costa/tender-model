@@ -10,6 +10,7 @@ Every figure comes from the JSON; no number is typed here.
 from __future__ import annotations
 
 import html
+import math
 import re
 
 
@@ -43,35 +44,66 @@ def steps(*cards: tuple[str, str]) -> str:
 
 
 def hbars(
-    items: list[tuple[str, float, str]], title_id: str, title: str, avg: float, avg_text: str
+    items: list[tuple[str, float, str]],
+    title_id: str,
+    title: str,
+    avg: float,
+    avg_text: str,
+    log: bool = False,
 ) -> str:
     """Horizontal bars: label on the left, value inside the bar (or right of
-    it when the bar is short), and a dashed vertical line at the average."""
+    it when the bar is short), and the average as a red dashed line, the
+    page's accent colour, over bars in the secondary series colour. With
+    log=True the axis is logarithmic from 1, with gridlines at 1, 10, 100…,
+    so an average far below the leaders still sits clear of zero."""
     w, row, left = 560, 34, 210
-    h = row * len(items) + 30
+    axis = 22 if log else 0
+    h = row * len(items) + 30 + axis
     top = max(v for _, v, _ in items) or 1
     span = w - left - 12
+    if log:
+        hi = math.log10(max(top, 10))
+
+        def sx(v: float) -> float:
+            return span * math.log10(max(v, 1)) / hi
+    else:
+
+        def sx(v: float) -> float:
+            return span * v / top
+
     parts = [
         f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="{title_id}">',
         f'<title id="{title_id}">{e(title)}</title>',
     ]
+    if log:
+        k = 0
+        while 10**k <= top:
+            x = left + sx(10**k)
+            parts.append(
+                f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="22" y2="{h - axis}"/>'
+                f'<text class="tick" x="{x:.1f}" y="{h - 4}" text-anchor="middle">'
+                f"{num(10**k)}</text>"
+            )
+            k += 1
     for i, (label, v, text) in enumerate(items):
         y = 25 + i * row
-        bw = span * v / top
+        bw = sx(v)
         inside = bw > 70
         tx = left + bw - 8 if inside else left + bw + 6
         parts.append(
             f'<text class="tick" x="{left - 8}" y="{y + row / 2 + 5:.1f}" '
             f'text-anchor="end">{e(label)}</text>'
             f'<rect x="{left}" y="{y + 4}" width="{bw:.1f}" height="{row - 10}" '
-            'style="fill:var(--navy)"/>'
+            'style="fill:var(--f3)"/>'
             f'<text class="mval{" inv" if inside else ""}" x="{tx:.1f}" '
             f'y="{y + row / 2 + 5:.1f}" text-anchor="{"end" if inside else "start"}">{text}</text>'
         )
-    ax = left + span * avg / top
+    ax = left + sx(avg)
     parts.append(
-        f'<line class="ref" x1="{ax:.1f}" x2="{ax:.1f}" y1="18" y2="{h - 4}"/>'
-        f'<text class="tick" x="{ax:.1f}" y="13" text-anchor="middle">avg {avg_text}</text>'
+        f'<line x1="{ax:.1f}" x2="{ax:.1f}" y1="18" y2="{h - axis - 2}" '
+        'style="stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 4"/>'
+        f'<text class="mval" x="{ax:.1f}" y="13" text-anchor="middle" '
+        f'style="fill:var(--red)">avg {avg_text}</text>'
         "</svg>"
     )
     return "".join(parts)
@@ -190,6 +222,7 @@ def change_order_section(co: dict) -> str:
         "Contractors with the most change orders",
         co["contractor_avg_mods"],
         f"{co['contractor_avg_mods']:.0f}",
+        log=True,
     )
     buyer_bars = hbars(
         [(short(b["display"]), b["rate"], pct(b["rate"])) for b in leads["buyers"]],
@@ -245,7 +278,8 @@ So can bidders on these buyers' new tenders.</p>
         )
     }
 <div class="side">
-<figure><p class="fig-title">Contractors with the most change orders, {years[0]}–{years[-1]}</p>
+<figure><p class="fig-title">Contractors with the most change orders, {years[0]}–{years[-1]}
+(log scale)</p>
 {contractor_bars}</figure>
 <figure><p class="fig-title">Buyers whose contracts change most</p>
 {buyer_bars}
