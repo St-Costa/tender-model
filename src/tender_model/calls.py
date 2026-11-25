@@ -44,6 +44,9 @@ JUST_WON_DAYS = 60
 # the same tolerance as the colours on the page.
 RATE_MARGIN = 0.03
 BUSY_YEAR_WINS = 5
+# CPV 455: hire of construction machinery with operator. Inside division 45,
+# but an equipment rental, not a construction contract a lead would price.
+EQUIPMENT_HIRE_CPV = "455"
 
 # Strength of each angle, for ordering leads within a class.
 ANGLE_ORDER = [
@@ -260,3 +263,9 @@ def large_enough(values: list[float | None]) -> bool:
     n = len(known)
     median = known[n // 2] if n % 2 else (known[n // 2 - 1] + known[n // 2]) / 2
     return median >= MIN_MEDIAN_VALUE
+
+
+def works_contract(cpv: str | None) -> bool:
+    """Main CPV is construction work (division 45) and not equipment hire (455)."""
+    c = cpv or ""
+    return c.startswith("45") and not c.startswith(EQUIPMENT_HIRE_CPV)

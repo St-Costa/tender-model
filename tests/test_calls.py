@@ -7,6 +7,7 @@ from tender_model.calls import (
     times_avg,
     tone_vs_avg,
     win_rates,
+    works_contract,
 )
 
 
@@ -205,3 +206,13 @@ def test_large_enough_uses_the_median_and_ignores_missing():
     assert large_enough([40e6, 60e6])  # even count: mean of the middle two = 50
     assert not large_enough([None, None])
     assert not large_enough([])
+
+
+def test_works_contract_drops_equipment_hire():
+    # Regression: a machine-rental framework (CPV 45500000) made a lead hot.
+    assert works_contract("45210000")
+    assert works_contract("45000000")
+    assert not works_contract("45500000")
+    assert not works_contract("45510000")
+    assert not works_contract("71000000")
+    assert not works_contract(None)

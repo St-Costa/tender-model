@@ -404,7 +404,7 @@ def main() -> None:
                 buyer_wins.setdefault(f, Counter())[t["buyer"]] += 1
             else:
                 beaten_by.setdefault(f, Counter())[t["winner"]] += 1
-    new = [dict(t, buyer=t["buyer"]) for t in signal["tenders"]]
+    new = [dict(t, buyer=t["buyer"]) for t in signal["tenders"] if K.works_contract(t["cpv"])]
     ctx = {
         "new": new,
         "hist": hist,
