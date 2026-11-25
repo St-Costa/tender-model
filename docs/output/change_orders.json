@@ -2279,6 +2279,10 @@
         "deutsche_bahn": 0.4526
       },
       "as_of": "2026-11-24",
+      "averages": {
+        "recent_changes": 4.57,
+        "likely_share": 0.0928
+      },
       "rows": [
         {
           "key": "leonhard weiss|kg",
@@ -2428,21 +2432,21 @@
               "own_rate": true
             },
             {
-              "pub": "625286-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "group": "deutsche_bahn",
-              "rate": 0.4526,
-              "signed": "2026-08-19",
-              "end": "2032-12-10",
-              "own_rate": false
-            },
-            {
               "pub": "591508-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
               "group": "deutsche_bahn",
               "rate": 0.4526,
               "signed": "2026-08-19",
               "end": "2028-07-02",
+              "own_rate": false
+            },
+            {
+              "pub": "625286-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-19",
+              "end": "2032-12-10",
               "own_rate": false
             }
           ],

@@ -95,8 +95,31 @@ def month(iso: str | None) -> str:
     return f"{MONTHS[int(m) - 1]} '{y[2:]}"
 
 
+def tone_vs_avg(value: float, avg: float, relative: bool) -> str:
+    """Colour against the average lead, as in the call list: "good" above,
+    "bad" below, "" within 10% (counts) or 3 points (shares) of it. More
+    change orders make a better lead."""
+    diff = value / avg - 1 if relative and avg else value - avg
+    if abs(diff) < (0.10 if relative else 0.03):
+        return ""
+    return "good" if diff > 0 else "bad"
+
+
+def times_avg(value: float, avg: float) -> str:
+    """A count against the average, as in the call list: "3×", "0.6×", "~"."""
+    if not avg:
+        return "~"
+    r = value / avg
+    if abs(r - 1) < 0.10:
+        return "~"
+    if r == 0:
+        return "0×"
+    return f"{r:.0f}×" if r >= 2 else f"{r:.1f}×"
+
+
 def lead_rows(leads: dict) -> str:
     year = leads["recent_year"]
+    avg = leads["averages"]
     rows = []
     for r in leads["rows"]:
         items = []
@@ -109,10 +132,16 @@ def lead_rows(leads: dict) -> str:
                 f" · <b>{pct(c['rate'])}</b> contract changes</li>"
             )
         share = r["expected"] / r["open_contracts"] if r["open_contracts"] else 0
+        k1 = tone_vs_avg(r["recent_changes"], avg["recent_changes"], relative=True)
+        mult = times_avg(r["recent_changes"], avg["recent_changes"])
+        k2 = tone_vs_avg(share, avg["likely_share"], relative=False)
         why = (
-            f"<li><b>{num(r['recent_changes'])}</b> change orders in {year}</li>"
-            f"<li><b>{round(r['expected'])}/{r['open_contracts']}</b> ({pct(share)}) "
-            "open contracts likely to change</li>"
+            f"<li><b>{num(r['recent_changes'])}</b> change orders in {year} "
+            + (f'(<b class="{k1}">{mult}</b> avg)' if mult != "~" else "(≈ avg)")
+            + "</li>"
+            f"<li><b>{round(r['expected'])}/{r['open_contracts']}</b> "
+            f'(<b class="{k2}">{pct(share)}</b>) open contracts likely to change'
+            f'<sup class="avg">avg {pct(avg["likely_share"])}</sup></li>'
         )
         rows.append(
             f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
