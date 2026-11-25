@@ -16,7 +16,7 @@ import json
 import math
 from pathlib import Path
 
-from tender_model.radar import CAUSES
+from page_change_orders import change_order_section
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "docs" / "model"
@@ -295,210 +295,6 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem}
 """
 
 
-CAUSE_LABEL = {
-    "additional_works": "additional works",
-    "unforeseen": "unforeseen circumstances",
-    "unknown": "no reason code given",
-}
-
-
-def main_reason(causes: dict) -> str:
-    cause, n = max(causes.items(), key=lambda x: x[1])
-    share = n / sum(causes.values())
-    return f"{CAUSE_LABEL.get(cause, cause.replace('_', ' '))} ({share:.0%})"
-
-
-def growth_cell(c: dict) -> str:
-    if c.get("median_growth") is None:
-        return "–"
-    return f"{c['median_growth']:.1%} (n={c['growth_n']})"
-
-
-def firm_list(rows: list[dict]) -> str:
-    return "; ".join(
-        f"{e(r['display'])}, {r['modified']} of {num(r['awarded'])} against "
-        f"{pct(r['expected'], 1)} expected"
-        for r in rows
-    )
-
-
-def change_order_section(co: dict) -> str:
-    """Appendix on German change orders, from docs/output/change_orders.json."""
-    if not co:
-        return ""
-    ms = co.get("modification_share", {})
-    summary = ms.get("summary", {})
-    allr = ms.get("all_awards", {})
-    notable = ms.get("notable", [])
-    above = [r for r in notable if r["verdict"] == "above"]
-    below = sorted((r for r in notable if r["verdict"] == "below"), key=lambda r: -r["awarded"])
-    # The firm that looks most unusual at first sight but does not survive
-    # the correction: the reason the correction is there.
-    tested = [
-        r for r in ms.get("contractors", []) if r["verdict"] == "as_expected" and r["modified"] > 0
-    ]
-    near = min(tested, key=lambda r: r["p_value"]) if tested else None
-    near_text = (
-        f" {e(near['display'])}, at {near['modified']} of {num(near['awarded'])} against an "
-        f"expected {pct(near['expected'], 1)}, looks high but does not pass: with "
-        f"{num(summary.get('firms_tested', 0))} firms compared, a gap that size is not unusual."
-        if near
-        else ""
-    )
-    # A firm below its buyers can still carry many change orders, piled on
-    # a few contracts: say so with its own numbers when there is one.
-    by_key = {c["key"]: c for c in co["contractors"]}
-    heavy = [
-        (r, by_key[r["key"]])
-        for r in below
-        if by_key.get(r["key"], {}).get("mods_per_contract", 0) >= 5
-    ]
-    concentrated = (
-        f" Below does not mean few change orders: counting contracts of every year, "
-        f"{e(heavy[0][0]['display'])} has {heavy[0][1]['mods']} change orders on "
-        f"{heavy[0][1]['contracts']} contracts."
-        if heavy
-        else ""
-    )
-    tested_n = num(summary.get("firms_tested", 0))
-    phi = summary.get("dispersion", 1.0)
-    disp_text = (
-        f"widened because contracts move in groups (lots of one project, call-offs of one "
-        f"framework: counts vary {phi:.1f} times as much as independent contracts would)"
-        if phi > 1.05
-        else "checked for contracts moving in groups (lots of one project, call-offs of one "
-        "framework): with each buyer's own rate as the expectation, counts vary no more than "
-        "independent contracts would"
-    )
-    if above or below:
-        verdict_text = (
-            f"Allowing for the buyer and for chance, of the {tested_n} firms with at least "
-            f"{summary.get('min_awards')} contracts, {len(above)} stand out above and "
-            f"{len(below)} below. Above: {firm_list(above) or 'none'}. "
-            f"Below: {firm_list(below) or 'none'}. For the rest, the share is what the "
-            "buyer predicts, as far as these data can tell."
-        )
-    else:
-        verdict_text = (
-            f"Allowing for the buyer and for chance, none of the {tested_n} firms with at "
-            f"least {summary.get('min_awards')} contracts differs from what its buyers "
-            "predict: how often a contract is seen to change is a matter of who the buyer "
-            "is, not who the contractor is, as far as these data can tell."
-        )
-    sens = ms.get("sensitivity", [])
-    sens_text = (
-        " The answer is the same when "
-        + "; when ".join(e(v["variant"]) for v in sens)
-        + ("." if all(not v["flagged"] for v in sens) else ", except where noted in the data.")
-        if sens and all(not v["flagged"] for v in sens) == (not above and not below)
-        else ""
-    )
-    cells = {(c["year"], c["group"]): c for c in ms.get("by_award_year", [])}
-    year_rows = "".join(
-        f"<tr><td>{y}</td>"
-        + "".join(
-            f"<td>{pct(c['modified'] / c['awards'], 1)} "
-            f'<span class="muted">({num(c["modified"])} of {num(c["awards"])})</span></td>'
-            if (c := cells.get((y, g)))
-            else "<td>–</td>"
-            for g in ("deutsche_bahn", "other")
-        )
-        + "</tr>"
-        for y in sorted({y for y, _ in cells})
-    )
-    year_table = (
-        '<div class="scroll"><table class="compact"><thead><tr><th>Contracts awarded in</th>'
-        "<th>Deutsche Bahn</th><th>Other buyers</th></tr></thead>"
-        f"<tbody>{year_rows}</tbody></table></div>"
-        '<p class="muted">Share of contracts with at least one published change order, all '
-        "awards whether or not the winner is published. Recent contracts had less time to be "
-        "modified. The firm comparison below uses the "
-        f"{num(ms['awards_denominator'])} awards won by a single named firm.</p>"
-    )
-    share_rows = "".join(
-        f"<tr><td>{e(r['display'])}</td><td>{num(r['awarded'])}</td><td>{r['modified']}</td>"
-        f"<td>{pct(r['share_raw'], 1)}</td><td>{pct(r['expected'], 1)}</td>"
-        f"<td>{pct(r['ci95'][0], 1)}–{pct(r['ci95'][1], 1)}</td></tr>"
-        for r in ms.get("contractors", [])[:10]
-    )
-    share_head = (
-        '<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>'
-        "<th>Contracts won alone</th><th>With a change order</th><th>Share</th>"
-        "<th>Expected from its buyers</th><th>95% range</th></tr></thead><tbody>"
-    )
-    contractor_rows = "".join(
-        f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
-        f"<td>{c['mods_per_contract']}</td><td>{main_reason(c['causes'])}</td>"
-        f"<td>{growth_cell(c)}</td></tr>"
-        for c in co["contractors"][:10]
-    )
-    buyer_rows = "".join(
-        f"<tr><td>{e(b.get('display', b['buyer']))}</td><td>{b['contracts']}</td><td>{b['mods']}</td>"
-        f"<td>{main_reason(b['causes'])}</td><td>{growth_cell(b)}</td></tr>"
-        for b in co["buyers"][:8]
-    )
-    nodb_rows = "".join(
-        f"<tr><td>{e(c['display'])}</td><td>{c['contracts']}</td><td>{c['mods']}</td>"
-        f"<td>{main_reason(c['causes'])}</td><td>{growth_cell(c)}</td></tr>"
-        for c in co.get("contractors_no_db", [])[:8]
-    )
-    g = co.get("growth", {})
-    by_year = co.get("modifications_by_year", {})
-    year_list = ", ".join(f"{num(n)} in {y}" for y, n in by_year.items())
-    return f"""<p>Germany publishes its contract modifications on TED, each with the reason the
-buyer gives: {num(co.get("modifications_total", 0))} for construction ({year_list}). Companies
-of the Deutsche Bahn group publish {num(co.get("modifications_db", 0))} of them.</p>
-<p>Each modification links back to the contract it changes. Following those links,
-{num(co["modifications_usable"])} modifications reach the award of the original contract
-({num(co["contracts_modified"])} contracts, with the buyer checked on both notices).
-{num(co["unattributed_contractor"])} of them change contracts awarded to several firms at once,
-or with no winner published; they count for buyers but are not attributed to any firm.</p>
-
-<h3>Whose contracts get changed</h3>
-<p>Of {num(ms["awards_all"])} construction contracts awarded in
-{ms["award_years"][0]}–{ms["award_years"][-1]}, {num(sum(g["modified"] for g in allr.values()))}
-have a change order published by the end of {ms["modification_years"][-1]}. The buyer matters
-more than the firm: {pct(allr["deutsche_bahn"]["share"], 1)} of Deutsche Bahn contracts against
-{pct(allr["other"]["share"], 1)} for all other buyers, and buyers differ
-widely within both groups. A firm that works for buyers who publish modifications looks "often
-modified" whatever it does, so each firm is compared with the share its own buyers predict:
-for each of its contracts, how often that buyer's other contracts were modified.</p>
-{year_table}
-<p>{verdict_text}{concentrated}{near_text}{sens_text}</p>
-<p class="muted">"Stand out" means a binomial test against the expected share, {disp_text},
-kept only if it survives the correction for testing that many firms (Benjamini–Hochberg, 5%
-false discovery rate). Firms with fewer than {summary.get("min_awards")} contracts are shown but not
-tested: their range is too wide. The range is the exact 95% interval of the share. Firms with
-the most modified contracts:</p>
-{share_head}{share_rows}</tbody></table></div>
-
-<h3>How often, why, and by how much</h3>
-<p>{pct(co["contracts_single_mod"] / co["contracts_modified"])} of the changed contracts have
-a single change order, while the tenth with the most carry
-{pct(co.get("top_decile", {}).get("mod_share", 0))} of all change orders; {pct(co.get("top_decile", {}).get("db_share", 0))}
-of those contracts are Deutsche Bahn's. Where the amount can be read
-({num(g.get("growth_n", 0))} modifications: totals before and after in the older notices, the
-change or the new total in the newer ones), the median change adds
-{pct(g.get("median_growth") or 0, 1)} to the contract value. The tables below count every
-contract a change order reaches, whatever year it was awarded, so their counts are larger than
-those of the 2022–2025 awards above.</p>
-<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
-<th>Contracts changed</th><th>Change orders</th><th>Per contract</th><th>Main reason</th>
-<th>Median growth</th></tr></thead><tbody>{contractor_rows}</tbody></table></div>
-<div class="scroll"><table class="compact"><thead><tr><th>Buyer</th><th>Contracts changed</th>
-<th>Change orders</th><th>Main reason</th><th>Median growth</th></tr></thead>
-<tbody>{buyer_rows}</tbody></table></div>
-<p>Without Deutsche Bahn ({num(co.get("modifications_no_db", 0))} change orders), the firms
-with the most changed contracts:</p>
-<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
-<th>Contracts changed</th><th>Change orders</th><th>Main reason</th><th>Median growth</th></tr>
-</thead><tbody>{nodb_rows}</tbody></table></div>
-<p><b>For a sales team:</b> in Germany the buyer, not the contractor, decides how visible
-change orders are. Deutsche Bahn publishes them routinely, so its contractors are where
-change-order work can be seen and sized from public data; for most other buyers the public
-record shows little, which says more about publishing than about the work.</p>"""
-
-
 def main() -> None:
     val = load(MODEL / "validation.json")
     crowd = load(MODEL / "crowding.json")
@@ -548,14 +344,6 @@ def main() -> None:
         + f"<td>{pct(v['share_estimate_equals_winner'] or 0)}</td></tr>"
         for c, v in countries.items()
     )
-    cause_label = dict(CAUSES.values()) | {"unknown": "no reason code given"}
-    cause_rows = "".join(
-        f"<tr><td>{e(cause_label.get(c, c.replace('_', ' ')))}</td><td>{num(n)}</td></tr>"
-        for c, n in co.get("causes_all", {}).items()
-        if n >= 10
-    )
-    years = sorted(co.get("modifications_by_year", {}))
-    co_years = f"{years[0]}–{years[-1]}" if years else ""
     co_section = change_order_section(co)
     tenders = signal["tenders"]
 
@@ -679,11 +467,7 @@ in Spain; in the Netherlands, Poland and Sweden there are too few usable notices
 contract value copied after the award) are left out:
 {num(europe["excluded_estimate_equals_winner"])} of them.</p>
 
-<h2>Appendix: change orders in Germany</h2>
 {co_section}
-<p>By declared reason, {co_years}:</p>
-<table class="compact"><thead><tr><th>Reason given by the buyer</th><th>Count</th></tr></thead>
-<tbody>{cause_rows}</tbody></table>
 
 <h2>Limits</h2>
 <ul>
@@ -694,13 +478,9 @@ and who won, not prices.</li>
 a company that went bankrupt after that date is not caught.</li>
 <li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
 scenarios.</li>
-<li>German change orders: modifications published in {co_years} are in the data; a contract
-awarded late in the period had little time to be modified, so recent shares are lower. Buyers
-decide whether to publish a modification at all, so a low share is not evidence of few
-changes. The expected share comes from each buyer's other contracts; a buyer with few
-contracts borrows the rate of its group (Deutsche Bahn or other).</li>
-<li>German firms have no organisation number in the older notices; they are matched by name
-(checked by hand on samples, with one wrong merge found in 25: two firms named Weiss GmbH).</li>
+<li>German change orders: buyers decide whether to publish a change; recent contracts had less
+time to change.</li>
+<li>German contractors are matched by name; a hand check found one wrong merge in 25.</li>
 <li>Nothing here says whether a company would buy software.</li>
 </ul>
 
