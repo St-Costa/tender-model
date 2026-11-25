@@ -193,8 +193,9 @@ def main() -> None:
     # preserve it across rebuilds.
     try:
         old = json.loads(OUT.read_text())
-        if "modification_share" in old:
-            payload["modification_share"] = old["modification_share"]
+        for key in ("modification_share", "published_by_country"):
+            if key in old:
+                payload[key] = old[key]
     except FileNotFoundError:
         pass
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))

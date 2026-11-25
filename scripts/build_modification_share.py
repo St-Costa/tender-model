@@ -35,6 +35,35 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "output" / "change_orders.json"
 
 MIN_MATURE = 20  # a buyer is charted with at least this many mature contracts
+SHOWN = 3  # leads of each class on the page
+DATE_FILES = ("DEU-award-dates-2025.json", "DEU-award-dates-2026.json")
+
+
+def first_day(notice: dict, key: str) -> str | None:
+    """First date of a field, without time zone ("2026-11-13+01:00" -> "2026-11-13")."""
+    v = (api.vals(notice, key) or [None])[0]
+    return v[:10] if v else None
+
+
+def contract_dates() -> dict[str, dict]:
+    """Start, end and award decision of recent contracts (first lot's), by
+    canonical publication number; dates without time zone."""
+    out = {}
+    for fname in DATE_FILES:
+        if not (RAW / fname).exists():
+            continue
+        for a in api.load_raw(RAW / fname):
+            pub = canon_pub(a.get("publication-number"))
+            if not pub:
+                continue
+            out[pub] = {
+                "start": first_day(a, "contract-duration-start-date-lot"),
+                "end": first_day(a, "contract-duration-end-date-lot"),
+                "decided": first_day(a, "winner-decision-date"),
+            }
+    return out
+
+
 EFORMS_CORPORA = AWARD_FILES
 
 
@@ -132,7 +161,9 @@ def main() -> None:
         recent[merges.get(k, k)] += n
     award_info = {p: (p.split("-")[1], buyer_of[p], group[p]) for p in seen}
     rates, g_rates, n_mature = buyer_rates(award_info, reached, mature)
-    leads = contractor_leads(awarded, award_info, rates, open_, dict(recent))
+    dates = contract_dates()
+    as_of = max((d["decided"] for d in dates.values() if d.get("decided")), default=None)
+    leads = contractor_leads(awarded, award_info, rates, open_, dict(recent), dates, as_of)
     display = {r["key"]: r["display"] for r in rows}
     bname = {b: c.most_common(1)[0][0] for b, c in buyer_names.items()}
     for lead in leads:
@@ -198,7 +229,9 @@ def main() -> None:
             "recent_year": last,
             "classes": dict(classes),
             "group_rates": {g: round(v, 4) for g, v in g_rates.items()},
-            "rows": [x for x in leads if x["class"] != "cold"][:12],
+            "as_of": as_of,
+            "rows": [x for x in leads if x["class"] == "hot"][:SHOWN]
+            + [x for x in leads if x["class"] == "warm"][:SHOWN],
             "buyers": [
                 {"display": bname[b], "rate": round(rates[b], 4), "mature_awards": n_mature[b]}
                 for b in top_buyers

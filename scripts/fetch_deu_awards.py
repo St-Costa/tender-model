@@ -40,7 +40,28 @@ RANGES = {
 }
 
 
+# Contract dates of the recent awards (open contracts of the change-order
+# leads): kept apart so the 2025 corpus, also used by the Europe analysis,
+# is not re-downloaded with a different field list.
+DATE_FIELDS = [
+    "publication-number",
+    "winner-decision-date",
+    "contract-duration-start-date-lot",
+    "contract-duration-end-date-lot",
+]
+DATE_RANGES = {
+    "DEU-award-dates-2025.json": ("20250101", "20251231"),
+    "DEU-award-dates-2026.json": ("20260101", date.today().strftime("%Y%m%d")),
+}
+
+
 def main() -> None:
+    for fname, (date_from, date_to) in DATE_RANGES.items():
+        dest = RAW / fname
+        if not dest.exists():
+            q = api.build_award_query("DEU", date_from, date_to)
+            n = api.fetch_notices(q, dest, max_results=30000, fields=DATE_FIELDS)
+            print(f"wrote {dest} ({n} notices)")
     for fname, (date_from, date_to) in RANGES.items():
         dest = RAW / fname
         if dest.exists():

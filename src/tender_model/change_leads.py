@@ -8,7 +8,11 @@ forecast needs only the buyer:
   years of the window, so they had time to change) that got a change
   order, pulled toward its group's rate with the weight of PRIOR awards;
 - expected changes for a contractor: the sum of buyer rates over its OPEN
-  contracts (awarded in the last years of the window);
+  contracts (awarded in the last years of the window and not yet ended:
+  a finished contract gets no more change orders);
+- listed contracts: those with a high-change buyer (HIGH_RATE) first, most
+  recent start first; rates differ by a few points among Deutsche Bahn
+  units, so ordering by rate would put old contracts on top;
 - lead class, the same idea as the Swedish call list: hot = change orders
   already arriving (published in the latest year) and more expected on
   open contracts; warm = one of the two; cold = neither.
@@ -18,6 +22,7 @@ from __future__ import annotations
 
 PRIOR = 20.0
 TOP_CONTRACTS = 5  # open contracts listed per lead
+HIGH_RATE = 0.20  # a buyer that changes at least one contract in five
 HOT_EXPECTED = 1.0  # at least one open contract expected to change
 
 
@@ -69,20 +74,39 @@ def contractor_leads(
     rates: dict[str, float],
     open_years: set[str],
     recent: dict[str, int],
+    dates: dict[str, dict] | None = None,
+    as_of: str | None = None,
 ) -> list[dict]:
     """One row per contractor with open contracts or recent change orders:
     open contracts, expected changes on them, recent change orders, class,
     the buyer behind most of the expected changes, and the open contracts
     most likely to change (highest buyer rate, then most recent)."""
+    dates = dates or {}
+
+    def running(p: str) -> bool:
+        end = dates.get(p, {}).get("end")
+        return not (as_of and end and end < as_of)
+
+    def start(p: str) -> str:
+        d = dates.get(p, {})
+        return d.get("start") or d.get("decided") or ""
+
     rows = []
     for key in set(awarded) | set(recent):
-        open_pubs = [p for p in awarded.get(key, ()) if awards[p][0] in open_years]
+        open_pubs = [p for p in awarded.get(key, ()) if awards[p][0] in open_years and running(p)]
         per_buyer: dict[str, float] = {}
         for p in open_pubs:
             b = awards[p][1]
             per_buyer[b] = per_buyer.get(b, 0.0) + rates.get(b, 0.0)
         expected = sum(per_buyer.values())
-        likely = sorted(open_pubs, key=lambda p: (-rates.get(awards[p][1], 0.0), pub_order(p)))
+        likely = sorted(
+            open_pubs,
+            key=lambda p: (
+                rates.get(awards[p][1], 0.0) < HIGH_RATE,
+                -int(start(p).replace("-", "") or 0),
+                -rates.get(awards[p][1], 0.0),
+            ),
+        )
         r = recent.get(key, 0)
         if not open_pubs and not r:
             continue
@@ -98,7 +122,10 @@ def contractor_leads(
                     {
                         "pub": p,
                         "buyer": awards[p][1],
+                        "group": awards[p][2],
                         "rate": round(rates.get(awards[p][1], 0.0), 4),
+                        "start": start(p) or None,
+                        "end": dates.get(p, {}).get("end"),
                     }
                     for p in likely[:TOP_CONTRACTS]
                 ],
@@ -107,9 +134,3 @@ def contractor_leads(
     order = {"hot": 0, "warm": 1, "cold": 2}
     rows.sort(key=lambda x: (order[x["class"]], -x["expected"], -x["recent_changes"]))
     return rows
-
-
-def pub_order(pub: str) -> tuple[int, int]:
-    """Most recent publication first: later year, then higher number."""
-    num, year = pub.split("-")
-    return (-int(year), -int(num))

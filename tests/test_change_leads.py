@@ -51,14 +51,34 @@ def test_expected_changes_come_from_open_contracts_and_their_buyers():
     assert rows[0]["key"] == "a"
 
 
-def test_listed_contracts_are_the_likeliest_then_the_newest():
+def test_listed_contracts_high_change_buyers_first_then_newest():
+    # Rates differ by a few points among Deutsche Bahn units: ordering by
+    # rate put a 2019 contract above four of October 2026.
     awards = {
-        "5-2024": ("2024", "db", "deutsche_bahn"),
-        "9-2025": ("2025", "db", "deutsche_bahn"),
-        "7-2025": ("2025", "town", "other"),
+        "1-2025": ("2025", "netz", "deutsche_bahn"),
+        "2-2026": ("2026", "infrago", "deutsche_bahn"),
+        "3-2026": ("2026", "town", "other"),
+    }
+    dates = {
+        "1-2025": {"start": "2019-03-29"},
+        "2-2026": {"start": "2026-10-13"},
+        "3-2026": {"start": "2026-11-01"},
     }
     rows = contractor_leads(
-        {"a": set(awards)}, awards, {"db": 0.4, "town": 0.02}, {"2024", "2025"}, {}
+        {"a": set(awards)},
+        awards,
+        {"netz": 0.49, "infrago": 0.45, "town": 0.02},
+        {"2025", "2026"},
+        {},
+        dates,
     )
-    assert [c["pub"] for c in rows[0]["contracts"]] == ["9-2025", "5-2024", "7-2025"]
-    assert rows[0]["contracts"][0]["rate"] == 0.4
+    assert [c["pub"] for c in rows[0]["contracts"]] == ["2-2026", "1-2025", "3-2026"]
+
+
+def test_finished_contracts_are_not_open():
+    awards = {"1-2025": ("2025", "db", "deutsche_bahn"), "2-2026": ("2026", "db", "deutsche_bahn")}
+    dates = {"1-2025": {"end": "2025-12-31"}, "2-2026": {"end": "2027-06-30"}}
+    rows = contractor_leads(
+        {"a": set(awards)}, awards, {"db": 0.5}, {"2025", "2026"}, {}, dates, "2026-11-20"
+    )
+    assert rows[0]["open_contracts"] == 1 and rows[0]["expected"] == 0.5

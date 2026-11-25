@@ -27,7 +27,7 @@ uv run python scripts/download_change_orders.py          # missing originals (fo
 uv run python scripts/parse_change_orders.py             # → data/raw/change_orders_parsed.json (stops on failed checks)
 uv run python scripts/build_change_orders.py             # → docs/output/change_orders.json, change-orders/
 uv run python scripts/build_modification_share.py        # share modified per firm against its buyers → change_orders.json
-uv run python scripts/fetch_lead_contracts.py           # dates and titles of listed lead contracts, change orders per country → change_orders.json
+uv run python scripts/fetch_publication_counts.py       # awards and change orders published by Germany and Sweden → change_orders.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
