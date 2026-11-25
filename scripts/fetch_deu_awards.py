@@ -5,11 +5,12 @@ from 25 October 2023) need the search API, which returns their winners.
 Mirrors the DEU-awards-2025.json corpus (sequential, 1.5 s pause); existing
 files are kept.
 Usage: uv run python scripts/fetch_deu_awards.py
-Writes data/raw/DEU-awards-2023q4.json and DEU-awards-2024.json.
+Writes data/raw/DEU-awards-*.json (2023q4 to the current year, which runs to today).
 """
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 from tender_model import ted_api as api
@@ -34,6 +35,8 @@ FIELDS = [
 RANGES = {
     "DEU-awards-2023q4.json": ("20231001", "20231231"),
     "DEU-awards-2024.json": ("20240101", "20241231"),
+    "DEU-awards-2025.json": ("20250101", "20251231"),
+    "DEU-awards-2026.json": ("20260101", date.today().strftime("%Y%m%d")),
 }
 
 

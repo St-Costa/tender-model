@@ -33,6 +33,7 @@ from tender_model.change_value import (
 )
 from tender_model.de_amounts import extract_amounts, text_growth
 from tender_model.de_buyers import buyer_grade
+from tender_model.de_corpora import AWARD_FILES, MODIF_FILES
 from tender_model.de_identity import company_key, is_placeholder_name, normalize_de_name
 from tender_model.eforms_original import api_form, is_eforms_xml, notice_type, resolve_award
 from tender_model.old_award import follow_old, parse_old_award
@@ -67,11 +68,7 @@ def tenders_of(notice: dict) -> int | None:
 
 
 def main() -> None:
-    mods = {
-        m.get("publication-number"): m
-        for f in ("DEU-modif-2023q4.json", "DEU-modif-2024.json", "DEU-modif-2025.json")
-        for m in api.load_raw(RAW / f)
-    }
+    mods = {m.get("publication-number"): m for f in MODIF_FILES for m in api.load_raw(RAW / f)}
     f20 = {m["pub"]: m for m in json.loads((RAW / "deu_f20_mods.json").read_text()) if m["pub"]}
     links = json.loads((RAW / "change_orders_links.json").read_text())
     eforms = (
@@ -82,7 +79,7 @@ def main() -> None:
     # Every eForms notice known locally: the award corpora first, then the
     # notices fetched for the links (contract notices, earlier modifications).
     notices: dict[str, dict] = {}
-    for fname in ("DEU-awards-2023q4.json", "DEU-awards-2024.json", "DEU-awards-2025.json"):
+    for fname in AWARD_FILES:
         for a in api.load_raw(RAW / fname):
             notices[a.get("publication-number")] = a
     for pub_, n in eforms.items():

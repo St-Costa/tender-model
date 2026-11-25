@@ -22,6 +22,7 @@ from tender_model.change_checks import check_share
 from tender_model.change_leads import buyer_rates, contractor_leads
 from tender_model.change_share import canon_pub, share_table, sole_winner
 from tender_model.de_buyers import SAME_BUYER, buyer_group, buyer_key
+from tender_model.de_corpora import AWARD_FILES, YEARS
 from tender_model.de_identity import (
     company_key,
     is_placeholder_name,
@@ -33,9 +34,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "output" / "change_orders.json"
 
-YEARS = ("2022", "2023", "2024", "2025")
 MIN_MATURE = 20  # a buyer is charted with at least this many mature contracts
-EFORMS_CORPORA = ("DEU-awards-2023q4.json", "DEU-awards-2024.json", "DEU-awards-2025.json")
+EFORMS_CORPORA = AWARD_FILES
 
 
 def key_of(name: str) -> tuple[str, bool]:

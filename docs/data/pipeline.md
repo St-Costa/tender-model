@@ -20,8 +20,8 @@ uv run python scripts/build_accounts.py                  # → docs/output/accou
 uv run python scripts/build_radar.py                     # → docs/output/radar.json
 uv run python scripts/bulk_download.py                   # monthly packs 2022-2023 → data/raw/bulk/ (≈ 5 GB)
 uv run python scripts/build_denominator.py               # bulk scan: awards → deu_denominator.json, F20 modifications → deu_f20_mods.json, award XMLs → xml_de/
-uv run python scripts/fetch_deu_awards.py                # eForms awards Oct 2023-2024 → data/raw/DEU-awards-*.json
-uv run python scripts/fetch_deu_modifs.py                # eForms modifications Oct 2023-2024 → data/raw/DEU-modif-*.json
+uv run python scripts/fetch_deu_awards.py                # eForms awards Oct 2023 to today → data/raw/DEU-awards-*.json (files listed in tender_model.de_corpora)
+uv run python scripts/fetch_deu_modifs.py                # eForms modifications Oct 2023 to today → data/raw/DEU-modif-*.json
 uv run python scripts/resolve_change_orders.py           # links of every modification → data/raw/change_orders_links.json
 uv run python scripts/download_change_orders.py          # missing originals (follows links to the award)
 uv run python scripts/parse_change_orders.py             # → data/raw/change_orders_parsed.json (stops on failed checks)

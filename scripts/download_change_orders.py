@@ -22,6 +22,7 @@ import urllib.request
 from pathlib import Path
 
 from tender_model import ted_api as api
+from tender_model.de_corpora import AWARD_FILES
 from tender_model.eforms_original import AWARD_TYPES, UUID, api_form, is_eforms_xml, notice_type
 from tender_model.radar import prev_links
 
@@ -122,7 +123,6 @@ def main() -> None:
     eforms: dict = {}
     if EFORMS_OUT.exists():
         eforms = json.loads(EFORMS_OUT.read_text())
-    have_2025 = {a.get("publication-number") for a in api.load_raw(RAW / "DEU-awards-2025.json")}
 
     for i, pub in enumerate(old):
         dest = XML_DIR / f"{pub}.xml"
@@ -143,11 +143,7 @@ def main() -> None:
     # to reach the award: earlier modifications and procedure awards.
     eforms_pubs = list(new) + [p for p in old if is_eforms_xml_file(XML_DIR / f"{p}.xml")]
     print(f"eForms originals: {len(eforms_pubs)} ({len(eforms_pubs) - len(new)} from 2023)")
-    corpora = {p for p in have_2025} | {
-        a.get("publication-number")
-        for f in ("DEU-awards-2023q4.json", "DEU-awards-2024.json")
-        for a in api.load_raw(RAW / f)
-    }
+    corpora = {a.get("publication-number") for f in AWARD_FILES for a in api.load_raw(RAW / f)}
     uuid_map: dict = json.loads(UUID_OUT.read_text()) if UUID_OUT.exists() else {}
     for r in rows:
         if r.get("kind") == "uuid" and r.get("resolved"):

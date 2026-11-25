@@ -6,12 +6,13 @@ are read from the monthly bulk packs instead (scripts/parse_f20.py).
 Sequential, 1.5 s pause; existing files are kept.
 
 Usage: uv run python scripts/fetch_deu_modifs.py
-Writes data/raw/DEU-modif-2023q4.json and DEU-modif-2024.json
-(DEU-modif-2025.json comes from the main data download).
+Writes data/raw/DEU-modif-*.json (2023q4 to the current year, which runs
+to today).
 """
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 from tender_model import ted_api as api
@@ -22,6 +23,8 @@ RAW = ROOT / "data" / "raw"
 RANGES = {
     "DEU-modif-2023q4.json": ("20231025", "20231231"),
     "DEU-modif-2024.json": ("20240101", "20241231"),
+    "DEU-modif-2025.json": ("20250101", "20251231"),
+    "DEU-modif-2026.json": ("20260101", date.today().strftime("%Y%m%d")),
 }
 
 

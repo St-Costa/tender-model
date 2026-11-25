@@ -27,6 +27,7 @@ import time
 from pathlib import Path
 
 from tender_model import ted_api as api
+from tender_model.de_corpora import MODIF_FILES
 from tender_model.radar import prev_links
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,7 +68,7 @@ def resolve_uuid(uuid: str) -> str | None:
     return None
 
 
-EFORMS_MODS = ("DEU-modif-2023q4.json", "DEU-modif-2024.json", "DEU-modif-2025.json")
+EFORMS_MODS = MODIF_FILES
 
 
 def main() -> None:
