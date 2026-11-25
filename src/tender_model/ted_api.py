@@ -67,6 +67,29 @@ MODIF_QUERY = (
 )
 
 
+CN_QUERY = (
+    "classification-cpv=45* AND notice-type in (cn-standard, cn-social, cn-desg)"
+    " AND buyer-country={country} AND publication-date>={date_from} AND publication-date<={date_to}"
+)
+# Contract notices and their corrections (a correction is a new version of
+# the notice with a change reason code; see scripts/fetch_deu_corrections.py).
+CN_FIELDS = [
+    "publication-number",
+    "publication-date",
+    "procedure-identifier",
+    "buyer-name",
+    "change-reason-code",
+    "change-procurement-documents",
+    "change-description",
+    "change-reason-description",
+]
+
+
+def build_cn_query(country: str, date_from: str, date_to: str) -> str:
+    """Expert-syntax query for construction contract notices, every version."""
+    return CN_QUERY.format(country=country, date_from=date_from, date_to=date_to)
+
+
 def build_award_query(country: str, date_from: str, date_to: str) -> str:
     """Expert-syntax query for construction award notices (see docs/data/ted.md)."""
     return AWARD_QUERY.format(country=country, date_from=date_from, date_to=date_to)

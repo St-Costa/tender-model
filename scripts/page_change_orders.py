@@ -234,7 +234,7 @@ def change_order_section(co: dict) -> str:
         else f"<b>Yes</b> for {len(differs)} contractors."
     )
     return f"""<header class="part" id="change-orders">
-<p class="kicker">Part 3 of 3</p>
+<p class="kicker">Part 3 of 4</p>
 <h1>Change orders for lead classification</h1></header>
 <h2>1. Buyers with frequent contract changes (Germany)</h2>
 <p class="say">German buyers publish changes to their construction contracts.<br>

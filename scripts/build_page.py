@@ -20,6 +20,7 @@ import math
 from pathlib import Path
 
 from page_change_orders import change_order_section
+from page_corrections import corrections_section
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "docs" / "model"
@@ -577,9 +578,9 @@ def math_(body: str) -> str:
 
 
 def part(n: int, title: str, anchor: str) -> str:
-    """Opening band of one of the page's three parts."""
+    """Opening band of one of the page's four parts."""
     return (
-        f'<header class="part" id="{anchor}"><p class="kicker">Part {n} of 3</p>'
+        f'<header class="part" id="{anchor}"><p class="kicker">Part {n} of 4</p>'
         f"<h1>{title}</h1></header>"
     )
 
@@ -1072,6 +1073,8 @@ def main() -> None:
         co = load(OUTPUT / "change_orders.json")
     except FileNotFoundError:
         co = {}
+    tc_path = OUTPUT / "corrections.json"  # load() exits on a missing file
+    tc = load(tc_path) if tc_path.exists() else {}
 
     market = acc["market"]
     base = acc["scenarios"]["base"]
@@ -1147,6 +1150,7 @@ def main() -> None:
     # The page is a quick read: the first three leads of each class, in list order.
     shown = [c for k in ("hot", "warm", "cold") for c in [x for x in leads if x["class"] == k][:3]]
     co_section = change_order_section(co)
+    tc_section = corrections_section(tc)
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -1397,6 +1401,8 @@ bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 the losing bids on 
 </div>
 
 {co_section}
+
+{tc_section}
 
 </main>
 <script>

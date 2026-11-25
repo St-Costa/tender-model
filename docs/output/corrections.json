@@ -1,0 +1,123 @@
+{
+  "tenders": 52508,
+  "corrections": 9526,
+  "tenders_corrected": 6909,
+  "share_corrected": 0.1316,
+  "share_corrected_db": 0.5336,
+  "share_corrected_other": 0.1223,
+  "docs_changed": 1554,
+  "with_text": 7847,
+  "topics": [
+    {
+      "topic": "deadline",
+      "corrections": 5377
+    },
+    {
+      "topic": "bill of quantities",
+      "corrections": 1443
+    },
+    {
+      "topic": "contract terms",
+      "corrections": 457
+    },
+    {
+      "topic": "drawings",
+      "corrections": 199
+    },
+    {
+      "topic": "bidder questions",
+      "corrections": 957
+    },
+    {
+      "topic": "qualification",
+      "corrections": 433
+    }
+  ],
+  "buyers_min_tenders": 20,
+  "buyers": [
+    {
+      "buyer": "stadt harsewinkel zentrale vergabestelle",
+      "display": "Stadt Harsewinkel Zentrale Vergabestelle",
+      "tenders": 33,
+      "corrected": 33,
+      "share": 1.0
+    },
+    {
+      "buyer": "gemeinde michendorf die bürgermeisterin",
+      "display": "Gemeinde Michendorf, Die Bürgermeisterin",
+      "tenders": 38,
+      "corrected": 27,
+      "share": 0.7105
+    },
+    {
+      "buyer": "hochsauerlandkreis",
+      "display": "Hochsauerlandkreis",
+      "tenders": 36,
+      "corrected": 24,
+      "share": 0.6667
+    },
+    {
+      "buyer": "barmer beschaffung und vergabe",
+      "display": "BARMER Beschaffung und Vergabe",
+      "tenders": 21,
+      "corrected": 14,
+      "share": 0.6667
+    },
+    {
+      "buyer": "stadt spremberg vergabestelle",
+      "display": "Stadt Spremberg - Vergabestelle",
+      "tenders": 21,
+      "corrected": 13,
+      "share": 0.619
+    },
+    {
+      "buyer": "gemeinde ahorn",
+      "display": "Gemeinde Ahorn",
+      "tenders": 22,
+      "corrected": 13,
+      "share": 0.5909
+    },
+    {
+      "buyer": "rtw planungsgesellschaft mbh",
+      "display": "RTW Planungsgesellschaft mbH",
+      "tenders": 29,
+      "corrected": 17,
+      "share": 0.5862
+    },
+    {
+      "buyer": "gottfried wilhelm leibniz universität hannover stiftung öffentlichen rechts dezernat 3 gebäudemanagement sachgebiet 36 vergabe und vertragswesen",
+      "display": "Gottfried Wilhelm Leibniz Universität Hannover Stiftung Öffentlichen Rechts/ Dezernat 3, Gebäudemanagement Sachgebiet 36 Vergabe- und Vertragswesen",
+      "tenders": 34,
+      "corrected": 19,
+      "share": 0.5588
+    }
+  ],
+  "period": "2025–2026",
+  "change_order_buyers": [
+    {
+      "display": "DB Netz AG (Bukr 16)",
+      "change_rate": 0.4868,
+      "tenders": 14,
+      "share_corrected": 0.3571
+    },
+    {
+      "display": "Stadt Mülheim an der Ruhr",
+      "change_rate": 0.3346,
+      "tenders": 35,
+      "share_corrected": 0.1143
+    },
+    {
+      "display": "ProPotsdam GmbH",
+      "change_rate": 0.301,
+      "tenders": 12,
+      "share_corrected": 0.5833
+    },
+    {
+      "display": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+      "change_rate": 0.2261,
+      "tenders": 266,
+      "share_corrected": 0.2707
+    }
+  ],
+  "change_order_buyers_charted": 8
+}

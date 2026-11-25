@@ -30,6 +30,8 @@ uv run python scripts/parse_change_orders.py             # → data/raw/change_o
 uv run python scripts/build_change_orders.py             # → docs/output/change_orders.json, change-orders/
 uv run python scripts/build_modification_share.py        # share modified per firm against its buyers → change_orders.json
 uv run python scripts/fetch_publication_counts.py       # awards and change orders published by Germany and Sweden → change_orders.json
+uv run python scripts/fetch_deu_corrections.py           # German contract notices, every version → data/raw/DEU-cn-*.json
+uv run python scripts/build_corrections.py               # → docs/output/corrections.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/fit_propensity.py                  # → docs/model/propensity.json
 uv run python scripts/run_propensity_candidates.py       # → docs/model/propensity_candidates.json (Test 4)
@@ -38,8 +40,8 @@ uv run python scripts/build_call_list.py                 # → docs/output/call_
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
 
-Only the first two steps, the two forward tests and the weekly signal touch
-the network. Everything else reads `data/`.
+Only the first two steps, the two forward tests, the weekly signal and
+`fetch_deu_corrections.py` touch the network. Everything else reads `data/`.
 
 ## Layout
 
