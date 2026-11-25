@@ -571,6 +571,14 @@ def math_(body: str) -> str:
     return f'<math display="block" class="eq">{body}</math>'
 
 
+def part(n: int, title: str, anchor: str) -> str:
+    """Opening band of one of the page's three parts."""
+    return (
+        f'<header class="part" id="{anchor}"><p class="kicker">Part {n} of 3</p>'
+        f"<h1>{title}</h1></header>"
+    )
+
+
 def steps(*cards: tuple[str, str], numbered: bool = True) -> str:
     """One card per work step, numbered and joined by connectors."""
     parts = []
@@ -822,6 +830,16 @@ font-size:.95rem}
 .bar .mark{width:13px;height:13px;background:var(--red);transform:skewY(-20deg)}
 .bar .week{margin-left:auto;color:var(--muted);text-align:right}
 .title{padding:36px 22px 25px;border-bottom:1px solid var(--line)}
+.kicker{font-family:Tektur,Geist,sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.08em;
+text-transform:uppercase;color:var(--red);margin:0 0 9px}
+.title p.kicker{font-size:.8rem;color:var(--red);margin:0 0 9px}
+.part{margin:0 -22px;padding:58px 22px 29px;border-top:3px solid var(--navy);background:var(--cream)}
+.part h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.05;margin:0 0 11px;font-weight:600;
+letter-spacing:-.01em}
+.part p{margin:0;max-width:810px;font-size:1.08rem;color:var(--muted)}
+.part p.kicker{font-size:.8rem;color:var(--red);margin:0 0 9px}
+.part + h2{border-top:0}
+.frame > .part{margin:0}.frame > .part + .title{padding-top:25px}
 .title h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;margin:0 0 13px;font-weight:600;
 letter-spacing:-.01em}
 .title p.one{white-space:nowrap;overflow-wrap:normal;max-width:none}
@@ -913,7 +931,7 @@ table.leads td.lead{display:inline-block;margin-right:7px}
 table.leads td[data-label]::before{content:attr(data-label);display:block;font-family:Tektur,sans-serif;
 font-size:.72rem;color:var(--quiet);text-transform:uppercase;letter-spacing:.05em;margin-top:5px}
 .title,.list,.bar{padding-left:14px;padding-right:14px}main{padding:0 14px 43px}
-h2{margin:0 -16px 9px;padding:22px 14px 0}}
+h2{margin:0 -16px 9px;padding:22px 14px 0}.part{margin:0 -14px;padding:43px 14px 22px}}
 
 table.leads tr.row{cursor:pointer}
 table.leads tr.row:hover td{background:var(--paper)}
@@ -1140,8 +1158,8 @@ def main() -> None:
         e(short_date(signal["to"]))
     }</span></header>
 
+{part(1, "Lead classification", "leads")}
 <section class="title">
-<h1>Lead classification</h1>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Just won · long shot · known buyer (on a new tender they will likely bid on)</dd>
 <dt><span class="badge warm">Warm</span></dt><dd>Good odds ahead · winning less this year · busy year · many lost bids · high volume</dd>
@@ -1160,14 +1178,15 @@ def main() -> None:
 </div>
 
 <main>
-<h2 id="why">Why these companies</h2>
+{part(2, "How the lead list was built", "method")}
+<h2 id="why">1. Why these companies</h2>
 <p>Sweden publishes every bidder (72% of notices; other EU countries 8% or less), and
 Brickanta is based in Stockholm.<br>
 Data: <a href="https://docs.ted.europa.eu/api/latest/index.html">TED API</a>,
 {e(market["period"])}.</p>
 {funnel(funnel_counts, market)}
 
-<h2>1. Predicting the winner</h2>
+<h2>2. Predicting the winner</h2>
 <p class="say">Past wins do not predict the next win.<br>No model beats random: with n bidders,
 each has a ~1/n chance of winning.</p>
 {
@@ -1205,7 +1224,7 @@ each has a ~1/n chance of winning.</p>
 {model_bars(models)}</figure>
 </div>
 
-<h2>2. Forecasting the number of bids in a tender</h2>
+<h2>3. Forecasting the number of bids in a tender</h2>
 <p class="say">Contractors lose money bidding on crowded tenders.<br>With n bidders the win
 chance is ~1/n, so knowing n tells a contractor if a bid pays.<br>n can be forecast the day a
 tender is published.</p>
@@ -1285,7 +1304,7 @@ tender is published.</p>
 </div>
 </div>
 
-<h2>3. Predicting who will bid</h2>
+<h2>4. Predicting who will bid</h2>
 <p class="say">To detect if a lead will bid on a new tender, I trained a model to predict the
 <i>bidding chance</i>.<br>It ranks the real bidder above a non-bidder
 {round(prop["test"]["auc_table"] * 10)} times in 10.</p>
@@ -1323,7 +1342,7 @@ tender is published.</p>
 table (Jul-Nov 2026)</p>
 {dot_bars(dots, base_rate)}</figure>
 
-<h2>4. What crowded tenders cost contractors</h2>
+<h2>5. Extending to the EU: what crowded tenders cost contractors</h2>
 <p class="say">The lead classification approach was built on Sweden, but can be replicated
 across Europe.<br>For example: {top_countries} put {top_share_lo:.0%}-{top_share_hi:.0%} of their
 bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 those bids lost about

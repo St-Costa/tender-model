@@ -236,7 +236,10 @@ def change_order_section(co: dict) -> str:
         if not differs
         else f"<b>Yes</b> for {len(differs)} contractors."
     )
-    return f"""<h2>Change orders for lead classification</h2>
+    return f"""<header class="part" id="change-orders">
+<p class="kicker">Part 3 of 3</p>
+<h1>Change orders for lead classification</h1></header>
+<h2>1. Buyers with frequent contract changes (Germany)</h2>
 <p class="say">German buyers publish changes to their construction contracts.<br>
 Contractors winning contracts from buyers that often change them can be leads for Brickanta.<br>
 So can bidders on these buyers' new tenders.</p>
@@ -271,7 +274,9 @@ So can bidders on these buyers' new tenders.</p>
 {buyer_bars}
 </figure>
 </div>
-<h3>Lead classification on German change orders</h3>
+<h2>2. Lead classification based on change orders (Germany)</h2>
+<p class="say">The method above, applied to German contractors: the same Hot / Warm classes as
+the Part 1 table, scored on change orders.</p>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Already handling change orders
 ({leads["recent_year"]}) + open contracts likely to change</dd>
