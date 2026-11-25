@@ -119,5 +119,164 @@
       "share_corrected": 0.2707
     }
   ],
-  "change_order_buyers_charted": 8
+  "change_order_buyers_charted": 8,
+  "leads": {
+    "as_of": "2026-11-25",
+    "recent_days": 30,
+    "classes": {
+      "hot": 490,
+      "warm": 2448
+    },
+    "averages": {
+      "won_corrected": 0.59,
+      "open_now": 0.99
+    },
+    "tenders_doc_corrected": 2501,
+    "doc_share": 0.0476,
+    "open_corrected": 78,
+    "rows": [
+      {
+        "key": "strabag|ag",
+        "won": 176,
+        "won_corrected": 15,
+        "open_now": 9,
+        "class": "hot",
+        "open": [
+          {
+            "pub": "814783-2026",
+            "buyer": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale, Zentralstelle Vergabe- und Vertragsmanagement",
+            "title": "Hochschule der Sächs. Polizei (FH) Rothenburg - BA 03 Trainingszentrum",
+            "corrected": "2026-11-24",
+            "deadline": "2026-12-15",
+            "topics": [
+              "contract terms"
+            ]
+          },
+          {
+            "pub": "816937-2026",
+            "buyer": "Stadt Leipzig",
+            "title": "Oberschule Zum Wäldchen 4, Modernisierung + Neubau, Los 311 Gussasphaltestricharbeiten",
+            "corrected": "2026-11-24",
+            "deadline": "2026-12-07",
+            "topics": [
+              "bill of quantities"
+            ]
+          },
+          {
+            "pub": "809808-2026",
+            "buyer": "Bau- und Liegenschaftsbetrieb NRW Köln",
+            "title": "BLB NRW Köln / Technische Hochschule Köln, Campus Deutz, Neubau Gebäude E+P2, Systemparkhaus",
+            "corrected": "2026-11-20",
+            "deadline": "2026-12-07",
+            "topics": []
+          },
+          {
+            "pub": "805082-2026",
+            "buyer": "Stadtwerke München GmbH",
+            "title": "SV-MSI-261019-004 - Neubau Betriebshofzulaufstrecke Ständlerstraße, Fahrleitung",
+            "corrected": "2026-11-19",
+            "deadline": "2026-12-03",
+            "topics": []
+          }
+        ],
+        "display": "STRABAG AG"
+      },
+      {
+        "key": "leonhard weiss|kg",
+        "won": 99,
+        "won_corrected": 11,
+        "open_now": 6,
+        "class": "hot",
+        "open": [
+          {
+            "pub": "814783-2026",
+            "buyer": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale, Zentralstelle Vergabe- und Vertragsmanagement",
+            "title": "Hochschule der Sächs. Polizei (FH) Rothenburg - BA 03 Trainingszentrum",
+            "corrected": "2026-11-24",
+            "deadline": "2026-12-15",
+            "topics": [
+              "contract terms"
+            ]
+          },
+          {
+            "pub": "812850-2026",
+            "buyer": "SBH | Schulbau Hamburg",
+            "title": "Leuschnerstraße 13 - Maler",
+            "corrected": "2026-11-23",
+            "deadline": "2026-12-09",
+            "topics": [
+              "bill of quantities"
+            ]
+          },
+          {
+            "pub": "809808-2026",
+            "buyer": "Bau- und Liegenschaftsbetrieb NRW Köln",
+            "title": "BLB NRW Köln / Technische Hochschule Köln, Campus Deutz, Neubau Gebäude E+P2, Systemparkhaus",
+            "corrected": "2026-11-20",
+            "deadline": "2026-12-07",
+            "topics": []
+          },
+          {
+            "pub": "804910-2026",
+            "buyer": "Stadt Brühl - Der Bürgermeister",
+            "title": "Neubau Feuer- und Rettungswache_Metallbauarbeiten II - Fenster + Türen",
+            "corrected": "2026-11-19",
+            "deadline": "2026-12-09",
+            "topics": [
+              "bill of quantities",
+              "drawings"
+            ]
+          }
+        ],
+        "display": "LEONHARD WEISS GmbH & Co. KG"
+      },
+      {
+        "key": "spitzke|se",
+        "won": 36,
+        "won_corrected": 10,
+        "open_now": 1,
+        "class": "hot",
+        "open": [
+          {
+            "pub": "761379-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "Ern. Krbw Scharnhorst (2132/10,825) & EÜ Flughafenstraße (2132/11,134)",
+            "corrected": "2026-11-03",
+            "deadline": "2026-12-01",
+            "topics": [
+              "bill of quantities"
+            ]
+          }
+        ],
+        "display": "SPITZKE SE"
+      },
+      {
+        "key": "bickhardt bau|se",
+        "won": 33,
+        "won_corrected": 6,
+        "open_now": 0,
+        "class": "warm",
+        "open": [],
+        "display": "Bickhardt Bau SE"
+      },
+      {
+        "key": "gebrueder peters gebaeudetechnik|se",
+        "won": 37,
+        "won_corrected": 4,
+        "open_now": 0,
+        "class": "warm",
+        "open": [],
+        "display": "Gebrüder Peters Gebäudetechnik SE"
+      },
+      {
+        "key": "boetker metall + glas|kg",
+        "won": 11,
+        "won_corrected": 4,
+        "open_now": 0,
+        "class": "warm",
+        "open": [],
+        "display": "Boetker Metall + Glas GmbH & Co. KG"
+      }
+    ]
+  }
 }

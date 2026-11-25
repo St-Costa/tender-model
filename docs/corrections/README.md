@@ -1,7 +1,8 @@
 # Tender corrections (Germany)
 
 Part 4 of the page: which German buyers correct their construction tenders
-while bidding is open, and what the corrections change.
+while bidding is open, what the corrections change, and the contractors
+this makes leads.
 
 ## What it measures
 
@@ -26,6 +27,23 @@ orders after signing (Part 3) are checked against the average share.
   mention several topics, and many carry no text (they still count as
   corrections, without a topic).
 - Buyers are charted with at least 20 tenders.
+
+## Leads
+
+The contractors that win these tenders, in the same classes as the
+change-order leads (Part 3):
+
+- **known problem:** tenders they won (2025-2026) whose documents were
+  corrected during bidding. A document correction is one flagged by the
+  buyer as changing the documents, or whose text names the bill of
+  quantities, the contract, drawings or qualification; a moved deadline
+  alone is not one. Shown as a share of the tenders they won, against the
+  share over all tenders (a count alone favours the biggest firms);
+- **now:** an open tender of a buyer they won from, with a document
+  correction in the last 30 days and at least 5 days left before the
+  deadline;
+- Hot = both, Warm = one. Winners are grouped with the German company
+  identity rules of the change-order section (`de_identity`).
 
 ## How to run
 

@@ -85,6 +85,18 @@ CN_FIELDS = [
 ]
 
 
+# Awards linked to their procedure, for the winners of corrected tenders.
+AWARD_PROC_FIELDS = [
+    "publication-number",
+    "procedure-identifier",
+    "buyer-name",
+    "winner-name",
+    "winner-decision-date",
+]
+# Recent versions with the deadline and title, for tenders still open.
+OPEN_FIELDS = CN_FIELDS + ["deadline-receipt-tender-date-lot", "title-proc"]
+
+
 def build_cn_query(country: str, date_from: str, date_to: str) -> str:
     """Expert-syntax query for construction contract notices, every version."""
     return CN_QUERY.format(country=country, date_from=date_from, date_to=date_to)

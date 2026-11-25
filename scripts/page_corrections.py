@@ -7,7 +7,52 @@ page_change_orders. Every figure comes from the JSON.
 
 from __future__ import annotations
 
-from page_change_orders import e, hbars, num, pct, short, steps
+from page_change_orders import CLASS_LABEL, MONTHS, e, hbars, num, pct, short, steps
+
+
+def day(iso: str) -> str:
+    """ "2026-11-18" -> "18 Nov"."""
+    y, m, d = iso.split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]}"
+
+
+def lead_rows(leads: dict) -> str:
+    rows = []
+    for r in leads["rows"]:
+        items = []
+        for t in r["open"]:
+            what = ", ".join(t["topics"]) or "documents"
+            items.append(
+                f"<li>({e(day(t['corrected']))}, due {e(day(t['deadline']))}) "
+                f'<a href="https://ted.europa.eu/en/notice/-/detail/{e(t["pub"])}">'
+                f"{e(short(t['buyer'], 26))}</a> · {e(what)} changed</li>"
+            )
+        more = r["open_now"] - len(r["open"])
+        if more > 0:
+            items.append(f"<li>+{more} more</li>")
+        share = r["won_corrected"] / r["won"] if r["won"] else 0.0
+        tone = "good" if share > leads["doc_share"] else ""
+        why = []
+        if r["won_corrected"]:
+            plural = "" if r["won_corrected"] == 1 else "s"
+            why.append(
+                f"<li><b>{r['won_corrected']}</b> won tender{plural} with corrected documents"
+                f' · <b class="{tone}">{pct(share)}</b> of {r["won"]} won'
+                f'<sup class="avg">avg {pct(leads["doc_share"])}</sup></li>'
+            )
+        if r["open_now"]:
+            plural = "" if r["open_now"] == 1 else "s"
+            why.append(
+                f"<li><b>{r['open_now']}</b> open tender{plural} of their buyers "
+                "just corrected</li>"
+            )
+        rows.append(
+            f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
+            f'<span class="badge {r["class"]}">{CLASS_LABEL[r["class"]]}</span></td>'
+            f'<td data-label="Why they are a lead"><ul>{"".join(why)}</ul></td>'
+            f'<td data-label="Open tenders just corrected"><ul>{"".join(items)}</ul></td></tr>'
+        )
+    return "".join(rows)
 
 
 def topic_list(s: dict) -> str:
@@ -33,6 +78,7 @@ def corrections_section(tc: dict) -> str:
         pct(tc["share_corrected"]),
     )
     co = tc["change_order_buyers"]
+    lv = tc["leads"]
     above = sum(b["share_corrected"] > tc["share_corrected"] for b in co)
     co_bars = hbars(
         [(short(b["display"]), b["share_corrected"], pct(b["share_corrected"])) for b in co],
@@ -85,4 +131,17 @@ Buyers that correct often write the tenders where careful reading pays off.</p>
 <figure><p class="fig-title">Buyers with most change orders (Part 3)</p>
 <p class="key-in">share of their tenders corrected</p>
 {co_bars}</figure>
-</div>"""
+</div>
+<h2>2. Lead classification based on tender corrections (Germany)</h2>
+<p class="say">The winners of these tenders: contractors that already redid bids after a
+correction, and whose buyers are correcting an open tender right now.<br>
+A correction counts here only when the documents changed, not a moved deadline.</p>
+<dl class="key">
+<dt><span class="badge hot">Hot</span></dt><dd>Won tenders with corrected documents
++ an open tender of their buyers corrected in the last {lv["recent_days"]} days</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>Only one of the two</dd>
+</dl>
+<table class="leads"><colgroup><col style="width:22%"><col style="width:30%"><col>
+</colgroup><thead><tr><th>Lead</th><th>Why they are a lead</th>
+<th>Open tenders just corrected (corrected, due)</th></tr></thead>
+<tbody>{lead_rows(lv)}</tbody></table>"""
