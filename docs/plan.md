@@ -22,7 +22,7 @@
 | Crowding model | Not in the original plan | Pre-registered, tested on 2026, **passed** |
 | Europe | Winner's discount vs ln n, dispersion by country | Done, with a robust estimator and a new data rule (copied estimates) |
 | Decision and briefs | Account list ranked by avoidable bid cost | Done, from the 1/n rule rather than a fitted model |
-| Variant radar | Demo with contractor-level briefs | Reduced to an appendix: only 1.3% of 2025 modifications link to 2025 awards |
+| Variant radar | Demo with contractor-level briefs | Done: modifications linked to their contracts, contractor and buyer tables, share modified against the share the buyers predict (page appendix) |
 | Page | Static page refreshed weekly | Done |
 | Crowding, richer models | Not in the original plan | Pre-registered (Test 3): Poisson and a model with buyer history, region and finer CPV do not beat the Test 1 model; the error floor shows at most ≈0.6 bidders of room |
 | Bidding chance above 20% | Not in the original plan | Pre-registered (Test 4): merging the top cells halves the over-prediction on late 2026; forward test running, the page keeps the current table |
@@ -42,10 +42,9 @@
 ## Next
 
 - Score the forward tests (first reading at 150 new awards): the win model (`forward_test.py`), the bidding-chance table (`propensity_forward.py`), and the stored crowding forecasts.
-- Change orders in Germany: full plan in [change-orders/plan.md](change-orders/plan.md).
 - Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
+- German change orders: classify the free-text causes (step 9 of [change-orders/plan.md](change-orders/plan.md)).
 
 ## Open questions
 
 - Swedish sources for the bid cost c by type of work (the one Swedish source is a 2015 interview study).
-- Whether the value field of a modification notice is the change or the new contract total (step 0 of the change-order plan).

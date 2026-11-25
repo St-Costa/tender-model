@@ -1,0 +1,3457 @@
+{
+  "modifications_total": 45797,
+  "modifications_by_year": {
+    "2022": 10548,
+    "2023": 11471,
+    "2024": 9563,
+    "2025": 7597,
+    "2026": 6618
+  },
+  "modifications_db": 34302,
+  "causes_all": {
+    "additional_works": 33629,
+    "unforeseen": 11116,
+    "unknown": 723,
+    "non_substantial": 189,
+    "de_minimis": 68,
+    "replacement": 56,
+    "review_clause": 16
+  },
+  "modifications_usable": 39375,
+  "top_decile": {
+    "mod_share": 0.672,
+    "db_share": 0.902
+  },
+  "contracts_modified": 4787,
+  "contracts_single_mod": 1926,
+  "unattributed_contractor": 12114,
+  "db_share": 0.776,
+  "contractors": [
+    {
+      "key": "leonhard weiss|kg",
+      "display": "Leonhard Weiss GmbH & Co. KG",
+      "consortium": false,
+      "contracts": 76,
+      "mods": 2681,
+      "mods_per_contract": 35.3,
+      "causes": {
+        "additional_works": 2340,
+        "unforeseen": 312,
+        "unknown": 28,
+        "non_substantial": 1
+      },
+      "median_growth": 0.001,
+      "growth_n": 360,
+      "growth_n_text": 0,
+      "db_share": 0.99,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (1478)",
+        "DB Netz AG (587)",
+        "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S) (257)"
+      ]
+    },
+    {
+      "key": "rail power systems|gmbh",
+      "display": "Rail Power Systems GmbH",
+      "consortium": false,
+      "contracts": 65,
+      "mods": 644,
+      "mods_per_contract": 9.9,
+      "causes": {
+        "additional_works": 549,
+        "unforeseen": 89,
+        "unknown": 5,
+        "review_clause": 1
+      },
+      "median_growth": 0.004,
+      "growth_n": 140,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (416)",
+        "DB Netz AG (98)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (66)"
+      ]
+    },
+    {
+      "key": "strabag|ag",
+      "display": "STRABAG AG",
+      "consortium": false,
+      "contracts": 40,
+      "mods": 574,
+      "mods_per_contract": 14.3,
+      "causes": {
+        "additional_works": 460,
+        "unforeseen": 90,
+        "unknown": 21,
+        "replacement": 1,
+        "non_substantial": 2
+      },
+      "median_growth": 0.021,
+      "growth_n": 90,
+      "growth_n_text": 1,
+      "db_share": 0.9,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (310)",
+        "DB Station&Service AG (Bukr 11) (141)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (47)"
+      ]
+    },
+    {
+      "key": "spitzke|se",
+      "display": "Spitzke SE",
+      "consortium": false,
+      "contracts": 36,
+      "mods": 690,
+      "mods_per_contract": 19.2,
+      "causes": {
+        "additional_works": 595,
+        "unforeseen": 94,
+        "review_clause": 1
+      },
+      "median_growth": 0.001,
+      "growth_n": 40,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (527)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (103)",
+        "DB Netz AG (33)"
+      ]
+    },
+    {
+      "key": "siemens|ag",
+      "display": "Siemens AG",
+      "consortium": false,
+      "contracts": 32,
+      "mods": 104,
+      "mods_per_contract": 3.2,
+      "causes": {
+        "additional_works": 75,
+        "unforeseen": 29
+      },
+      "median_growth": 0.009,
+      "growth_n": 76,
+      "growth_n_text": 37,
+      "db_share": 0.15,
+      "top_buyers": [
+        "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (37)",
+        "DB Netz AG (Bukr 16) (14)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e. V. (14)"
+      ]
+    },
+    {
+      "key": "db bahnbau gruppe|gmbh",
+      "display": "DB Bahnbau Gruppe GmbH",
+      "consortium": false,
+      "contracts": 30,
+      "mods": 328,
+      "mods_per_contract": 10.9,
+      "causes": {
+        "additional_works": 287,
+        "unforeseen": 39,
+        "unknown": 2
+      },
+      "median_growth": 0.001,
+      "growth_n": 54,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (121)",
+        "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S) (78)",
+        "DB Netz AG (46)"
+      ]
+    },
+    {
+      "key": "strabag rail|gmbh",
+      "display": "STRABAG Rail GmbH",
+      "consortium": false,
+      "contracts": 27,
+      "mods": 694,
+      "mods_per_contract": 25.7,
+      "causes": {
+        "additional_works": 473,
+        "unforeseen": 210,
+        "unknown": 11
+      },
+      "median_growth": 0.006,
+      "growth_n": 50,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (634)",
+        "DB Station&Service AG (Bukr 11) (36)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (23)"
+      ]
+    },
+    {
+      "key": "spl powerlines germany|gmbh",
+      "display": "SPL Powerlines Germany GmbH",
+      "consortium": false,
+      "contracts": 26,
+      "mods": 186,
+      "mods_per_contract": 7.2,
+      "causes": {
+        "unforeseen": 42,
+        "additional_works": 142,
+        "unknown": 2
+      },
+      "median_growth": 0.003,
+      "growth_n": 51,
+      "growth_n_text": 0,
+      "db_share": 0.99,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (113)",
+        "DB Netz AG (45)",
+        "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S) (19)"
+      ]
+    },
+    {
+      "key": "hentschke bau|gmbh",
+      "display": "Hentschke Bau GmbH",
+      "consortium": false,
+      "contracts": 21,
+      "mods": 369,
+      "mods_per_contract": 17.6,
+      "causes": {
+        "additional_works": 322,
+        "unforeseen": 46,
+        "replacement": 1
+      },
+      "median_growth": 0.001,
+      "growth_n": 23,
+      "growth_n_text": 0,
+      "db_share": 0.97,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (255)",
+        "DB Station & Service AG (31)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (28)"
+      ]
+    },
+    {
+      "key": "ed zueblin|ag",
+      "display": "Ed. Züblin AG, Albstadtweg 3, 70567 Stuttgart",
+      "consortium": false,
+      "contracts": 18,
+      "mods": 829,
+      "mods_per_contract": 46.1,
+      "causes": {
+        "additional_works": 806,
+        "unforeseen": 22,
+        "non_substantial": 1
+      },
+      "median_growth": 0.058,
+      "growth_n": 93,
+      "growth_n_text": 0,
+      "db_share": 0.98,
+      "top_buyers": [
+        "Deutsche Bahn AG (436)",
+        "DB Station&Service AG (Bukr 11) (206)",
+        "DB Netz AG (Bukr 16) (66)"
+      ]
+    },
+    {
+      "key": "bug verkehrsbau|se",
+      "display": "BUG Verkehrsbau SE",
+      "consortium": false,
+      "contracts": 18,
+      "mods": 264,
+      "mods_per_contract": 14.7,
+      "causes": {
+        "additional_works": 233,
+        "unforeseen": 30,
+        "unknown": 1
+      },
+      "median_growth": 0.002,
+      "growth_n": 36,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (147)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (61)",
+        "DB Netz AG (28)"
+      ]
+    },
+    {
+      "key": "bplusl infra log|gmbh",
+      "display": "BplusL Infra Log GmbH",
+      "consortium": false,
+      "contracts": 17,
+      "mods": 40,
+      "mods_per_contract": 2.4,
+      "causes": {
+        "unforeseen": 20,
+        "additional_works": 20
+      },
+      "median_growth": 0.159,
+      "growth_n": 24,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Leipzig II (5)",
+        "Stadt Rheinberg (5)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (5)"
+      ]
+    },
+    {
+      "key": "hasselmann|gmbh",
+      "display": "Hasselmann GmbH",
+      "consortium": false,
+      "contracts": 16,
+      "mods": 237,
+      "mods_per_contract": 14.8,
+      "causes": {
+        "additional_works": 212,
+        "unforeseen": 25
+      },
+      "median_growth": 0.021,
+      "growth_n": 18,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (154)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (45)",
+        "DB Station&Service AG (Bukr 11) (32)"
+      ]
+    },
+    {
+      "key": "franz kassecker|gmbh",
+      "display": "Franz Kassecker GmbH",
+      "consortium": false,
+      "contracts": 16,
+      "mods": 138,
+      "mods_per_contract": 8.6,
+      "causes": {
+        "additional_works": 102,
+        "unforeseen": 36
+      },
+      "median_growth": 0.016,
+      "growth_n": 10,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Station&Service AG (Bukr 11) (82)",
+        "DB Netz AG (Bukr 16) (19)",
+        "DB Netz AG (16)"
+      ]
+    },
+    {
+      "key": "strabag rail fahrleitungen|gmbh",
+      "display": "STRABAG Rail Fahrleitungen GmbH",
+      "consortium": false,
+      "contracts": 14,
+      "mods": 172,
+      "mods_per_contract": 12.3,
+      "causes": {
+        "unforeseen": 41,
+        "additional_works": 131
+      },
+      "median_growth": 0.01,
+      "growth_n": 41,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (160)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (7)",
+        "DB Station&Service AG (Bukr 11) (5)"
+      ]
+    },
+    {
+      "key": "itg ingenieur tief und gleisbau|gmbh",
+      "display": "ITG Ingenieur-, Tief-, und Gleisbau",
+      "consortium": false,
+      "contracts": 13,
+      "mods": 264,
+      "mods_per_contract": 20.3,
+      "causes": {
+        "unforeseen": 106,
+        "additional_works": 158
+      },
+      "median_growth": 0.001,
+      "growth_n": 9,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (186)",
+        "DB Station&Service AG (Bukr 11) (57)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (11)"
+      ]
+    },
+    {
+      "key": "europten deutschland|gmbh",
+      "display": "EUROPTEN Deutschland GmbH",
+      "consortium": false,
+      "contracts": 13,
+      "mods": 62,
+      "mods_per_contract": 4.8,
+      "causes": {
+        "additional_works": 46,
+        "unknown": 2,
+        "unforeseen": 14
+      },
+      "median_growth": 0.004,
+      "growth_n": 1,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (46)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (16)"
+      ]
+    },
+    {
+      "key": "hirsch|gmbh",
+      "display": "Hirsch GmbH",
+      "consortium": false,
+      "contracts": 13,
+      "mods": 28,
+      "mods_per_contract": 2.2,
+      "causes": {
+        "additional_works": 20,
+        "unforeseen": 8
+      },
+      "median_growth": 0.112,
+      "growth_n": 26,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Landratsamt Starnberg (7)",
+        "Stadt Rosenheim Zentrales Gebäudemanagement (3)",
+        "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (AdöR) (3)"
+      ]
+    },
+    {
+      "key": "kieback und peter|kg",
+      "display": "Kieback & Peter GmbH & Co. KG",
+      "consortium": false,
+      "contracts": 13,
+      "mods": 23,
+      "mods_per_contract": 1.8,
+      "causes": {
+        "additional_works": 12,
+        "unforeseen": 11
+      },
+      "median_growth": 0.12,
+      "growth_n": 18,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatliches Bau- und Liegenschaftsamt Neubrandenburg (8)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (4)",
+        "Stadt Regensburg (2)"
+      ]
+    },
+    {
+      "key": "saechsische bau|gmbh",
+      "display": "Sächsische Bau GmbH",
+      "consortium": false,
+      "contracts": 12,
+      "mods": 177,
+      "mods_per_contract": 14.8,
+      "causes": {
+        "unforeseen": 42,
+        "additional_works": 134,
+        "de_minimis": 1
+      },
+      "median_growth": 0.053,
+      "growth_n": 6,
+      "growth_n_text": 0,
+      "db_share": 0.99,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (98)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (39)",
+        "DB Station&Service AG (Bukr 11) (29)"
+      ]
+    },
+    {
+      "key": "porr|kg",
+      "display": "PORR GmbH & Co. KGaA",
+      "consortium": false,
+      "contracts": 12,
+      "mods": 84,
+      "mods_per_contract": 7.0,
+      "causes": {
+        "unforeseen": 40,
+        "additional_works": 43,
+        "review_clause": 1
+      },
+      "median_growth": 0.003,
+      "growth_n": 2,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (28)",
+        "DB Station&Service AG (Bukr 11) (25)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (23)"
+      ]
+    },
+    {
+      "key": "iso basaran|gmbh",
+      "display": "ISO-Basaran GmbH",
+      "consortium": false,
+      "contracts": 12,
+      "mods": 19,
+      "mods_per_contract": 1.6,
+      "causes": {
+        "unforeseen": 9,
+        "additional_works": 10
+      },
+      "median_growth": 0.172,
+      "growth_n": 16,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Chemnitz (4)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (3)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e. V. (2)"
+      ]
+    },
+    {
+      "key": "eiffage infra nordwest|gmbh",
+      "display": "Eiffage Infra-Nordwest GmbH",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 145,
+      "mods_per_contract": 13.2,
+      "causes": {
+        "additional_works": 127,
+        "unforeseen": 17,
+        "non_substantial": 1
+      },
+      "median_growth": 0.002,
+      "growth_n": 37,
+      "growth_n_text": 0,
+      "db_share": 0.99,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (90)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (34)",
+        "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S) (20)"
+      ]
+    },
+    {
+      "key": "hering bahnbau|gmbh",
+      "display": "Hering Bahnbau GmbH",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 138,
+      "mods_per_contract": 12.5,
+      "causes": {
+        "additional_works": 70,
+        "unforeseen": 61,
+        "unknown": 7
+      },
+      "median_growth": 0.002,
+      "growth_n": 5,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Station&Service AG (Bukr 11) (112)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (18)",
+        "DB Netz AG (Bukr 16) (7)"
+      ]
+    },
+    {
+      "key": "h klostermann baugesellschaft|gmbh",
+      "display": "H. Klostermann Baugesellschaft mbH",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 87,
+      "mods_per_contract": 7.9,
+      "causes": {
+        "additional_works": 78,
+        "unforeseen": 9
+      },
+      "median_growth": 0.024,
+      "growth_n": 2,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (64)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (21)",
+        "DB Station&Service AG (Bukr 11) (1)"
+      ]
+    },
+    {
+      "key": "w markgraf|kg",
+      "display": "W. Markgraf GmbH & Co KG",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 82,
+      "mods_per_contract": 7.5,
+      "causes": {
+        "additional_works": 58,
+        "unforeseen": 24
+      },
+      "median_growth": 0.002,
+      "growth_n": 1,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (49)",
+        "DB Fernverkehr AG (Bukr 13) (14)",
+        "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11) (12)"
+      ]
+    },
+    {
+      "key": "lindner|se",
+      "display": "Lindner SE",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 47,
+      "mods_per_contract": 4.3,
+      "causes": {
+        "additional_works": 34,
+        "unforeseen": 11,
+        "unknown": 2
+      },
+      "median_growth": 0.036,
+      "growth_n": 15,
+      "growth_n_text": 1,
+      "db_share": 0.43,
+      "top_buyers": [
+        "DB Station&Service AG (Bukr 11) (20)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (9)",
+        "Landkreis Starnberg (7)"
+      ]
+    },
+    {
+      "key": "linkamp|gmbh",
+      "display": "Linkamp GmbH",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 27,
+      "mods_per_contract": 2.5,
+      "causes": {
+        "additional_works": 17,
+        "unforeseen": 10
+      },
+      "median_growth": 0.181,
+      "growth_n": 19,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Stadt Arnsberg (6)",
+        "Kreis Recklinghausen, Der Landrat (5)",
+        "Stadt Bocholt (4)"
+      ]
+    },
+    {
+      "key": "heinrich schmid|kg",
+      "display": "Heinrich Schmid GmbH & Co. KG",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 24,
+      "mods_per_contract": 2.2,
+      "causes": {
+        "unforeseen": 15,
+        "additional_works": 9
+      },
+      "median_growth": 0.357,
+      "growth_n": 8,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (12)",
+        "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe (3)",
+        "Stadt Mülheim an der Ruhr (2)"
+      ]
+    },
+    {
+      "key": "max boegl stiftung|kg",
+      "display": "Max Bögl Stiftung & Co. KG",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 345,
+      "mods_per_contract": 34.5,
+      "causes": {
+        "additional_works": 215,
+        "unforeseen": 130
+      },
+      "median_growth": 0.001,
+      "growth_n": 7,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (211)",
+        "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S) (96)",
+        "DB Netz AG (34)"
+      ]
+    },
+    {
+      "key": "geschwister balter|gmbh",
+      "display": "Geschwister Balter Bauunternehmung GmbH",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 127,
+      "mods_per_contract": 12.7,
+      "causes": {
+        "additional_works": 92,
+        "unforeseen": 28,
+        "unknown": 6,
+        "replacement": 1
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0,
+      "db_share": 0.99,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (105)",
+        "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11) (16)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (5)"
+      ]
+    },
+    {
+      "key": "friedrich duensing|gmbh",
+      "display": "Friedrich Duensing GmbH",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 121,
+      "mods_per_contract": 12.1,
+      "causes": {
+        "additional_works": 114,
+        "unforeseen": 7
+      },
+      "median_growth": 0.008,
+      "growth_n": 56,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (117)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (4)"
+      ]
+    },
+    {
+      "key": "josef raedlinger ingenieurbau|gmbh",
+      "display": "Josef Rädlinger Ingenieurbau GmbH",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 105,
+      "mods_per_contract": 10.5,
+      "causes": {
+        "additional_works": 72,
+        "unforeseen": 33
+      },
+      "median_growth": 0.004,
+      "growth_n": 25,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (60)",
+        "DB Netz AG (25)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (15)"
+      ]
+    },
+    {
+      "key": "swietelsky baugesellschaft m b h|none",
+      "display": "SWIETELSKY Baugesellschaft m.b.H.",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 102,
+      "mods_per_contract": 10.2,
+      "causes": {
+        "unforeseen": 21,
+        "additional_works": 81
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (55)",
+        "DB Netz AG (Bukr 16) (28)",
+        "DB Netz AG (11)"
+      ]
+    },
+    {
+      "key": "engie deutschland|gmbh",
+      "display": "engie Deutschland GmbH Niederlassung München",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 87,
+      "mods_per_contract": 8.7,
+      "causes": {
+        "unforeseen": 12,
+        "additional_works": 75
+      },
+      "median_growth": 0.002,
+      "growth_n": 77,
+      "growth_n_text": 48,
+      "db_share": 0.07,
+      "top_buyers": [
+        "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (AdöR) (61)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (11)",
+        "DB Station&Service AG (Bukr 11) (6)"
+      ]
+    },
+    {
+      "key": "sauter cumulus|gmbh",
+      "display": "Sauter-Cumulus GmbH",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 24,
+      "mods_per_contract": 2.4,
+      "causes": {
+        "unforeseen": 12,
+        "additional_works": 12
+      },
+      "median_growth": 0.059,
+      "growth_n": 14,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (9)",
+        "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe (5)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden1 (2)"
+      ]
+    },
+    {
+      "key": "hochtief infrastructure|gmbh",
+      "display": "Hochtief Infrastructure GmbH",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 165,
+      "mods_per_contract": 18.3,
+      "causes": {
+        "additional_works": 136,
+        "unforeseen": 28,
+        "unknown": 1
+      },
+      "median_growth": 0.013,
+      "growth_n": 7,
+      "growth_n_text": 0,
+      "db_share": 0.9,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (108)",
+        "DB Fernverkehr AG (Bukr 13) (22)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (18)"
+      ]
+    },
+    {
+      "key": "adolf lupp|kg",
+      "display": "Adolf Lupp GmbH & Co. KG Bauunternehmung",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 39,
+      "mods_per_contract": 4.3,
+      "causes": {
+        "additional_works": 35,
+        "unforeseen": 4
+      },
+      "median_growth": 0.002,
+      "growth_n": 1,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (21)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (11)",
+        "DB Station&Service AG (Bukr 11) (5)"
+      ]
+    },
+    {
+      "key": "matthaei|kg",
+      "display": "MATTHÄI Bauunternehmen GmbH & Co KG",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 35,
+      "mods_per_contract": 3.9,
+      "causes": {
+        "unforeseen": 30,
+        "additional_works": 4,
+        "review_clause": 1
+      },
+      "median_growth": 0.003,
+      "growth_n": 29,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "DLR Deutsches Zentrum für Luft- und Raumfahrt e. V. (13)",
+        "Landesbetrieb für Hochwasserschutz und Wasserwirtschaft Sachsen-Anhalt (7)",
+        "DLR Deutsches Zentrum für Luft- und Raumfahrt e. V., Baumanagement (5)"
+      ]
+    },
+    {
+      "key": "technische gebaeudeausruestung tga|gmbh",
+      "display": "Technische Gebäudeausrüstung TGA - GmbH",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 33,
+      "mods_per_contract": 3.7,
+      "causes": {
+        "additional_works": 28,
+        "unforeseen": 4,
+        "non_substantial": 1
+      },
+      "median_growth": 0.032,
+      "growth_n": 3,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Station&Service AG (Bukr 11) (22)",
+        "DB Netz AG (Bukr 16) (9)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (1)"
+      ]
+    },
+    {
+      "key": "eiffage infra rail|gmbh",
+      "display": "Eiffage Infra-Rail GmbH",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 29,
+      "mods_per_contract": 3.2,
+      "causes": {
+        "additional_works": 25,
+        "unforeseen": 4
+      },
+      "median_growth": 0.023,
+      "growth_n": 14,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (11)",
+        "DB Netz AG (Bukr 16) (10)",
+        "DB Netz AG (8)"
+      ]
+    },
+    {
+      "key": "bauhauf|gmbh",
+      "display": "BAUHAUF GmbH",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 16,
+      "mods_per_contract": 1.8,
+      "causes": {
+        "additional_works": 14,
+        "unforeseen": 2
+      },
+      "median_growth": 0.247,
+      "growth_n": 16,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden1 (6)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Dresden II (3)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (3)"
+      ]
+    },
+    {
+      "key": "rhomberg bahntechnik|gmbh",
+      "display": "Rhomberg Bahntechnik GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 121,
+      "mods_per_contract": 15.1,
+      "causes": {
+        "additional_works": 60,
+        "unforeseen": 61
+      },
+      "median_growth": 0.04,
+      "growth_n": 3,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Station&Service AG (Bukr 11) (63)",
+        "DB Netz AG (Bukr 16) (58)"
+      ]
+    },
+    {
+      "key": "caverion deutschland|gmbh",
+      "display": "Caverion Deutschland GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 67,
+      "mods_per_contract": 8.4,
+      "causes": {
+        "additional_works": 16,
+        "unforeseen": 51
+      },
+      "median_growth": 0.061,
+      "growth_n": 3,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (28)",
+        "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe (14)",
+        "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe (14)"
+      ]
+    },
+    {
+      "key": "gut gleisunterhaltungstechnik|gmbh",
+      "display": "GUT Gleisunterhaltungstechnik GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 64,
+      "mods_per_contract": 8.0,
+      "causes": {
+        "unforeseen": 20,
+        "additional_works": 38,
+        "unknown": 6
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (62)",
+        "DB Netz AG (2)"
+      ]
+    },
+    {
+      "key": "schleith|gmbh",
+      "display": "Schleith GmbH Baugesellschaft",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 62,
+      "mods_per_contract": 7.8,
+      "causes": {
+        "additional_works": 55,
+        "unforeseen": 7
+      },
+      "median_growth": 0.002,
+      "growth_n": 9,
+      "growth_n_text": 0,
+      "db_share": 0.98,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (40)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (15)",
+        "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11) (6)"
+      ]
+    },
+    {
+      "key": "thales deutschland|gmbh",
+      "display": "Thales Deutschland GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 39,
+      "mods_per_contract": 4.9,
+      "causes": {
+        "additional_works": 37,
+        "unforeseen": 2
+      },
+      "median_growth": 0.427,
+      "growth_n": 2,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (28)",
+        "Deutsche Bahn AG (9)",
+        "DB Netz AG (2)"
+      ]
+    },
+    {
+      "key": "proklima|gmbh",
+      "display": "Proklima GmbH Gebäudesanierung",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 34,
+      "mods_per_contract": 4.2,
+      "causes": {
+        "additional_works": 21,
+        "unforeseen": 13
+      },
+      "median_growth": 0.02,
+      "growth_n": 13,
+      "growth_n_text": 9,
+      "db_share": 0.59,
+      "top_buyers": [
+        "Stadt Mannheim vertreten durch das Nationaltheater Mannheim als Eigenbetrieb der Stadt Mannheim (9)",
+        "Deutsche Bahn AG (8)",
+        "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11) (7)"
+      ]
+    },
+    {
+      "key": "swing tiefbau|gmbh",
+      "display": "Swing Tiefbau GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 33,
+      "mods_per_contract": 4.1,
+      "causes": {
+        "additional_works": 33
+      },
+      "median_growth": 0.035,
+      "growth_n": 33,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Landestalsperrenverwaltung des Freistaates Sachsen, Betrieb Freiberger Mulde/Zschopau (32)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Chemnitz (1)"
+      ]
+    },
+    {
+      "key": "siemens mobility|gmbh",
+      "display": "Siemens Mobility GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 24,
+      "mods_per_contract": 3.0,
+      "causes": {
+        "additional_works": 22,
+        "unforeseen": 2
+      },
+      "median_growth": 0.125,
+      "growth_n": 1,
+      "growth_n_text": 0,
+      "db_share": 1.0,
+      "top_buyers": [
+        "DB Netz AG (Bukr 16) (20)",
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16) (3)",
+        "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S) (1)"
+      ]
+    }
+  ],
+  "contractor_avg_mods": 10.5,
+  "buyers": [
+    {
+      "buyer": "db netz ag",
+      "display": "DB Netz AG (Bukr 16)",
+      "contracts": 879,
+      "mods": 20923,
+      "causes": {
+        "additional_works": 16376,
+        "unforeseen": 4347,
+        "unknown": 174,
+        "replacement": 19,
+        "review_clause": 5,
+        "non_substantial": 1,
+        "de_minimis": 1
+      },
+      "median_growth": 0.001,
+      "growth_n": 3587,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db infrago ag",
+      "display": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+      "contracts": 376,
+      "mods": 2929,
+      "causes": {
+        "additional_works": 2416,
+        "unforeseen": 506,
+        "replacement": 7
+      },
+      "median_growth": 0.0,
+      "growth_n": 115,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db station&service ag",
+      "display": "DB Station&Service AG (Bukr 11)",
+      "contracts": 157,
+      "mods": 2827,
+      "causes": {
+        "additional_works": 2261,
+        "unforeseen": 511,
+        "unknown": 48,
+        "replacement": 7
+      },
+      "median_growth": 0.005,
+      "growth_n": 468,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "deutsche bahn ag",
+      "display": "Deutsche Bahn AG",
+      "contracts": 61,
+      "mods": 1707,
+      "causes": {
+        "additional_works": 1420,
+        "unforeseen": 287
+      },
+      "median_growth": 0.058,
+      "growth_n": 106,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db projekt stuttgart ulm gmbh",
+      "display": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
+      "contracts": 64,
+      "mods": 1451,
+      "causes": {
+        "additional_works": 1230,
+        "unforeseen": 220,
+        "replacement": 1
+      },
+      "median_growth": 0.0,
+      "growth_n": 1,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "deutsches museum von meisterwerken der naturwissenschaft und technik",
+      "display": "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (AdöR)",
+      "contracts": 73,
+      "mods": 970,
+      "causes": {
+        "additional_works": 902,
+        "unforeseen": 68
+      },
+      "median_growth": 0.008,
+      "growth_n": 964,
+      "growth_n_text": 402
+    },
+    {
+      "buyer": "fraunhofer gesellschaft zur förderung der angewandten forschung e v",
+      "display": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
+      "contracts": 276,
+      "mods": 733,
+      "causes": {
+        "unforeseen": 463,
+        "additional_works": 270
+      },
+      "median_growth": 0.037,
+      "growth_n": 362,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landesbetrieb bau und immobilien hessen niederlassung mitte zentrale vergabe",
+      "display": "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe",
+      "contracts": 133,
+      "mods": 287,
+      "causes": {
+        "additional_works": 175,
+        "unforeseen": 100,
+        "non_substantial": 7,
+        "unknown": 2,
+        "de_minimis": 2,
+        "replacement": 1
+      },
+      "median_growth": 0.075,
+      "growth_n": 123,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landestalsperrenverwaltung des freistaates sachsen betrieb freiberger mulde zschopau",
+      "display": "Landestalsperrenverwaltung des Freistaates Sachsen, Betrieb Freiberger Mulde/Zschopau",
+      "contracts": 35,
+      "mods": 194,
+      "causes": {
+        "additional_works": 193,
+        "unforeseen": 1
+      },
+      "median_growth": 0.015,
+      "growth_n": 192,
+      "growth_n_text": 1
+    },
+    {
+      "buyer": "land hessen vertreten durch den landesbetrieb bau und immobilien hessen zentrale vergabe",
+      "display": "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe",
+      "contracts": 82,
+      "mods": 182,
+      "causes": {
+        "unforeseen": 64,
+        "additional_works": 108,
+        "de_minimis": 1,
+        "non_substantial": 8,
+        "replacement": 1
+      },
+      "median_growth": 0.096,
+      "growth_n": 35,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadt mülheim an der ruhr",
+      "display": "Stadt Mülheim an der Ruhr",
+      "contracts": 84,
+      "mods": 175,
+      "causes": {
+        "unforeseen": 69,
+        "additional_works": 106
+      },
+      "median_growth": 0.166,
+      "growth_n": 156,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landeshauptstadt münchen vertreten durch mrg münchner raumentwicklungsgesellschaft mbh",
+      "display": "Landeshauptstadt München vertreten durch MRG Münchner Raumentwicklungsgesellschaft mbH",
+      "contracts": 41,
+      "mods": 165,
+      "causes": {
+        "additional_works": 95,
+        "unforeseen": 70
+      },
+      "median_growth": 0.018,
+      "growth_n": 165,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "land berlin sondervermögen immobilien des landes berlin c o bim berliner immobilienmanagement gmbh",
+      "display": "Land Berlin – Sondervermögen Immobilien des Landes Berlin (SILB) c/o BIM Berliner Immobilienmanagement GmbH",
+      "contracts": 50,
+      "mods": 150,
+      "causes": {
+        "additional_works": 122,
+        "unknown": 1,
+        "unforeseen": 25,
+        "replacement": 1,
+        "non_substantial": 1
+      },
+      "median_growth": 0.1,
+      "growth_n": 11,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db station & service ag",
+      "display": "DB Station & Service AG",
+      "contracts": 7,
+      "mods": 143,
+      "causes": {
+        "additional_works": 109,
+        "unforeseen": 34
+      },
+      "median_growth": 0.003,
+      "growth_n": 42,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db netz ag immobilien",
+      "display": "DB Netz AG-Immobilien (Bukr 09)",
+      "contracts": 2,
+      "mods": 128,
+      "causes": {
+        "additional_works": 128
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadt regensburg",
+      "display": "Stadt Regensburg",
+      "contracts": 82,
+      "mods": 122,
+      "causes": {
+        "additional_works": 104,
+        "unforeseen": 17,
+        "non_substantial": 1
+      },
+      "median_growth": 0.214,
+      "growth_n": 56,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db fernverkehr ag",
+      "display": "DB Fernverkehr AG (Bukr 13)",
+      "contracts": 10,
+      "mods": 118,
+      "causes": {
+        "additional_works": 111,
+        "unforeseen": 7
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatsbetrieb sächsische immobilien und baumanagement nl zwickau",
+      "display": "Staatsbetrieb Sächsische Immobilien-und Baumanagement, NL Zwickau",
+      "contracts": 51,
+      "mods": 117,
+      "causes": {
+        "unforeseen": 110,
+        "additional_works": 7
+      },
+      "median_growth": 0.076,
+      "growth_n": 117,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "kreishandwerkerschaft steinfurt warendorf",
+      "display": "Kreishandwerkerschaft Steinfurt-Warendorf",
+      "contracts": 32,
+      "mods": 108,
+      "causes": {
+        "unforeseen": 108
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "db energie gmbh",
+      "display": "DB Energie GmbH (Bukr 31)",
+      "contracts": 11,
+      "mods": 107,
+      "causes": {
+        "additional_works": 85,
+        "unforeseen": 22
+      },
+      "median_growth": 0.0,
+      "growth_n": 3,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadtverwaltung der fontanestadt neuruppin",
+      "display": "Stadtverwaltung der Fontanestadt Neuruppin",
+      "contracts": 19,
+      "mods": 104,
+      "causes": {
+        "additional_works": 70,
+        "unforeseen": 34
+      },
+      "median_growth": 0.021,
+      "growth_n": 102,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatsbetrieb sächsisches immobilien und baumanagement nl dresden 2",
+      "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2",
+      "contracts": 49,
+      "mods": 102,
+      "causes": {
+        "additional_works": 85,
+        "unforeseen": 17
+      },
+      "median_growth": 0.043,
+      "growth_n": 82,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadt würzburg eigenbetrieb mainfranken theater",
+      "display": "Stadt Würzburg - Eigenbetrieb Mainfranken Theater",
+      "contracts": 3,
+      "mods": 101,
+      "causes": {
+        "unforeseen": 101
+      },
+      "median_growth": 0.013,
+      "growth_n": 101,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "deutsche bundesbank",
+      "display": "Deutsche Bundesbank",
+      "contracts": 41,
+      "mods": 99,
+      "causes": {
+        "unforeseen": 1,
+        "additional_works": 98
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "berliner wasserbetriebe",
+      "display": "Berliner Wasserbetriebe",
+      "contracts": 35,
+      "mods": 98,
+      "causes": {
+        "unforeseen": 52,
+        "additional_works": 43,
+        "review_clause": 3
+      },
+      "median_growth": 0.04,
+      "growth_n": 91,
+      "growth_n_text": 12
+    },
+    {
+      "buyer": "staatsbetrieb sächsisches immobilien und baumanagement niederlassung leipzig ii",
+      "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Leipzig II",
+      "contracts": 41,
+      "mods": 91,
+      "causes": {
+        "additional_works": 45,
+        "unforeseen": 46
+      },
+      "median_growth": 0.023,
+      "growth_n": 91,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatliches bau und liegenschaftsamt neubrandenburg",
+      "display": "Staatliches Bau- und Liegenschaftsamt Neubrandenburg",
+      "contracts": 25,
+      "mods": 91,
+      "causes": {
+        "unforeseen": 68,
+        "additional_works": 23
+      },
+      "median_growth": 0.104,
+      "growth_n": 72,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatsbetrieb sächsisches immobilien und baumanagement niederlassung chemnitz",
+      "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Chemnitz",
+      "contracts": 54,
+      "mods": 84,
+      "causes": {
+        "additional_works": 53,
+        "unforeseen": 31
+      },
+      "median_growth": 0.221,
+      "growth_n": 78,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "deutsche rentenversicherung nord",
+      "display": "Deutsche Rentenversicherung Nord",
+      "contracts": 23,
+      "mods": 83,
+      "causes": {
+        "additional_works": 77,
+        "unforeseen": 3,
+        "replacement": 1,
+        "non_substantial": 1,
+        "unknown": 1
+      },
+      "median_growth": 0.015,
+      "growth_n": 34,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landesbetrieb für hochwasserschutz und wasserwirtschaft sachsen anhalt",
+      "display": "Landesbetrieb für Hochwasserschutz und Wasserwirtschaft Sachsen-Anhalt",
+      "contracts": 31,
+      "mods": 83,
+      "causes": {
+        "unforeseen": 61,
+        "additional_works": 22
+      },
+      "median_growth": 0.101,
+      "growth_n": 74,
+      "growth_n_text": 2
+    }
+  ],
+  "contractors_no_db": [
+    {
+      "key": "siemens|ag",
+      "display": "Siemens AG",
+      "consortium": false,
+      "contracts": 29,
+      "mods": 88,
+      "mods_per_contract": 3.0,
+      "causes": {
+        "additional_works": 60,
+        "unforeseen": 28
+      },
+      "median_growth": 0.009,
+      "growth_n": 76,
+      "growth_n_text": 37,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (37)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e. V. (14)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Chemnitz (5)"
+      ]
+    },
+    {
+      "key": "strabag|ag",
+      "display": "STRABAG AG",
+      "consortium": false,
+      "contracts": 20,
+      "mods": 56,
+      "mods_per_contract": 2.8,
+      "causes": {
+        "additional_works": 29,
+        "unforeseen": 25,
+        "non_substantial": 2
+      },
+      "median_growth": 0.07,
+      "growth_n": 43,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatliches Baumanagement Lüneburger Heide (9)",
+        "Berliner Wasserbetriebe (8)",
+        "Friedrich - Schiller - Universität Jena Vergabestelle Bau- und Planungsleistungen (5)"
+      ]
+    },
+    {
+      "key": "bplusl infra log|gmbh",
+      "display": "BplusL Infra Log GmbH",
+      "consortium": false,
+      "contracts": 17,
+      "mods": 40,
+      "mods_per_contract": 2.4,
+      "causes": {
+        "unforeseen": 20,
+        "additional_works": 20
+      },
+      "median_growth": 0.159,
+      "growth_n": 24,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Leipzig II (5)",
+        "Stadt Rheinberg (5)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (5)"
+      ]
+    },
+    {
+      "key": "hirsch|gmbh",
+      "display": "Hirsch GmbH",
+      "consortium": false,
+      "contracts": 13,
+      "mods": 28,
+      "mods_per_contract": 2.2,
+      "causes": {
+        "additional_works": 20,
+        "unforeseen": 8
+      },
+      "median_growth": 0.112,
+      "growth_n": 26,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Landratsamt Starnberg (7)",
+        "Stadt Rosenheim Zentrales Gebäudemanagement (3)",
+        "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (AdöR) (3)"
+      ]
+    },
+    {
+      "key": "kieback und peter|kg",
+      "display": "Kieback & Peter GmbH & Co. KG",
+      "consortium": false,
+      "contracts": 13,
+      "mods": 23,
+      "mods_per_contract": 1.8,
+      "causes": {
+        "additional_works": 12,
+        "unforeseen": 11
+      },
+      "median_growth": 0.12,
+      "growth_n": 18,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatliches Bau- und Liegenschaftsamt Neubrandenburg (8)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (4)",
+        "Stadt Regensburg (2)"
+      ]
+    },
+    {
+      "key": "iso basaran|gmbh",
+      "display": "ISO-Basaran GmbH",
+      "consortium": false,
+      "contracts": 12,
+      "mods": 19,
+      "mods_per_contract": 1.6,
+      "causes": {
+        "unforeseen": 9,
+        "additional_works": 10
+      },
+      "median_growth": 0.172,
+      "growth_n": 16,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Chemnitz (4)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (3)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e. V. (2)"
+      ]
+    },
+    {
+      "key": "linkamp|gmbh",
+      "display": "Linkamp GmbH",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 27,
+      "mods_per_contract": 2.5,
+      "causes": {
+        "additional_works": 17,
+        "unforeseen": 10
+      },
+      "median_growth": 0.181,
+      "growth_n": 19,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Stadt Arnsberg (6)",
+        "Kreis Recklinghausen, Der Landrat (5)",
+        "Stadt Bocholt (4)"
+      ]
+    },
+    {
+      "key": "heinrich schmid|kg",
+      "display": "Heinrich Schmid GmbH & Co. KG",
+      "consortium": false,
+      "contracts": 11,
+      "mods": 24,
+      "mods_per_contract": 2.2,
+      "causes": {
+        "unforeseen": 15,
+        "additional_works": 9
+      },
+      "median_growth": 0.357,
+      "growth_n": 8,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (12)",
+        "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe (3)",
+        "Stadt Mülheim an der Ruhr (2)"
+      ]
+    },
+    {
+      "key": "lindner|se",
+      "display": "Lindner SE",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 27,
+      "mods_per_contract": 2.7,
+      "causes": {
+        "additional_works": 18,
+        "unforeseen": 9
+      },
+      "median_growth": 0.036,
+      "growth_n": 15,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (9)",
+        "Landkreis Starnberg (7)",
+        "Stadt Regensburg (3)"
+      ]
+    },
+    {
+      "key": "sauter cumulus|gmbh",
+      "display": "Sauter-Cumulus GmbH",
+      "consortium": false,
+      "contracts": 10,
+      "mods": 24,
+      "mods_per_contract": 2.4,
+      "causes": {
+        "unforeseen": 12,
+        "additional_works": 12
+      },
+      "median_growth": 0.059,
+      "growth_n": 14,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (9)",
+        "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe (5)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden1 (2)"
+      ]
+    },
+    {
+      "key": "engie deutschland|gmbh",
+      "display": "engie Deutschland GmbH Niederlassung München",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 81,
+      "mods_per_contract": 9.0,
+      "causes": {
+        "unforeseen": 10,
+        "additional_works": 71
+      },
+      "median_growth": 0.002,
+      "growth_n": 71,
+      "growth_n_text": 48,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (AdöR) (61)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (11)",
+        "Stadt Schleiden (5)"
+      ]
+    },
+    {
+      "key": "matthaei|kg",
+      "display": "MATTHÄI Bauunternehmen GmbH & Co KG",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 35,
+      "mods_per_contract": 3.9,
+      "causes": {
+        "unforeseen": 30,
+        "additional_works": 4,
+        "review_clause": 1
+      },
+      "median_growth": 0.003,
+      "growth_n": 29,
+      "growth_n_text": 1,
+      "db_share": 0.0,
+      "top_buyers": [
+        "DLR Deutsches Zentrum für Luft- und Raumfahrt e. V. (13)",
+        "Landesbetrieb für Hochwasserschutz und Wasserwirtschaft Sachsen-Anhalt (7)",
+        "DLR Deutsches Zentrum für Luft- und Raumfahrt e. V., Baumanagement (5)"
+      ]
+    },
+    {
+      "key": "bauhauf|gmbh",
+      "display": "BAUHAUF GmbH",
+      "consortium": false,
+      "contracts": 9,
+      "mods": 16,
+      "mods_per_contract": 1.8,
+      "causes": {
+        "additional_works": 14,
+        "unforeseen": 2
+      },
+      "median_growth": 0.247,
+      "growth_n": 16,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden1 (6)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Dresden II (3)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (3)"
+      ]
+    },
+    {
+      "key": "caverion deutschland|gmbh",
+      "display": "Caverion Deutschland GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 67,
+      "mods_per_contract": 8.4,
+      "causes": {
+        "additional_works": 16,
+        "unforeseen": 51
+      },
+      "median_growth": 0.061,
+      "growth_n": 3,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (28)",
+        "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe (14)",
+        "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe (14)"
+      ]
+    },
+    {
+      "key": "swing tiefbau|gmbh",
+      "display": "Swing Tiefbau GmbH",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 33,
+      "mods_per_contract": 4.1,
+      "causes": {
+        "additional_works": 33
+      },
+      "median_growth": 0.035,
+      "growth_n": 33,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Landestalsperrenverwaltung des Freistaates Sachsen, Betrieb Freiberger Mulde/Zschopau (32)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Chemnitz (1)"
+      ]
+    },
+    {
+      "key": "wulf mothes malerbetrieb|kg",
+      "display": "Wulf Mothes Malerbetrieb GmbH & Co. KG",
+      "consortium": false,
+      "contracts": 8,
+      "mods": 17,
+      "mods_per_contract": 2.1,
+      "causes": {
+        "additional_works": 14,
+        "unforeseen": 3
+      },
+      "median_growth": 0.16,
+      "growth_n": 15,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 1 (7)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Chemnitz (4)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Leipzig 1 (3)"
+      ]
+    },
+    {
+      "key": "bauer elektroanlagen|gmbh",
+      "display": "Bauer Elektroanlagen GmbH Halle, NL Berlin/Brandenburg",
+      "consortium": false,
+      "contracts": 7,
+      "mods": 31,
+      "mods_per_contract": 4.4,
+      "causes": {
+        "unforeseen": 13,
+        "additional_works": 18
+      },
+      "median_growth": 0.036,
+      "growth_n": 26,
+      "growth_n_text": 4,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Berliner Wasserbetriebe (17)",
+        "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe (5)",
+        "Bundesamt für Bauwesen und Raumordnung, in Vertretung für die Bundesrepublik Deutschland (4)"
+      ]
+    },
+    {
+      "key": "dieter holschbach|gmbh",
+      "display": "Dieter Holschbach GmbH",
+      "consortium": false,
+      "contracts": 7,
+      "mods": 25,
+      "mods_per_contract": 3.6,
+      "causes": {
+        "additional_works": 13,
+        "unforeseen": 12
+      },
+      "median_growth": 0.003,
+      "growth_n": 20,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Landeshauptstadt München vertreten durch MRG Münchner Raumentwicklungsgesellschaft mbH (11)",
+        "Landeshauptstadt München (6)",
+        "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe (2)"
+      ]
+    },
+    {
+      "key": "ed zueblin|ag",
+      "display": "Ed. Züblin AG",
+      "consortium": false,
+      "contracts": 7,
+      "mods": 18,
+      "mods_per_contract": 2.6,
+      "causes": {
+        "additional_works": 15,
+        "unforeseen": 2,
+        "non_substantial": 1
+      },
+      "median_growth": 0.006,
+      "growth_n": 9,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Deutsche Bundesbank (6)",
+        "Landesbetrieb für Küstenschutz, Nationalpark und Meeresschutz Schleswig-Holstein (5)",
+        "chip GmbH Cooperationsgesellschaft Hochschulen und Industrielle Praxis (2)"
+      ]
+    },
+    {
+      "key": "r+s solutions|gmbh",
+      "display": "R+S solutions GmbH",
+      "consortium": false,
+      "contracts": 7,
+      "mods": 17,
+      "mods_per_contract": 2.4,
+      "causes": {
+        "unforeseen": 11,
+        "additional_works": 6
+      },
+      "median_growth": 0.011,
+      "growth_n": 15,
+      "growth_n_text": 0,
+      "db_share": 0.0,
+      "top_buyers": [
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. (6)",
+        "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e. V. (6)",
+        "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2 (3)"
+      ]
+    }
+  ],
+  "buyers_no_db": [
+    {
+      "buyer": "deutsches museum von meisterwerken der naturwissenschaft und technik",
+      "display": "Deutsches Museum von Meisterwerken der Naturwissenschaft und Technik (AdöR)",
+      "contracts": 73,
+      "mods": 970,
+      "causes": {
+        "additional_works": 902,
+        "unforeseen": 68
+      },
+      "median_growth": 0.008,
+      "growth_n": 964,
+      "growth_n_text": 402
+    },
+    {
+      "buyer": "fraunhofer gesellschaft zur förderung der angewandten forschung e v",
+      "display": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V.",
+      "contracts": 276,
+      "mods": 733,
+      "causes": {
+        "unforeseen": 463,
+        "additional_works": 270
+      },
+      "median_growth": 0.037,
+      "growth_n": 362,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landesbetrieb bau und immobilien hessen niederlassung mitte zentrale vergabe",
+      "display": "Landesbetrieb Bau und Immobilien Hessen, Niederlassung Mitte Zentrale Vergabe",
+      "contracts": 133,
+      "mods": 287,
+      "causes": {
+        "additional_works": 175,
+        "unforeseen": 100,
+        "non_substantial": 7,
+        "unknown": 2,
+        "de_minimis": 2,
+        "replacement": 1
+      },
+      "median_growth": 0.075,
+      "growth_n": 123,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landestalsperrenverwaltung des freistaates sachsen betrieb freiberger mulde zschopau",
+      "display": "Landestalsperrenverwaltung des Freistaates Sachsen, Betrieb Freiberger Mulde/Zschopau",
+      "contracts": 35,
+      "mods": 194,
+      "causes": {
+        "additional_works": 193,
+        "unforeseen": 1
+      },
+      "median_growth": 0.015,
+      "growth_n": 192,
+      "growth_n_text": 1
+    },
+    {
+      "buyer": "land hessen vertreten durch den landesbetrieb bau und immobilien hessen zentrale vergabe",
+      "display": "Land Hessen, vertreten durch den Landesbetrieb Bau und Immobilien Hessen, Zentrale Vergabe",
+      "contracts": 82,
+      "mods": 182,
+      "causes": {
+        "unforeseen": 64,
+        "additional_works": 108,
+        "de_minimis": 1,
+        "non_substantial": 8,
+        "replacement": 1
+      },
+      "median_growth": 0.096,
+      "growth_n": 35,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadt mülheim an der ruhr",
+      "display": "Stadt Mülheim an der Ruhr",
+      "contracts": 84,
+      "mods": 175,
+      "causes": {
+        "unforeseen": 69,
+        "additional_works": 106
+      },
+      "median_growth": 0.166,
+      "growth_n": 156,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "landeshauptstadt münchen vertreten durch mrg münchner raumentwicklungsgesellschaft mbh",
+      "display": "Landeshauptstadt München vertreten durch MRG Münchner Raumentwicklungsgesellschaft mbH",
+      "contracts": 41,
+      "mods": 165,
+      "causes": {
+        "additional_works": 95,
+        "unforeseen": 70
+      },
+      "median_growth": 0.018,
+      "growth_n": 165,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "land berlin sondervermögen immobilien des landes berlin c o bim berliner immobilienmanagement gmbh",
+      "display": "Land Berlin – Sondervermögen Immobilien des Landes Berlin (SILB) c/o BIM Berliner Immobilienmanagement GmbH",
+      "contracts": 50,
+      "mods": 150,
+      "causes": {
+        "additional_works": 122,
+        "unknown": 1,
+        "unforeseen": 25,
+        "replacement": 1,
+        "non_substantial": 1
+      },
+      "median_growth": 0.1,
+      "growth_n": 11,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadt regensburg",
+      "display": "Stadt Regensburg",
+      "contracts": 82,
+      "mods": 122,
+      "causes": {
+        "additional_works": 104,
+        "unforeseen": 17,
+        "non_substantial": 1
+      },
+      "median_growth": 0.214,
+      "growth_n": 56,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatsbetrieb sächsische immobilien und baumanagement nl zwickau",
+      "display": "Staatsbetrieb Sächsische Immobilien-und Baumanagement, NL Zwickau",
+      "contracts": 51,
+      "mods": 117,
+      "causes": {
+        "unforeseen": 110,
+        "additional_works": 7
+      },
+      "median_growth": 0.076,
+      "growth_n": 117,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "kreishandwerkerschaft steinfurt warendorf",
+      "display": "Kreishandwerkerschaft Steinfurt-Warendorf",
+      "contracts": 32,
+      "mods": 108,
+      "causes": {
+        "unforeseen": 108
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadtverwaltung der fontanestadt neuruppin",
+      "display": "Stadtverwaltung der Fontanestadt Neuruppin",
+      "contracts": 19,
+      "mods": 104,
+      "causes": {
+        "additional_works": 70,
+        "unforeseen": 34
+      },
+      "median_growth": 0.021,
+      "growth_n": 102,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatsbetrieb sächsisches immobilien und baumanagement nl dresden 2",
+      "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, NL Dresden 2",
+      "contracts": 49,
+      "mods": 102,
+      "causes": {
+        "additional_works": 85,
+        "unforeseen": 17
+      },
+      "median_growth": 0.043,
+      "growth_n": 82,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "stadt würzburg eigenbetrieb mainfranken theater",
+      "display": "Stadt Würzburg - Eigenbetrieb Mainfranken Theater",
+      "contracts": 3,
+      "mods": 101,
+      "causes": {
+        "unforeseen": 101
+      },
+      "median_growth": 0.013,
+      "growth_n": 101,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "deutsche bundesbank",
+      "display": "Deutsche Bundesbank",
+      "contracts": 41,
+      "mods": 99,
+      "causes": {
+        "unforeseen": 1,
+        "additional_works": 98
+      },
+      "median_growth": null,
+      "growth_n": 0,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "berliner wasserbetriebe",
+      "display": "Berliner Wasserbetriebe",
+      "contracts": 35,
+      "mods": 98,
+      "causes": {
+        "unforeseen": 52,
+        "additional_works": 43,
+        "review_clause": 3
+      },
+      "median_growth": 0.04,
+      "growth_n": 91,
+      "growth_n_text": 12
+    },
+    {
+      "buyer": "staatsbetrieb sächsisches immobilien und baumanagement niederlassung leipzig ii",
+      "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Leipzig II",
+      "contracts": 41,
+      "mods": 91,
+      "causes": {
+        "additional_works": 45,
+        "unforeseen": 46
+      },
+      "median_growth": 0.023,
+      "growth_n": 91,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatliches bau und liegenschaftsamt neubrandenburg",
+      "display": "Staatliches Bau- und Liegenschaftsamt Neubrandenburg",
+      "contracts": 25,
+      "mods": 91,
+      "causes": {
+        "unforeseen": 68,
+        "additional_works": 23
+      },
+      "median_growth": 0.104,
+      "growth_n": 72,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "staatsbetrieb sächsisches immobilien und baumanagement niederlassung chemnitz",
+      "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Niederlassung Chemnitz",
+      "contracts": 54,
+      "mods": 84,
+      "causes": {
+        "additional_works": 53,
+        "unforeseen": 31
+      },
+      "median_growth": 0.221,
+      "growth_n": 78,
+      "growth_n_text": 0
+    },
+    {
+      "buyer": "deutsche rentenversicherung nord",
+      "display": "Deutsche Rentenversicherung Nord",
+      "contracts": 23,
+      "mods": 83,
+      "causes": {
+        "additional_works": 77,
+        "unforeseen": 3,
+        "replacement": 1,
+        "non_substantial": 1,
+        "unknown": 1
+      },
+      "median_growth": 0.015,
+      "growth_n": 34,
+      "growth_n_text": 0
+    }
+  ],
+  "modifications_no_db": 8807,
+  "growth": {
+    "median_growth": 0.009,
+    "growth_n": 10199,
+    "growth_n_text": 502
+  },
+  "modification_share": {
+    "award_years": [
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "modification_years": [
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "awards_denominator": 88570,
+    "awards_with_winner": 90946,
+    "awards_all": 103720,
+    "modified_in_denominator": 2388,
+    "modified_outside_denominator": 9,
+    "summary": {
+      "mean": 0.02696,
+      "group_rates": {
+        "deutsche_bahn": 0.34446,
+        "other": 0.01938
+      },
+      "min_awards": 20,
+      "firms_tested": 617,
+      "fdr": 0.05,
+      "dispersion": 1.0,
+      "expectation": "buyer"
+    },
+    "all_awards": {
+      "deutsche_bahn": {
+        "awards": 2950,
+        "modified": 928,
+        "share": 0.31458
+      },
+      "other": {
+        "awards": 100770,
+        "modified": 1768,
+        "share": 0.01754
+      }
+    },
+    "leads": {
+      "mature_years": [
+        "2022",
+        "2023"
+      ],
+      "open_years": [
+        "2025",
+        "2026"
+      ],
+      "recent_year": "2026",
+      "classes": {
+        "hot": 87,
+        "warm": 807,
+        "cold": 9678
+      },
+      "group_rates": {
+        "other": 0.0228,
+        "deutsche_bahn": 0.4526
+      },
+      "as_of": "2026-11-24",
+      "averages": {
+        "recent_changes": 4.57,
+        "likely_share": 0.0928
+      },
+      "overall_rate": 0.0326,
+      "rows": [
+        {
+          "key": "leonhard weiss|kg",
+          "open_contracts": 92,
+          "expected": 16.33,
+          "recent_changes": 301,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "805212-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-11-06",
+              "end": "2028-07-31",
+              "own_rate": false
+            },
+            {
+              "pub": "676452-2026",
+              "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+              "group": "other",
+              "rate": 0.2261,
+              "signed": "2026-09-28",
+              "end": "2027-09-27",
+              "own_rate": true
+            },
+            {
+              "pub": "609688-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-20",
+              "end": "2027-12-31",
+              "own_rate": false
+            },
+            {
+              "pub": "570036-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-07-24",
+              "end": "2028-03-31",
+              "own_rate": false
+            },
+            {
+              "pub": "549748-2026",
+              "buyer": "DB Energie GmbH (Bukr 31)",
+              "group": "deutsche_bahn",
+              "rate": 0.309,
+              "signed": "2026-07-24",
+              "end": "2028-06-30",
+              "own_rate": true
+            }
+          ],
+          "display": "LEONHARD WEISS GmbH & Co. KG"
+        },
+        {
+          "key": "strabag rail|gmbh",
+          "open_contracts": 12,
+          "expected": 5.0,
+          "recent_changes": 127,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "579243-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-06",
+              "end": "2028-12-31",
+              "own_rate": false
+            },
+            {
+              "pub": "555254-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-07-22",
+              "end": "2028-07-28",
+              "own_rate": false
+            },
+            {
+              "pub": "506825-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-06-24",
+              "end": "2027-01-20",
+              "own_rate": false
+            },
+            {
+              "pub": "321682-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-04-21",
+              "end": "2028-08-31",
+              "own_rate": false
+            },
+            {
+              "pub": "200868-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-03-18",
+              "end": "2027-07-31",
+              "own_rate": false
+            }
+          ],
+          "display": "STRABAG Rail GmbH"
+        },
+        {
+          "key": "spitzke|se",
+          "open_contracts": 26,
+          "expected": 10.32,
+          "recent_changes": 103,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "744311-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-10-13",
+              "end": "2028-12-29",
+              "own_rate": false
+            },
+            {
+              "pub": "725210-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-10-06",
+              "end": "2027-10-29",
+              "own_rate": false
+            },
+            {
+              "pub": "687809-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-10-02",
+              "end": "2026-12-09",
+              "own_rate": false
+            },
+            {
+              "pub": "640018-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-09-15",
+              "end": "2028-08-31",
+              "own_rate": false
+            },
+            {
+              "pub": "582100-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-08-05",
+              "end": "2028-10-16",
+              "own_rate": false
+            }
+          ],
+          "display": "SPITZKE SE"
+        },
+        {
+          "key": "johann bunte|se",
+          "open_contracts": 2,
+          "expected": 0.56,
+          "recent_changes": 37,
+          "class": "warm",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "156332-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-02-17",
+              "end": "2028-01-31",
+              "own_rate": false
+            },
+            {
+              "pub": "315503-2026",
+              "buyer": "Emschergenossenschaft",
+              "group": "other",
+              "rate": 0.1114,
+              "signed": "2026-04-08",
+              "end": "2027-06-18",
+              "own_rate": true
+            }
+          ],
+          "display": "Johann Bunte Bauunternehmung SE & C"
+        },
+        {
+          "key": "thg baugesellschaft|gmbh",
+          "open_contracts": 1,
+          "expected": 0.45,
+          "recent_changes": 36,
+          "class": "warm",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "694427-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-09-25",
+              "end": "2028-12-31",
+              "own_rate": false
+            }
+          ],
+          "display": "THG Baugesellschaft mbH"
+        },
+        {
+          "key": "peter gross rail|kg",
+          "open_contracts": 2,
+          "expected": 0.47,
+          "recent_changes": 31,
+          "class": "warm",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "253230-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "signed": "2026-03-30",
+              "end": "2027-03-26",
+              "own_rate": false
+            },
+            {
+              "pub": "382920-2026",
+              "buyer": "Braunschweiger Verkehrs-GmbH",
+              "group": "other",
+              "rate": 0.0147,
+              "signed": "2026-04-07",
+              "end": null,
+              "own_rate": true
+            }
+          ],
+          "display": "Peter Gross Rail GmbH & Co. KG"
+        }
+      ],
+      "buyers": [
+        {
+          "display": "DB Netz AG (Bukr 16)",
+          "rate": 0.4868,
+          "mature_awards": 695
+        },
+        {
+          "display": "DB Station&Service AG (Bukr 11)",
+          "rate": 0.3677,
+          "mature_awards": 127
+        },
+        {
+          "display": "Stadt Mülheim an der Ruhr",
+          "rate": 0.3346,
+          "mature_awards": 80
+        },
+        {
+          "display": "ProPotsdam GmbH",
+          "rate": 0.301,
+          "mature_awards": 38
+        },
+        {
+          "display": "Friedrich - Schiller - Universität Jena Vergabestelle Bau- und Planungsleistungen",
+          "rate": 0.2654,
+          "mature_awards": 42
+        },
+        {
+          "display": "Stadt Nettetal",
+          "rate": 0.2542,
+          "mature_awards": 29
+        },
+        {
+          "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale,  SSC VVM, Zentrale Vergabestelle",
+          "rate": 0.2428,
+          "mature_awards": 159
+        },
+        {
+          "display": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+          "rate": 0.2261,
+          "mature_awards": 128
+        }
+      ]
+    },
+    "sensitivity": [
+      {
+        "variant": "expecting from the two buyer groups only",
+        "firms_tested": 617,
+        "flagged": []
+      },
+      {
+        "variant": "testing every firm with 10 or more contracts",
+        "firms_tested": 1830,
+        "flagged": []
+      },
+      {
+        "variant": "keeping each firm's own contracts in its buyers' rates",
+        "firms_tested": 617,
+        "flagged": []
+      }
+    ],
+    "by_award_year": [
+      {
+        "year": "2022",
+        "group": "deutsche_bahn",
+        "awards": 425,
+        "modified": 197
+      },
+      {
+        "year": "2022",
+        "group": "other",
+        "awards": 18597,
+        "modified": 492
+      },
+      {
+        "year": "2023",
+        "group": "deutsche_bahn",
+        "awards": 483,
+        "modified": 214
+      },
+      {
+        "year": "2023",
+        "group": "other",
+        "awards": 20079,
+        "modified": 389
+      },
+      {
+        "year": "2024",
+        "group": "deutsche_bahn",
+        "awards": 656,
+        "modified": 256
+      },
+      {
+        "year": "2024",
+        "group": "other",
+        "awards": 20139,
+        "modified": 438
+      },
+      {
+        "year": "2025",
+        "group": "deutsche_bahn",
+        "awards": 732,
+        "modified": 222
+      },
+      {
+        "year": "2025",
+        "group": "other",
+        "awards": 22333,
+        "modified": 340
+      },
+      {
+        "year": "2026",
+        "group": "deutsche_bahn",
+        "awards": 654,
+        "modified": 39
+      },
+      {
+        "year": "2026",
+        "group": "other",
+        "awards": 19622,
+        "modified": 109
+      }
+    ],
+    "contractors_with_awards": 24044,
+    "contractors": [
+      {
+        "key": "rail power systems|gmbh",
+        "awarded": 83,
+        "modified": 39,
+        "share_raw": 0.4699,
+        "ci95": [
+          0.3593,
+          0.5826
+        ],
+        "expected": 0.3225,
+        "expected_group": 0.3092,
+        "p_value": 0.007194,
+        "group_shares": {
+          "deutsche_bahn": 0.892,
+          "other": 0.108
+        },
+        "verdict": "as_expected",
+        "display": "Rail Power Systems GmbH"
+      },
+      {
+        "key": "leonhard weiss|kg",
+        "awarded": 308,
+        "modified": 39,
+        "share_raw": 0.1266,
+        "ci95": [
+          0.0916,
+          0.169
+        ],
+        "expected": 0.1041,
+        "expected_group": 0.1028,
+        "p_value": 0.232249,
+        "group_shares": {
+          "deutsche_bahn": 0.256,
+          "other": 0.744
+        },
+        "verdict": "as_expected",
+        "display": "LEONHARD WEISS GmbH & Co. KG"
+      },
+      {
+        "key": "strabag|ag",
+        "awarded": 424,
+        "modified": 24,
+        "share_raw": 0.0566,
+        "ci95": [
+          0.0366,
+          0.0831
+        ],
+        "expected": 0.0414,
+        "expected_group": 0.0355,
+        "p_value": 0.156816,
+        "group_shares": {
+          "deutsche_bahn": 0.05,
+          "other": 0.95
+        },
+        "verdict": "as_expected",
+        "display": "STRABAG AG"
+      },
+      {
+        "key": "db bahnbau gruppe|gmbh",
+        "awarded": 107,
+        "modified": 19,
+        "share_raw": 0.1776,
+        "ci95": [
+          0.1104,
+          0.2633
+        ],
+        "expected": 0.3371,
+        "expected_group": 0.3384,
+        "p_value": 0.000378,
+        "group_shares": {
+          "deutsche_bahn": 0.981,
+          "other": 0.019
+        },
+        "verdict": "as_expected",
+        "display": "DB Bahnbau Gruppe GmbH"
+      },
+      {
+        "key": "strabag rail|gmbh",
+        "awarded": 63,
+        "modified": 18,
+        "share_raw": 0.2857,
+        "ci95": [
+          0.1789,
+          0.4135
+        ],
+        "expected": 0.3125,
+        "expected_group": 0.298,
+        "p_value": 0.758317,
+        "group_shares": {
+          "deutsche_bahn": 0.857,
+          "other": 0.143
+        },
+        "verdict": "as_expected",
+        "display": "STRABAG Rail GmbH"
+      },
+      {
+        "key": "spitzke|se",
+        "awarded": 73,
+        "modified": 15,
+        "share_raw": 0.2055,
+        "ci95": [
+          0.1198,
+          0.3162
+        ],
+        "expected": 0.3176,
+        "expected_group": 0.3133,
+        "p_value": 0.047037,
+        "group_shares": {
+          "deutsche_bahn": 0.904,
+          "other": 0.096
+        },
+        "verdict": "as_expected",
+        "display": "SPITZKE SE"
+      },
+      {
+        "key": "spl powerlines germany|gmbh",
+        "awarded": 86,
+        "modified": 14,
+        "share_raw": 0.1628,
+        "ci95": [
+          0.092,
+          0.258
+        ],
+        "expected": 0.161,
+        "expected_group": 0.1555,
+        "p_value": 1.0,
+        "group_shares": {
+          "deutsche_bahn": 0.419,
+          "other": 0.581
+        },
+        "verdict": "as_expected",
+        "display": "SPL Powerlines Germany GmbH"
+      },
+      {
+        "key": "hasselmann|gmbh",
+        "awarded": 22,
+        "modified": 13,
+        "share_raw": 0.5909,
+        "ci95": [
+          0.3635,
+          0.7929
+        ],
+        "expected": 0.4054,
+        "expected_group": 0.3445,
+        "p_value": 0.122577,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "as_expected",
+        "display": "Hasselmann GmbH"
+      },
+      {
+        "key": "hentschke bau|gmbh",
+        "awarded": 31,
+        "modified": 13,
+        "share_raw": 0.4194,
+        "ci95": [
+          0.2455,
+          0.6092
+        ],
+        "expected": 0.1889,
+        "expected_group": 0.1557,
+        "p_value": 0.005204,
+        "group_shares": {
+          "deutsche_bahn": 0.419,
+          "other": 0.581
+        },
+        "verdict": "as_expected",
+        "display": "Hentschke Bau GmbH"
+      },
+      {
+        "key": "europten deutschland|gmbh",
+        "awarded": 20,
+        "modified": 12,
+        "share_raw": 0.6,
+        "ci95": [
+          0.3605,
+          0.8088
+        ],
+        "expected": 0.3682,
+        "expected_group": 0.3445,
+        "p_value": 0.059306,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "as_expected",
+        "display": "EUROPTEN Deutschland GmbH"
+      },
+      {
+        "key": "bug verkehrsbau|se",
+        "awarded": 36,
+        "modified": 12,
+        "share_raw": 0.3333,
+        "ci95": [
+          0.1856,
+          0.5097
+        ],
+        "expected": 0.2963,
+        "expected_group": 0.2993,
+        "p_value": 0.744683,
+        "group_shares": {
+          "deutsche_bahn": 0.861,
+          "other": 0.139
+        },
+        "verdict": "as_expected",
+        "display": "BUG Verkehrsbau SE"
+      },
+      {
+        "key": "itg ingenieur tief und gleisbau|gmbh",
+        "awarded": 24,
+        "modified": 11,
+        "share_raw": 0.4583,
+        "ci95": [
+          0.2555,
+          0.6718
+        ],
+        "expected": 0.3507,
+        "expected_group": 0.3309,
+        "p_value": 0.370682,
+        "group_shares": {
+          "deutsche_bahn": 0.958,
+          "other": 0.042
+        },
+        "verdict": "as_expected",
+        "display": "ITG Ingenieur-, Tief-, und Gleisbau"
+      },
+      {
+        "key": "porr|kg",
+        "awarded": 33,
+        "modified": 11,
+        "share_raw": 0.3333,
+        "ci95": [
+          0.1796,
+          0.5183
+        ],
+        "expected": 0.1756,
+        "expected_group": 0.1671,
+        "p_value": 0.042804,
+        "group_shares": {
+          "deutsche_bahn": 0.455,
+          "other": 0.545
+        },
+        "verdict": "as_expected",
+        "display": "PORR GmbH & Co. KGaA"
+      },
+      {
+        "key": "h klostermann baugesellschaft|gmbh",
+        "awarded": 25,
+        "modified": 10,
+        "share_raw": 0.4,
+        "ci95": [
+          0.2113,
+          0.6133
+        ],
+        "expected": 0.3611,
+        "expected_group": 0.3445,
+        "p_value": 0.829452,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "as_expected",
+        "display": "H. Klostermann Baugesellschaft mbH"
+      },
+      {
+        "key": "swietelsky baugesellschaft m b h|none",
+        "awarded": 58,
+        "modified": 10,
+        "share_raw": 0.1724,
+        "ci95": [
+          0.0859,
+          0.2943
+        ],
+        "expected": 0.2523,
+        "expected_group": 0.2716,
+        "p_value": 0.205151,
+        "group_shares": {
+          "deutsche_bahn": 0.776,
+          "other": 0.224
+        },
+        "verdict": "as_expected",
+        "display": "SWIETELSKY Baugesellschaft m.b.H."
+      },
+      {
+        "key": "siemens|ag",
+        "awarded": 286,
+        "modified": 10,
+        "share_raw": 0.035,
+        "ci95": [
+          0.0169,
+          0.0634
+        ],
+        "expected": 0.0379,
+        "expected_group": 0.0194,
+        "p_value": 0.95322,
+        "group_shares": {
+          "deutsche_bahn": 0.0,
+          "other": 1.0
+        },
+        "verdict": "as_expected",
+        "display": "Siemens AG"
+      },
+      {
+        "key": "franz kassecker|gmbh",
+        "awarded": 20,
+        "modified": 9,
+        "share_raw": 0.45,
+        "ci95": [
+          0.2306,
+          0.6847
+        ],
+        "expected": 0.2929,
+        "expected_group": 0.312,
+        "p_value": 0.199903,
+        "group_shares": {
+          "deutsche_bahn": 0.9,
+          "other": 0.1
+        },
+        "verdict": "as_expected",
+        "display": "Franz Kassecker GmbH"
+      },
+      {
+        "key": "eiffage infra nordwest|gmbh",
+        "awarded": 30,
+        "modified": 9,
+        "share_raw": 0.3,
+        "ci95": [
+          0.1473,
+          0.494
+        ],
+        "expected": 0.2186,
+        "expected_group": 0.2036,
+        "p_value": 0.38454,
+        "group_shares": {
+          "deutsche_bahn": 0.567,
+          "other": 0.433
+        },
+        "verdict": "as_expected",
+        "display": "Eiffage Infra-Nordwest GmbH"
+      },
+      {
+        "key": "ed zueblin|ag",
+        "awarded": 243,
+        "modified": 9,
+        "share_raw": 0.037,
+        "ci95": [
+          0.0171,
+          0.0691
+        ],
+        "expected": 0.0403,
+        "expected_group": 0.0368,
+        "p_value": 0.96166,
+        "group_shares": {
+          "deutsche_bahn": 0.053,
+          "other": 0.947
+        },
+        "verdict": "as_expected",
+        "display": "Ed. Züblin AG"
+      },
+      {
+        "key": "w markgraf|kg",
+        "awarded": 36,
+        "modified": 8,
+        "share_raw": 0.2222,
+        "ci95": [
+          0.1012,
+          0.3915
+        ],
+        "expected": 0.2369,
+        "expected_group": 0.209,
+        "p_value": 1.0,
+        "group_shares": {
+          "deutsche_bahn": 0.583,
+          "other": 0.417
+        },
+        "verdict": "as_expected",
+        "display": "W. Markgraf GmbH & Co KG"
+      },
+      {
+        "key": "josef raedlinger ingenieurbau|gmbh",
+        "awarded": 40,
+        "modified": 8,
+        "share_raw": 0.2,
+        "ci95": [
+          0.0905,
+          0.3565
+        ],
+        "expected": 0.1076,
+        "expected_group": 0.1169,
+        "p_value": 0.120412,
+        "group_shares": {
+          "deutsche_bahn": 0.3,
+          "other": 0.7
+        },
+        "verdict": "as_expected",
+        "display": "Josef Rädlinger Ingenieurbau GmbH"
+      },
+      {
+        "key": "linkamp|gmbh",
+        "awarded": 107,
+        "modified": 8,
+        "share_raw": 0.0748,
+        "ci95": [
+          0.0328,
+          0.142
+        ],
+        "expected": 0.0305,
+        "expected_group": 0.0194,
+        "p_value": 0.033718,
+        "group_shares": {
+          "deutsche_bahn": 0.0,
+          "other": 1.0
+        },
+        "verdict": "as_expected",
+        "display": "Linkamp GmbH"
+      },
+      {
+        "key": "peter gross rail|kg",
+        "awarded": 16,
+        "modified": 7,
+        "share_raw": 0.4375,
+        "ci95": [
+          0.1975,
+          0.7012
+        ],
+        "expected": 0.3342,
+        "expected_group": 0.2835,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 0.812,
+          "other": 0.188
+        },
+        "verdict": "too_few",
+        "display": "Peter Gross Rail GmbH & Co. KG"
+      },
+      {
+        "key": "strabag rail fahrleitungen|gmbh",
+        "awarded": 19,
+        "modified": 7,
+        "share_raw": 0.3684,
+        "ci95": [
+          0.1629,
+          0.6164
+        ],
+        "expected": 0.3831,
+        "expected_group": 0.276,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 0.789,
+          "other": 0.211
+        },
+        "verdict": "too_few",
+        "display": "STRABAG Rail Fahrleitungen GmbH"
+      },
+      {
+        "key": "saechsische bau|gmbh",
+        "awarded": 19,
+        "modified": 7,
+        "share_raw": 0.3684,
+        "ci95": [
+          0.1629,
+          0.6164
+        ],
+        "expected": 0.2696,
+        "expected_group": 0.276,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 0.789,
+          "other": 0.211
+        },
+        "verdict": "too_few",
+        "display": "Sächsische Bau GmbH"
+      },
+      {
+        "key": "proelectra|gmbh",
+        "awarded": 22,
+        "modified": 7,
+        "share_raw": 0.3182,
+        "ci95": [
+          0.1386,
+          0.5487
+        ],
+        "expected": 0.3413,
+        "expected_group": 0.3445,
+        "p_value": 1.0,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "as_expected",
+        "display": "ProElectra GmbH"
+      },
+      {
+        "key": "geschwister balter|gmbh",
+        "awarded": 27,
+        "modified": 7,
+        "share_raw": 0.2593,
+        "ci95": [
+          0.1111,
+          0.4628
+        ],
+        "expected": 0.1863,
+        "expected_group": 0.1759,
+        "p_value": 0.452628,
+        "group_shares": {
+          "deutsche_bahn": 0.481,
+          "other": 0.519
+        },
+        "verdict": "as_expected",
+        "display": "Geschwister Balter Bauunternehmung"
+      },
+      {
+        "key": "eiffage infra rail|gmbh",
+        "awarded": 52,
+        "modified": 7,
+        "share_raw": 0.1346,
+        "ci95": [
+          0.0559,
+          0.2579
+        ],
+        "expected": 0.3126,
+        "expected_group": 0.3257,
+        "p_value": 0.005358,
+        "group_shares": {
+          "deutsche_bahn": 0.942,
+          "other": 0.058
+        },
+        "verdict": "as_expected",
+        "display": "Eiffage Infra-Rail GmbH"
+      },
+      {
+        "key": "max boegl stiftung|kg",
+        "awarded": 60,
+        "modified": 7,
+        "share_raw": 0.1167,
+        "ci95": [
+          0.0482,
+          0.2257
+        ],
+        "expected": 0.0807,
+        "expected_group": 0.0627,
+        "p_value": 0.415601,
+        "group_shares": {
+          "deutsche_bahn": 0.133,
+          "other": 0.867
+        },
+        "verdict": "as_expected",
+        "display": "Max Bögl Stiftung & Co. KG"
+      },
+      {
+        "key": "kieback und peter|kg",
+        "awarded": 217,
+        "modified": 7,
+        "share_raw": 0.0323,
+        "ci95": [
+          0.0131,
+          0.0653
+        ],
+        "expected": 0.0244,
+        "expected_group": 0.0209,
+        "p_value": 0.563675,
+        "group_shares": {
+          "deutsche_bahn": 0.005,
+          "other": 0.995
+        },
+        "verdict": "as_expected",
+        "display": "Kieback&Peter GmbH & Co. KG"
+      },
+      {
+        "key": "bahnbau weidlich|gmbh",
+        "awarded": 9,
+        "modified": 6,
+        "share_raw": 0.6667,
+        "ci95": [
+          0.2993,
+          0.9251
+        ],
+        "expected": 0.3806,
+        "expected_group": 0.3445,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "too_few",
+        "display": "Bahnbau Weidlich GmbH"
+      },
+      {
+        "key": "technische gebaeudeausruestung tga|gmbh",
+        "awarded": 14,
+        "modified": 6,
+        "share_raw": 0.4286,
+        "ci95": [
+          0.1766,
+          0.7114
+        ],
+        "expected": 0.3049,
+        "expected_group": 0.3445,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "too_few",
+        "display": "Technische Gebäudeausrüstung TGA - GmbH"
+      },
+      {
+        "key": "adolf lupp|kg",
+        "awarded": 18,
+        "modified": 6,
+        "share_raw": 0.3333,
+        "ci95": [
+          0.1334,
+          0.5901
+        ],
+        "expected": 0.2911,
+        "expected_group": 0.3083,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 0.889,
+          "other": 0.111
+        },
+        "verdict": "too_few",
+        "display": "Adolf Lupp GmbH & Co. KG"
+      },
+      {
+        "key": "hering bahnbau|gmbh",
+        "awarded": 19,
+        "modified": 6,
+        "share_raw": 0.3158,
+        "ci95": [
+          0.1258,
+          0.5655
+        ],
+        "expected": 0.3027,
+        "expected_group": 0.3274,
+        "p_value": null,
+        "group_shares": {
+          "deutsche_bahn": 0.947,
+          "other": 0.053
+        },
+        "verdict": "too_few",
+        "display": "Hering Bahnbau GmbH"
+      },
+      {
+        "key": "groetz|kg",
+        "awarded": 20,
+        "modified": 6,
+        "share_raw": 0.3,
+        "ci95": [
+          0.1189,
+          0.5428
+        ],
+        "expected": 0.1929,
+        "expected_group": 0.1657,
+        "p_value": 0.346461,
+        "group_shares": {
+          "deutsche_bahn": 0.45,
+          "other": 0.55
+        },
+        "verdict": "as_expected",
+        "display": "Grötz GmbH & Co. KG"
+      },
+      {
+        "key": "peter gross infrastruktur|gmbh",
+        "awarded": 21,
+        "modified": 6,
+        "share_raw": 0.2857,
+        "ci95": [
+          0.1128,
+          0.5218
+        ],
+        "expected": 0.2948,
+        "expected_group": 0.3445,
+        "p_value": 1.0,
+        "group_shares": {
+          "deutsche_bahn": 1.0,
+          "other": 0.0
+        },
+        "verdict": "as_expected",
+        "display": "Peter Gross Infrastruktur GmbH & Co"
+      },
+      {
+        "key": "bauhauf|gmbh",
+        "awarded": 27,
+        "modified": 6,
+        "share_raw": 0.2222,
+        "ci95": [
+          0.0862,
+          0.4226
+        ],
+        "expected": 0.0591,
+        "expected_group": 0.0194,
+        "p_value": 0.00856,
+        "group_shares": {
+          "deutsche_bahn": 0.0,
+          "other": 1.0
+        },
+        "verdict": "as_expected",
+        "display": "BAUHAUF GmbH"
+      },
+      {
+        "key": "mayerhofer hoch tief und ingenieurbau|gmbh",
+        "awarded": 37,
+        "modified": 6,
+        "share_raw": 0.1622,
+        "ci95": [
+          0.0619,
+          0.3201
+        ],
+        "expected": 0.0657,
+        "expected_group": 0.0545,
+        "p_value": 0.064387,
+        "group_shares": {
+          "deutsche_bahn": 0.108,
+          "other": 0.892
+        },
+        "verdict": "as_expected",
+        "display": "Mayerhofer Hoch-, Tief- und Ingenieurbau GmbH"
+      },
+      {
+        "key": "schleith|gmbh",
+        "awarded": 52,
+        "modified": 6,
+        "share_raw": 0.1154,
+        "ci95": [
+          0.0435,
+          0.2344
+        ],
+        "expected": 0.0831,
+        "expected_group": 0.0694,
+        "p_value": 0.524271,
+        "group_shares": {
+          "deutsche_bahn": 0.154,
+          "other": 0.846
+        },
+        "verdict": "as_expected",
+        "display": "Schleith GmbH Baugesellschaft"
+      },
+      {
+        "key": "proklima|gmbh",
+        "awarded": 65,
+        "modified": 6,
+        "share_raw": 0.0923,
+        "ci95": [
+          0.0346,
+          0.1902
+        ],
+        "expected": 0.0455,
+        "expected_group": 0.0394,
+        "p_value": 0.149493,
+        "group_shares": {
+          "deutsche_bahn": 0.062,
+          "other": 0.938
+        },
+        "verdict": "as_expected",
+        "display": "Proklima GmbH"
+      }
+    ],
+    "notable": []
+  },
+  "published_by_country": {
+    "DEU": {
+      "modifications": {
+        "2022": 10548,
+        "2023": 11471,
+        "2024": 9563,
+        "2025": 7597,
+        "2026": 6618
+      },
+      "awards": {
+        "2022": 19057,
+        "2023": 20596,
+        "2024": 20795,
+        "2025": 23065,
+        "2026": 20276
+      }
+    },
+    "SWE": {
+      "modifications": {
+        "2022": 3,
+        "2023": 1,
+        "2024": 1,
+        "2025": 1,
+        "2026": 2
+      },
+      "awards": {
+        "2022": 1330,
+        "2023": 1457,
+        "2024": 1231,
+        "2025": 1265,
+        "2026": 1179
+      }
+    }
+  }
+}

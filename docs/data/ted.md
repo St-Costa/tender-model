@@ -62,13 +62,18 @@ Share of notices with the field filled (DE and FR on a 2,500-notice sample):
 
 - **Arrays are per notice, not aligned per lot.** About 15% of notices have several lots: per-lot bidders come from the XML ([pipeline.md](pipeline.md)).
 - Text fields are dicts keyed by language (`{"swe": [...]}`); names can carry HTML entities (`&amp;`).
+- **eForms starts in late October 2023, not in 2024.** A 2023 publication number can be an eForms notice: decide the format from the XML, not the year. The search API returns winners only for eForms notices.
+- **A modification's "previous notice" is not always the award.** It can be the contract notice (follow `procedure-identifier` to the award), an earlier modification (follow its own link), a placeholder (`000000-2024`), or the modification itself (its own identifier). See `tender_model.eforms_original`.
+- **eForms lists the winner once per lot.** Count a firm once per notice.
+- **Form F20 is a modification, not an award.** Bulk packs file it next to F03/F06; counted as an award it adds every modification to the denominator (20,199 in Germany 2022-2023). F15 is an ex-ante transparency notice, not an award either.
+- **Old-form modifications (F20) have no link in the search API.** Read them from the bulk packs: `REF_NOTICE` gives the modified contract's notice (the OJ number ends with the publication number), the contractors and the totals before and after are in the notice. The additional-works tag is spelled `ADDITIONAL_NEED` (some schemas `ADDITIONNAL_NEED`).
 - **Losing bid prices are not usable.** The Swedish XML has one `LotTender` per bid, but losing amounts are 0 (redacted).
 - **Framework agreements** have several winners and an estimate equal to the framework ceiling. Excluded from the bid-win model; kept, with a flag, in the crowding model.
 - **An "estimate" equal to the winning bid is not an estimate.** In 43% of Dutch and 27% of Swedish award notices with both values, the estimated value is exactly the winning value: the contract value copied after the award. Excluded from the winner's-discount analysis (it would pull every slope to zero).
 - **Heavy tails in winner / estimate.** 5% of notices have a winning bid below an eighth of the estimate (estimates in another unit, framework ceilings). Medians and median regression, not means and OLS.
 - **The search matches secondary CPV codes.** `classification-cpv=45*` returns notices whose main code is furniture or event services if a secondary code is construction. Filter on the first code where it matters.
 - **Competition notices carry fewer fields in search.** Award criteria are filled in 25% of Swedish construction competition notices in the search API (87% in award notices).
-- **Modification notices have no winner.** Follow `modification-previous-notice-identifier` to the original award to get the contractor. Whether their value field is the change or the new contract total is not verified; values are not used.
+- **Modification notices have no winner.** Follow `modification-previous-notice-identifier` to the original award to get the contractor. Their value field is sometimes the change, sometimes a stale copy of the contract total, rarely the new total; rules in [change-orders/step5-values.md](../change-orders/step5-values.md).
 - Cross-border winners are rare by registered country (16-28 per country per year): foreign groups bid through local subsidiaries. Group structure needs an external source (for example GLEIF).
 
 ## Usable tender (Swedish bid-win model)

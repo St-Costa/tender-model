@@ -19,6 +19,8 @@ import json
 import math
 from pathlib import Path
 
+from page_change_orders import change_order_section
+
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "docs" / "model"
 OUTPUT = ROOT / "docs" / "output"
@@ -1038,8 +1040,11 @@ def main() -> None:
     crowd = load(MODEL / "crowding.json")
     acc = load(OUTPUT / "accounts.json")
     signal = load(OUTPUT / "weekly_signal.json")
-    radar = load(OUTPUT / "radar.json")
     calls = load(OUTPUT / "call_list.json")
+    try:
+        co = load(OUTPUT / "change_orders.json")
+    except FileNotFoundError:
+        co = {}
 
     market = acc["market"]
     base = acc["scenarios"]["base"]
@@ -1111,14 +1116,10 @@ def main() -> None:
         ("Green dot", *pooled(0.2, 1.0)),
     ]
     base_rate = prop["bids_in_test"] / prop["pairs"]["test"]
-    cause_rows = "".join(
-        f"<tr><td>{e(c['description'])}</td><td>{num(c['count'])}</td></tr>"
-        for c in radar["causes"]
-        if c["count"] >= 10
-    )
     leads = calls["leads"]
     # The page is a quick read: the first three leads of each class, in list order.
     shown = [c for k in ("hot", "warm", "cold") for c in [x for x in leads if x["class"] == k][:3]]
+    co_section = change_order_section(co)
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -1358,29 +1359,8 @@ bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 those bids lost abo
 {country_bars(country_rows)}</figure>
 </div>
 
-<h2>Appendix: change orders in Germany</h2>
-<p>Germany publishes contract modifications: {num(radar["modifications"])} for construction in
-{radar["year"]}, each with the reason the buyer gives. Companies of the Deutsche Bahn group
-publish {num(radar["deutsche_bahn"])} of them. Only {radar["linked_to_2025_award"]} can be
-linked to an award from the same year, so contractor-level figures need older awards first.</p>
-<table class="compact"><thead><tr><th>Reason given by the buyer</th><th>Count</th></tr></thead>
-<tbody>{cause_rows}</tbody></table>
+{co_section}
 
-<h2>Limits</h2>
-<ul>
-<li>Only tenders above the EU threshold are on TED; most of a small firm's bidding is below it.</li>
-<li>Losing bid amounts are redacted in Swedish notices, so the Swedish analysis uses who bid
-and who won, not prices.</li>
-<li>Company status is checked against Bolagsverket's register of {e(acc["status_date"])};
-a company that went bankrupt after that date is not caught.</li>
-<li>Lost bid cost is a range from published bid-cost rates, not the company's own figure;
-the long-shot line depends on the assumed bid cost and margin.</li>
-<li>Nothing here says whether a company would buy software.</li>
-</ul>
-
-<footer>Built from public data (TED, the EU procurement journal) by
-{doc("README.md", "tender-model")}. Every figure is generated from the pipeline output; see
-{doc("docs/technical-note.md", "the technical note")}.</footer>
 </main>
 <script>
 document.documentElement.classList.add("js");
