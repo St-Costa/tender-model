@@ -469,9 +469,6 @@ contract value copied after the award) are left out:
 
 {co_section}
 
-<footer>Built from public data (TED, the EU procurement journal) by
-{doc("README.md", "tender-model")}. Every figure is generated from the pipeline output; see
-{doc("docs/technical-note.md", "the technical note")}.</footer>
 </main></body>
 </html>
 """

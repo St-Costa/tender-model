@@ -1098,6 +1098,7 @@
       ]
     }
   ],
+  "contractor_avg_mods": 10.5,
   "buyers": [
     {
       "buyer": "db netz ag",
@@ -2283,6 +2284,7 @@
         "recent_changes": 4.57,
         "likely_share": 0.0928
       },
+      "overall_rate": 0.0326,
       "rows": [
         {
           "key": "leonhard weiss|kg",

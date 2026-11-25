@@ -42,11 +42,13 @@ def steps(*cards: tuple[str, str]) -> str:
     return f'<div class="steps" style="--n:{len(cards)}">{"".join(parts)}</div>'
 
 
-def hbars(items: list[tuple[str, float, str]], title_id: str, title: str) -> str:
+def hbars(
+    items: list[tuple[str, float, str]], title_id: str, title: str, avg: float, avg_text: str
+) -> str:
     """Horizontal bars: label on the left, value inside the bar (or right of
-    it when the bar is short)."""
+    it when the bar is short), and a dashed vertical line at the average."""
     w, row, left = 560, 34, 210
-    h = row * len(items) + 10
+    h = row * len(items) + 30
     top = max(v for _, v, _ in items) or 1
     span = w - left - 12
     parts = [
@@ -54,7 +56,7 @@ def hbars(items: list[tuple[str, float, str]], title_id: str, title: str) -> str
         f'<title id="{title_id}">{e(title)}</title>',
     ]
     for i, (label, v, text) in enumerate(items):
-        y = 5 + i * row
+        y = 25 + i * row
         bw = span * v / top
         inside = bw > 70
         tx = left + bw - 8 if inside else left + bw + 6
@@ -66,7 +68,12 @@ def hbars(items: list[tuple[str, float, str]], title_id: str, title: str) -> str
             f'<text class="mval{" inv" if inside else ""}" x="{tx:.1f}" '
             f'y="{y + row / 2 + 5:.1f}" text-anchor="{"end" if inside else "start"}">{text}</text>'
         )
-    parts.append("</svg>")
+    ax = left + span * avg / top
+    parts.append(
+        f'<line class="ref" x1="{ax:.1f}" x2="{ax:.1f}" y1="18" y2="{h - 4}"/>'
+        f'<text class="tick" x="{ax:.1f}" y="13" text-anchor="middle">avg {avg_text}</text>'
+        "</svg>"
+    )
     return "".join(parts)
 
 
@@ -93,12 +100,6 @@ def month(iso: str | None) -> str:
         return ""
     y, m = iso[:7].split("-")
     return f"{MONTHS[int(m) - 1]} '{y[2:]}"
-
-
-def likely(x: float) -> str:
-    """Expected contracts likely to change: one decimal under 10, so that
-    0.6/2 and its 28% agree (0/1 next to 45% did not)."""
-    return f"{x:.1f}" if x < 10 else f"{x:.0f}"
 
 
 def tone_vs_avg(value: float, avg: float, relative: bool) -> str:
@@ -141,6 +142,7 @@ def lead_rows(leads: dict) -> str:
         k1 = tone_vs_avg(r["recent_changes"], avg["recent_changes"], relative=True)
         mult = times_avg(r["recent_changes"], avg["recent_changes"])
         k2 = tone_vs_avg(share, avg["likely_share"], relative=False)
+        plural = "" if r["open_contracts"] == 1 else "s"
         why = (
             f"<li><b>{num(r['recent_changes'])}</b> change "
             f"order{'' if r['recent_changes'] == 1 else 's'} in {year}"
@@ -152,9 +154,14 @@ def lead_rows(leads: dict) -> str:
                 else " (≈ avg)"
             )
             + "</li>"
-            f"<li><b>{likely(r['expected'])}/{r['open_contracts']}</b> "
-            f'(<b class="{k2}">{pct(share)}</b>) open contracts likely to change'
-            f'<sup class="avg">avg {pct(avg["likely_share"])}</sup></li>'
+            + (
+                f"<li><b>{round(r['expected'])}/{r['open_contracts']}</b> "
+                f'(<b class="{k2}">{pct(share)}</b>) open contracts likely to change'
+                if r["expected"] >= 1
+                else f"<li>{r['open_contracts']} open contract{plural}"
+                f' · <b class="{k2}">{pct(share)}</b> likely to change'
+            )
+            + f'<sup class="avg">avg {pct(avg["likely_share"])}</sup></li>'
         )
         rows.append(
             f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
@@ -181,11 +188,15 @@ def change_order_section(co: dict) -> str:
         ],
         "co-c",
         "Contractors with the most change orders",
+        co["contractor_avg_mods"],
+        f"{co['contractor_avg_mods']:.0f}",
     )
     buyer_bars = hbars(
         [(short(b["display"]), b["rate"], pct(b["rate"])) for b in leads["buyers"]],
         "co-b",
         "Buyers whose contracts change most",
+        leads["overall_rate"],
+        pct(leads["overall_rate"]),
     )
     pub = co.get("published_by_country", {})
     de, se = pub.get("DEU", {}), pub.get("SWE", {})
@@ -198,7 +209,6 @@ def change_order_section(co: dict) -> str:
         if de and se
         else ""
     )
-    min_mature = min((b["mature_awards"] for b in leads["buyers"]), default=0)
     differs = ms.get("notable", [])
     check = (
         "<b>No</b>: for the same buyer, every contractor gets about as many change orders."
@@ -239,8 +249,7 @@ So can bidders on these buyers' new tenders.</p>
 {contractor_bars}</figure>
 <figure><p class="fig-title">Buyers whose contracts change most</p>
 {buyer_bars}
-<figcaption>Share of {mature} contracts with a change order; buyers with
-{min_mature}+ contracts.</figcaption></figure>
+</figure>
 </div>
 <h3>Lead classification on German change orders</h3>
 <dl class="key">
