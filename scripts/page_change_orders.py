@@ -70,47 +70,6 @@ def hbars(items: list[tuple[str, float, str]], title_id: str, title: str) -> str
     return "".join(parts)
 
 
-def year_bars(cells: list[dict]) -> str:
-    """Share of contracts with a published change order, by award year:
-    Deutsche Bahn against other buyers, values on the bars."""
-    years = sorted({c["year"] for c in cells})
-    by = {(c["year"], c["group"]): c for c in cells}
-    w, h, pad, left = 560, 300, 40, 20
-    top = max(c["modified"] / c["awards"] for c in cells if c["awards"]) * 1.15
-    sy = lambda v: h - pad - (h - pad - 14) * v / top  # noqa: E731
-    band = (w - left - 10) / len(years)
-    parts = [
-        f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="co-t">',
-        '<title id="co-t">Share of contracts with a published change order, '
-        "Deutsche Bahn and other buyers, by award year</title>",
-        f'<line class="grid" x1="{left}" x2="{w - 10}" y1="{sy(0)}" y2="{sy(0)}"/>',
-    ]
-    series = (("deutsche_bahn", "var(--navy)"), ("other", "var(--f2)"))
-    for i, y in enumerate(years):
-        x0 = left + i * band
-        bw = band * 0.34
-        for j, (group, fill) in enumerate(series):
-            c = by.get((y, group))
-            if not c or not c["awards"]:
-                continue
-            v = c["modified"] / c["awards"]
-            x = x0 + band * 0.14 + j * (bw + band * 0.04)
-            tall = sy(0) - sy(v) > 24
-            label_y = sy(v) + 18 if tall else sy(v) - 7
-            parts.append(
-                f'<rect x="{x:.1f}" y="{sy(v):.1f}" width="{bw:.1f}" '
-                f'height="{sy(0) - sy(v):.1f}" style="fill:{fill}"/>'
-                f'<text class="mval{" inv" if tall else ""}" x="{x + bw / 2:.1f}" '
-                f'y="{label_y:.1f}" text-anchor="middle">{pct(v, 1 if v < 0.1 else 0)}</text>'
-            )
-        parts.append(
-            f'<text class="tick" x="{x0 + band / 2:.1f}" y="{h - pad + 22}" '
-            f'text-anchor="middle">{y}</text>'
-        )
-    parts.append("</svg>")
-    return "".join(parts)
-
-
 def cause_list(causes: dict) -> str:
     """The four shares, summing to 100% after rounding (the rest is "other")."""
     total = sum(causes.values())
@@ -124,15 +83,27 @@ def cause_list(causes: dict) -> str:
     return "<ul>" + "".join(f"<li>{label}: {p}%</li>" for label, p in shown) + "</ul>"
 
 
+def contract_title(title: str | None, n: int = 60) -> str:
+    """TED titles read "Germany – <work type> – <title>": keep the title."""
+    t = (title or "").split(" – ", 2)[-1].strip(" _")
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+
+
 def lead_rows(leads: dict) -> str:
     rows = []
     for r in leads["rows"]:
+        items = "".join(
+            f"<li>{e(c.get('date') or '')} · {e(contract_title(c.get('title')))} · "
+            f"{e(short(c['buyer']))}: {pct(c['rate'])} of its contracts changed"
+            f"{'' if c['own_rate'] else ' (Deutsche Bahn average)'}</li>"
+            for c in r["contracts"]
+        )
         rows.append(
             f"<tr><td>{e(r['display'])}"
             f'<span class="badge {r["class"]}">{r["class"]}</span></td>'
-            f"<td>{num(r['recent_changes'])}</td>"
-            f"<td>{round(r['expected'])} of {r['open_contracts']}</td>"
-            f"<td>{e(short(r['main_buyer'] or ''))}</td></tr>"
+            f'<td style="text-align:left"><b>{round(r["expected"])} of {r["open_contracts"]}</b>'
+            '<ul style="margin:4px 0 0;padding-left:1.1em;font-size:.82rem;color:var(--muted)">'
+            f"{items}</ul></td></tr>"
         )
     return "".join(rows)
 
@@ -160,6 +131,15 @@ def change_order_section(co: dict) -> str:
         "co-b",
         "Buyers whose contracts change most",
     )
+    pub = co.get("published_by_country", {})
+    de, se = pub.get("DEU", {}), pub.get("SWE", {})
+    sweden_note = (
+        f"Germany published {num(sum(de.values()))} construction change orders in "
+        f"{years[0]}–{years[-1]}, Sweden {num(sum(se.values()))}. This radar is possible "
+        "only where the data is published: the GTM approach follows the data available."
+        if de and se
+        else ""
+    )
     min_mature = min((b["mature_awards"] for b in leads["buyers"]), default=0)
     differs = ms.get("notable", [])
     check = (
@@ -169,8 +149,9 @@ def change_order_section(co: dict) -> str:
     )
     return f"""<h2>Appendix: change orders in Germany</h2>
 <p class="say">German buyers publish changes to their construction contracts.<br>
-The buyer, not the contractor, decides how many.<br>
-So the firms building for high-change buyers will handle change orders: leads for Brickanta.</p>
+Contractors winning contracts from buyers that often change them can be leads for Brickanta.<br>
+So can bidders on these buyers' new tenders.</p>
+<p class="muted"><b>Note:</b> {sweden_note}</p>
 {
         steps(
             (
@@ -205,15 +186,10 @@ So the firms building for high-change buyers will handle change orders: leads fo
 </div>
 <h3>Who will handle change orders</h3>
 <p class="muted"><b>Hot:</b> change orders in {leads["recent_year"]} and more expected on open
-contracts. <b>Warm:</b> one of the two. Open contracts: won in {open_}.</p>
+contracts. <b>Warm:</b> one of the two. Open contracts: award published in {open_}. Listed:
+the open contracts most likely to change, by award date, most recent first (some awards are
+published years after the decision).</p>
 <div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
-<th>Change orders {leads["recent_year"]}</th><th>Open contracts likely to change</th>
-<th>Mostly for</th></tr></thead><tbody>{lead_rows(leads)}</tbody></table></div>
+<th>Open contracts likely to change</th></tr></thead><tbody>{lead_rows(leads)}</tbody></table></div>
 <p class="muted">{num(leads["classes"].get("hot", 0))} hot and
-{num(leads["classes"].get("warm", 0))} warm contractors in all; the table shows the first.
-A buyer renamed after {mature} (DB InfraGO, formerly DB Netz) gets its group's rate.</p>
-<figure class="solo"><p class="fig-title">Contracts with a published change order, by award year</p>
-<p class="key-in"><span><i style="background:var(--navy)"></i>Deutsche Bahn</span>
-<span><i style="background:var(--f2)"></i>other buyers</span></p>
-{year_bars(ms["by_award_year"])}
-<figcaption>Recent contracts had less time to change.</figcaption></figure>"""
+{num(leads["classes"].get("warm", 0))} warm contractors in all; the table shows the first.</p>"""
