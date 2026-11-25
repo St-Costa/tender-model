@@ -250,7 +250,7 @@ So can bidders on these buyers' new tenders.</p>
             (
                 "Link each to its contract",
                 f"<b>{num(co['modifications_usable'])}</b> linked to the contract they change "
-                f"({num(co['contracts_modified'])} contracts).<br>Same buyer checked on both.",
+                f"({num(co['contracts_modified'])} contracts).",
             ),
             (
                 "Measure each buyer",
@@ -265,8 +265,7 @@ So can bidders on these buyers' new tenders.</p>
         )
     }
 <div class="side">
-<figure><p class="fig-title">Contractors with the most change orders, {years[0]}–{years[-1]}
-(square-root scale)</p>
+<figure><p class="fig-title">Contractors with the most change orders, {years[0]}–{years[-1]}</p>
 {contractor_bars}</figure>
 <figure><p class="fig-title">Buyers whose contracts change most</p>
 {buyer_bars}
@@ -275,7 +274,7 @@ So can bidders on these buyers' new tenders.</p>
 <h3>Lead classification on German change orders</h3>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Already handling change orders
-({leads["recent_year"]}) · open contracts likely to change</dd>
+({leads["recent_year"]}) + open contracts likely to change</dd>
 <dt><span class="badge warm">Warm</span></dt><dd>Only one of the two</dd>
 </dl>
 <table class="leads"><colgroup><col style="width:22%"><col style="width:26%"><col>
