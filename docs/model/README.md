@@ -75,7 +75,8 @@ binomial regression on fields known at publication; ex-ante win chance
 E[1/n]. Code: `tender_model.crowding`.
 
 **Finding:** beats the average on 2026, test fixed in advance (+0.061 log
-score per tender, [0.026, 0.094]).
+score per tender, [0.026, 0.094]). Poisson and a richer model (buyer
+history, region, finer CPV) do not beat it (Test 3).
 
 ## Layer 5: the decision rule
 

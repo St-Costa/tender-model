@@ -13,6 +13,7 @@ uv run python scripts/build_dataset.py --skip-download   # → data/ted.duckdb
 uv run python scripts/company_status.py                  # Bolagsverket bulk file → table company_status
 uv run python scripts/validate_model.py                  # → docs/model/validation.json
 uv run python scripts/run_crowding_test.py               # → docs/model/crowding.json
+uv run python scripts/run_crowding_candidates.py         # → docs/model/crowding_candidates.json (Test 3)
 uv run python scripts/forward_test.py                    # → docs/model/forward_test.json
 uv run python scripts/fit_hierarchical.py                # → docs/model/hierarchical.json (≈ minutes)
 uv run python scripts/europe_dispersion.py               # → docs/model/europe.json (≈ 5 min, bootstrap)
@@ -20,12 +21,14 @@ uv run python scripts/build_accounts.py                  # → docs/output/accou
 uv run python scripts/build_radar.py                     # → docs/output/radar.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
 uv run python scripts/fit_propensity.py                  # → docs/model/propensity.json
+uv run python scripts/run_propensity_candidates.py       # → docs/model/propensity_candidates.json (Test 4)
+uv run python scripts/propensity_forward.py              # → docs/model/propensity_forward.json (Test 4, forward)
 uv run python scripts/build_call_list.py                 # → docs/output/call_list.json
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
 
-Only the first two steps, the forward test and the weekly signal touch the
-network. Everything else reads `data/`.
+Only the first two steps, the two forward tests and the weekly signal touch
+the network. Everything else reads `data/`.
 
 ## Layout
 

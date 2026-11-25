@@ -92,6 +92,11 @@ def main() -> None:
             "logloss": logloss(p, yt),
             "top_gap": P.top_gap(p, yt, top),
             "pairs_at_20_or_more": int((p >= 0.20).sum()),
+            # Calibration on the pairs this candidate itself puts at 20%+ (descriptive).
+            "own_top": {
+                "predicted": float(p[p >= 0.20].mean()),
+                "observed": float(yt[p >= 0.20].mean()),
+            },
         }
         if name != "P0":
             d = pair_logloss(p, yt) - ll0

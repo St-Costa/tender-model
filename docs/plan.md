@@ -24,6 +24,8 @@
 | Decision and briefs | Account list ranked by avoidable bid cost | Done, from the 1/n rule rather than a fitted model |
 | Variant radar | Demo with contractor-level briefs | Reduced to an appendix: only 1.3% of 2025 modifications link to 2025 awards |
 | Page | Static page refreshed weekly | Done |
+| Crowding, richer models | Not in the original plan | Pre-registered (Test 3): Poisson and a model with buyer history, region and finer CPV do not beat the Test 1 model; the error floor shows at most ≈0.6 bidders of room |
+| Bidding chance above 20% | Not in the original plan | Pre-registered (Test 4): merging the top cells halves the over-prediction on late 2026; forward test running, the page keeps the current table |
 | Company status | Exclude bankrupt and reorganising firms | Done with Bolagsverket's bulk file: five listed firms left out, three of them bankrupt |
 
 ## Five-minute walkthrough
@@ -38,7 +40,7 @@
 
 ## Next
 
-- Score the forward test (first reading at 150 new awards) and the stored crowding forecasts.
+- Score the forward tests (first reading at 150 new awards): the win model (`forward_test.py`), the bidding-chance table (`propensity_forward.py`), and the stored crowding forecasts.
 - Change orders in Germany: full plan in [change-orders/plan.md](change-orders/plan.md).
 - Recover per-lot estimates from the XML, so recovered lots can enter the crowding model.
 

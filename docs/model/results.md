@@ -101,6 +101,34 @@ structures −0.47 against other work, price-only criterion −0.07.
 The effect is modest but it is the only forecastable part of the win
 chance, since E[1/n] is the ex-ante chance of winning.
 
+### Test 3: richer models do not beat it
+
+Pre-registered before running (Test 3 in
+[preregistration.md](preregistration.md)); same split as Test 1. Output:
+`crowding_candidates.json`.
+
+| 2026, 1,020 tenders | Log score | vs Test 1 model [95%] | Mean abs. error | Brier, 6+ |
+|---|---:|---|---:|---:|
+| C0, Test 1 model (negative binomial) | −2.382 | | 2.33 | 0.182 |
+| C1, Poisson, same fields | −2.578 | −0.195 [−0.297, −0.112] | 2.33 | 0.187 |
+| C2, + buyer's past crowding, NUTS 2 region, finer CPV | −2.382 | +0.001 [−0.024, +0.025] | 2.34 | 0.181 |
+
+Neither qualifies, so the Test 1 model stays and there is no forward
+stage. Poisson puts the mean in the same place but is too sure of it: real
+counts spread more than a Poisson allows. The richer model explains more
+of the spread on 2024–2025 (dispersion 0.22 → 0.17; a buyer's past crowding
+is its strongest predictor there) and none of it on 2026.
+
+**How much better any model could do.** With the Test 1 model's mean for
+each 2026 tender, an oracle that knew the true mean would have an average
+error of 2.37 bidders if the leftover spread were noise at the fitted
+dispersion, and 1.69 if all of it were predictable (Poisson). The model is
+at 2.33, the average alone at 2.49. So the room is at most about 0.6
+bidders per tender, and only if the extra spread comes from something
+knowable on publication day; the fields tried here did not find it.
+Season and contract duration were not tried: the cached TED fields hold
+neither.
+
 ## 2b. Who will bid on a new tender: predictable (added later, not pre-registered)
 
 For each tender, every company with at least one earlier bid is a candidate;
@@ -125,6 +153,27 @@ Calibration on the test half:
 | 14.8% | 15.9% | 895 |
 | 24.3% | 16.2% | 402 |
 | 33.1% | 28.0% | 389 |
+
+**Test 4: the top cells** (pre-registered before running; output
+`propensity_candidates.json`). The top cells hold 100–500 pairs per half
+year and move more than chance between halves (2–3 earlier bids for the
+buyer and 3–5 on the work: 26% bid in the first half, 14% in the second;
+4+ and 6+: 33% and 28%). On the 792 test pairs the current table puts at
+20%+ (22.0% bid):
+
+| Candidate | Predicted on those pairs, minus observed | AUC |
+|---|---:|---:|
+| P0, current table | +6.7 points | 0.908 |
+| P1, each cell shrunk to its row (empirical Bayes) | +5.4 | 0.908 |
+| P2, the four cells with 2+ bids for the buyer and 3+ on the work merged | +2.6 | 0.908 |
+| P3, current table + isotonic recalibration | +4.6 | 0.908 |
+
+All three qualify (log-loss not worse than P0); P2 has the smallest gap
+and goes to the forward stage, on tenders published after 23 Nov 2026
+(`scripts/propensity_forward.py`, first reading at 150 tenders, decision at
+300). It is still optimistic on the pairs it itself puts at 20%+: 24.5%
+predicted, 19.2% bid. Until the verdict the page keeps P0, with "likely"
+above 20% and the limit stated.
 
 Fitted on older data (2024–2025) the probabilities were too high on late
 2026: bidding habits drift as more companies and tenders enter, so the
