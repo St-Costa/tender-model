@@ -11,7 +11,7 @@ forecast needs only the buyer:
   contracts (awarded in the last years of the window and not yet ended:
   a finished contract gets no more change orders);
 - listed contracts: those with a high-change buyer (HIGH_RATE) first, most
-  recent start first; rates differ by a few points among Deutsche Bahn
+  recent award first; rates differ by a few points among Deutsche Bahn
   units, so ordering by rate would put old contracts on top;
 - lead class, the same idea as the Swedish call list: hot = change orders
   already arriving (published in the latest year) and more expected on
@@ -87,9 +87,11 @@ def contractor_leads(
         end = dates.get(p, {}).get("end")
         return not (as_of and end and end < as_of)
 
-    def start(p: str) -> str:
+    def signed(p: str) -> str:
+        # The award decision, always in the past; the contract's start date
+        # can be a planned date months ahead.
         d = dates.get(p, {})
-        return d.get("start") or d.get("decided") or ""
+        return d.get("decided") or d.get("start") or ""
 
     rows = []
     for key in set(awarded) | set(recent):
@@ -103,7 +105,7 @@ def contractor_leads(
             open_pubs,
             key=lambda p: (
                 rates.get(awards[p][1], 0.0) < HIGH_RATE,
-                -int(start(p).replace("-", "") or 0),
+                -int(signed(p).replace("-", "") or 0),
                 -rates.get(awards[p][1], 0.0),
             ),
         )
@@ -124,7 +126,7 @@ def contractor_leads(
                         "buyer": awards[p][1],
                         "group": awards[p][2],
                         "rate": round(rates.get(awards[p][1], 0.0), 4),
-                        "start": start(p) or None,
+                        "signed": signed(p) or None,
                         "end": dates.get(p, {}).get("end"),
                     }
                     for p in likely[:TOP_CONTRACTS]

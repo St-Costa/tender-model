@@ -60,9 +60,9 @@ def test_listed_contracts_high_change_buyers_first_then_newest():
         "3-2026": ("2026", "town", "other"),
     }
     dates = {
-        "1-2025": {"start": "2019-03-29"},
-        "2-2026": {"start": "2026-10-13"},
-        "3-2026": {"start": "2026-11-01"},
+        "1-2025": {"decided": "2019-03-29"},
+        "2-2026": {"decided": "2026-10-13", "start": "2027-05-07"},
+        "3-2026": {"decided": "2026-11-01"},
     }
     rows = contractor_leads(
         {"a": set(awards)},

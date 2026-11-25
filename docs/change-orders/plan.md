@@ -257,7 +257,7 @@ a contractor's expected change orders are the sum of those rates over its
 open contracts (last two award years, still running at the latest award
 decision in the data: a finished contract gets no more change orders).
 Listed under each lead: contracts with a buyer changing 20%+ of its
-contracts first, newest start first, with start and end dates. Hot: change orders already
+contracts first, newest award first, with award and end dates (the start date can be a planned date months ahead). Hot: change orders already
 published in the latest year and at least one expected on open contracts;
 warm: one of the two. Figures in `leads` of `docs/output/change_orders.json`;
 the page section is `scripts/page_change_orders.py` (three hot and three
