@@ -273,7 +273,8 @@ So can bidders on these buyers' new tenders.</p>
 </div>
 <h2>2. Lead classification based on change orders (Germany)</h2>
 <p class="say">The method above, applied to German contractors: the same Hot / Warm classes as
-the Part 1 table, scored on change orders.</p>
+the Part 1 table, scored on change orders.<br>
+Brickanta can offer its change-order analysis: what the contract said and what changed.</p>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Already handling change orders
 ({leads["recent_year"]}) + open contracts likely to change</dd>

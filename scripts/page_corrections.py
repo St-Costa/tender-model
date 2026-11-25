@@ -129,7 +129,9 @@ def corrections_section(tc: dict) -> str:
 </div>
 <h2>2. Lead classification based on tender corrections (Germany)</h2>
 <p class="say">Contractors that won corrected tenders, and whose buyers just corrected an
-open tender.</p>
+open tender.<br>
+Brickanta can offer its tender analysis: requirements, contract deviations and risks, reviewed
+before pricing.</p>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Won tenders with corrected documents
 + an open tender of their buyers corrected in the last {lv["recent_days"]} days</dd>
