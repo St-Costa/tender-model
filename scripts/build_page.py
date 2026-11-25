@@ -469,21 +469,6 @@ contract value copied after the award) are left out:
 
 {co_section}
 
-<h2>Limits</h2>
-<ul>
-<li>Only tenders above the EU threshold are on TED; most of a small firm's bidding is below it.</li>
-<li>Losing bid amounts are redacted in Swedish notices, so the Swedish analysis uses who bid
-and who won, not prices.</li>
-<li>Company status is checked against Bolagsverket's register of {e(acc["status_date"])};
-a company that went bankrupt after that date is not caught.</li>
-<li>The cost of a long shot depends on the assumed bid cost and margin; the briefs show three
-scenarios.</li>
-<li>German change orders: buyers decide whether to publish a change; recent contracts had less
-time to change.</li>
-<li>German contractors are matched by name; a hand check found one wrong merge in 25.</li>
-<li>Nothing here says whether a company would buy software.</li>
-</ul>
-
 <footer>Built from public data (TED, the EU procurement journal) by
 {doc("README.md", "tender-model")}. Every figure is generated from the pipeline output; see
 {doc("docs/technical-note.md", "the technical note")}.</footer>

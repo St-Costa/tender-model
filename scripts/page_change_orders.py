@@ -95,6 +95,12 @@ def month(iso: str | None) -> str:
     return f"{MONTHS[int(m) - 1]} '{y[2:]}"
 
 
+def likely(x: float) -> str:
+    """Expected contracts likely to change: one decimal under 10, so that
+    0.6/2 and its 28% agree (0/1 next to 45% did not)."""
+    return f"{x:.1f}" if x < 10 else f"{x:.0f}"
+
+
 def tone_vs_avg(value: float, avg: float, relative: bool) -> str:
     """Colour against the average lead, as in the call list: "good" above,
     "bad" below, "" within 10% (counts) or 3 points (shares) of it. More
@@ -136,10 +142,17 @@ def lead_rows(leads: dict) -> str:
         mult = times_avg(r["recent_changes"], avg["recent_changes"])
         k2 = tone_vs_avg(share, avg["likely_share"], relative=False)
         why = (
-            f"<li><b>{num(r['recent_changes'])}</b> change orders in {year} "
-            + (f'(<b class="{k1}">{mult}</b> avg)' if mult != "~" else "(≈ avg)")
+            f"<li><b>{num(r['recent_changes'])}</b> change "
+            f"order{'' if r['recent_changes'] == 1 else 's'} in {year}"
+            + (
+                ""
+                if not r["recent_changes"]
+                else f' (<b class="{k1}">{mult}</b> avg)'
+                if mult != "~"
+                else " (≈ avg)"
+            )
             + "</li>"
-            f"<li><b>{round(r['expected'])}/{r['open_contracts']}</b> "
+            f"<li><b>{likely(r['expected'])}/{r['open_contracts']}</b> "
             f'(<b class="{k2}">{pct(share)}</b>) open contracts likely to change'
             f'<sup class="avg">avg {pct(avg["likely_share"])}</sup></li>'
         )
@@ -192,7 +205,7 @@ def change_order_section(co: dict) -> str:
         if not differs
         else f"<b>Yes</b> for {len(differs)} contractors."
     )
-    return f"""<h2>Appendix: change orders in Germany</h2>
+    return f"""<h2>Change orders for lead classification</h2>
 <p class="say">German buyers publish changes to their construction contracts.<br>
 Contractors winning contracts from buyers that often change them can be leads for Brickanta.<br>
 So can bidders on these buyers' new tenders.</p>
@@ -229,7 +242,7 @@ So can bidders on these buyers' new tenders.</p>
 <figcaption>Share of {mature} contracts with a change order; buyers with
 {min_mature}+ contracts.</figcaption></figure>
 </div>
-<h3>Lead classification on change orders</h3>
+<h3>Lead classification on German change orders</h3>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Already handling change orders
 ({leads["recent_year"]}) · open contracts likely to change</dd>
@@ -238,6 +251,4 @@ So can bidders on these buyers' new tenders.</p>
 <table class="leads"><colgroup><col style="width:22%"><col style="width:26%"><col>
 </colgroup><thead><tr><th>Lead</th><th>Why they are a lead</th>
 <th>Contracts likely to change (signed, due)</th></tr></thead><tbody>{lead_rows(leads)}</tbody>
-</table>
-<p class="muted">{num(leads["classes"].get("hot", 0))} hot and
-{num(leads["classes"].get("warm", 0))} warm contractors in all; three of each shown.</p>"""
+</table>"""
