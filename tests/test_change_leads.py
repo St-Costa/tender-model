@@ -49,3 +49,16 @@ def test_expected_changes_come_from_open_contracts_and_their_buyers():
     assert by["a"]["class"] == "warm" and by["a"]["main_buyer"] == "db"
     assert by["b"]["class"] == "cold"
     assert rows[0]["key"] == "a"
+
+
+def test_listed_contracts_are_the_likeliest_then_the_newest():
+    awards = {
+        "5-2024": ("2024", "db", "deutsche_bahn"),
+        "9-2025": ("2025", "db", "deutsche_bahn"),
+        "7-2025": ("2025", "town", "other"),
+    }
+    rows = contractor_leads(
+        {"a": set(awards)}, awards, {"db": 0.4, "town": 0.02}, {"2024", "2025"}, {}
+    )
+    assert [c["pub"] for c in rows[0]["contracts"]] == ["9-2025", "5-2024", "7-2025"]
+    assert rows[0]["contracts"][0]["rate"] == 0.4

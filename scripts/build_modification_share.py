@@ -138,6 +138,9 @@ def main() -> None:
     for lead in leads:
         lead["display"] = display.get(lead["key"], lead["key"])
         lead["main_buyer"] = bname.get(lead["main_buyer"], lead["main_buyer"])
+        for c in lead["contracts"]:
+            c["own_rate"] = n_mature.get(c["buyer"], 0) > 0  # else the group's rate
+            c["buyer"] = bname.get(c["buyer"], c["buyer"])
     classes = Counter(lead["class"] for lead in leads)
     top_buyers = sorted(
         (b for b, n in n_mature.items() if n >= MIN_MATURE),

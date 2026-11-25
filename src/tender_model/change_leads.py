@@ -17,6 +17,7 @@ forecast needs only the buyer:
 from __future__ import annotations
 
 PRIOR = 20.0
+TOP_CONTRACTS = 5  # open contracts listed per lead
 HOT_EXPECTED = 1.0  # at least one open contract expected to change
 
 
@@ -71,7 +72,8 @@ def contractor_leads(
 ) -> list[dict]:
     """One row per contractor with open contracts or recent change orders:
     open contracts, expected changes on them, recent change orders, class,
-    and the buyer behind most of the expected changes."""
+    the buyer behind most of the expected changes, and the open contracts
+    most likely to change (highest buyer rate, then most recent)."""
     rows = []
     for key in set(awarded) | set(recent):
         open_pubs = [p for p in awarded.get(key, ()) if awards[p][0] in open_years]
@@ -80,6 +82,7 @@ def contractor_leads(
             b = awards[p][1]
             per_buyer[b] = per_buyer.get(b, 0.0) + rates.get(b, 0.0)
         expected = sum(per_buyer.values())
+        likely = sorted(open_pubs, key=lambda p: (-rates.get(awards[p][1], 0.0), pub_order(p)))
         r = recent.get(key, 0)
         if not open_pubs and not r:
             continue
@@ -91,8 +94,22 @@ def contractor_leads(
                 "recent_changes": r,
                 "class": lead_class(r, expected),
                 "main_buyer": max(per_buyer, key=per_buyer.get) if per_buyer else None,
+                "contracts": [
+                    {
+                        "pub": p,
+                        "buyer": awards[p][1],
+                        "rate": round(rates.get(awards[p][1], 0.0), 4),
+                    }
+                    for p in likely[:TOP_CONTRACTS]
+                ],
             }
         )
     order = {"hot": 0, "warm": 1, "cold": 2}
     rows.sort(key=lambda x: (order[x["class"]], -x["expected"], -x["recent_changes"]))
     return rows
+
+
+def pub_order(pub: str) -> tuple[int, int]:
+    """Most recent publication first: later year, then higher number."""
+    num, year = pub.split("-")
+    return (-int(year), -int(num))
