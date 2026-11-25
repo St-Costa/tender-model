@@ -173,3 +173,117 @@ def fit_table(buyer: np.ndarray, cell: np.ndarray, y: np.ndarray) -> Table:
             pairs[i][j] = int(m.sum())
             rate[i][j] = float((y[m].sum() + 0.5 * overall) / (m.sum() + 0.5))
     return Table(rate, pairs)
+
+
+def row_tenders(tenders: list[dict]) -> np.ndarray:
+    """Tender index (in publication order) of each row of build_rows.
+
+    Rows of one tender share its outcome pattern, so resampling is by tender.
+    """
+    seen: set[str] = set()
+    out: list[int] = []
+    for i, t in enumerate(sorted(tenders, key=lambda r: order_key(r["id"]))):
+        out.extend([i] * len(seen))
+        seen.update(t["tenderers"])
+    return np.array(out)
+
+
+def _cell_indices(buyer: np.ndarray, cell: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    bi = np.array([bucket(int(v), BUYER_BUCKETS) for v in buyer])
+    ci = np.array([bucket(int(v), CELL_BUCKETS) for v in cell])
+    return bi, ci
+
+
+def _cell_counts(buyer, cell, y) -> tuple[np.ndarray, np.ndarray]:
+    """Bids and pairs per cell, as 4 x 4 arrays."""
+    bi, ci = _cell_indices(buyer, cell)
+    shape = (len(BUYER_BUCKETS), len(CELL_BUCKETS))
+    bids, pairs = np.zeros(shape), np.zeros(shape)
+    np.add.at(bids, (bi, ci), y)
+    np.add.at(pairs, (bi, ci), 1.0)
+    return bids, pairs
+
+
+# Test 4 (docs/model/preregistration.md): candidate fixes above 20%.
+TOP_BLOCK = [(i, j) for i in (2, 3) for j in (2, 3)]  # 2+ for the buyer, 3+ on the work
+
+
+def fit_table_merged(buyer, cell, y, merged=TOP_BLOCK) -> Table:
+    """P2: as fit_table, with the `merged` cells pooled into one rate."""
+    t = fit_table(buyer, cell, y)
+    bids, pairs = _cell_counts(buyer, cell, y)
+    k = sum(bids[c] for c in merged)
+    n = sum(pairs[c] for c in merged)
+    rate = (k + 0.5 * float(y.mean())) / (n + 0.5)
+    for i, j in merged:
+        t.rate[i][j] = float(rate)
+    return t
+
+
+def fit_table_eb(buyer, cell, y) -> tuple[Table, float]:
+    """P1: each cell shrunk to its row's rate with a Beta prior of strength m.
+
+    m (one for all cells) maximises the beta-binomial marginal likelihood of
+    the cell counts; rate = (bids + m * row rate) / (pairs + m).
+    """
+    from scipy.optimize import minimize_scalar
+    from scipy.stats import betabinom
+
+    bids, pairs = _cell_counts(buyer, cell, y)
+    row = bids.sum(axis=1, keepdims=True) / np.maximum(pairs.sum(axis=1, keepdims=True), 1)
+    row = np.clip(np.broadcast_to(row, bids.shape), 1e-6, 1 - 1e-6)
+    filled = pairs > 0
+
+    def nll(log_m: float) -> float:
+        m = math.exp(log_m)
+        a, b = m * row[filled], m * (1 - row[filled])
+        return -float(betabinom.logpmf(bids[filled], pairs[filled], a, b).sum())
+
+    m = math.exp(minimize_scalar(nll, bounds=(-5, 15), method="bounded").x)
+    rate = (bids + m * row) / (pairs + m)
+    return Table(rate.tolist(), pairs.astype(int).tolist()), m
+
+
+@dataclass
+class Isotonic:
+    """Monotone map from a predicted chance to a calibrated one (step, interpolated)."""
+
+    x: np.ndarray
+    y: np.ndarray
+
+    def __call__(self, p: np.ndarray) -> np.ndarray:
+        return np.interp(p, self.x, self.y)
+
+
+def fit_isotonic(p: np.ndarray, y: np.ndarray) -> Isotonic:
+    """Pool-adjacent-violators on (prediction, outcome), weighted by pairs per value."""
+    from scipy.optimize import isotonic_regression
+
+    xs, inv = np.unique(p, return_inverse=True)
+    w = np.bincount(inv).astype(float)
+    obs = np.bincount(inv, weights=y) / w
+    fitted = isotonic_regression(obs, weights=w, increasing=True).x
+    return Isotonic(xs, fitted)
+
+
+def fit_table_isotonic(buyer, cell, y) -> tuple[Table, Isotonic]:
+    """P3: P0 on all rows, then an isotonic map fitted on out-of-fold predictions.
+
+    The rows (in publication order) are cut in two; each half is scored by a
+    table fitted on the other, so the map never sees in-sample rates.
+    """
+    half = len(y) // 2
+    a, b = slice(0, half), slice(half, None)
+    oof = np.empty(len(y))
+    for fit_part, score_part in ((a, b), (b, a)):
+        t = fit_table(buyer[fit_part], cell[fit_part], y[fit_part])
+        oof[score_part] = [
+            t.prob(int(u), int(v)) for u, v in zip(buyer[score_part], cell[score_part], strict=True)
+        ]
+    iso = fit_isotonic(oof, y)
+    return fit_table(buyer, cell, y), iso
+
+
+def top_gap(p: np.ndarray, y: np.ndarray, top: np.ndarray) -> float:
+    """Mean predicted chance minus observed bid rate on the `top` pairs."""
+    return float(p[top].mean() - y[top].mean())

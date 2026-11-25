@@ -1,6 +1,7 @@
 """Bidding propensity: counts use only earlier tenders, buckets and table."""
 
 import numpy as np
+import pytest
 
 from tender_model import propensity as P
 
@@ -69,3 +70,57 @@ def test_fit_table_rates():
 def test_auc():
     assert P.auc(np.array([0.1, 0.2, 0.8, 0.9]), np.array([0, 0, 1, 1])) == 1.0
     assert P.auc(np.array([0.9, 0.8, 0.2, 0.1]), np.array([0, 0, 1, 1])) == 0.0
+
+
+def test_row_tenders_matches_build_rows():
+    X, _, _, _ = P.build_rows(tenders())
+    idx = P.row_tenders(tenders())
+    assert len(idx) == len(X)
+    assert list(idx) == [1, 1, 2, 2]  # tender 1 has no candidates yet
+
+
+def _two_top_cells():
+    # (2-3, 3-5): 10 pairs, 6 bids; (4+, 6+): 10 pairs, 2 bids; plus some low pairs.
+    buyer = np.array([2] * 10 + [4] * 10 + [0] * 80)
+    cell = np.array([3] * 10 + [6] * 10 + [0] * 80)
+    y = np.array([1.0] * 6 + [0.0] * 4 + [1.0] * 2 + [0.0] * 8 + [0.0] * 80)
+    return buyer, cell, y
+
+
+def test_merged_table_pools_the_top_block():
+    buyer, cell, y = _two_top_cells()
+    t = P.fit_table_merged(buyer, cell, y)
+    assert t.prob(2, 3) == t.prob(4, 6) == t.prob(9, 9)
+    assert 0.35 < t.prob(2, 3) < 0.45  # 8 bids in 20 pairs
+    assert t.prob(0, 0) == P.fit_table(buyer, cell, y).prob(0, 0)  # other cells untouched
+
+
+def test_eb_table_shrinks_toward_the_row():
+    rng = np.random.default_rng(0)
+    # Row "1 earlier bid for the buyer": three cells with different true rates.
+    buyer = np.array([1] * 3000)
+    cell = np.repeat([1, 3, 6], 1000)
+    y = (rng.random(3000) < np.repeat([0.05, 0.10, 0.30], 1000)).astype(float)
+    eb, m = P.fit_table_eb(buyer, cell, y)
+    raw = P.fit_table(buyer, cell, y)
+    row = y.mean()
+    assert m > 0
+    for c in (1, 3, 6):
+        lo, hi = sorted([raw.prob(1, c), row])
+        assert lo - 1e-9 <= eb.prob(1, c) <= hi + 1e-9
+
+
+def test_isotonic_is_monotone_and_corrects_overconfidence():
+    p = np.array([0.1] * 100 + [0.3] * 100 + [0.5] * 100)
+    y = np.array([0.0] * 90 + [1.0] * 10 + [0.0] * 60 + [1.0] * 40 + [0.0] * 80 + [1.0] * 20)
+    iso = P.fit_isotonic(p, y)
+    out = iso(np.array([0.1, 0.3, 0.5]))
+    assert np.all(np.diff(out) >= 0)
+    assert out[0] == pytest.approx(0.1)
+    assert out[1] == out[2] == pytest.approx(0.3)  # 0.4 and 0.2 pooled
+
+
+def test_top_gap_sign():
+    p = np.array([0.3, 0.3, 0.01])
+    y = np.array([0.0, 0.0, 1.0])
+    assert P.top_gap(p, y, p >= 0.2) == pytest.approx(0.3)
