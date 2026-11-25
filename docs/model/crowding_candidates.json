@@ -1,0 +1,262 @@
+{
+  "spec": "docs/model/preregistration.md#test-3-a-better-crowding-model",
+  "train_notices": 1359,
+  "test_notices": 1020,
+  "candidates": {
+    "C0": "Test 1 model (NB2, Test 1 predictors)",
+    "C1": "Poisson, Test 1 predictors",
+    "C2": "NB2, Test 1 predictors + buyer history + NUTS 2 region + finer CPV"
+  },
+  "scores": {
+    "C0": {
+      "mean_log_score": -2.3823632126549668,
+      "mae": 2.3329340833597723,
+      "brier_n_ge_6": 0.18183965056810733,
+      "alpha": 0.22022329038664562,
+      "calibration_by_decile": [
+        {
+          "predicted_mean": 2.465744622236441,
+          "observed_mean": 3.0392156862745097,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 3.0433884364031543,
+          "observed_mean": 3.343137254901961,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 3.6086919667585535,
+          "observed_mean": 4.0,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.047486724966805,
+          "observed_mean": 3.627450980392157,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.351824893937882,
+          "observed_mean": 4.254901960784314,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.714283769438014,
+          "observed_mean": 4.754901960784314,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 5.098641472891463,
+          "observed_mean": 4.745098039215686,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 5.509782880574521,
+          "observed_mean": 4.509803921568627,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 6.0099908264677175,
+          "observed_mean": 6.009803921568627,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 6.946756156385307,
+          "observed_mean": 7.627450980392157,
+          "n_notices": 102
+        }
+      ],
+      "coefficients": {
+        "intercept": 0.1743642771206721,
+        "log_estimate": 0.057228995742974784,
+        "estimate_missing": 0.5158977658908205,
+        "price_only": -0.07218747738027707,
+        "open_procedure": 0.3199278276188353,
+        "framework": 0.3220888823877827,
+        "stockholm": 0.0028693470919711438,
+        "cpv_buildings": 0.1079442872722331,
+        "cpv_engineering": -0.46677733746772854,
+        "cpv_roads_rail": -0.05280105620079946,
+        "cpv_installation": -0.08816912419160178
+      }
+    },
+    "C1": {
+      "mean_log_score": -2.577825820828959,
+      "mae": 2.330759052723701,
+      "brier_n_ge_6": 0.186783611004277,
+      "alpha": 0.0,
+      "calibration_by_decile": [
+        {
+          "predicted_mean": 2.3093097928556956,
+          "observed_mean": 3.0392156862745097,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 2.9923649019398875,
+          "observed_mean": 3.627450980392157,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 3.5629828863838484,
+          "observed_mean": 3.8137254901960786,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 3.9953371632972017,
+          "observed_mean": 3.549019607843137,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.352589152368549,
+          "observed_mean": 4.107843137254902,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.736955164507943,
+          "observed_mean": 4.833333333333333,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 5.108576031870789,
+          "observed_mean": 4.735294117647059,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 5.516828512623185,
+          "observed_mean": 4.3431372549019605,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 6.141684236869376,
+          "observed_mean": 6.254901960784314,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 7.175776574426458,
+          "observed_mean": 7.607843137254902,
+          "n_notices": 102
+        }
+      ],
+      "coefficients": {
+        "intercept": -0.06209894744243049,
+        "log_estimate": 0.07117526630052227,
+        "estimate_missing": 0.4754481796171116,
+        "price_only": -0.09382826126243272,
+        "open_procedure": 0.3203650652413194,
+        "framework": 0.3474162629343979,
+        "stockholm": -0.004353048862124264,
+        "cpv_buildings": 0.09075740679473784,
+        "cpv_engineering": -0.4837947325321571,
+        "cpv_roads_rail": -0.06415785563484769,
+        "cpv_installation": -0.1607500564295382
+      },
+      "vs_C0": {
+        "difference": -0.19546260817399205,
+        "ci95": [
+          -0.2974840136875633,
+          -0.11224015471877269
+        ],
+        "qualifies": false
+      }
+    },
+    "C2": {
+      "mean_log_score": -2.381576829832503,
+      "mae": 2.3442542212228186,
+      "brier_n_ge_6": 0.18053044520966513,
+      "alpha": 0.1699046498589743,
+      "calibration_by_decile": [
+        {
+          "predicted_mean": 2.324179826245774,
+          "observed_mean": 2.9901960784313726,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 2.8382183579663978,
+          "observed_mean": 3.0098039215686274,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 3.2041567501824897,
+          "observed_mean": 3.9901960784313726,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 3.687651770787648,
+          "observed_mean": 4.137254901960785,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.149576873177597,
+          "observed_mean": 3.7941176470588234,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 4.674579793854111,
+          "observed_mean": 4.911764705882353,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 5.113125113524815,
+          "observed_mean": 4.6568627450980395,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 5.633379130224183,
+          "observed_mean": 4.980392156862745,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 6.340630692200595,
+          "observed_mean": 6.303921568627451,
+          "n_notices": 102
+        },
+        {
+          "predicted_mean": 8.242278032652019,
+          "observed_mean": 7.137254901960785,
+          "n_notices": 102
+        }
+      ],
+      "coefficients": {
+        "intercept": 0.37275188586401614,
+        "log_estimate": 0.045069024835594634,
+        "estimate_missing": 0.3427690230644579,
+        "price_only": -0.00981815932168681,
+        "open_procedure": 0.22145785529662437,
+        "framework": 0.29839783318376695,
+        "stockholm": -0.005162155554125468,
+        "cpv_buildings": 0.15103526286236285,
+        "cpv_engineering": -0.03758371499359635,
+        "cpv_roads_rail": 0.312448425916508,
+        "cpv_installation": -0.06563306492735144,
+        "buyer_history": 0.8645830990511769,
+        "nuts_SE21": -0.02606832239216805,
+        "nuts_SE22": 0.040336542967574066,
+        "nuts_SE23": 0.09995491238466538,
+        "nuts_SE31": -0.04253789945013937,
+        "nuts_SE32": -0.05728208596116578,
+        "nuts_SE33": -0.14566314227355015,
+        "cpv_45000": 0.1907895529298895,
+        "cpv_45210": 0.034759100243522766,
+        "cpv_45211": -0.026997109296820497,
+        "cpv_45233": -0.26206960608490965,
+        "cpv_45262": -0.07137849842889062,
+        "cpv_45300": 0.055836597621821575,
+        "cpv_50000": 0.12730833280581466
+      },
+      "vs_C0": {
+        "difference": 0.0007863828224637889,
+        "ci95": [
+          -0.024216475952418437,
+          0.024983083576292368
+        ],
+        "qualifies": false
+      }
+    }
+  },
+  "error_floor": {
+    "oracle_mae_nb": 2.370484658995459,
+    "oracle_mae_poisson": 1.6905742619012794,
+    "average_only_mae": 2.488840830449827,
+    "note": "E|Y - mu| with C0's fitted means on 2026: NB with C0's alpha (leftover spread is noise) and Poisson (all of it explainable). average_only_mae uses the 2026 mean itself, an in-sample reference."
+  },
+  "selected_for_forward": null
+}

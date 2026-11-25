@@ -18,6 +18,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import gammaln
+from scipy.stats import nbinom, poisson
 
 FEATURES = [
     "intercept",
@@ -75,8 +76,10 @@ def design_row(notice: dict, median_log_estimate: float) -> list[float]:
 def nb_logpmf(y: np.ndarray, mu: np.ndarray, alpha: float) -> np.ndarray:
     """Log probability of counts y under NB2 with mean mu and dispersion alpha.
 
-    Var(y) = mu + alpha * mu^2.
+    Var(y) = mu + alpha * mu^2. alpha = 0 is the Poisson limit.
     """
+    if alpha == 0:
+        return y * np.log(mu) - mu - gammaln(y + 1.0)
     r = 1.0 / alpha
     return (
         gammaln(y + r)
@@ -137,7 +140,97 @@ def fit_nb(X: np.ndarray, y: np.ndarray, median_log_estimate: float) -> NBModel:
         beta=np.asarray(res.x[:k]),
         alpha=float(math.exp(res.x[k])),
         median_log_estimate=median_log_estimate,
-        features=FEATURES[:k],
+        features=(FEATURES if k <= len(FEATURES) else EXTENDED)[:k],
+    )
+
+
+def fit_poisson(X: np.ndarray, y: np.ndarray, median_log_estimate: float) -> NBModel:
+    """Maximum-likelihood Poisson regression (an NBModel with alpha = 0)."""
+
+    def nll(beta: np.ndarray):
+        eta = np.clip(X @ beta, -20, 20)
+        mu = np.exp(eta)
+        return float((mu - y * eta).sum()), X.T @ (mu - y)
+
+    start = np.zeros(X.shape[1])
+    start[0] = math.log(max(y.mean(), 1e-6))
+    res = minimize(nll, start, jac=True, method="L-BFGS-B")
+    names = FEATURES if X.shape[1] <= len(FEATURES) else EXTENDED
+    return NBModel(np.asarray(res.x), 0.0, median_log_estimate, names[: X.shape[1]])
+
+
+def expected_abs_error(mu: np.ndarray, alpha: float, n_max: int = 400) -> np.ndarray:
+    """E|Y - mu| for Y with mean mu: NB2 with dispersion alpha, Poisson if alpha = 0.
+
+    The mean absolute error of an oracle that knows each tender's true mean
+    and predicts it: the floor for any point forecast scored the same way.
+    """
+    ns = np.arange(n_max + 1, dtype=float)
+    out = np.empty(len(mu))
+    for i, m in enumerate(mu):
+        if alpha == 0:
+            p = poisson.pmf(ns, m)
+        else:
+            r = 1.0 / alpha
+            p = nbinom.pmf(ns, r, r / (r + m))
+        out[i] = float((p * np.abs(ns - m)).sum())
+    return out
+
+
+# Test 3, candidate C2: predictors added to Test 1 (docs/model/preregistration.md).
+REGIONS = ["SE21", "SE22", "SE23", "SE31", "SE32", "SE33"]
+CPV5 = ["45000", "45210", "45211", "45233", "45262", "45300", "50000"]
+EXTENDED = (
+    FEATURES + ["buyer_history"] + [f"nuts_{r}" for r in REGIONS] + [f"cpv_{c}" for c in CPV5]
+)
+BUYER_PRIOR = 5.0
+
+
+@dataclass
+class BuyerHistory:
+    """Shrunk mean number of tenders per buyer, from training notices only.
+
+    feature = log((sum + PRIOR * m) / (k + PRIOR) / m), m the training mean.
+    A training notice leaves itself out (`own`), so its own count never
+    enters its predictor.
+    """
+
+    sums: dict[str, float]
+    counts: dict[str, int]
+    mean: float
+
+    @classmethod
+    def fit(cls, buyers: list[str], y: np.ndarray) -> BuyerHistory:
+        sums: dict[str, float] = {}
+        counts: dict[str, int] = {}
+        for b, n in zip(buyers, y, strict=True):
+            if b:
+                sums[b] = sums.get(b, 0.0) + float(n)
+                counts[b] = counts.get(b, 0) + 1
+        return cls(sums, counts, float(np.mean(y)))
+
+    def feature(self, buyer: str, own: float | None = None) -> float:
+        s, k = self.sums.get(buyer, 0.0), self.counts.get(buyer, 0)
+        if own is not None and k:
+            s, k = s - own, k - 1
+        m = self.mean
+        return math.log((s + BUYER_PRIOR * m) / (k + BUYER_PRIOR) / m)
+
+
+def extended_row(
+    notice: dict, median_log_estimate: float, hist: BuyerHistory, own: float | None = None
+) -> list[float]:
+    """Test 1 predictors, then buyer history, region and finer work type (EXTENDED order).
+
+    `own` is the notice's own count when it is a training row (left out).
+    """
+    nuts2 = (notice.get("nuts") or "")[:4]
+    cpv5 = (notice.get("cpv") or "")[:5]
+    return (
+        design_row(notice, median_log_estimate)
+        + [hist.feature(notice.get("buyer") or "", own)]
+        + [1.0 if nuts2 == r else 0.0 for r in REGIONS]
+        + [1.0 if cpv5 == c else 0.0 for c in CPV5]
     )
 
 
