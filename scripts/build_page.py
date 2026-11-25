@@ -826,9 +826,9 @@ a{color:var(--fg);text-decoration-color:var(--red);text-underline-offset:3px}
 .frame{width:min(94vw,1800px);margin:0 auto;border-left:1px solid var(--line);
 border-right:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:9px;padding:13px 22px;border-bottom:1px solid var(--line);
-font-size:.95rem}
-.bar .mark{width:13px;height:13px;background:var(--red);transform:skewY(-20deg)}
-.bar .week{margin-left:auto;color:var(--muted);text-align:right}
+font-size:1.2rem}
+.bar .mark{width:16px;height:16px;background:var(--red);transform:skewY(-20deg)}
+.bar .week{margin-left:auto;color:var(--fg);font-weight:500;text-align:right}
 .title{padding:36px 22px 25px;border-bottom:1px solid var(--line)}
 .kicker{font-family:Tektur,Geist,sans-serif;font-size:.8rem;font-weight:500;letter-spacing:.08em;
 text-transform:uppercase;color:var(--red);margin:0 0 9px}
@@ -1144,7 +1144,8 @@ def main() -> None:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lead Classification</title>
+<title>Brickanta Lead Classification</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a142d'/%3E%3Cpath d='M8 11 24 5v16L8 27z' fill='%23ff1e00'/%3E%3C/svg%3E">
 <meta name="description" content="What Swedish and European public construction tenders say about who wins, how crowded a tender will be, and which firms spend most on long shots.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1153,7 +1154,7 @@ def main() -> None:
 </head>
 <body>
 <div class="frame">
-<header class="bar"><span class="mark"></span><span>tender-model</span>
+<header class="bar"><span class="mark"></span><span>brickanta-lead-classification</span>
 <span class="week">Week of {e(short_date(signal["from"]))} – {
         e(short_date(signal["to"]))
     }</span></header>
