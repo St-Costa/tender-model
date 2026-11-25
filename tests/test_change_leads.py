@@ -1,0 +1,51 @@
+"""German change-order leads: buyer rates from mature contracts, classes."""
+
+from tender_model.change_leads import buyer_rates, contractor_leads, lead_class
+
+
+def test_buyer_rate_uses_mature_contracts_only():
+    # A 2025 contract had no time to change: it must not lower the rate.
+    awards = {
+        "1-2022": ("2022", "db", "deutsche_bahn"),
+        "2-2022": ("2022", "db", "deutsche_bahn"),
+        "3-2025": ("2025", "db", "deutsche_bahn"),
+    }
+    rates, g_rate, n_b = buyer_rates(awards, {"1-2022", "2-2022"}, {"2022", "2023"}, prior=0)
+    assert rates["db"] == 1.0 and n_b["db"] == 2 and g_rate["deutsche_bahn"] == 1.0
+
+
+def test_small_buyer_is_pulled_to_its_group():
+    awards = {f"{i}-2022": ("2022", "big", "other") for i in range(100)}
+    awards["x-2022"] = ("2022", "small", "other")
+    reached = {f"{i}-2022" for i in range(10)} | {"x-2022"}
+    rates, _, _ = buyer_rates(awards, reached, {"2022"}, prior=20)
+    assert 0.1 < rates["small"] < 0.2  # one of one, but only one contract
+
+
+def test_classes():
+    assert lead_class(3, 1.5) == "hot"
+    assert lead_class(3, 0.2) == "warm"
+    assert lead_class(0, 2.0) == "warm"
+    assert lead_class(0, 0.0) == "cold"
+
+
+def test_expected_changes_come_from_open_contracts_and_their_buyers():
+    awards = {
+        "1-2022": ("2022", "db", "deutsche_bahn"),
+        "2-2024": ("2024", "db", "deutsche_bahn"),
+        "3-2025": ("2025", "db", "deutsche_bahn"),
+        "4-2025": ("2025", "town", "other"),
+    }
+    rates = {"db": 0.4, "town": 0.02}
+    rows = contractor_leads(
+        {"a": {"1-2022", "2-2024", "3-2025"}, "b": {"4-2025"}},
+        awards,
+        rates,
+        {"2024", "2025"},
+        {"a": 5},
+    )
+    by = {r["key"]: r for r in rows}
+    assert by["a"]["open_contracts"] == 2 and by["a"]["expected"] == 0.8
+    assert by["a"]["class"] == "warm" and by["a"]["main_buyer"] == "db"
+    assert by["b"]["class"] == "cold"
+    assert rows[0]["key"] == "a"

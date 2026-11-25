@@ -19,6 +19,7 @@ from pathlib import Path
 
 from tender_model import ted_api as api
 from tender_model.change_checks import check_share
+from tender_model.change_leads import buyer_rates, contractor_leads
 from tender_model.change_share import canon_pub, share_table, sole_winner
 from tender_model.de_buyers import SAME_BUYER, buyer_group, buyer_key
 from tender_model.de_identity import (
@@ -33,6 +34,7 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "docs" / "output" / "change_orders.json"
 
 YEARS = ("2022", "2023", "2024", "2025")
+MIN_MATURE = 20  # a buyer is charted with at least this many mature contracts
 EFORMS_CORPORA = ("DEU-awards-2023q4.json", "DEU-awards-2024.json", "DEU-awards-2025.json")
 
 
@@ -46,6 +48,7 @@ def main() -> None:
     spellings: dict[str, Counter] = {}
     group: dict[str, str] = {}
     buyer_of: dict[str, str] = {}
+    buyer_names: dict[str, Counter] = {}
     seen: set[str] = set()
     n_notices = n_sole = 0
 
@@ -55,6 +58,7 @@ def main() -> None:
         nonlocal n_notices, n_sole
         group[pub] = buyer_group(buyer)
         buyer_of[pub] = buyer_key(buyer)
+        buyer_names.setdefault(buyer_of[pub], Counter())[buyer or ""] += 1
         winners = [w for w in winners if not is_placeholder_name(w)]
         if not winners:
             return
@@ -85,6 +89,7 @@ def main() -> None:
     )
 
     modified: dict[str, set[str]] = {}
+    by_mod_year: dict[str, Counter] = {}  # change orders per contractor and year
     mod_years: set[str] = set()
     reached: set[str] = set()  # contracts a modification reaches, attributed or not
     for r in json.loads((RAW / "change_orders_parsed.json").read_text()):
@@ -95,6 +100,7 @@ def main() -> None:
             reached.add(canon_pub(r["orig_pub"]))
         if not r.get("contractor") or r.get("contractor_ambiguous") or r.get("consortium"):
             continue
+        by_mod_year.setdefault(r["mod"].split("-")[1], Counter())[r["company_key"]] += 1
         pub = canon_pub(r.get("orig_pub"))
         if pub and pub.split("-")[1] in YEARS:
             modified.setdefault(r["company_key"], set()).add(pub)
@@ -116,6 +122,28 @@ def main() -> None:
         for k in [r["key"], *[s for s, d in merges.items() if d == r["key"]]]:
             names.update(spellings.get(k, Counter()))
         r["display"] = names.most_common(1)[0][0] if names else r["key"]
+
+    # Leads: buyer rates from mature contracts, expected changes on open
+    # contracts, change orders already arriving (tender_model.change_leads).
+    last = max(mod_years)
+    mature, open_ = set(YEARS[:2]), set(YEARS[-2:])
+    recent: Counter = Counter()
+    for k, n in by_mod_year.get(last, Counter()).items():
+        recent[merges.get(k, k)] += n
+    award_info = {p: (p.split("-")[1], buyer_of[p], group[p]) for p in seen}
+    rates, g_rates, n_mature = buyer_rates(award_info, reached, mature)
+    leads = contractor_leads(awarded, award_info, rates, open_, dict(recent))
+    display = {r["key"]: r["display"] for r in rows}
+    bname = {b: c.most_common(1)[0][0] for b, c in buyer_names.items()}
+    for lead in leads:
+        lead["display"] = display.get(lead["key"], lead["key"])
+        lead["main_buyer"] = bname.get(lead["main_buyer"], lead["main_buyer"])
+    classes = Counter(lead["class"] for lead in leads)
+    top_buyers = sorted(
+        (b for b, n in n_mature.items() if n >= MIN_MATURE),
+        key=lambda b: -rates[b],
+    )[:8]
+    print(f"leads: {dict(classes)}")
 
     # The verdicts under other reasonable choices: a finding that holds
     # only under one specification is not reported as a finding.
@@ -161,6 +189,18 @@ def main() -> None:
         "modified_outside_denominator": dropped,
         "summary": summary,
         "all_awards": all_rates,
+        "leads": {
+            "mature_years": sorted(mature),
+            "open_years": sorted(open_),
+            "recent_year": last,
+            "classes": dict(classes),
+            "group_rates": {g: round(v, 4) for g, v in g_rates.items()},
+            "rows": [x for x in leads if x["class"] != "cold"][:12],
+            "buyers": [
+                {"display": bname[b], "rate": round(rates[b], 4), "mature_awards": n_mature[b]}
+                for b in top_buyers
+            ],
+        },
         "sensitivity": sensitivity,
         "by_award_year": [
             {"year": y, "group": g, "awards": n, "modified": k}

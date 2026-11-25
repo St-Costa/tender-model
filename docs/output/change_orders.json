@@ -2235,6 +2235,178 @@
         "share": 0.01431
       }
     },
+    "leads": {
+      "mature_years": [
+        "2022",
+        "2023"
+      ],
+      "open_years": [
+        "2024",
+        "2025"
+      ],
+      "recent_year": "2025",
+      "classes": {
+        "hot": 97,
+        "warm": 708,
+        "cold": 13199
+      },
+      "group_rates": {
+        "other": 0.02,
+        "deutsche_bahn": 0.4416
+      },
+      "rows": [
+        {
+          "key": "db bahnbau gruppe|gmbh",
+          "open_contracts": 56,
+          "expected": 24.61,
+          "recent_changes": 69,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "DB Bahnbau Gruppe GmbH"
+        },
+        {
+          "key": "leonhard weiss|kg",
+          "open_contracts": 141,
+          "expected": 22.82,
+          "recent_changes": 372,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "LEONHARD WEISS GmbH & Co. KG"
+        },
+        {
+          "key": "rail power systems|gmbh",
+          "open_contracts": 37,
+          "expected": 14.52,
+          "recent_changes": 134,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "Rail Power Systems GmbH"
+        },
+        {
+          "key": "spitzke|se",
+          "open_contracts": 33,
+          "expected": 13.24,
+          "recent_changes": 79,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "SPITZKE SE"
+        },
+        {
+          "key": "eiffage infra rail|gmbh",
+          "open_contracts": 29,
+          "expected": 12.44,
+          "recent_changes": 11,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "Eiffage Infra-Rail GmbH"
+        },
+        {
+          "key": "strabag rail|gmbh",
+          "open_contracts": 28,
+          "expected": 11.2,
+          "recent_changes": 137,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "STRABAG Rail GmbH"
+        },
+        {
+          "key": "swietelsky baugesellschaft m b h|none",
+          "open_contracts": 28,
+          "expected": 10.69,
+          "recent_changes": 29,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "SWIETELSKY Baugesellschaft m.b.H."
+        },
+        {
+          "key": "spl powerlines germany|gmbh",
+          "open_contracts": 39,
+          "expected": 8.29,
+          "recent_changes": 22,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "SPL Powerlines Germany GmbH"
+        },
+        {
+          "key": "bug verkehrsbau|se",
+          "open_contracts": 18,
+          "expected": 8.01,
+          "recent_changes": 54,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "BUG Verkehrsbau SE"
+        },
+        {
+          "key": "strabag|ag",
+          "open_contracts": 170,
+          "expected": 7.71,
+          "recent_changes": 151,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "STRABAG AG"
+        },
+        {
+          "key": "willke rail construction|gmbh",
+          "open_contracts": 13,
+          "expected": 5.62,
+          "recent_changes": 1,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "Willke rail construction GmbH & Co."
+        },
+        {
+          "key": "h f wiebe|kg",
+          "open_contracts": 12,
+          "expected": 5.4,
+          "recent_changes": 2,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "display": "H.F. Wiebe GmbH & Co. KG"
+        }
+      ],
+      "buyers": [
+        {
+          "display": "DB Netz AG (Bukr 16)",
+          "rate": 0.4739,
+          "mature_awards": 695
+        },
+        {
+          "display": "DB Station&Service AG (Bukr 11)",
+          "rate": 0.3662,
+          "mature_awards": 127
+        },
+        {
+          "display": "ProPotsdam GmbH",
+          "rate": 0.3,
+          "mature_awards": 38
+        },
+        {
+          "display": "Stadt Mülheim an der Ruhr",
+          "rate": 0.274,
+          "mature_awards": 80
+        },
+        {
+          "display": "Stadt Nettetal",
+          "rate": 0.2531,
+          "mature_awards": 29
+        },
+        {
+          "display": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale,  SSC VVM, Zentrale Vergabestelle",
+          "rate": 0.2425,
+          "mature_awards": 159
+        },
+        {
+          "display": "Friedrich - Schiller - Universität Jena Vergabestelle Bau- und Planungsleistungen",
+          "rate": 0.2,
+          "mature_awards": 42
+        },
+        {
+          "display": "Entwicklungsträger Potsdam GmbH Treuhänder der Stadt",
+          "rate": 0.1966,
+          "mature_awards": 38
+        }
+      ]
+    },
     "sensitivity": [
       {
         "variant": "expecting from the two buyer groups only",
