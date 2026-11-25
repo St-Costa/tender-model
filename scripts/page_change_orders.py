@@ -52,8 +52,9 @@ def hbars(
     log: bool = False,
 ) -> str:
     """Horizontal bars: label on the left, value inside the bar (or right of
-    it when the bar is short), and the average as a red dashed line, the
-    page's accent colour, over bars in the secondary series colour. With
+    it when the bar is short), and the average as a solid dark line: the
+    colours of the call list's records (bars "won" in --barwin, "expected"
+    marker in --fg). With
     log=True the axis is logarithmic from 1, with gridlines at 1, 10, 100…,
     so an average far below the leaders still sits clear of zero."""
     w, row, left = 560, 34, 210
@@ -94,16 +95,15 @@ def hbars(
             f'<text class="tick" x="{left - 8}" y="{y + row / 2 + 5:.1f}" '
             f'text-anchor="end">{e(label)}</text>'
             f'<rect x="{left}" y="{y + 4}" width="{bw:.1f}" height="{row - 10}" '
-            'style="fill:var(--f3)"/>'
-            f'<text class="mval{" inv" if inside else ""}" x="{tx:.1f}" '
+            'style="fill:var(--barwin)"/>'
+            f'<text class="mval" x="{tx:.1f}" '
             f'y="{y + row / 2 + 5:.1f}" text-anchor="{"end" if inside else "start"}">{text}</text>'
         )
     ax = left + sx(avg)
     parts.append(
         f'<line x1="{ax:.1f}" x2="{ax:.1f}" y1="18" y2="{h - axis - 2}" '
-        'style="stroke:var(--red);stroke-width:2.5;stroke-dasharray:6 4"/>'
-        f'<text class="mval" x="{ax:.1f}" y="13" text-anchor="middle" '
-        f'style="fill:var(--red)">avg {avg_text}</text>'
+        'style="stroke:var(--fg);stroke-width:2"/>'
+        f'<text class="mval" x="{ax:.1f}" y="13" text-anchor="middle">avg {avg_text}</text>'
         "</svg>"
     )
     return "".join(parts)
