@@ -172,33 +172,39 @@ the direction and the log shape; it does not account for the whole size.
 Figures from `docs/output/change_orders.json`; `tests/test_docs_numbers.py`
 fails if this section drifts from it.
 
-39,179 construction contract modifications published in 2022–2025 (10,548,
-11,471, 9,563 and 7,597 by year), each with the buyer's declared reason;
-Deutsche Bahn group companies publish 29,977. Linked to the contract they
-change ([change-orders/plan.md](../change-orders/plan.md)): 33,327 reach the
-original award (3,930 contracts); 10,441 are on awards with several firms
-or no published winner and are not attributed to a firm. 1,591 of the
-changed contracts have a single change order. Where the amount can be read
-(9,370 modifications), the median change adds 0.8% to the contract value.
+45,797 construction contract modifications published in 2022–2026 (10,548,
+11,471, 9,563, 7,597 and 6,618 by year), each with the buyer's declared
+reason; Deutsche Bahn group companies publish 34,302. Linked to the contract
+they change ([change-orders/plan.md](../change-orders/plan.md)): 39,375
+reach the original award (4,787 contracts); 12,114 are on awards with
+several firms or no published winner and are not attributed to a firm.
+1,926 of the changed contracts have a single change order. Where the amount
+can be read (10,199 modifications), the median change adds 0.9% to the
+contract value.
 
 **The buyer, not the contractor, decides how often a contract is seen to
-change.** Of 83,444 construction awards of 2022–2025 (with or without a
-published winner), Deutsche Bahn's have a published change order in 31.1%
-of cases (714 of 2,296), other buyers' in 1.4% (1,161 of 81,148). By award
-year, Deutsche Bahn 194 of 425 (2022), 207 of 483 (2023), 227 of 656
-(2024), 86 of 732 (2025); other buyers 459 of 18,597, 316 of 20,079, 280 of
-20,139, 106 of 22,333. Recent contracts had less time. Change orders are
-concentrated: the tenth of changed contracts with the most carry 67.6% of
-them, and 90.1% of those contracts are Deutsche Bahn's.
+change.** Of 103,720 construction awards of 2022–2026 (with or without a
+published winner), Deutsche Bahn's have a published change order in 31.5%
+of cases (928 of 2,950), other buyers' in 1.8% (1,768 of 100,770). By award
+year, Deutsche Bahn 197 of 425 (2022), 214 of 483 (2023), 256 of 656
+(2024), 222 of 732 (2025), 39 of 654 (2026); other buyers 492 of 18,597,
+389 of 20,079, 438 of 20,139, 340 of 22,333, 109 of 19,622. Recent
+contracts had less time. Change orders are concentrated: the tenth of
+changed contracts with the most carry 67.2% of them, and 90.2% of those
+contracts are Deutsche Bahn's.
 
-For firms, only the 70,249 awards won by a single named firm can be used.
+For firms, only the 88,570 awards won by a single named firm can be used.
 Each firm is compared with the share its own buyers predict (each buyer's
 rate from its other contracts, the firm's own left out), with a
-quasi-binomial test and Benjamini–Hochberg at 5% over the 427 firms with at
+quasi-binomial test and Benjamini–Hochberg at 5% over the 617 firms with at
 least 20 awards: **no firm differs from its buyers**. The same holds with
-the Deutsche Bahn / other split only, with a threshold of 10 awards (1,375
+the Deutsche Bahn / other split only, with a threshold of 10 awards (1,830
 firms), and without leaving the firm out. An earlier version named three
 firms; all three came from errors since fixed (Review in the plan).
+
+Since the buyer alone forecasts change orders, the page lists German
+contractors with change orders arriving and expected on their open
+contracts (`leads` in the output).
 
 Limits: buyers decide whether to publish a modification at all; recent
 contracts had less time to be modified; firms are matched by name.
