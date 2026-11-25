@@ -176,7 +176,7 @@ def test_new_angles():
         last_win={"buyer": "Locum AB", "date_text": "25 Sep", "days_ago": 59},
     )
     assert keys(f) == ["just_won", "busy_year"]
-    assert angles(f)[0]["fact"] == "Won a contract on 25 Sep."
+    assert angles(f)[0]["fact"] == "Won a contract, announced 25 Sep."
     assert class_of(8, 5.2, angles(f)) == "hot"  # a fresh win is a reason to call now
     old = f | {"last_win": {"buyer": "X", "date_text": "1 Aug", "days_ago": 61}}
     assert "just_won" not in keys(old)

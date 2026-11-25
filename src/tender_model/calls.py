@@ -5,7 +5,7 @@ sales angles its own numbers support (`angles`), strongest first, and a
 class (`class_of`):
 
 - hot: a strong lead with a reason that expires and is reliable: a
-  contract won in the last 60 days, or a long shot / known buyer on a new
+  win announced in the last 60 days, or a long shot / known buyer on a new
   tender they bid on with a 20%+ chance;
 - warm: a strong lead without such an angle this week;
 - cold: a weaker lead (fewer than 1.5 times the average number of tenders a
@@ -38,7 +38,7 @@ STRONG_VOLUME = 1.5
 # Angles that make a strong lead hot: a tender this week where they are likely
 # to lose, or a buyer they keep losing with. "Good odds" stays warm.
 TIED_TO_TENDER = {"long_shot", "known_buyer", "just_won"}  # preferred when picking the tender
-# A win this recent means they are buying subcontracts now.
+# A win announced this recently (award notice published): they are buying subcontracts now.
 JUST_WON_DAYS = 60
 # A win rate counts as above or below the average only beyond 3 points,
 # the same tolerance as the colours on the page.
@@ -132,7 +132,7 @@ def angles(f: dict) -> list[dict]:
             {
                 "key": "just_won",
                 "title": "Just won",
-                "fact": f"Won a contract on {win['date_text']}.",
+                "fact": f"Won a contract, announced {win['date_text']}.",
                 "url": win.get("url"),
                 "offer": "Offer subcontract packages drafted from the tender documents.",
             }
@@ -184,7 +184,7 @@ def class_of(
     per_year: float, avg_per_year: float, found: list[dict], chance: float | None = None
 ) -> str:
     """Hot: a strong lead with a reason to call that expires and is reliable:
-    a contract won in the last 60 days, or a long shot / known buyer on a new
+    win announced in the last 60 days, or a long shot / known buyer on a new
     tender they bid on with a 20%+ chance. Warm: a strong lead with any other
     angle. Cold: fewer than 1.5x the average tenders a year, or no angle."""
     if per_year < STRONG_VOLUME * avg_per_year or not found:

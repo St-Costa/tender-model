@@ -769,7 +769,7 @@ def lead_table(rows: list[dict], m: dict) -> str:
             now = '<span class="quiet">No new tender they may bid on.</span>'
         if any(a["key"] == "just_won" for a in c["angles"]):
             w = c["last_win"]
-            won = f'<li>Won <a href="{e(w["url"])}">a contract</a> ({e(w["date_text"])})</li>'
+            won = f'<li>Won <a href="{e(w["url"])}">a contract</a> (announced {e(w["date_text"])})</li>'
             now = f"<ul>{won}{now[4:]}" if now.startswith("<ul>") else f"<ul>{won}</ul>"
         if c["angles"]:
             shown, rest = c["angles"][:3], c["angles"][3:]

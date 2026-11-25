@@ -26,6 +26,7 @@ from pathlib import Path
 import build_accounts as BA  # noqa: E402  (sibling script: same brief builder)
 import duckdb
 
+from tender_model import award_xml as AX
 from tender_model import calls as K
 from tender_model import db as store
 from tender_model import decision as D
@@ -34,6 +35,7 @@ from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "ted.duckdb"
+XML = ROOT / "data" / "raw" / "xml_awards"
 OUT = ROOT / "docs" / "output"
 MODEL = ROOT / "docs" / "model"
 # January 2024 to 23 November 2026, in years.
@@ -51,6 +53,12 @@ SHARE_HIGH, SHARE_LOW = 0.05, 0.02
 CURRENT_YEAR = 2026
 # Last day of the award data.
 DATA_END = dt.date(2026, 11, 23)
+
+
+def published(pub: str) -> str | None:
+    """Publication day of the award notice, from the cached XML (None if not cached)."""
+    path = XML / f"{pub.split('#')[0]}.xml"
+    return AX.publication_date(path.read_bytes()) if path.exists() else None
 
 
 def load(con) -> tuple[list[dict], dict]:
@@ -74,6 +82,7 @@ def load(con) -> tuple[list[dict], dict]:
             "buyer_name": store.clean_display(buyer) if buyer else "",
             "quality": criterion in ("quality", "cost"),
             "decided": (ddate or "")[:10] or None,
+            "published": published(pub),
         }
         for pub, buyer, cpv, nuts, winner, value, criterion, ddate in rows
     ]
@@ -271,12 +280,16 @@ def quality_share(tenders: list[dict]) -> dict[str, float]:
 
 
 def last_wins(tenders: list[dict]) -> dict[str, dict]:
-    """Each company's most recent win with a decision date, and how long ago."""
+    """Each company's most recent win, dated by the day it became public (the
+    award notice), and how long ago. The decision can be weeks earlier: dated
+    by it, a win announced last week read as two months old. Falls back to
+    the decision date when the notice date is unknown."""
     out: dict[str, dict] = {}
     for t in tenders:
-        if not t["decided"]:
+        day = t.get("published") or t["decided"]
+        if not day:
             continue
-        d = dt.date.fromisoformat(t["decided"])
+        d = dt.date.fromisoformat(day)
         prev = out.get(t["winner"])
         if prev is None or d > prev["d"]:
             out[t["winner"]] = {"d": d, "buyer": t["buyer_name"], "id": t["id"]}

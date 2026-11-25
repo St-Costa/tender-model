@@ -213,7 +213,7 @@ angle has its own offer; a lead gets every angle its numbers support:
 | Winning less this year | 2026 win rate at least 10 points below 2024–2025 (5+ bids in each) | a drawings-vs-specifications check, so errors don't reach the price | Spentab: contradictions surface before they reach the estimate |
 | Many lost bids | loss rate at least 5 points above the average | a qualification check (requirements against their references) before pricing | changelog, 6 Nov 2026: requirements compared with what the company can show |
 | High volume | 3× the average tenders a year | read each tender as it lands, so the team prices more | Spentab: reads each tender as soon as it lands in SharePoint |
-| Just won | a contract won in the last 60 days (decision date) | subcontract packages drafted from the tender documents | product, "Work Packages That Follow Your Process" (procurement packages, subcontract drafts) |
+| Just won | a win announced in the last 60 days (award notice published; decision date if unknown) | subcontract packages drafted from the tender documents | product, "Work Packages That Follow Your Process" (procurement packages, subcontract drafts) |
 | Busy year | 5+ contracts won in 2026 | change-order (ÄTA) tracking: agreed vs changed, with sources | Brickanta: changes and ÄTA (what was planned vs what changed) |
 
 Considered and left out: "big contract won" (contract review with case-law
@@ -259,7 +259,7 @@ that half of the stated customer base is not in this data at all.
 
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
 and at least one angle. Hot: a strong lead with a reason to call that
-expires and is reliable: a contract won in the last 60 days (they buy
+expires and is reliable: a win announced in the last 60 days (they buy
 subcontracts now, then the window closes), or a long shot / known buyer on
 a new tender they bid on with a 20%+ chance (green dot; at 10–20% it is not
 reliable enough). Warm: a strong lead with any other angle. Cold: the rest.

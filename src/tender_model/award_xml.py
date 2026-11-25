@@ -48,6 +48,15 @@ def parse_award(xml_bytes: bytes) -> dict:
     return {"lots": lots, "env": env, "soc": soc, "eu_funded": eu_funded}
 
 
+def publication_date(xml_bytes: bytes) -> str | None:
+    """Day the notice was published on TED (YYYY-MM-DD): when a win becomes
+    public. The award decision can be weeks earlier."""
+    for el in ET.fromstring(xml_bytes).iter():
+        if local(el.tag) == "PublicationDate" and (el.text or "").strip():
+            return el.text.strip()[:10]
+    return None
+
+
 def re_sub_lot(lot_id: str) -> str:
     return re.sub(r"^LOT-0*", "LOT-", lot_id)
 
