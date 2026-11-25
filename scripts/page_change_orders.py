@@ -185,20 +185,17 @@ def lead_rows(leads: dict) -> str:
                 else " (≈ avg)"
             )
             + "</li>"
-            + (
-                f"<li><b>{round(r['expected'])}/{r['open_contracts']}</b> "
-                f'(<b class="{k2}">{pct(share)}</b>) open contracts likely to change'
-                if r["expected"] >= 1
-                else f"<li>{r['open_contracts']} open contract{plural}"
-                f' · <b class="{k2}">{pct(share)}</b> likely to change'
-            )
+            # The share is an expected value (sum of buyer rates): written as
+            # "16/92 (18%)" the rounded count disagreed with the percentage.
+            + f"<li>{r['open_contracts']} open contract{plural}"
+            f' · <b class="{k2}">{pct(share)}</b> likely to change'
             + f'<sup class="avg">avg {pct(avg["likely_share"])}</sup></li>'
         )
         rows.append(
             f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
             f'<span class="badge {r["class"]}">{CLASS_LABEL[r["class"]]}</span></td>'
             f'<td data-label="Why they are a lead"><ul>{why}</ul></td>'
-            f'<td data-label="Contracts likely to change"><ul>{"".join(items)}</ul></td></tr>'
+            f'<td data-label="Open contracts"><ul>{"".join(items)}</ul></td></tr>'
         )
     return "".join(rows)
 
@@ -284,5 +281,5 @@ the Part 1 table, scored on change orders.</p>
 </dl>
 <table class="leads"><colgroup><col style="width:22%"><col style="width:26%"><col>
 </colgroup><thead><tr><th>Lead</th><th>Why they are a lead</th>
-<th>Contracts likely to change (signed, due)</th></tr></thead><tbody>{lead_rows(leads)}</tbody>
+<th>Open contracts, likeliest first (signed, due)</th></tr></thead><tbody>{lead_rows(leads)}</tbody>
 </table>"""
