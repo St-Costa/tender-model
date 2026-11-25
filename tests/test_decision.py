@@ -46,3 +46,12 @@ def test_usual_competitors():
         {"tenderers": ["a", "d"]},
     ]
     assert usual_competitors("a", recs, top=2)[0] == ("b", 2)
+
+
+def test_bidders_loss_counts_only_long_shots_for_every_bidder():
+    from tender_model.decision import BASE, bidders_loss
+
+    # 10 bidders on 100: each loses (0.006 - 0.003) * 100 = 0.3, all ten 3.0.
+    # 4 bidders is not a long shot at the base scenario: adds nothing.
+    assert bidders_loss([(10, 100.0), (4, 100.0)], BASE) == pytest.approx(3.0)
+    assert bidders_loss([(10, 0.0)], BASE) == 0.0

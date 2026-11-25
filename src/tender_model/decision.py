@@ -47,6 +47,15 @@ class Scenario:
         return (self.c - self.m / n) * value
 
 
+def bidders_loss(tenders: list[tuple[int, float]], s: Scenario) -> float:
+    """Net expected loss of all bidders on long shots: sum of n * (c - M/n) * value.
+
+    `tenders` is (number of bidders, contract value). Tenders that are not long
+    shots, or have no value, add nothing.
+    """
+    return sum(n * s.expected_loss(n, v) for n, v in tenders)
+
+
 BASE = Scenario("base", 0.006, 0.03)
 OPTIMISTIC = Scenario("optimistic", 0.004, 0.04)
 CONSERVATIVE = Scenario("conservative", 0.010, 0.02)

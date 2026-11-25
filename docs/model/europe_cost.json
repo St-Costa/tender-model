@@ -1,0 +1,104 @@
+{
+  "scenario": {
+    "c": 0.006,
+    "m": 0.03,
+    "min_bidders": 6
+  },
+  "eur_per_local": {
+    "SWE": 0.09035790767228995,
+    "POL": 0.23586574521782203
+  },
+  "countries": {
+    "DEU": {
+      "tenders": 4483,
+      "bids": 29318,
+      "long_shot_tenders": 2212,
+      "long_shot_bids": 22058,
+      "share_bids_long_shot": 0.7523705573367897,
+      "loss_eur": {
+        "optimistic": 8816697.515908001,
+        "base": 50279748.196366124,
+        "conservative": 195507436.5712116
+      },
+      "loss_per_long_shot_bid_eur": 2279.433683759458
+    },
+    "ESP": {
+      "tenders": 1117,
+      "bids": 6786,
+      "long_shot_tenders": 415,
+      "long_shot_bids": 5018,
+      "share_bids_long_shot": 0.7394636015325671,
+      "loss_eur": {
+        "optimistic": 81418830.54528001,
+        "base": 266328320.12364,
+        "conservative": 643171870.8714
+      },
+      "loss_per_long_shot_bid_eur": 53074.59548099641
+    },
+    "FRA": {
+      "tenders": 702,
+      "bids": 2844,
+      "long_shot_tenders": 145,
+      "long_shot_bids": 1232,
+      "share_bids_long_shot": 0.43319268635724334,
+      "loss_eur": {
+        "optimistic": 586242.4028,
+        "base": 8952199.614060001,
+        "conservative": 80774174.8802
+      },
+      "loss_per_long_shot_bid_eur": 7266.395790633118
+    },
+    "SWE": {
+      "tenders": 540,
+      "bids": 2161,
+      "long_shot_tenders": 109,
+      "long_shot_bids": 861,
+      "share_bids_long_shot": 0.3984266543267006,
+      "loss_eur": {
+        "optimistic": 1424872.6253490078,
+        "base": 15906908.885796642,
+        "conservative": 131958377.54262635
+      },
+      "loss_per_long_shot_bid_eur": 18474.923212307367
+    },
+    "BEL": {
+      "tenders": 376,
+      "bids": 1371,
+      "long_shot_tenders": 62,
+      "long_shot_bids": 438,
+      "share_bids_long_shot": 0.31947483588621445,
+      "loss_eur": {
+        "optimistic": 584609.5512400001,
+        "base": 6352629.72984,
+        "conservative": 118159125.94309999
+      },
+      "loss_per_long_shot_bid_eur": 14503.720844383563
+    },
+    "POL": {
+      "tenders": 228,
+      "bids": 1315,
+      "long_shot_tenders": 104,
+      "long_shot_bids": 965,
+      "share_bids_long_shot": 0.7338403041825095,
+      "loss_eur": {
+        "optimistic": 3934510.614326486,
+        "base": 30644081.70193174,
+        "conservative": 89813249.91039461
+      },
+      "loss_per_long_shot_bid_eur": 31755.52507972201
+    },
+    "NLD": {
+      "tenders": 215,
+      "bids": 688,
+      "long_shot_tenders": 22,
+      "long_shot_bids": 150,
+      "share_bids_long_shot": 0.2180232558139535,
+      "loss_eur": {
+        "optimistic": 0.0,
+        "base": 2376503.94054,
+        "conservative": 35799849.8946
+      },
+      "loss_per_long_shot_bid_eur": 15843.3596036
+    }
+  }
+}

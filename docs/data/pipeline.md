@@ -17,6 +17,7 @@ uv run python scripts/run_crowding_candidates.py         # → docs/model/crowdi
 uv run python scripts/forward_test.py                    # → docs/model/forward_test.json
 uv run python scripts/fit_hierarchical.py                # → docs/model/hierarchical.json (≈ minutes)
 uv run python scripts/europe_dispersion.py               # → docs/model/europe.json (≈ 5 min, bootstrap)
+uv run python scripts/europe_cost.py                     # → docs/model/europe_cost.json
 uv run python scripts/build_accounts.py                  # → docs/output/accounts.json, briefs/
 uv run python scripts/build_radar.py                     # → docs/output/radar.json
 uv run python scripts/weekly_signal.py                   # → docs/output/weekly_signal.*, forecasts/
