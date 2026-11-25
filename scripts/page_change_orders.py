@@ -230,17 +230,6 @@ def change_order_section(co: dict) -> str:
         leads["overall_rate"],
         pct(leads["overall_rate"]),
     )
-    pub = co.get("published_by_country", {})
-    de, se = pub.get("DEU", {}), pub.get("SWE", {})
-    sweden_note = (
-        f"Sweden publishes its construction awards ({num(sum(se['awards'].values()))} in "
-        f"{years[0]}–{years[-1]}) but almost none of their changes "
-        f"({num(sum(se['modifications'].values()))}); Germany published "
-        f"{num(sum(de['modifications'].values()))}. The gap is in publishing, not in the work: "
-        "this radar exists only where the data does, and the GTM approach follows the data."
-        if de and se
-        else ""
-    )
     differs = ms.get("notable", [])
     check = (
         "<b>No</b>: for the same buyer, every contractor gets about as many change orders."
@@ -251,7 +240,6 @@ def change_order_section(co: dict) -> str:
 <p class="say">German buyers publish changes to their construction contracts.<br>
 Contractors winning contracts from buyers that often change them can be leads for Brickanta.<br>
 So can bidders on these buyers' new tenders.</p>
-<p class="muted"><b>Note:</b> {sweden_note}</p>
 {
         steps(
             (
