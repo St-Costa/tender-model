@@ -181,6 +181,10 @@ def main() -> None:
         if ok
         else 0,
         "contractors": contractors[:50],
+        # The average contractor with at least one change order (chart line).
+        "contractor_avg_mods": round(sum(c["mods"] for c in contractors) / len(contractors), 1)
+        if contractors
+        else 0.0,
         "buyers": buyers[:30],
         "contractors_no_db": contractors_nodb[:20],
         "buyers_no_db": buyers_nodb[:20],

@@ -231,6 +231,12 @@ def main() -> None:
             "group_rates": {g: round(v, 4) for g, v in g_rates.items()},
             "as_of": as_of,
             "averages": lead_averages(leads),
+            # Share of all mature contracts with a change order (chart line).
+            "overall_rate": round(
+                sum(p in reached for p, i in award_info.items() if i[0] in mature)
+                / max(1, sum(1 for i in award_info.values() if i[0] in mature)),
+                4,
+            ),
             "rows": [x for x in leads if x["class"] == "hot"][:SHOWN]
             + [x for x in leads if x["class"] == "warm"][:SHOWN],
             "buyers": [
