@@ -91,10 +91,7 @@ def corrections_section(tc: dict) -> str:
 <p class="kicker">Part 4 of 4</p>
 <h1>Tender corrections</h1></header>
 <h2>1. Buyers that correct their tenders while bidding is open (Germany)</h2>
-<p class="say">Before the deadline, a buyer can publish a correction: a missing page, a revised
-contract, a later deadline.<br>
-When the documents change, every bidder has to find the change and redo part of the work.<br>
-Buyers that correct often write the tenders where careful reading pays off.</p>
+<p class="say">In Germany when the documents change, a buyer will publish the correction.</p>
 {
         steps(
             (
@@ -126,16 +123,13 @@ Buyers that correct often write the tenders where careful reading pays off.</p>
     }
 <div class="side">
 <figure><p class="fig-title">Buyers that correct most of their tenders</p>
-<p class="key-in">share of tenders corrected, buyers with {tc["buyers_min_tenders"]}+ tenders</p>
 {buyer_bars}</figure>
 <figure><p class="fig-title">Buyers with most change orders (Part 3)</p>
-<p class="key-in">share of their tenders corrected</p>
 {co_bars}</figure>
 </div>
 <h2>2. Lead classification based on tender corrections (Germany)</h2>
-<p class="say">The winners of these tenders: contractors that already redid bids after a
-correction, and whose buyers are correcting an open tender right now.<br>
-A correction counts here only when the documents changed, not a moved deadline.</p>
+<p class="say">Contractors that won corrected tenders, and whose buyers just corrected an
+open tender.</p>
 <dl class="key">
 <dt><span class="badge hot">Hot</span></dt><dd>Won tenders with corrected documents
 + an open tender of their buyers corrected in the last {lv["recent_days"]} days</dd>
