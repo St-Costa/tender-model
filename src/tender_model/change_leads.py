@@ -133,9 +133,19 @@ def contractor_leads(
                 ],
             }
         )
-    order = {"hot": 0, "warm": 1, "cold": 2}
-    rows.sort(key=lambda x: (order[x["class"]], -x["expected"], -x["recent_changes"]))
+    rows.sort(key=lead_order)
     return rows
+
+
+def lead_order(r: dict) -> tuple:
+    """Hot, then warm, then cold; within each, by change orders in the
+    latest year (the problem they live now), then expected changes on open
+    contracts. Ranking warm leads by the share of open contracts likely to
+    change was tried: the top went to firms with two contracts (1 of 2), and
+    nearly all warm leads (796 of 807 on 24 Nov 2026) are warm because they
+    already handle change orders, not because of open contracts."""
+    order = {"hot": 0, "warm": 1, "cold": 2}
+    return (order[r["class"]], -r["recent_changes"], -r["expected"])
 
 
 def lead_averages(rows: list[dict]) -> dict:

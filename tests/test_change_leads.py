@@ -1,6 +1,12 @@
 """German change-order leads: buyer rates from mature contracts, classes."""
 
-from tender_model.change_leads import buyer_rates, contractor_leads, lead_averages, lead_class
+from tender_model.change_leads import (
+    buyer_rates,
+    contractor_leads,
+    lead_averages,
+    lead_class,
+    lead_order,
+)
 
 
 def test_buyer_rate_uses_mature_contracts_only():
@@ -91,3 +97,19 @@ def test_averages_over_hot_and_warm_leads_only():
         {"class": "cold", "recent_changes": 0, "open_contracts": 50, "expected": 0.1},
     ]
     assert lead_averages(rows) == {"recent_changes": 15.0, "likely_share": 0.3}
+
+
+def test_leads_ranked_by_change_orders_within_class():
+    rows = [
+        {"class": "warm", "recent_changes": 0, "open_contracts": 31, "expected": 2.5},
+        {"class": "hot", "recent_changes": 50, "open_contracts": 36, "expected": 16.0},
+        {"class": "warm", "recent_changes": 37, "open_contracts": 2, "expected": 0.6},
+        {"class": "hot", "recent_changes": 301, "open_contracts": 92, "expected": 16.0},
+    ]
+    rows.sort(key=lead_order)
+    assert [(r["class"], r["recent_changes"]) for r in rows] == [
+        ("hot", 301),
+        ("hot", 50),
+        ("warm", 37),
+        ("warm", 0),
+    ]
