@@ -49,24 +49,24 @@ def hbars(
     title: str,
     avg: float,
     avg_text: str,
-    log: bool = False,
+    sqrt: bool = False,
 ) -> str:
     """Horizontal bars: label on the left, value inside the bar (or right of
     it when the bar is short), and the average as a solid dark line: the
     colours of the call list's records (bars "won" in --barwin, "expected"
     marker in --fg). With
-    log=True the axis is logarithmic from 1, with gridlines at 1, 10, 100…,
-    so an average far below the leaders still sits clear of zero."""
+    sqrt=True the axis is a square root: an average far below the leaders
+    sits near zero but clear of it (linear put it on zero, log a third of
+    the way across), with gridlines at round values."""
     w, row, left = 560, 34, 210
-    axis = 22 if log else 0
+    axis = 22 if sqrt else 0
     h = row * len(items) + 30 + axis
     top = max(v for _, v, _ in items) or 1
     span = w - left - 12
-    if log:
-        hi = math.log10(max(top, 10))
+    if sqrt:
 
         def sx(v: float) -> float:
-            return span * math.log10(max(v, 1)) / hi
+            return span * math.sqrt(max(v, 0)) / math.sqrt(top)
     else:
 
         def sx(v: float) -> float:
@@ -76,16 +76,15 @@ def hbars(
         f'<svg viewBox="0 0 {w} {h}" role="img" aria-labelledby="{title_id}">',
         f'<title id="{title_id}">{e(title)}</title>',
     ]
-    if log:
-        k = 0
-        while 10**k <= top:
-            x = left + sx(10**k)
+    if sqrt:
+        for t in (100, 500, 1000, 2000, 5000, 10000):
+            if t > top:
+                break
+            x = left + sx(t)
             parts.append(
                 f'<line class="grid" x1="{x:.1f}" x2="{x:.1f}" y1="22" y2="{h - axis}"/>'
-                f'<text class="tick" x="{x:.1f}" y="{h - 4}" text-anchor="middle">'
-                f"{num(10**k)}</text>"
+                f'<text class="tick" x="{x:.1f}" y="{h - 4}" text-anchor="middle">{num(t)}</text>'
             )
-            k += 1
     for i, (label, v, text) in enumerate(items):
         y = 25 + i * row
         bw = sx(v)
@@ -222,7 +221,7 @@ def change_order_section(co: dict) -> str:
         "Contractors with the most change orders",
         co["contractor_avg_mods"],
         f"{co['contractor_avg_mods']:.0f}",
-        log=True,
+        sqrt=True,
     )
     buyer_bars = hbars(
         [(short(b["display"]), b["rate"], pct(b["rate"])) for b in leads["buyers"]],
@@ -279,7 +278,7 @@ So can bidders on these buyers' new tenders.</p>
     }
 <div class="side">
 <figure><p class="fig-title">Contractors with the most change orders, {years[0]}–{years[-1]}
-(log scale)</p>
+(square-root scale)</p>
 {contractor_bars}</figure>
 <figure><p class="fig-title">Buyers whose contracts change most</p>
 {buyer_bars}
