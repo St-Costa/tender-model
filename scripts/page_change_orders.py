@@ -12,6 +12,8 @@ from __future__ import annotations
 import html
 import re
 
+from tender_model.change_leads import HIGH_RATE
+
 
 def e(x) -> str:
     return html.escape(str(x))
@@ -83,6 +85,7 @@ def cause_list(causes: dict) -> str:
     return "<ul>" + "".join(f"<li>{label}: {p}%</li>" for label, p in shown) + "</ul>"
 
 
+NOTE = 'style="font-size:.72rem;color:var(--muted);margin:9px 0 0"'  # the call list's keynote
 CLASS_LABEL = {"hot": "Hot", "warm": "Warm", "cold": "Cold"}
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
@@ -95,29 +98,33 @@ def day(iso: str | None) -> str:
     return f"{int(d)} {MONTHS[int(m) - 1]} '{y[2:]}"
 
 
-def contract_title(title: str | None, n: int = 38) -> str:
-    """TED titles read "Germany – <work type> – <title>": a short title."""
-    t = (title or "").split(" – ", 2)[-1].strip(" _")
-    return t if len(t) <= n else t[: n - 1].rstrip(" ,;-") + "…"
+def avg_note(c: dict) -> str:
+    """A buyer without contracts in the mature years gets its group's rate."""
+    if c["own_rate"]:
+        return ""
+    return " (DB avg)" if c.get("group") == "deutsche_bahn" else " (avg)"
 
 
 def lead_rows(leads: dict) -> str:
     rows = []
     for r in leads["rows"]:
-        items = "".join(
-            f'<li><a href="https://ted.europa.eu/en/notice/{e(c["pub"])}">'
-            f"{e(contract_title(c.get('title')))}</a> "
-            f'<span class="muted">{e(day(c.get("date")))} · {e(short(c["buyer"], 22))} · '
-            f"{pct(c['rate'])} contract changes{'' if c['own_rate'] else ' (DB avg)'}</span></li>"
-            for c in r["contracts"]
-        )
+        items = []
+        for c in r["contracts"]:
+            when = day(c.get("start")) + (f", due {day(c['end'])}" if c.get("end") else "")
+            items.append(
+                f"<li>({e(when)}) "
+                f'<a href="https://ted.europa.eu/en/notice/{e(c["pub"])}">'
+                f"{e(short(c['buyer'], 26))}</a>"
+                f" · <b>{pct(c['rate'])}</b> contract changes"
+                f"{avg_note(c)}</li>"
+            )
         share = r["expected"] / r["open_contracts"] if r["open_contracts"] else 0
         rows.append(
             f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
             f'<span class="badge {r["class"]}">{CLASS_LABEL[r["class"]]}</span></td>'
             f'<td data-label="Open contracts likely to change">'
             f"<b>{round(r['expected'])}/{r['open_contracts']}</b> ({pct(share)})</td>"
-            f'<td data-label="Most likely to change"><ul>{items}</ul></td></tr>'
+            f'<td data-label="Most likely to change"><ul>{"".join(items)}</ul></td></tr>'
         )
     return "".join(rows)
 
@@ -201,11 +208,18 @@ So can bidders on these buyers' new tenders.</p>
 {min_mature}+ contracts.</figcaption></figure>
 </div>
 <h3>Who will handle change orders</h3>
-<p class="muted"><b>Hot:</b> change orders in {leads["recent_year"]} and more expected on open
-contracts. <b>Warm:</b> one of the two. Open contracts: award published in {open_}. Dates: award
-decision.</p>
+<dl class="key">
+<dt><span class="badge hot">Hot</span></dt><dd>Change orders in {leads["recent_year"]} · more
+expected on open contracts</dd>
+<dt><span class="badge warm">Warm</span></dt><dd>Only one of the two</dd>
+</dl>
+<p {NOTE}><b>Open contracts likely to change:</b> won in {open_} and still running, each
+counted by how often its buyer changes contracts</p>
+<p {NOTE}><b>Contract changes:</b> share of the buyer's {mature} contracts with a change
+order (avg: a buyer with no {mature} contracts, such as DB InfraGO, DB Netz's successor)</p>
+<p {NOTE}><b>Listed:</b> buyers changing {pct(HIGH_RATE)}+ of contracts first, newest first</p>
 <table class="leads"><colgroup><col style="width:22%"><col style="width:18%"><col>
 </colgroup><thead><tr><th>Lead</th><th>Open contracts likely to change</th>
 <th>Most likely to change, newest first</th></tr></thead><tbody>{lead_rows(leads)}</tbody></table>
 <p class="muted">{num(leads["classes"].get("hot", 0))} hot and
-{num(leads["classes"].get("warm", 0))} warm contractors in all; the table shows the first.</p>"""
+{num(leads["classes"].get("warm", 0))} warm contractors in all; three of each shown.</p>"""

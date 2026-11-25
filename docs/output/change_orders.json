@@ -2270,19 +2270,76 @@
       ],
       "recent_year": "2026",
       "classes": {
-        "hot": 112,
-        "warm": 799,
-        "cold": 13392
+        "hot": 87,
+        "warm": 807,
+        "cold": 9678
       },
       "group_rates": {
         "other": 0.0228,
         "deutsche_bahn": 0.4526
       },
+      "as_of": "2026-11-24",
       "rows": [
         {
+          "key": "leonhard weiss|kg",
+          "open_contracts": 92,
+          "expected": 16.33,
+          "recent_changes": 301,
+          "class": "hot",
+          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "contracts": [
+            {
+              "pub": "609688-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2027-05-07",
+              "end": "2027-12-31",
+              "own_rate": false
+            },
+            {
+              "pub": "805212-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2026-12-14",
+              "end": "2028-07-31",
+              "own_rate": false
+            },
+            {
+              "pub": "570036-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2026-11-16",
+              "end": "2028-03-31",
+              "own_rate": false
+            },
+            {
+              "pub": "351418-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2026-10-27",
+              "end": "2027-06-26",
+              "own_rate": false
+            },
+            {
+              "pub": "676452-2026",
+              "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+              "group": "other",
+              "rate": 0.2261,
+              "start": "2026-09-28",
+              "end": "2027-09-27",
+              "own_rate": true
+            }
+          ],
+          "display": "LEONHARD WEISS GmbH & Co. KG"
+        },
+        {
           "key": "db bahnbau gruppe|gmbh",
-          "open_contracts": 60,
-          "expected": 26.75,
+          "open_contracts": 36,
+          "expected": 15.81,
           "recent_changes": 50,
           "class": "hot",
           "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
@@ -2290,606 +2347,265 @@
             {
               "pub": "795131-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-11-13",
-              "title": "Germany – Other electrical installation work – 3.Ausschreibung: EEA/50Hz: Köln-Mülheim Weichentrapez"
+              "start": "2027-03-01",
+              "end": "2027-12-31",
+              "own_rate": false
             },
             {
               "pub": "815831-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-11-11",
-              "title": "Germany – Track construction works – EU_VB 27_Offenburg-Gbf"
+              "start": "2027-02-26",
+              "end": "2027-08-26",
+              "own_rate": false
+            },
+            {
+              "pub": "343930-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2027-02-19",
+              "end": "2027-04-30",
+              "own_rate": false
             },
             {
               "pub": "802597-2026",
               "buyer": "DB Netz AG (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4868,
-              "own_rate": true,
-              "date": "2026-11-05",
-              "title": "Germany – Railway construction works – Gleiserneuerung Markt Schwaben-Schwindegg Strecke; 5600"
+              "start": "2026-11-20",
+              "end": "2027-09-30",
+              "own_rate": true
             },
             {
-              "pub": "778159-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2025-11-20",
-              "title": "Germany – Flatwork – 26FFP10_GE_SE_Babenhausen-Stockstadt masch., GE Aschaffenburg masch."
-            },
-            {
-              "pub": "54798-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2025-01-24",
-              "title": "Germany – Railway construction works – Gleis-/ Weichenerneuerung _Emden Rangierbahnhof"
+              "pub": "620820-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2026-11-18",
+              "end": "2028-12-31",
+              "own_rate": false
             }
           ],
           "display": "DB Bahnbau Gruppe GmbH"
         },
         {
-          "key": "leonhard weiss|kg",
-          "open_contracts": 121,
-          "expected": 22.45,
-          "recent_changes": 301,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "340481-2026",
-              "buyer": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
-              "rate": 0.6683,
-              "own_rate": true,
-              "date": "2026-05-11",
-              "title": "Germany – Tunnelling works – Bewetterung City-Tunnel Stuttgart während S-Bahn-Stammstreckensperrung 2026"
-            },
-            {
-              "pub": "17572-2026",
-              "buyer": "DB Regio AG (Bukr 12)",
-              "rate": 0.4821,
-              "own_rate": true,
-              "date": "2025-12-23",
-              "title": "Germany – Railway construction works – S-Bahn München_MPAL_Neubau Werkstatt- und Betriebsgebäude einschl. Tiefbauarbeiten (VE 3.3)"
-            },
-            {
-              "pub": "434649-2025",
-              "buyer": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
-              "rate": 0.6683,
-              "own_rate": true,
-              "date": "2025-06-10",
-              "title": "Germany – Drainage construction works – S21, PFA 1.3a, VE 32 - Frei- und Verkehrsanlagen Station NBS"
-            },
-            {
-              "pub": "79554-2025",
-              "buyer": "DB Regio AG (Bukr 12)",
-              "rate": 0.4821,
-              "own_rate": true,
-              "date": "2025-01-24",
-              "title": "Germany – Structural shell work – Ertüchtigung Werkstatt Kassel"
-            },
-            {
-              "pub": "190789-2025",
-              "buyer": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
-              "rate": 0.6683,
-              "own_rate": true,
-              "date": "2024-09-30",
-              "title": "Germany – Flatwork – PFA 1.6a-BS2b Anschluss Tunnel OTH Rückbau BZU"
-            }
-          ],
-          "display": "LEONHARD WEISS GmbH & Co. KG"
-        },
-        {
-          "key": "spitzke|se",
-          "open_contracts": 40,
-          "expected": 16.7,
-          "recent_changes": 103,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "744311-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-10-13",
-              "title": "Germany – Ancillary works for electricity power lines – S-Bahn HH, EÜ Südkanal, Stromschienenarbeiten (DC S-Bahn)"
-            },
-            {
-              "pub": "725210-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-10-06",
-              "title": "Germany – Track construction works – A19_Bauleistung_Oberbau"
-            },
-            {
-              "pub": "687809-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-10-02",
-              "title": "Germany – Track construction works – VB_Gleischerneuerung Schadschwellenwechsel Grafrath - Buchenau Strecke; 5520"
-            },
-            {
-              "pub": "640018-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-09-15",
-              "title": "Germany – Railway construction works – Generalsanierung Kinzigtal Strecke 3600 - Oberleitung"
-            },
-            {
-              "pub": "323606-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2019-03-29",
-              "title": "Germany – Catenary's construction works – Elektrifizierung Südbahn TEH 3"
-            }
-          ],
-          "display": "SPITZKE SE"
-        },
-        {
           "key": "rail power systems|gmbh",
-          "open_contracts": 41,
-          "expected": 15.78,
+          "open_contracts": 38,
+          "expected": 14.35,
           "recent_changes": 99,
           "class": "hot",
           "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
           "contracts": [
             {
-              "pub": "522705-2026",
-              "buyer": "DB Regio AG (Bukr 12)",
-              "rate": 0.4821,
-              "own_rate": true,
-              "date": "2026-07-20",
-              "title": "Germany – Catenary's construction works – DB-Regio-Werk Plochingen, Komponentenaustauschhalle, Oberleitungsanlage - Deckenstromschiene"
+              "pub": "681075-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2027-01-04",
+              "end": "2027-04-30",
+              "own_rate": false
             },
             {
-              "pub": "398947-2026",
-              "buyer": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
-              "rate": 0.6683,
-              "own_rate": true,
-              "date": "2026-05-26",
-              "title": "Germany – Flatwork – S21=I.GTS=VE-17-BAU-00-840=Wende- und Abstellgleis Österfeld, Los 1-VA/KIB, Los 2-OLA, Los 3-50 Hz"
+              "pub": "403070-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2027-01-01",
+              "end": "2028-04-30",
+              "own_rate": false
             },
             {
-              "pub": "250283-2025",
-              "buyer": "DB Regio AG (Bukr 12)",
-              "rate": 0.4821,
-              "own_rate": true,
-              "date": "2025-04-01",
-              "title": "Germany – Other electrical installation work – VE 3.25 EEA (50 Hz + Warnanlage IRA)"
+              "pub": "741552-2026",
+              "buyer": "DB Fernverkehr AG (Bukr 13)",
+              "group": "deutsche_bahn",
+              "rate": 0.3243,
+              "start": "2026-11-09",
+              "end": "2028-03-01",
+              "own_rate": true
             },
             {
-              "pub": "370705-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2021-08-18",
-              "title": "Germany – Catenary's construction works – 2. S-Bahn-Stammstrecke München, Weichentrapez Hirschgarten, VE 6001 Oberleitungsanlage"
+              "pub": "365819-2026",
+              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
+              "rate": 0.4526,
+              "start": "2026-10-05",
+              "end": "2027-12-31",
+              "own_rate": false
             },
             {
-              "pub": "73334-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2021-03-30",
-              "title": "Germany – Catenary's construction works – 2. S-Bahn-Stammstrecke München, VE 15i OLA, Oberleitungsanlage Oberirdisch West, Bauphasen 2 bis 4.2"
+              "pub": "625553-2026",
+              "buyer": "DB Energie GmbH (Bukr 31)",
+              "group": "deutsche_bahn",
+              "rate": 0.309,
+              "start": "2026-09-22",
+              "end": "2028-06-30",
+              "own_rate": true
             }
           ],
           "display": "Rail Power Systems GmbH"
         },
         {
-          "key": "eiffage infra rail|gmbh",
-          "open_contracts": 30,
-          "expected": 13.14,
-          "recent_changes": 1,
-          "class": "hot",
+          "key": "dechant hoch und ingenieurbau|gmbh",
+          "open_contracts": 31,
+          "expected": 2.53,
+          "recent_changes": 0,
+          "class": "warm",
           "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
           "contracts": [
             {
-              "pub": "606555-2026",
+              "pub": "677141-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-08-18",
-              "title": "Germany – Track construction works – GMT 2027 Paket 1 Strecke 3900 GE/WE Kassel – Friedberg (Investcontainer 27KSP14)"
+              "start": "2026-10-27",
+              "end": "2027-04-30",
+              "own_rate": false
             },
             {
-              "pub": "593937-2026",
+              "pub": "336298-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-08-11",
-              "title": "Germany – Railway construction works – VB mit GE Oberrohn- Bad Salzungen Km 20,8- Km 25,9"
+              "start": "2026-06-08",
+              "end": "2027-04-30",
+              "own_rate": false
             },
             {
-              "pub": "503940-2026",
+              "pub": "160305-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-07-02",
-              "title": "Germany – Railway construction works – GE Belzig - Netzbezirksgrenze"
+              "start": "2026-04-01",
+              "end": "2027-12-17",
+              "own_rate": false
             },
             {
-              "pub": "474966-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-17",
-              "title": "Germany – Flatwork – 302153: GA Leverkusen Bayerwerk - Köln-Mülheim + Gri"
+              "pub": "672893-2025",
+              "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+              "group": "other",
+              "rate": 0.2261,
+              "start": "2025-11-17",
+              "end": "2027-04-02",
+              "own_rate": true
             },
             {
-              "pub": "425261-2026",
+              "pub": "76136-2025",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-01",
-              "title": "Germany – Flatwork – P302123 Köln-Nippes GA Gl. 103; GE Gl. 107, 108, 133; SE2 Gl.209 WE W.13, 32, 33"
+              "start": "2025-02-28",
+              "end": "2026-12-31",
+              "own_rate": false
             }
           ],
-          "display": "Eiffage Infra-Rail GmbH"
+          "display": "dechant hoch- und ingenieurbau gmbh"
         },
         {
-          "key": "swietelsky baugesellschaft m b h|none",
-          "open_contracts": 33,
-          "expected": 12.31,
-          "recent_changes": 36,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+          "key": "kone|gmbh",
+          "open_contracts": 90,
+          "expected": 2.28,
+          "recent_changes": 0,
+          "class": "warm",
+          "main_buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
           "contracts": [
             {
-              "pub": "805068-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-10-28",
-              "title": "Germany – Track construction works – EU_VB_27_Hemsbach + Se2 Weinheim-Heddesheim"
+              "pub": "266493-2026",
+              "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+              "group": "other",
+              "rate": 0.2261,
+              "start": "2026-05-29",
+              "end": "2028-02-04",
+              "own_rate": true
             },
             {
-              "pub": "535652-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-07-28",
-              "title": "Germany – Track construction works – Gleiserneuerung Buchloe bis Geltendorf Strecke; 5520"
+              "pub": "605420-2025",
+              "buyer": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
+              "group": "other",
+              "rate": 0.2261,
+              "start": "2025-09-27",
+              "end": "2027-09-01",
+              "own_rate": true
             },
             {
-              "pub": "357943-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-26",
-              "title": "Germany – Track construction works – OB_Bau_WE GE SE2 Stadthagen, Lindhorst"
+              "pub": "439455-2026",
+              "buyer": "Landkreis Berchtesgadener Land",
+              "group": "other",
+              "rate": 0.0163,
+              "start": "2027-12-01",
+              "end": "2028-01-15",
+              "own_rate": true
             },
             {
-              "pub": "392267-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-21",
-              "title": "Germany – Track construction works – VB_ Gleiserneuerung und Weichenerneuerung Bf Windischeschenbach 5050"
+              "pub": "378819-2026",
+              "buyer": "Stadt Bad Rappenau",
+              "group": "other",
+              "rate": 0.0228,
+              "start": "2027-08-02",
+              "end": "2027-08-31",
+              "own_rate": false
             },
             {
-              "pub": "394957-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-19",
-              "title": "Germany – Track construction works – Gleiserneuerung Strecke 5800/5801 Schwandorf/Cham"
+              "pub": "727114-2026",
+              "buyer": "Stadt Heilbronn Rechtsamt - Zentrales Vergabemanagement -",
+              "group": "other",
+              "rate": 0.0228,
+              "start": "2027-08-01",
+              "end": "2028-05-01",
+              "own_rate": false
             }
           ],
-          "display": "SWIETELSKY Baugesellschaft m.b.H."
+          "display": "KONE GmbH"
         },
         {
-          "key": "strabag rail|gmbh",
-          "open_contracts": 28,
-          "expected": 10.92,
-          "recent_changes": 127,
-          "class": "hot",
+          "key": "stricker rose rail|gmbh",
+          "open_contracts": 4,
+          "expected": 1.81,
+          "recent_changes": 0,
+          "class": "warm",
           "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
           "contracts": [
             {
-              "pub": "579243-2026",
+              "pub": "769017-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-08-06",
-              "title": "Germany – Railway construction works – VB Strecke 6300 GE+WE im Bhf. Sömmerda + WE / GE / SE 2 auf der Strecke 6300"
+              "start": "2027-02-05",
+              "end": "2027-07-13",
+              "own_rate": false
             },
             {
-              "pub": "555254-2026",
+              "pub": "168755-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-07-22",
-              "title": "Germany – Railway bridge construction work – Ern. EÜ km 59,189 ü. d. Wachbach u. ü. Geh- und Radweg, Str. 4953, Crailsheim - Bad Mergentheim"
+              "start": "2026-10-16",
+              "end": "2026-12-17",
+              "own_rate": false
             },
             {
-              "pub": "506825-2026",
+              "pub": "553916-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-24",
-              "title": "Germany – Track construction works – Str. 5544 GOS München Laim - Obermenzing"
+              "start": "2026-09-21",
+              "end": "2026-12-06",
+              "own_rate": false
             },
             {
-              "pub": "534288-2026",
+              "pub": "54663-2026",
               "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+              "group": "deutsche_bahn",
               "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-18",
-              "title": "Germany – Railway construction works – PFA Gransee - Dannenwalde: A4 Rückbau des ehemaligen Bahnsteigs Dannenwalde"
-            },
-            {
-              "pub": "321747-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-04-13",
-              "title": "Germany – Railway construction works – FABBII Vst. Essen Borbeck & Borbeck Süd"
+              "start": "2026-02-05",
+              "end": "2027-07-31",
+              "own_rate": false
             }
           ],
-          "display": "STRABAG Rail GmbH"
-        },
-        {
-          "key": "spl powerlines germany|gmbh",
-          "open_contracts": 48,
-          "expected": 10.64,
-          "recent_changes": 21,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "804394-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-11-17",
-              "title": "Germany – Other electrical installation work – Stromschienenanpassung Weichenverbindung, Hamburg Neugraben"
-            },
-            {
-              "pub": "618012-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-09-04",
-              "title": "Germany – Catenary's construction works – OLA-Arbeiten DSZ Bremen - Umverlegung Speiseleitung DSZ Bremen"
-            },
-            {
-              "pub": "642995-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-09-02",
-              "title": "Germany – Catenary's construction works – OLA-Leistungen_EÜ-Erneuerung Gstadter Straße (Strecke 5320, km 0.992) in Treuchtlingen"
-            },
-            {
-              "pub": "404170-2026",
-              "buyer": "DB Projekt Stuttgart-Ulm GmbH (Bukr 5S)",
-              "rate": 0.6683,
-              "own_rate": true,
-              "date": "2026-06-08",
-              "title": "Germany – Construction work for pipelines, communication and power lines, for highways, roads, airfields and railways; flatwork – Anpassung der Oberleitung/Speiseleitung Mühlacker"
-            },
-            {
-              "pub": "252708-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2025-04-14",
-              "title": "Germany – Catenary's construction works – Oberleitungsanpassung für Ern. Überwerfungsbauwerk km 0,980 , Str. 5962, Nürnberg Rbf - Dutzendteich"
-            }
-          ],
-          "display": "SPL Powerlines Germany GmbH"
-        },
-        {
-          "key": "strabag|ag",
-          "open_contracts": 195,
-          "expected": 9.47,
-          "recent_changes": 77,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "708218-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-09-30",
-              "title": "Germany – Railway bridge construction work – Erneuerung EÜ Heiligenweg bei km 2,582 der Strecke 3010 in Koblenz"
-            },
-            {
-              "pub": "572108-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-07-28",
-              "title": "Germany – Underground work other than tunnels, shafts and subways – Projekt ESTW Flörsheim, ESTW-Z Modulgebäude, Außenanlage und Baufeldfreimachung"
-            },
-            {
-              "pub": "455313-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-16",
-              "title": "Germany – Railway construction works – Barrierefreier Ausbau Bahnhof Kaufering - Bauhauptleistungen"
-            },
-            {
-              "pub": "340133-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-04-24",
-              "title": "Germany – Installation of cable laying – Nordmainische S-Bahn, VP14-2 Kabelverlegearbeiten, Strecke 3660, Ffm-Ost bis Maintal-Ost"
-            },
-            {
-              "pub": "784266-2025",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2025-10-24",
-              "title": "Germany – Railway construction works – Schienenanbindung FSQ Allianzvertrag im Partnerschaftsmodell Schiene VP02"
-            }
-          ],
-          "display": "STRABAG AG"
-        },
-        {
-          "key": "bug verkehrsbau|se",
-          "open_contracts": 20,
-          "expected": 7.33,
-          "recent_changes": 58,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "617646-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-08-13",
-              "title": "Germany – Railway construction works – VP2-Los 1: Bahnmark ESTW - Erw. Unterzentrale-Ruhleben, ESTW-A Wustermark"
-            },
-            {
-              "pub": "567780-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-07-15",
-              "title": "Germany – Construction work – Generalsanierung Rosenheim-Freilassing, Personenbahnhöfe Übersee; Los 2.3 (Zweitausschreibung)"
-            },
-            {
-              "pub": "399124-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-29",
-              "title": "Germany – Track construction works – Volumenvertrag Weiche 2027 - 2028 Region Ost"
-            },
-            {
-              "pub": "411803-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-28",
-              "title": "Germany – Track construction works – GE Strecke 6092 km 0,0 - 2,9 und WE Abzw. Schönfließ West W101-107"
-            },
-            {
-              "pub": "557521-2025",
-              "buyer": "DB Netz AG (Bukr 16)",
-              "rate": 0.4868,
-              "own_rate": true,
-              "date": "2025-08-15",
-              "title": "Germany – Railway construction works – BA 4: Abschnittsweiser Ersatzneubau der LSW 271/272 in den Bereichen h>2,5 m"
-            }
-          ],
-          "display": "BUG Verkehrsbau SE"
-        },
-        {
-          "key": "ed zueblin|ag",
-          "open_contracts": 151,
-          "expected": 6.9,
-          "recent_changes": 95,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "780169-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-10-20",
-              "title": "Germany – Railway construction works – VKP München; Ausbau des bauzeitlichen Zuganges U4/U5"
-            },
-            {
-              "pub": "410201-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-22",
-              "title": "Germany – Railway station construction work – Neubau Gleis 25 des Frankfurter Hbf_Knoten Frankfurt Hbf-Frankfurt Süd"
-            },
-            {
-              "pub": "115799-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-02-06",
-              "title": "Germany – Building construction work – Bahnhof Berlin Zool. Garten - Brandschutztechnische Ertüchtigung (BA 5) Baulogistik"
-            },
-            {
-              "pub": "2523-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2025-11-27",
-              "title": "Germany – Construction work for steel bridges – Erneuerung EÜ Dackenheim (Los 1); EÜ Freinsheim (Los 2)"
-            },
-            {
-              "pub": "779192-2025",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2025-10-27",
-              "title": "Germany – Construction work for bridges and tunnels, shafts and subways – Schienenanbindung FSQ Allianzvertrag im Partnerschaftsmodell Schiene VP07"
-            }
-          ],
-          "display": "Ed. Züblin AG"
-        },
-        {
-          "key": "peter gross infrastruktur|gmbh",
-          "open_contracts": 14,
-          "expected": 6.34,
-          "recent_changes": 20,
-          "class": "hot",
-          "main_buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-          "contracts": [
-            {
-              "pub": "769136-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-09-23",
-              "title": "Germany – Railway bridge construction work – Erneuerung EÜ Moselbrücke und EÜ Moselring"
-            },
-            {
-              "pub": "654342-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-09-11",
-              "title": "Germany – Construction work – Erneuerung EÜ Hanfbach"
-            },
-            {
-              "pub": "449540-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-19",
-              "title": "Germany – Railway bridge construction work – Ersatzneubau, Bonn, Los 1: SÜ \"Schwarze Brücke\", Los 2: SÜ \"Am Meßdorfer Feld\""
-            },
-            {
-              "pub": "505096-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-06-18",
-              "title": "Germany – Railway construction works – Erneuerung der Eisenbahnüberführung BAB A40 Überbau 5 sowie Fuß- und Radwegbrücke in Mülheim a.d.R."
-            },
-            {
-              "pub": "396673-2026",
-              "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-              "rate": 0.4526,
-              "own_rate": false,
-              "date": "2026-05-21",
-              "title": "Germany – Bridge renewal construction work – Erneuerung EÜ Neustadt in Hessen, Strecke 3900, km 72,212"
-            }
-          ],
-          "display": "Peter Gross Infrastruktur GmbH & Co"
+          "display": "Stricker Rose Rail GmbH"
         }
       ],
       "buyers": [
