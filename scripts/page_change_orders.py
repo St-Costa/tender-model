@@ -83,27 +83,41 @@ def cause_list(causes: dict) -> str:
     return "<ul>" + "".join(f"<li>{label}: {p}%</li>" for label, p in shown) + "</ul>"
 
 
-def contract_title(title: str | None, n: int = 60) -> str:
-    """TED titles read "Germany – <work type> – <title>": keep the title."""
+CLASS_LABEL = {"hot": "Hot", "warm": "Warm", "cold": "Cold"}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def day(iso: str | None) -> str:
+    """ "2025-11-20" -> "20 Nov '25", as in the call list above."""
+    if not iso:
+        return ""
+    y, m, d = iso[:10].split("-")
+    return f"{int(d)} {MONTHS[int(m) - 1]} '{y[2:]}"
+
+
+def contract_title(title: str | None, n: int = 38) -> str:
+    """TED titles read "Germany – <work type> – <title>": a short title."""
     t = (title or "").split(" – ", 2)[-1].strip(" _")
-    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
+    return t if len(t) <= n else t[: n - 1].rstrip(" ,;-") + "…"
 
 
 def lead_rows(leads: dict) -> str:
     rows = []
     for r in leads["rows"]:
         items = "".join(
-            f"<li>{e(c.get('date') or '')} · {e(contract_title(c.get('title')))} · "
-            f"{e(short(c['buyer']))}: {pct(c['rate'])} of its contracts changed"
-            f"{'' if c['own_rate'] else ' (Deutsche Bahn average)'}</li>"
+            f'<li><a href="https://ted.europa.eu/en/notice/{e(c["pub"])}">'
+            f"{e(contract_title(c.get('title')))}</a> "
+            f'<span class="muted">{e(day(c.get("date")))} · {e(short(c["buyer"], 22))} · '
+            f"{pct(c['rate'])} contract changes{'' if c['own_rate'] else ' (DB avg)'}</span></li>"
             for c in r["contracts"]
         )
+        share = r["expected"] / r["open_contracts"] if r["open_contracts"] else 0
         rows.append(
-            f"<tr><td>{e(r['display'])}"
-            f'<span class="badge {r["class"]}">{r["class"]}</span></td>'
-            f'<td style="text-align:left"><b>{round(r["expected"])} of {r["open_contracts"]}</b>'
-            '<ul style="margin:4px 0 0;padding-left:1.1em;font-size:.82rem;color:var(--muted)">'
-            f"{items}</ul></td></tr>"
+            f'<tr class="{r["class"]}"><td class="lead">{e(r["display"])}'
+            f'<span class="badge {r["class"]}">{CLASS_LABEL[r["class"]]}</span></td>'
+            f'<td data-label="Open contracts likely to change">'
+            f"<b>{round(r['expected'])}/{r['open_contracts']}</b> ({pct(share)})</td>"
+            f'<td data-label="Most likely to change"><ul>{items}</ul></td></tr>'
         )
     return "".join(rows)
 
@@ -134,9 +148,11 @@ def change_order_section(co: dict) -> str:
     pub = co.get("published_by_country", {})
     de, se = pub.get("DEU", {}), pub.get("SWE", {})
     sweden_note = (
-        f"Germany published {num(sum(de.values()))} construction change orders in "
-        f"{years[0]}–{years[-1]}, Sweden {num(sum(se.values()))}. This radar is possible "
-        "only where the data is published: the GTM approach follows the data available."
+        f"Sweden publishes its construction awards ({num(sum(se['awards'].values()))} in "
+        f"{years[0]}–{years[-1]}) but almost none of their changes "
+        f"({num(sum(se['modifications'].values()))}); Germany published "
+        f"{num(sum(de['modifications'].values()))}. The gap is in publishing, not in the work: "
+        "this radar exists only where the data does, and the GTM approach follows the data."
         if de and se
         else ""
     )
@@ -186,10 +202,10 @@ So can bidders on these buyers' new tenders.</p>
 </div>
 <h3>Who will handle change orders</h3>
 <p class="muted"><b>Hot:</b> change orders in {leads["recent_year"]} and more expected on open
-contracts. <b>Warm:</b> one of the two. Open contracts: award published in {open_}. Listed:
-the open contracts most likely to change, by award date, most recent first (some awards are
-published years after the decision).</p>
-<div class="scroll"><table class="compact"><thead><tr><th>Contractor</th>
-<th>Open contracts likely to change</th></tr></thead><tbody>{lead_rows(leads)}</tbody></table></div>
+contracts. <b>Warm:</b> one of the two. Open contracts: award published in {open_}. Dates: award
+decision.</p>
+<table class="leads"><colgroup><col style="width:22%"><col style="width:18%"><col>
+</colgroup><thead><tr><th>Lead</th><th>Open contracts likely to change</th>
+<th>Most likely to change, newest first</th></tr></thead><tbody>{lead_rows(leads)}</tbody></table>
 <p class="muted">{num(leads["classes"].get("hot", 0))} hot and
 {num(leads["classes"].get("warm", 0))} warm contractors in all; the table shows the first.</p>"""

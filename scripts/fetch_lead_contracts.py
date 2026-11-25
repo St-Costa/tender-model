@@ -2,9 +2,9 @@
 
 - For the open contracts listed under each German lead: award date and
   title, from the search API (the award corpora carry neither).
-- How many construction modifications each country publishes per year
-  (Germany against Sweden): the reason a change-order radar exists for
-  Germany and not for Sweden.
+- How many construction awards and modifications each country publishes
+  per year (Germany against Sweden): Sweden publishes its awards but almost
+  none of their changes, the reason this radar exists for Germany only.
 
 Sequential, 1.5 s pause; details cached in data/raw/deu_lead_contracts.json.
 Usage: uv run python scripts/fetch_lead_contracts.py (after
@@ -64,14 +64,18 @@ def main() -> None:
     CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False))
 
     years = ms["award_years"]
-    counts = {}
+    counts: dict = {}
     for country in COUNTRIES:
-        counts[country] = {}
+        counts[country] = {"modifications": {}, "awards": {}}
         for y in years:
-            q = api.build_modif_query(country, f"{y}0101", f"{y}1231")
-            d = api._post({"query": q, "fields": ["publication-number"], "limit": 1})
-            counts[country][y] = d.get("totalNoticeCount")
-            time.sleep(api.PAUSE_SECONDS)
+            for kind, build in (
+                ("modifications", api.build_modif_query),
+                ("awards", api.build_award_query),
+            ):
+                q = build(country, f"{y}0101", f"{y}1231")
+                d = api._post({"query": q, "fields": ["publication-number"], "limit": 1})
+                counts[country][kind][y] = d.get("totalNoticeCount")
+                time.sleep(api.PAUSE_SECONDS)
     payload["published_by_country"] = counts
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     print(f"contracts detailed: {sum(len(x['contracts']) for x in ms['leads']['rows'])}")
