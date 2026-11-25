@@ -232,11 +232,30 @@ shot), thin and strong (good odds); within 3 points of the average, or with
 fewer than 5 earlier bids at that level, no tender angle (tested in
 `tests/test_calls.py`).
 
-**Which companies are leads.** Every active regional or mid-size company
-with 5+ bids is a candidate (national groups are listed apart); it is a lead
-when it has at least one angle. All hot and warm leads are shown, and the
-ten cold ones with the most lost bids a year. (An earlier version started
-from the account list of section 4 and kept companies with no angle.)
+**Which companies are leads.** Brickanta says it is built for larger
+contractors and property owners, with plans for mid-sized builders and for
+growth and large companies (brickanta.com, 24 Nov 2026). The filter keeps
+the contractor side of that: every active account with 5+ bids whose
+typical tender (median value of the tenders it bid on) is 50 MSEK or more.
+A national group (Skanska, NCC, Peab, Veidekke, JM, Svevia) is one account:
+its companies' bids are added up under the one with the most bids (no
+tender had two companies of one group among its bidders). An account is a
+lead when it has at least one angle. All hot and warm leads are shown, and
+the ten cold ones with the most lost bids a year. (Earlier versions started
+from the account list of section 4, then kept only regional and mid-size
+companies and listed the groups apart.)
+
+Why the median tender value: TED has no headcount or turnover, and neither
+does Bolagsverket's bulk file or SCB's business register (SCB gives the
+industry code only). Value won is distorted by framework ceilings. Across
+the 279 active accounts with 5+ bids the median tender value is bimodal:
+most accounts sit below 10 MSEK (mostly specialist trades, SNI 43) or above
+50 MSEK (mostly general and civil contractors, SNI 41–42), with few in
+between, so the cut falls in the gap. Limits: it measures the size of the
+projects, not of the company (a large firm doing many small jobs falls
+below, e.g. a national installer at 48 MSEK); TED sees only public tenders
+above the EU threshold; and property owners and developers do not bid, so
+that half of the stated customer base is not in this data at all.
 
 **Classes.** Strong lead: at least 1.5× the average tenders a year (about 8)
 and at least one angle. Hot: a strong lead with a reason to call that
@@ -292,7 +311,8 @@ conservative one.
   conservative). The range is the honest answer: the rule is robust, the
   size depends on bid cost and margin.
 - Account list: firms with at least five long shots, ranked by that cost;
-  regional and mid-size firms apart from national groups. Each has a brief.
+  regional and mid-size firms apart from national groups (the lead list
+  above treats groups differently). Each has a brief.
   These are descriptive facts about past bids, not predictions.
 
 ### What the lead list says about bid cost, and what it cannot

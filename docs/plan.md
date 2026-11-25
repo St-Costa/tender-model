@@ -26,6 +26,7 @@
 | Page | Static page refreshed weekly | Done |
 | Crowding, richer models | Not in the original plan | Pre-registered (Test 3): Poisson and a model with buyer history, region and finer CPV do not beat the Test 1 model; the error floor shows at most ≈0.6 bidders of room |
 | Bidding chance above 20% | Not in the original plan | Pre-registered (Test 4): merging the top cells halves the over-prediction on late 2026; forward test running, the page keeps the current table |
+| Company filter | Regional and mid-size firms, national groups apart | Aligned with Brickanta's stated contractor customers: national groups back in as one account each, typical tender 50 MSEK+; property owners are not in TED |
 | Company status | Exclude bankrupt and reorganising firms | Done with Bolagsverket's bulk file: five listed firms left out, three of them bankrupt |
 
 ## Five-minute walkthrough

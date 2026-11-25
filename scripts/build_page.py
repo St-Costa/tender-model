@@ -258,9 +258,9 @@ def funnel(f: dict, market: dict) -> str:
     hot, warm = f["classes"].get("hot", 0), f["classes"].get("warm", 0)
     steps = [
         (f["firms"], f"companies bid on {num(market['tenders'])} tenders"),
-        (f["min_bids"], "companies with 5 or more bids"),
+        (f["min_bids"], "with 5 or more bids (a national group is one account)"),
         (f["active"], "still active (not bankrupt)"),
-        (f["regional"], "national groups apart (one account each)"),
+        (f["sized"], "mid-sized and large contractors (typical tender 50 MSEK+)"),
         (f["leads"], "a pain point in their bids that a Brickanta feature solves"),
         (hot + warm, "strong leads"),
     ]
@@ -805,7 +805,7 @@ def main() -> None:
         for c in radar["causes"]
         if c["count"] >= 10
     )
-    regional = calls["regional"]
+    leads = calls["leads"]
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -840,7 +840,7 @@ def main() -> None:
 </section>
 
 <section class="list">
-{lead_table(regional, calls["market"])}
+{lead_table(leads, calls["market"])}
 
 </section>
 </div>

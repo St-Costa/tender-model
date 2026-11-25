@@ -1,10 +1,10 @@
 """Lead list: who to call, why they are a lead, why now, and the angle.
 
-Leads are built from the data: every active regional or mid-size company
-with 5+ bids is a candidate, and it becomes a lead when it has at least one
+Leads are built from the data: every active account with 5+ bids whose
+typical tender (median value) is 50 MSEK or more is a candidate, national
+groups as one account each, and it becomes a lead when it has at least one
 sales angle (tender_model.calls). All hot and warm leads are listed, plus
-the ten cold ones with the most lost bids a year. National groups come from
-the account list (docs/output/accounts.json) and are shown apart.
+the ten cold ones with the most lost bids a year.
 
 Inputs: this week's tenders (docs/output/weekly_signal.json), the
 bidding-propensity table (docs/model/propensity.json), the bidding history
@@ -301,17 +301,37 @@ def buyer_average(hist: P.History) -> dict[str, float]:
     return {b: totals[b] / firms[b] for b in totals}
 
 
-def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None) -> list[dict]:
-    """Every active regional or mid-size company with MIN_BIDS+ bids, as lead input.
+def roll_up(tenders: list[dict], names: dict) -> dict[str, str]:
+    """Make each national group one account: its entities' bids become the group's.
 
-    Built from the data, not from an earlier ranking, so that the list follows
-    the angle rules: a company becomes a lead when it has at least one angle.
+    Rewrites `tenders` and `names` in place and returns entity -> account.
+    No tender has two entities of one group among its bidders, so no bid is
+    merged away and every tender keeps its number of bidders.
+    """
+    counts: Counter = Counter(f for t in tenders for f in t["tenderers"])
+    accounts = K.group_accounts(counts, T.group_key)
+    for t in tenders:
+        t["tenderers"] = [accounts.get(f, f) for f in t["tenderers"]]
+        t["winner"] = accounts.get(t["winner"], t["winner"])
+    for head in set(accounts.values()):
+        if sum(1 for v in accounts.values() if v == head) > 1:
+            names[head] = names.get(head, head).split(" ")[0] + " group"
+    return accounts
+
+
+def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None) -> list[dict]:
+    """Every active account with MIN_BIDS+ bids whose typical tender is 50 MSEK or more.
+
+    National groups are one account each (`roll_up` first). Built from the
+    data, not from an earlier ranking, so that the list follows the angle
+    rules: an account becomes a lead when it has at least one angle.
     """
     status = dict(con.execute("SELECT firm, status FROM company_status").fetchall())
     orgs = dict(con.execute("SELECT firm, org_id FROM firms").fetchall())
     bands: dict[str, dict] = {}
     wins: Counter = Counter()
     bids: Counter = Counter()
+    values: dict[str, list] = {}
     for t in tenders:
         band = D.band_of(len(t["tenderers"]))
         for f in t["tenderers"]:
@@ -322,8 +342,9 @@ def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None
             b[band]["wins"] += int(f == t["winner"])
             bids[f] += 1
             wins[f] += int(f == t["winner"])
+            values.setdefault(f, []).append(t["value"])
     out = []
-    steps = {"firms": len(bids), "min_bids": 0, "active": 0, "groups": 0}
+    steps = {"accounts": len(bids), "min_bids": 0, "active": 0}
     for f, n in bids.items():
         if n < MIN_BIDS:
             continue
@@ -331,8 +352,7 @@ def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None
         if status.get(f) == "not active":
             continue
         steps["active"] += 1
-        if T.group_key(f) in K.NATIONAL_GROUPS:
-            steps["groups"] += 1
+        if not K.large_enough(values[f]):
             continue
         name = names.get(f, f)
         out.append(
@@ -347,7 +367,7 @@ def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None
             }
         )
     if funnel is not None:
-        funnel.update(steps, regional=len(out))
+        funnel.update(steps, sized=len(out))
     return out
 
 
@@ -368,6 +388,8 @@ def main() -> None:
     con = duckdb.connect(str(DB), read_only=True)
     tenders, names = load(con)
     con.close()
+    firms = len({f for t in tenders for f in t["tenderers"]})
+    grouped = roll_up(tenders, names)
     hist = P.History.empty()
     beaten_by: dict[str, Counter] = {}
     buyer_wins: dict[str, Counter] = {}
@@ -398,10 +420,10 @@ def main() -> None:
         "market": market(tenders),
     }
     con = duckdb.connect(str(DB), read_only=True)
-    funnel: dict = {}
+    funnel: dict = {"firms": firms}
     pool = candidates(con, tenders, names, funnel)
     con.close()
-    # Average lost bid cost over every candidate company (5+ bids, active, regional).
+    # Average lost bid cost over every candidate account (5+ bids, active, 50 MSEK+).
     ctx["lost_costs"] = {a["firm"]: lost_bid_cost(a["firm"], tenders) for a in pool}
     costs = [c for c in ctx["lost_costs"].values() if c]
     ctx["market"]["lost_cost_low"] = statistics.mean(c["low_msek"] for c in costs)
@@ -412,31 +434,32 @@ def main() -> None:
     leads.sort(key=K.sort_key)
     # All hot and warm leads; the strongest cold ones (by lost bids a year).
     cold = sorted((x for x in leads if x["class"] == "cold"), key=lambda x: -x["lost_per_year"])
-    regional = [x for x in leads if x["class"] != "cold"] + cold[:MAX_COLD]
+    shown = [x for x in leads if x["class"] != "cold"] + cold[:MAX_COLD]
     funnel["leads"] = len(leads)
     funnel["classes"] = dict(Counter(x["class"] for x in leads))
-    funnel["shown"] = len(regional)
-    for a in accounts["groups"]:
-        ctx["lost_costs"][a["firm"]] = lost_bid_cost(a["firm"], tenders)
-    groups = [entry(a, ctx) for a in accounts["groups"]]
+    funnel["shown"] = len(shown)
     # Full record per lead, for the brief under the table (same builder as the account list).
     con = duckdb.connect(str(DB), read_only=True)
     records, firm_info = BA.load(con)
     con.close()
-    for x in regional:
+    for r in records:
+        r["tenderers"] = sorted(grouped.get(f, f) for f in r["tenderers"])
+        r["winner"] = grouped.get(r["winner"], r["winner"])
+    for head in set(grouped.values()):
+        firm_info[head] = firm_info[head] | {"display": names[head]}
+    for x in shown:
         x["record"] = BA.account(x["firm"], records, firm_info)
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],
         "market": ctx["market"],
         "propensity_test": prop["test"],
-        "regional": regional,
-        "groups": groups,
+        "leads": shown,
         "funnel": funnel,
     }
     (OUT / "call_list.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     print(json.dumps(ctx["market"], indent=1))
-    print(dict(Counter(e["class"] for e in regional)))
+    print(dict(Counter(e["class"] for e in shown)))
 
 
 if __name__ == "__main__":

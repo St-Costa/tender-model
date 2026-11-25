@@ -20,8 +20,12 @@ docs/model/results.md.
 
 from __future__ import annotations
 
-# Construction groups with national coverage: a group-level sale, listed apart.
+# Construction groups with national coverage: one account per group on the lead list.
 NATIONAL_GROUPS = ("skanska", "ncc", "peab", "veidekke", "jm", "svevia")
+# Company filter: mid-sized and large contractors, read as a median value of
+# 50 MSEK or more over the tenders the account bid on (TED has no headcount or
+# turnover; the median keeps one framework ceiling from deciding).
+MIN_MEDIAN_VALUE = 50e6
 # Long shot: six or more bids (1/n below c/M at the base scenario).
 CROWDED = 6
 # A new tender is a reason to call when the chance the lead bids is 10%+.
@@ -229,3 +233,30 @@ def sort_key(lead: dict) -> tuple:
         days = lead.get("urgency_days")
         return (0, days is None, days if days is not None else 0, -lead["lost_per_year"])
     return (order[lead["class"]], False, 0, -lead["lost_per_year"])
+
+
+def group_accounts(bid_counts: dict[str, int], key) -> dict[str, str]:
+    """Map each legal entity of a national group to its group's account.
+
+    The account is the entity with the most bids (ties: first by name);
+    `key` gives an entity's group key. Other companies are not in the map.
+    """
+    members: dict[str, list[str]] = {}
+    for firm in bid_counts:
+        if key(firm) in NATIONAL_GROUPS:
+            members.setdefault(key(firm), []).append(firm)
+    out = {}
+    for firms in members.values():
+        head = min(firms, key=lambda f: (-bid_counts[f], f))
+        out |= {f: head for f in firms}
+    return out
+
+
+def large_enough(values: list[float | None]) -> bool:
+    """Median value of the tenders bid on is MIN_MEDIAN_VALUE or more (no values: no)."""
+    known = sorted(v for v in values if v)
+    if not known:
+        return False
+    n = len(known)
+    median = known[n // 2] if n % 2 else (known[n // 2 - 1] + known[n // 2]) / 2
+    return median >= MIN_MEDIAN_VALUE

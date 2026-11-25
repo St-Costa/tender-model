@@ -178,3 +178,29 @@ def test_new_angles():
     assert class_of(8, 5.2, angles(f)) == "hot"  # a fresh win is a reason to call now
     old = f | {"last_win": {"buyer": "X", "date_text": "1 Aug", "days_ago": 61}}
     assert "just_won" not in keys(old)
+
+
+def test_group_accounts_roll_entities_into_the_biggest():
+    from tender_model.calls import group_accounts
+
+    counts = {"peab sverige": 300, "peab asfalt": 20, "peabody bygg": 9, "svevia": 50, "x": 5}
+    key = lambda f: f.split(" ")[0]  # noqa: E731
+    m = group_accounts(counts, key)
+    assert m == {"peab sverige": "peab sverige", "peab asfalt": "peab sverige", "svevia": "svevia"}
+
+
+def test_group_accounts_tie_is_stable():
+    from tender_model.calls import group_accounts
+
+    m = group_accounts({"ncc b": 4, "ncc a": 4}, lambda f: f.split(" ")[0])
+    assert set(m.values()) == {"ncc a"}
+
+
+def test_large_enough_uses_the_median_and_ignores_missing():
+    from tender_model.calls import large_enough
+
+    assert large_enough([10e6, 60e6, 80e6, None])  # median 60
+    assert not large_enough([10e6, 20e6, 900e6])  # one framework ceiling does not decide
+    assert large_enough([40e6, 60e6])  # even count: mean of the middle two = 50
+    assert not large_enough([None, None])
+    assert not large_enough([])
