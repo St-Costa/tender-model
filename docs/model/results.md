@@ -318,10 +318,12 @@ conservative one.
 ### What the lead list says about bid cost, and what it cannot
 
 A company's own bid costs are not public. The lead list shows a rough
-range: lost bids × 0.5–1.0% of the company's median contract value. The
-range is the published one for bid preparation as a share of contract value
-(Swedish fixed-price tenders 0.5–1.0%, interview study; UK survey average
-0.57%; [thresholds.md](thresholds.md)). The median keeps one very large
+range: lost bids × 0.4–1.0% of the company's median contract value. The
+range is the optimistic-to-conservative scenario range of
+[thresholds.md](thresholds.md), the same one the page uses for the EU cost
+of losing bids, around the published figures for bid preparation as a
+share of contract value (Swedish fixed-price tenders 0.5–1.0%, interview
+study; UK survey average 0.57%). The median keeps one very large
 framework from dominating. It is not fitted to the company: a large
 contractor with an in-house estimating team may sit at the low end, a small
 one buying outside help at the high end, and the published surveys find the

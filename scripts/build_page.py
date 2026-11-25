@@ -49,6 +49,11 @@ def pct(x: float, digits: int = 0) -> str:
     return f"{x * 100:.{digits}f}%"
 
 
+def bid_cost_range(market: dict) -> str:
+    """The bid-cost range of the lead list, e.g. "0.4-1%": one range on the page."""
+    return f"{market['bid_cost_low'] * 100:g}-{market['bid_cost_high'] * 100:g}%"
+
+
 def doc(path: str, label: str) -> str:
     return f'<a href="{REPO}{path}">{e(label)}</a>'
 
@@ -1172,7 +1177,9 @@ def main() -> None:
 </dl>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: {base_rate:.1%})</span></p>
-<p class="keynote"><b>Lost bid cost:</b> industry rate 0.5–1% of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
+<p class="keynote"><b>Lost bid cost:</b> industry rate {
+        bid_cost_range(calls["market"])
+    } of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>
 
@@ -1372,7 +1379,7 @@ bids on crowded tenders (Sweden {swe_share:.0%}).<br>In 2025 the losing bids on 
                 "Losing bidders × bid cost × contract value: "
                 f"<b>&euro;{eu_loss['base'] / 1e6:,.0f}M</b> "
                 f"(&euro;{eu_loss['optimistic'] / 1e6:,.0f}M-&euro;{eu_loss['conservative'] / 1e6:,.0f}M "
-                "at bid cost 0.4-1%).",
+                f"at bid cost {bid_cost_range(calls['market'])}).",
             ),
             (
                 "Replicate the lead list",

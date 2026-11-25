@@ -41,8 +41,9 @@ YEARS = 2 + 327 / 365
 MIN_BIDS = 5
 MAX_COLD = 10
 RIVAL_MIN_CHANCE = 0.10
-# Bid cost as a share of contract value: published range (docs/model/thresholds.md).
-LOW_RATE, HIGH_RATE = 0.005, 0.010
+# Bid cost as a share of contract value: the optimistic and conservative scenarios
+# (docs/model/thresholds.md), the same range as the EU estimate on the page.
+LOW_RATE, HIGH_RATE = D.OPTIMISTIC.c, D.CONSERVATIVE.c
 # Published contractor margins (docs/model/thresholds.md): 0.2-4.7%. Above 5% of the
 # value won, lost bids almost surely cost more than wins earn; below 2%, almost surely not.
 SHARE_HIGH, SHARE_LOW = 0.05, 0.02
@@ -110,10 +111,10 @@ def lost_bid_cost(firm: str, tenders: list[dict]) -> dict | None:
     """Rough range of what the lost bids cost to prepare, and its share of the value won.
 
     Not measured: no data on a company's own bid costs exists in TED. It
-    applies the published range of bid cost as a share of contract value
-    (0.5-1.0% for Swedish fixed-price tenders, interview study; 0.57% UK
-    survey average; docs/model/thresholds.md) to the company's median
-    contract value. The value won is wins x the median value of the contracts
+    applies the scenario range of bid cost as a share of contract value
+    (0.4-1.0%, around the published 0.5-1.0% for Swedish fixed-price
+    tenders and the 0.57% UK survey average; docs/model/thresholds.md) to
+    the company's median contract value. The value won is wins x the median value of the contracts
     it won. Medians, so one huge framework ceiling does not dominate.
 
     The share of value won is a detail for the call, not a finding: it rests
@@ -430,6 +431,8 @@ def main() -> None:
     ctx["market"]["lost_cost_low"] = statistics.mean(c["low_msek"] for c in costs)
     ctx["market"]["lost_cost_high"] = statistics.mean(c["high_msek"] for c in costs)
     ctx["market"]["share_high"] = SHARE_HIGH
+    ctx["market"]["bid_cost_low"] = LOW_RATE
+    ctx["market"]["bid_cost_high"] = HIGH_RATE
     ctx["market"]["share_low"] = SHARE_LOW
     leads = [x for x in (entry(a, ctx) for a in pool) if x["angles"]]
     leads.sort(key=K.sort_key)

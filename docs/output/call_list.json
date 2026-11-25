@@ -12,9 +12,11 @@
     "win_rate_crowded": 0.13161346742457367,
     "companies": 300,
     "quality_share": 0.2651527266911882,
-    "lost_cost_low": 8.593413605413794,
+    "lost_cost_low": 6.874730884331035,
     "lost_cost_high": 17.186827210827587,
     "share_high": 0.05,
+    "bid_cost_low": 0.004,
+    "bid_cost_high": 0.01,
     "share_low": 0.02
   },
   "propensity_test": {
@@ -82,10 +84,10 @@
       "lost_cost": {
         "lost": 21,
         "median_contract_msek": 79.799,
-        "low_msek": 8.378895,
+        "low_msek": 6.703116,
         "high_msek": 16.75779,
         "value_won_msek": 1040.0,
-        "share_low": 0.008056629807692308,
+        "share_low": 0.006445303846153846,
         "share_high": 0.016113259615384616
       },
       "now": null,
@@ -337,10 +339,10 @@
       "lost_cost": {
         "lost": 20,
         "median_contract_msek": 159.059649,
-        "low_msek": 15.9059649,
+        "low_msek": 12.72477192,
         "high_msek": 31.8119298,
         "value_won_msek": 1080.0,
-        "share_low": 0.014727745277777779,
+        "share_low": 0.011782196222222223,
         "share_high": 0.029455490555555557
       },
       "now": {
@@ -617,10 +619,10 @@
       "lost_cost": {
         "lost": 172,
         "median_contract_msek": 90.0,
-        "low_msek": 77.4,
+        "low_msek": 61.92000000000001,
         "high_msek": 154.8,
         "value_won_msek": 7980.0,
-        "share_low": 0.009699248120300753,
+        "share_low": 0.007759398496240602,
         "share_high": 0.019398496240601505
       },
       "now": {
@@ -903,10 +905,10 @@
       "lost_cost": {
         "lost": 185,
         "median_contract_msek": 90.0,
-        "low_msek": 83.25,
+        "low_msek": 66.6,
         "high_msek": 166.5,
         "value_won_msek": 5446.834,
-        "share_low": 0.015284108162650084,
+        "share_low": 0.012227286530120065,
         "share_high": 0.030568216325300167
       },
       "now": {
@@ -1183,10 +1185,10 @@
       "lost_cost": {
         "lost": 23,
         "median_contract_msek": 55.2734,
-        "low_msek": 6.356441,
+        "low_msek": 5.0851527999999995,
         "high_msek": 12.712882,
         "value_won_msek": 163.075788,
-        "share_low": 0.038978447248097924,
+        "share_low": 0.031182757798478337,
         "share_high": 0.07795689449619585
       },
       "now": {
@@ -1463,10 +1465,10 @@
       "lost_cost": {
         "lost": 322,
         "median_contract_msek": 79.36975,
-        "low_msek": 127.78529750000001,
+        "low_msek": 102.228238,
         "high_msek": 255.57059500000003,
         "value_won_msek": 7990.0,
-        "share_low": 0.015993153629536922,
+        "share_low": 0.012794522903629537,
         "share_high": 0.031986307259073844
       },
       "now": {
@@ -1743,10 +1745,10 @@
       "lost_cost": {
         "lost": 52,
         "median_contract_msek": 180.0,
-        "low_msek": 46.8,
+        "low_msek": 37.44,
         "high_msek": 93.6,
         "value_won_msek": 4400.0,
-        "share_low": 0.010636363636363637,
+        "share_low": 0.008509090909090909,
         "share_high": 0.021272727272727273
       },
       "now": {
@@ -2029,10 +2031,10 @@
       "lost_cost": {
         "lost": 46,
         "median_contract_msek": 246.0,
-        "low_msek": 56.58,
+        "low_msek": 45.264,
         "high_msek": 113.16,
         "value_won_msek": 4446.0,
-        "share_low": 0.01272604588394062,
+        "share_low": 0.010180836707152497,
         "share_high": 0.02545209176788124
       },
       "now": {
@@ -2309,10 +2311,10 @@
       "lost_cost": {
         "lost": 36,
         "median_contract_msek": 118.254253,
-        "low_msek": 21.28576554,
+        "low_msek": 17.028612432000003,
         "high_msek": 42.57153108,
         "value_won_msek": 3208.388736,
-        "share_low": 0.006634409758755617,
+        "share_low": 0.005307527807004495,
         "share_high": 0.013268819517511235
       },
       "now": {
@@ -2576,10 +2578,10 @@
       "lost_cost": {
         "lost": 22,
         "median_contract_msek": 133.33333333333331,
-        "low_msek": 14.666666666666666,
+        "low_msek": 11.733333333333333,
         "high_msek": 29.333333333333332,
         "value_won_msek": 933.3333333333333,
-        "share_low": 0.015714285714285715,
+        "share_low": 0.012571428571428572,
         "share_high": 0.03142857142857143
       },
       "now": {
@@ -2849,10 +2851,10 @@
       "lost_cost": {
         "lost": 31,
         "median_contract_msek": 60.0,
-        "low_msek": 9.3,
+        "low_msek": 7.44,
         "high_msek": 18.6,
         "value_won_msek": 1300.0,
-        "share_low": 0.007153846153846155,
+        "share_low": 0.005723076923076924,
         "share_high": 0.01430769230769231
       },
       "now": {
@@ -3128,10 +3130,10 @@
       "lost_cost": {
         "lost": 40,
         "median_contract_msek": 137.3544365,
-        "low_msek": 27.4708873,
+        "low_msek": 21.97670984,
         "high_msek": 54.9417746,
         "value_won_msek": 735.086748,
-        "share_low": 0.03737094618389176,
+        "share_low": 0.02989675694711341,
         "share_high": 0.07474189236778352
       },
       "now": {
@@ -3401,10 +3403,10 @@
       "lost_cost": {
         "lost": 20,
         "median_contract_msek": 122.514458,
-        "low_msek": 12.2514458,
+        "low_msek": 9.80115664,
         "high_msek": 24.5028916,
         "value_won_msek": 687.84,
-        "share_low": 0.01781147621539893,
+        "share_low": 0.014249180972319144,
         "share_high": 0.03562295243079786
       },
       "now": {
@@ -3680,10 +3682,10 @@
       "lost_cost": {
         "lost": 43,
         "median_contract_msek": 96.5,
-        "low_msek": 20.7475,
+        "low_msek": 16.598000000000003,
         "high_msek": 41.495,
         "value_won_msek": 344.7,
-        "share_low": 0.060190020307513775,
+        "share_low": 0.04815201624601103,
         "share_high": 0.12038004061502755
       },
       "now": {
@@ -3959,10 +3961,10 @@
       "lost_cost": {
         "lost": 35,
         "median_contract_msek": 89.7835,
-        "low_msek": 15.712112500000002,
+        "low_msek": 12.569690000000001,
         "high_msek": 31.424225000000003,
         "value_won_msek": 985.237,
-        "share_low": 0.015947546123420052,
+        "share_low": 0.012758036898736043,
         "share_high": 0.031895092246840104
       },
       "now": {
@@ -4226,10 +4228,10 @@
       "lost_cost": {
         "lost": 29,
         "median_contract_msek": 68.0683705,
-        "low_msek": 9.8699137225,
+        "low_msek": 7.895930978,
         "high_msek": 19.739827445,
         "value_won_msek": 558.23661,
-        "share_low": 0.017680520312883096,
+        "share_low": 0.014144416250306477,
         "share_high": 0.03536104062576619
       },
       "now": {
@@ -4493,10 +4495,10 @@
       "lost_cost": {
         "lost": 22,
         "median_contract_msek": 83.3,
-        "low_msek": 9.163,
+        "low_msek": 7.3304,
         "high_msek": 18.326,
         "value_won_msek": 295.0,
-        "share_low": 0.03106101694915254,
+        "share_low": 0.024848813559322034,
         "share_high": 0.06212203389830508
       },
       "now": {
@@ -4766,10 +4768,10 @@
       "lost_cost": {
         "lost": 128,
         "median_contract_msek": 69.855356,
-        "low_msek": 44.70742784,
+        "low_msek": 35.765942272,
         "high_msek": 89.41485568,
         "value_won_msek": 4300.0,
-        "share_low": 0.010397076241860466,
+        "share_low": 0.00831766099348837,
         "share_high": 0.02079415248372093
       },
       "now": {
@@ -5039,10 +5041,10 @@
       "lost_cost": {
         "lost": 42,
         "median_contract_msek": 136.0,
-        "low_msek": 28.56,
+        "low_msek": 22.848,
         "high_msek": 57.12,
         "value_won_msek": 1496.0,
-        "share_low": 0.01909090909090909,
+        "share_low": 0.015272727272727273,
         "share_high": 0.03818181818181818
       },
       "now": {
@@ -5306,10 +5308,10 @@
       "lost_cost": {
         "lost": 37,
         "median_contract_msek": 68.17121,
-        "low_msek": 12.611673849999999,
+        "low_msek": 10.08933908,
         "high_msek": 25.223347699999998,
         "value_won_msek": 248.3326,
-        "share_low": 0.050785413795852816,
+        "share_low": 0.04062833103668226,
         "share_high": 0.10157082759170563
       },
       "now": {
@@ -5567,10 +5569,10 @@
       "lost_cost": {
         "lost": 29,
         "median_contract_msek": 65.0,
-        "low_msek": 9.425,
+        "low_msek": 7.54,
         "high_msek": 18.85,
         "value_won_msek": 247.008785,
-        "share_low": 0.03815653763083771,
+        "share_low": 0.030525230104670165,
         "share_high": 0.07631307526167543
       },
       "now": null,
@@ -5815,10 +5817,10 @@
       "lost_cost": {
         "lost": 24,
         "median_contract_msek": 65.0,
-        "low_msek": 7.8,
+        "low_msek": 6.24,
         "high_msek": 15.6,
         "value_won_msek": 158.421,
-        "share_low": 0.04923589675611188,
+        "share_low": 0.03938871740488951,
         "share_high": 0.09847179351222377
       },
       "now": null,
@@ -6063,10 +6065,10 @@
       "lost_cost": {
         "lost": 24,
         "median_contract_msek": 113.8,
-        "low_msek": 13.656,
+        "low_msek": 10.9248,
         "high_msek": 27.312,
         "value_won_msek": 280.0,
-        "share_low": 0.04877142857142858,
+        "share_low": 0.039017142857142854,
         "share_high": 0.09754285714285715
       },
       "now": {
@@ -6330,10 +6332,10 @@
       "lost_cost": {
         "lost": 24,
         "median_contract_msek": 141.448322,
-        "low_msek": 16.973798640000002,
+        "low_msek": 13.579038912,
         "high_msek": 33.947597280000004,
         "value_won_msek": 2396.8476,
-        "share_low": 0.007081717936509606,
+        "share_low": 0.005665374349207684,
         "share_high": 0.014163435873019213
       },
       "now": {
@@ -6591,10 +6593,10 @@
       "lost_cost": {
         "lost": 24,
         "median_contract_msek": 102.0,
-        "low_msek": 12.24,
+        "low_msek": 9.792,
         "high_msek": 24.48,
         "value_won_msek": 2100.0,
-        "share_low": 0.005828571428571429,
+        "share_low": 0.004662857142857143,
         "share_high": 0.011657142857142857
       },
       "now": null,
@@ -6834,10 +6836,10 @@
       "lost_cost": {
         "lost": 21,
         "median_contract_msek": 110.0,
-        "low_msek": 11.55,
+        "low_msek": 9.24,
         "high_msek": 23.1,
         "value_won_msek": 348.36971,
-        "share_low": 0.03315443239884432,
+        "share_low": 0.026523545919075457,
         "share_high": 0.06630886479768865
       },
       "now": {
@@ -7086,10 +7088,10 @@
       "lost_cost": {
         "lost": 20,
         "median_contract_msek": 166.484076,
-        "low_msek": 16.648407600000002,
+        "low_msek": 13.31872608,
         "high_msek": 33.296815200000005,
         "value_won_msek": 2710.503,
-        "share_low": 0.006142183793930499,
+        "share_low": 0.004913747035144399,
         "share_high": 0.012284367587860999
       },
       "now": null,
@@ -7340,10 +7342,10 @@
       "lost_cost": {
         "lost": 18,
         "median_contract_msek": 103.0465,
-        "low_msek": 9.274185,
+        "low_msek": 7.419348000000001,
         "high_msek": 18.54837,
         "value_won_msek": 810.33,
-        "share_low": 0.011444948354374143,
+        "share_low": 0.009155958683499317,
         "share_high": 0.022889896708748286
       },
       "now": {
@@ -7601,10 +7603,10 @@
       "lost_cost": {
         "lost": 15,
         "median_contract_msek": 52.25,
-        "low_msek": 3.91875,
+        "low_msek": 3.135,
         "high_msek": 7.8375,
         "value_won_msek": 423.0,
-        "share_low": 0.009264184397163122,
+        "share_low": 0.007411347517730496,
         "share_high": 0.018528368794326244
       },
       "now": null,
@@ -7843,10 +7845,10 @@
       "lost_cost": {
         "lost": 18,
         "median_contract_msek": 50.0,
-        "low_msek": 4.5,
+        "low_msek": 3.6000000000000005,
         "high_msek": 9.0,
         "value_won_msek": 100.0,
-        "share_low": 0.045,
+        "share_low": 0.036000000000000004,
         "share_high": 0.09
       },
       "now": null,
@@ -8085,10 +8087,10 @@
       "lost_cost": {
         "lost": 17,
         "median_contract_msek": 182.845,
-        "low_msek": 15.541825000000001,
+        "low_msek": 12.43346,
         "high_msek": 31.083650000000002,
         "value_won_msek": 654.607004,
-        "share_low": 0.023742222287618544,
+        "share_low": 0.018993777830094837,
         "share_high": 0.04748444457523709
       },
       "now": null,
@@ -8333,10 +8335,10 @@
       "lost_cost": {
         "lost": 17,
         "median_contract_msek": 78.290031,
-        "low_msek": 6.654652635000001,
+        "low_msek": 5.323722108,
         "high_msek": 13.309305270000001,
         "value_won_msek": 180.0,
-        "share_low": 0.03697029241666667,
+        "share_low": 0.029576233933333335,
         "share_high": 0.07394058483333334
       },
       "now": null,
@@ -8575,10 +8577,10 @@
       "lost_cost": {
         "lost": 15,
         "median_contract_msek": 68.17121,
-        "low_msek": 5.11284075,
+        "low_msek": 4.0902726,
         "high_msek": 10.2256815,
         "value_won_msek": 217.587,
-        "share_low": 0.02349791462725255,
+        "share_low": 0.018798331701802038,
         "share_high": 0.0469958292545051
       },
       "now": null,
@@ -8817,10 +8819,10 @@
       "lost_cost": {
         "lost": 15,
         "median_contract_msek": 108.485,
-        "low_msek": 8.136375,
+        "low_msek": 6.5091,
         "high_msek": 16.27275,
         "value_won_msek": 330.0,
-        "share_low": 0.024655681818181816,
+        "share_low": 0.019724545454545456,
         "share_high": 0.04931136363636363
       },
       "now": null,
@@ -9059,10 +9061,10 @@
       "lost_cost": {
         "lost": 14,
         "median_contract_msek": 159.0,
-        "low_msek": 11.130000000000003,
+        "low_msek": 8.904,
         "high_msek": 22.260000000000005,
         "value_won_msek": 111.323338,
-        "share_low": 0.09997903584242149,
+        "share_low": 0.07998322867393717,
         "share_high": 0.19995807168484298
       },
       "now": {
@@ -9327,10 +9329,10 @@
       "lost_cost": {
         "lost": 14,
         "median_contract_msek": 60.0,
-        "low_msek": 4.2,
+        "low_msek": 3.36,
         "high_msek": 8.4,
         "value_won_msek": 160.0,
-        "share_low": 0.026250000000000002,
+        "share_low": 0.020999999999999998,
         "share_high": 0.052500000000000005
       },
       "now": {
@@ -9583,10 +9585,10 @@
       "lost_cost": {
         "lost": 14,
         "median_contract_msek": 60.0,
-        "low_msek": 4.2,
+        "low_msek": 3.36,
         "high_msek": 8.4,
         "value_won_msek": 106.986,
-        "share_low": 0.03925747294038472,
+        "share_low": 0.031405978352307774,
         "share_high": 0.07851494588076945
       },
       "now": null,
@@ -9826,10 +9828,10 @@
       "lost_cost": {
         "lost": 14,
         "median_contract_msek": 133.33333333333331,
-        "low_msek": 9.333333333333334,
+        "low_msek": 7.466666666666667,
         "high_msek": 18.666666666666668,
         "value_won_msek": 350.0,
-        "share_low": 0.02666666666666667,
+        "share_low": 0.021333333333333333,
         "share_high": 0.05333333333333334
       },
       "now": {
@@ -10105,10 +10107,10 @@
       "lost_cost": {
         "lost": 14,
         "median_contract_msek": 80.0,
-        "low_msek": 5.6000000000000005,
+        "low_msek": 4.48,
         "high_msek": 11.200000000000001,
         "value_won_msek": 246.843234,
-        "share_low": 0.022686463425608823,
+        "share_low": 0.01814917074048706,
         "share_high": 0.045372926851217646
       },
       "now": {
