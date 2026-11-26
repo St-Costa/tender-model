@@ -1149,6 +1149,7 @@ def main() -> None:
     leads = calls["leads"]
     # The page is a quick read: the first three leads of each class, in list order.
     shown = [c for k in ("hot", "warm", "cold") for c in [x for x in leads if x["class"] == k][:3]]
+    n_class = {k: sum(x["class"] == k for x in leads) for k in ("hot", "warm", "cold")}
     co_section = change_order_section(co)
     tc_section = corrections_section(tc)
 
@@ -1179,6 +1180,9 @@ def main() -> None:
 <dt><span class="badge warm">Warm</span></dt><dd>Good odds ahead · winning less this year · busy year · many lost bids · high volume</dd>
 <dt><span class="badge cold">Cold</span></dt><dd>Any of these angles, but under ~8 tenders a year</dd>
 </dl>
+<p class="keynote"><b>Shown:</b> 3 leads per class, out of {n_class["hot"]} Hot, {
+        n_class["warm"]
+    } Warm, {n_class["cold"]} Cold this week</p>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: {base_rate:.1%})</span></p>
 <p class="keynote"><b>Lost bid cost:</b> industry rate {
