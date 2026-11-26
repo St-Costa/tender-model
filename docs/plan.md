@@ -4,9 +4,9 @@
 
 **In:**
 
-- Sweden: bid-win model, crowding model, account list, briefs, weekly signal on newly published tenders
-- Europe (seven countries): winner's discount against the number of bidders, bid dispersion by country
-- Germany (appendix): contract modifications by declared reason
+- Sweden: bid-win model, crowding model, bidding-chance model, lead classification (Hot / Warm / Cold), account list, briefs, weekly signal on newly published tenders
+- Europe (seven countries): winner's discount against the number of bidders, bid dispersion by country, cost of losing bids on crowded tenders
+- Germany: change orders linked to their contracts, and tender corrections while bidding is open, each ending in a lead classification
 
 **Out:** the UK (not in TED), losing bid prices (redacted), below-threshold tenders, bid pricing advice, likelihood-to-buy scoring (needs CRM outcomes).
 
@@ -22,22 +22,14 @@
 | Crowding model | Not in the original plan | Pre-registered, tested on 2026, **passed** |
 | Europe | Winner's discount vs ln n, dispersion by country | Done, with a robust estimator and a new data rule (copied estimates) |
 | Decision and briefs | Account list ranked by avoidable bid cost | Done, from the 1/n rule rather than a fitted model |
-| Variant radar | Demo with contractor-level briefs | Done: modifications linked to their contracts, contractor and buyer tables, share modified against the share the buyers predict (page appendix) |
+| Variant radar | Demo with contractor-level briefs | Done: modifications linked to their contracts, contractor and buyer tables, share modified against the share the buyers predict; became part 3 of the page, with its own lead classification |
+| Lead classification | Not in the original plan | Done: Swedish leads classed Hot / Warm / Cold from the 1/n rule, the crowding forecast and the bidding chance; part 1 of the page |
+| Tender corrections | Not in the original plan | Done: every version of German contract notices 2025–2026, corrections by buyer and topic, leads; part 4 of the page |
 | Page | Static page refreshed weekly | Done |
 | Crowding, richer models | Not in the original plan | Pre-registered (Test 3): Poisson and a model with buyer history, region and finer CPV do not beat the Test 1 model; the error floor shows at most ≈0.6 bidders of room |
 | Bidding chance above 20% | Not in the original plan | Pre-registered (Test 4): merging the top cells halves the over-prediction on late 2026; forward test running, the page keeps the current table |
 | Company filter | Regional and mid-size firms, national groups apart | Aligned with Brickanta's stated contractor customers: national groups back in as one account each, typical tender 50 MSEK+; property owners are not in TED |
 | Company status | Exclude bankrupt and reorganising firms | Done with Bolagsverket's bulk file: five listed firms left out, three of them bankrupt |
-
-## Five-minute walkthrough
-
-| Time | Content |
-|---|---|
-| 1:00 | Who wins: the scatter of wins against 1 in n, and the out-of-sample table. "The model tells us what not to model." |
-| 1:30 | Crowding: the pre-registered test, the calibration chart, this week's tenders |
-| 1:30 | Who to call: the account list and one brief, read as a call script: their own tenders, by number of bidders |
-| 0:30 | Europe: the chart, and where the model does not explain everything |
-| 0:30 | How it was kept honest: tests fixed in advance, forward test running |
 
 ## Next
 

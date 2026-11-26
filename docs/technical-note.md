@@ -57,6 +57,10 @@ size depends on assumptions, and the page shows all three.
 
 ## Outputs
 
+- **Lead classification (part 1 of the page):** Swedish contractors classed
+  Hot, Warm or Cold for this week's tenders, from the 1/n rule, the crowding
+  forecast and each firm's chance of bidding; part 2 shows how the list was
+  built.
 - **Account list and briefs:** firms with at least five long shots, ranked
   by their cost; national groups apart. Each brief shows the firm's own
   tenders by number of bidders, frequent buyers and competitors, recent
@@ -65,10 +69,13 @@ size depends on assumptions, and the page shows all three.
   bidders, chance of six or more, and who usually bids for that buyer and
   that work in that region. Every forecast is stored to be scored later.
 - **Europe:** chart and table by country.
-- **Appendix:** German change orders traced to the contract they change:
-  contractors and buyers, the share of each firm's contracts modified
-  against the share its buyers predict, causes and contract growth
+- **Change orders (part 3):** German change orders traced to the contract
+  they change: contractors and buyers, the share of each firm's contracts
+  modified against the share its buyers predict, and the leads that follow
   ([change-orders/plan.md](change-orders/plan.md)).
+- **Tender corrections (part 4):** German tenders corrected by the buyer
+  while bidding is open, what the corrections change, and the leads that
+  follow ([corrections/README.md](corrections/README.md)).
 
 One static page ([output/index.html](output/index.html)) rebuilt from the
 pipeline; no number is typed by hand.

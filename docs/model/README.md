@@ -105,7 +105,7 @@ If a model does not beat its baseline, that is the result.
 | Account list and briefs (Sweden) | Layers 1 (as 1/n), 5 | Who spends most on long shots, with their own tenders as evidence |
 | Weekly signal | Layer 4 on new competition notices | Which tenders this week will be crowded, and who usually bids on them |
 | Europe chart and table | Layers 2, 2b | How much the winning bid falls as bidders grow, by country |
-| Change orders, Germany (appendix) | Modification notices | Who modifies contracts and the declared reasons |
+| Change orders, Germany (page part 3) | Modification notices | Who modifies contracts and the declared reasons |
 
 ## Known limits
 

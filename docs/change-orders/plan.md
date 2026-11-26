@@ -2,7 +2,7 @@
 
 Status: done through step 8, reviewed twice (24 Nov 2026, see
 [Review](#review-24-nov-2026) at the end), modifications of 2022–2025. Results in
-[results.md §6](../model/results.md); page section in the appendix of
+[results.md §6](../model/results.md); page section: part 3 of
 `docs/output/index.html`.
 
 ## Why it matters

@@ -40,8 +40,8 @@ uv run python scripts/build_call_list.py                 # → docs/output/call_
 uv run python scripts/build_page.py                      # → docs/output/index.html
 ```
 
-Only the first two steps, the two forward tests, the weekly signal and
-`fetch_deu_corrections.py` touch the network. Everything else reads `data/`.
+Scripts that call TED cache every response under `data/raw/` and read the
+cache on the next run; the analysis steps read only `data/`.
 
 ## Layout
 

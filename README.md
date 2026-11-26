@@ -1,7 +1,7 @@
 <h1 align="center">tender-model</h1>
 
 <p align="center">
-  <em>Who wins public construction tenders, how crowded a tender will be, and which firms spend most on bids they are unlikely to win.</em><br>
+  <em>Lead classification for construction from public EU tenders: who wins, how crowded a tender will be, and which contractors face changing contracts and corrected tenders.</em><br>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white">
 </p>
 
-tender-model turns public EU procurement data (TED) into a go-to-market tool for construction. Sweden publishes every bidder on its public construction tenders; an auction model fitted to 1,508 of them, and to award data from six more countries, gives three findings and the outputs that follow from them.
+tender-model turns public EU procurement data (TED) into lead lists for selling software to construction contractors. Sweden publishes every bidder on its public construction tenders; an auction model fitted to 1,508 of them, and to award data from six more countries, gives three findings, and the Swedish lead list follows from them. German change orders and tender corrections give two more lead lists.
 
 ## Findings
 
@@ -22,14 +22,16 @@ From 1 and the cost of bidding follows a rule simple enough to say on a call: wi
 
 Full results: [docs/model/results.md](docs/model/results.md). Two-page summary: [docs/technical-note.md](docs/technical-note.md).
 
-## Outputs
+## The page
 
-All in one static page, [docs/output/index.html](docs/output/index.html), rebuilt from the pipeline:
+One static page, [docs/output/index.html](docs/output/index.html), rebuilt from the pipeline, in four parts:
 
-- **Account list and briefs:** firms with a habit of long shots, ranked by what those bids cost beyond their expected margin; national groups listed apart. One brief per firm, from its own tenders.
-- **Weekly signal:** this week's Swedish construction tenders with expected bidders and who usually bids on them; every forecast stored to be scored later.
-- **Europe:** the winning bid against the number of bidders, by country.
-- **Appendix:** German change orders traced to the contract they change: which contractors and buyers have them, each firm against the share its buyers predict (Deutsche Bahn modifies far more often), causes and contract growth.
+1. **Lead classification (Sweden).** Contractors classed Hot, Warm or Cold for this week's tenders, each with its reasons (just won, long shot, known buyer, winning less this year…), its chance of bidding on a new tender and what its lost bids cost.
+2. **How the lead list was built.** The funnel from all bidding companies to the leads, the win model against 1 in n, the crowding forecast, the bidding-chance model, and what crowded tenders cost contractors in seven EU countries.
+3. **Change orders (Germany).** Change orders linked to the contract they change; the buyer, not the contractor, drives them. Leads: contractors already handling change orders, with open contracts likely to change.
+4. **Tender corrections (Germany).** Every published version of German construction tenders, and what buyers correct while bidding is open. Leads: winners of tenders with corrected documents, whose buyers just corrected an open tender.
+
+Every lead table names the Brickanta feature that answers the lead's problem. Supporting outputs (account list, one brief per firm, weekly signal, stored forecasts) and how to refresh them: [docs/output/README.md](docs/output/README.md).
 
 ## Getting started
 
@@ -55,7 +57,7 @@ The full pipeline, from download to page, is in [docs/data/pipeline.md](docs/dat
 
 ## Project structure
 
-```
+```text
 .
 ├── src/tender_model/     # package: TED client, filters, identity, models, decision rule
 ├── scripts/              # pipeline steps (build data, run tests, build outputs)
@@ -66,7 +68,9 @@ The full pipeline, from download to page, is in [docs/data/pipeline.md](docs/dat
 │   ├── plan.md           # scope, what changed on the way, next steps
 │   ├── data/             # TED data, pipeline, company status
 │   ├── model/            # model, results, pre-registered tests, generated JSON
-│   ├── output/           # the page, account list, briefs, weekly signal, forecasts
+│   ├── change-orders/    # German change orders (part 3): plan and checks
+│   ├── corrections/      # German tender corrections (part 4)
+│   ├── output/           # the page and the generated JSON behind it
 │   └── adr/              # architecture decision records
 ├── CLAUDE.md             # instructions for AI coding agents
 └── Makefile, pyproject.toml, uv.lock
@@ -74,7 +78,7 @@ The full pipeline, from download to page, is in [docs/data/pipeline.md](docs/dat
 
 ## Data
 
-Source: [TED, Tenders Electronic Daily](https://ted.europa.eu), the EU public procurement journal, via its public search API and the eForms XML of each notice. Only notices above the EU thresholds are published there. What TED publishes and its pitfalls: [docs/data/ted.md](docs/data/ted.md).
+Source: [TED, Tenders Electronic Daily](https://ted.europa.eu), the EU public procurement journal, via its public search API and the eForms XML of each notice. Only notices above the EU thresholds are published there; German data covers 2022–2026 (change orders) and 2025–2026 (tender corrections). What TED publishes and its pitfalls: [docs/data/ted.md](docs/data/ted.md).
 
 ## License
 

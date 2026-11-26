@@ -1,7 +1,7 @@
 [project]
 name = "tender-model"
 version = "0.1.0"
-description = "Bid-win model on public construction tenders (TED) that tells a GTM team who to call, why, and when"
+description = "Lead classification for construction from public EU tenders (TED): bid-win and crowding models, German change orders and tender corrections"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"

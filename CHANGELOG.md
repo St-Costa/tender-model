@@ -13,8 +13,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - Europe: winner's discount against ln(n) by median regression with country intercepts and bootstrap interval, OLS for comparison, range-based dispersion by country
 - Account list and briefs from the long-shot rule (p ≈ 1/n), national groups listed apart
 - Weekly signal on new competition notices, with a stored forecast registry
-- German contract modifications by declared reason (appendix)
-- Static page built from the generated JSON; technical note; ADR 0004
+- Bidding-chance model (pre-registered Test 4) and Swedish lead classification: Hot / Warm / Cold with the reasons behind each lead
+- German change orders linked to their contracts (2022–2026), contractor and buyer tables, leads from change orders
+- German tender corrections (2025–2026): corrections by buyer and topic, leads from corrected tenders
+- Static page in four parts built from the generated JSON; technical note; ADR 0004
 
 ### Fixed
 

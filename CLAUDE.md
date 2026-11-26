@@ -4,14 +4,15 @@ Instructions for Claude Code (and other AI coding agents that read this file) wh
 
 ## Project overview
 
-tender-model is a go-to-market tool built on public EU procurement data (TED, the EU's Tenders Electronic Daily), as a working prototype for Brickanta's go-to-market team (Brickanta builds AI agents for construction: tender, contract and change-order analysis). It turns a mathematical model of construction tenders into who to call, why, and when.
+tender-model is a go-to-market tool built on public EU procurement data (TED, the EU's Tenders Electronic Daily), as a working prototype for Brickanta's go-to-market team (Brickanta builds AI agents for construction: tender, contract and change-order analysis). It turns a mathematical model of construction tenders into lead lists: who is a lead, why, and which Brickanta feature answers their problem. The page has four parts: Swedish lead classification, how that list was built, German change orders, German tender corrections.
 
 Findings that shape the code (details in [docs/model/results.md](docs/model/results.md)):
 
 1. **Sweden:** once the bidders are known, winning is close to 1 in n; firm strength does not predict out of sample. Outputs therefore use the rule p ≈ 1/n (a bid is a long shot with six or more bidders at the base scenario), not fitted strengths.
-2. **Crowding:** the number of bidders is predictable from publication-day fields (pre-registered test, passed). It drives the weekly signal.
+2. **Crowding:** the number of bidders is predictable from publication-day fields (pre-registered test, passed). It drives the weekly signal and the Swedish lead classification (`src/tender_model/calls.py`).
 3. **Europe:** the winning bid falls below the estimate linearly in ln(n bidders), as the auction model predicts.
-4. **Appendix:** German change orders linked to the original contract. Buyers drive whether modifications are published (Deutsche Bahn far more than others), so each firm is compared with the share its buyers predict; details and the review that corrected it in [docs/change-orders/plan.md](docs/change-orders/plan.md).
+4. **Change orders (Germany, part 3):** change orders linked to the original contract. Buyers drive whether modifications are published (Deutsche Bahn far more than others), so each firm is compared with the share its buyers predict; leads in `src/tender_model/change_leads.py`. Details and the review that corrected it in [docs/change-orders/plan.md](docs/change-orders/plan.md).
+5. **Tender corrections (Germany, part 4):** every version of German contract notices; a correction is a new version by the buyer while bidding is open. Leads in `src/tender_model/corrections.py`; details in [docs/corrections/README.md](docs/corrections/README.md).
 
 **Read before working:** [docs/plan.md](docs/plan.md) (scope, what changed, next), [docs/data/pipeline.md](docs/data/pipeline.md) (how to regenerate everything), [docs/data/ted.md](docs/data/ted.md) (TED API, coverage, pitfalls), [docs/model/README.md](docs/model/README.md) (the model layer by layer), [docs/model/preregistration.md](docs/model/preregistration.md) (frozen tests: do not change a frozen specification without adding a deviation entry).
 
@@ -52,7 +53,7 @@ A typical change is "done" when it runs on real TED data, is covered by tests wh
 - Lean on dependencies already in the project before writing your own implementation or adding a new package; don't assume a library lacks a capability without checking its docs/types first.
 - Prefer established, well-maintained libraries over reimplementing common functionality yourself — but only when doing so actually reduces overall complexity or improves reliability, not by default.
 - **Language:** everything in this repository is in English: code, comments, commits, docs, deliverables. (The maintainer may talk to agents in Italian.)
-- **This repository is shown to Brickanta.** Nothing private goes in it: no notes about people, hiring or positioning. Write as for an external reader.
+- **Written for external readers.** Docs, comments and commits are read by people outside the project; keep them factual and self-contained.
 - **No invented numbers.** Every figure shown in output or docs is computed from data. Illustrative values are labelled as examples. Assumptions (cost of a bid, margin) are explicit parameters with a sensitivity range.
 - **Scope:** as in [docs/plan.md](docs/plan.md). The project does not give bid pricing advice and does not re-implement Brickanta's product; new ideas outside the plan are proposed to the maintainer, not implemented.
 - **TED API etiquette:** sequential requests with pause and backoff on 429 (parallel requests get rate-limited); cache raw responses under `data/raw/` so analysis never re-downloads.
@@ -74,32 +75,9 @@ Once the user opens a one-way door, it stays open for that work, including for a
 - Run the full test suite before considering a task done; do not just run the one test you wrote.
 - Do not weaken or delete a test to make it pass.
 
-### Testing philosophy: coverage by risk, not by percentage
+### What to test
 
-Write as many tests as are *useful* — which is not the same as as many as possible. Apply the same judgment here you'd apply to production code: more tests are only better when each one earns its place.
-
-**Prioritize tests for:**
-
-- Business logic and domain rules — anything encoding "what the product is supposed to do."
-- Edge cases: empty inputs, boundary values, concurrent access, malformed data from external sources.
-- Every bug fix gets a regression test that fails without the fix and passes with it.
-- Code with non-obvious behavior — anything a future reader (human or agent) could plausibly get wrong when modifying it.
-- Integration points: anywhere this codebase talks to a database, external API, queue, or filesystem, since these are where real bugs hide and unit tests alone won't catch them.
-
-**Deprioritize or skip tests for:**
-
-- Trivial getters/setters, simple pass-through functions, and framework/library code you don't own.
-- Generated code.
-- Restating the implementation in test form (a test that just mirrors the function body line-for-line catches nothing).
-
-**Anti-goals — these count against you, not for you:**
-
-- Padding a coverage number with low-value tests (e.g. asserting a constructor doesn't throw) instead of covering actual risk.
-- One giant test asserting many unrelated things — prefer focused tests with one clear failure reason each.
-- Tests so tightly coupled to implementation details that a harmless refactor breaks them. Test behavior/contracts, not internals.
-- Flaky tests left in place "for coverage." A flaky test is worse than no test — fix it or delete it.
-
-When in doubt about whether a test is worth writing, ask: *if this broke, would an existing test catch it, and would that failure be useful signal?* If not, write it. If a test wouldn't tell you anything you don't already know, skip it.
+Test by risk, not by coverage percentage: domain rules (filters, identity, linking, model maths, lead classes), edge cases in TED data (empty fields, lot suffixes, malformed XML), and every bug fix. Skip trivial pass-throughs and tests that restate the implementation. One clear failure reason per test; a flaky test is fixed or deleted.
 
 ## Implicit state machines
 
@@ -114,17 +92,11 @@ State spread across independent flags, nullable fields, or loosely-related enums
 
 ## Dependency & supply-chain security
 
-Every new dependency is code you didn't write, running with the same access as the rest of the project. Treat adding or upgrading one as a decision, not a formality:
+- A new dependency must be maintained and earn its place; prefer what the project already uses.
+- Run `make audit` before adding or upgrading a dependency; do not introduce a high or critical finding, and report any finding instead of suppressing it.
+- Lockfile committed, CI actions pinned by SHA. Never pipe a remote script into a shell.
 
-- Before adding a new dependency, check: is it actively maintained (recent releases, not abandoned), reasonably popular/scrutinized for what it does, and does its permission/access footprint match what the task actually needs? Prefer a well-maintained library already used elsewhere in the project over a new one that does almost the same thing.
-- Before adding **or** upgrading a dependency, run this stack's audit command (see `Dependency audit` in the Commands table — e.g. `npm audit`, `pip-audit`, `cargo audit`, `govulncheck`, `bundler-audit`) and don't introduce a new high/critical finding. If the audit command is ever broken, say so and fix it rather than skipping the check silently.
-- Pin dependency versions the way the ecosystem's convention expects (lockfile committed, exact/pinned versions for CI tooling) so installs are reproducible and not silently pulling in a newer, unaudited version.
-- Never pipe a remote script straight into a shell (`curl … | sh`), install from an untrusted/unofficial registry or URL, or add a dependency solely to save writing a few lines of code that don't warrant the added supply-chain surface.
-- If an audit tool flags an existing dependency, don't silently ignore or suppress it — report the finding to the user and propose a fix (upgrade, patch, or documented exception) rather than deciding alone to accept the risk.
-
-This applies to transitive dependencies pulled in incidentally (e.g. via a new direct dependency) just as much as ones added directly.
-
-See [docs/ai/cicd-security.md](docs/ai/cicd-security.md) for the equivalent concerns in CI/CD pipeline configuration (Actions/jobs, not application dependencies).
+CI/CD-specific concerns: [docs/ai/cicd-security.md](docs/ai/cicd-security.md).
 
 ## Git & PR conventions
 
@@ -171,7 +143,7 @@ In this repository, committing is part of finishing a unit of work — you do no
 
 ## Architecture notes
 
-TED API → `data/raw/` (cached JSON and XML) → `scripts/build_dataset.py`: filters, multi-lot recovery, company identity (`resolve_firms`) → DuckDB (`tenders`, `bids`, `firms`, `notices_se`, `europe`; `company_status` from Bolagsverket's bulk file via `scripts/company_status.py`) → model scripts writing `docs/model/*.json` (validation, crowding test, forward test, hierarchical fit, Europe) → output scripts writing `docs/output/` (accounts and briefs, weekly signal and forecasts, call list, change orders) → `scripts/build_page.py` → `docs/output/index.html`.
+TED API → `data/raw/` (cached JSON and XML) → `scripts/build_dataset.py`: filters, multi-lot recovery, company identity (`resolve_firms`) → DuckDB (`tenders`, `bids`, `firms`, `notices_se`, `europe`; `company_status` from Bolagsverket's bulk file via `scripts/company_status.py`) → model scripts writing `docs/model/*.json` (validation, crowding test, forward test, hierarchical fit, Europe) → output scripts writing `docs/output/` (accounts and briefs, weekly signal and forecasts, call list, change orders, corrections) → `scripts/build_page.py` (with `page_change_orders.py` and `page_corrections.py` for parts 3 and 4) → `docs/output/index.html`.
 
 - **Generated files are the source of every number.** Docs and the page read `docs/model/*.json` and `docs/output/*.json`; never type a figure that a script can produce.
 - **Features of the bid-win model must vary between bidders of a tender.** A term shared by all bidders cancels in the softmax and is not identified (two were found and removed).
