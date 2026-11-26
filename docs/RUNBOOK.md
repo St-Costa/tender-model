@@ -1,43 +1,35 @@
 # Runbook
 
-Operational playbook for when this project is running somewhere real (staging/production). Mostly placeholder until there's an actual deployment to operate — fill in each section as that becomes true, and delete any section that ends up not applying.
+The project runs as a static page on GitHub Pages, rebuilt from the
+pipeline and committed. There is no server, database or secret to operate.
 
-## Overview
+## Refresh the page
 
-- **What this service does in one sentence**: <!-- fill in -->
-- **Where it runs**: <!-- e.g. cloud provider, region, hosting platform -->
-- **Who's on call / how to reach them**: <!-- e.g. PagerDuty rotation, Slack channel -->
+Weekly, from a machine with the TED cache in `data/` (commands in
+[output/README.md](output/README.md#refresh-weekly)):
 
-## Health checks
+1. Run the weekly scripts, then `scripts/build_page.py`.
+2. `make lint test`.
+3. Commit `docs/output/` and push to `main`.
 
-- **How to tell it's healthy**: <!-- health endpoint, dashboard link, expected metrics range -->
-- **Dashboards**: <!-- links to monitoring/observability dashboards -->
-- **Logs**: <!-- where logs live and how to query them -->
+## Deploy
 
-## Deploying
+`.github/workflows/pages.yml` publishes `docs/output/` on every push to
+`main` that changes it, or by hand (Actions → Pages → Run workflow). It
+publishes the committed files as they are; nothing is rebuilt in CI.
 
-- **How a deploy happens**: <!-- CI/CD pipeline, manual steps, approval gates -->
-- **How to roll back**: <!-- exact steps/commands, not just "revert the PR" -->
-- **Pre-deploy checklist**: <!-- migrations to run first, feature flags to check, etc. -->
+## Roll back
 
-## Common incidents
+Revert the commit that changed `docs/output/` and push; the Pages workflow
+publishes the previous page.
 
-<!-- One subsection per recurring failure mode, added as they're discovered. Each should be a real incident that happened, not a hypothetical. -->
+## Known failure modes
 
-### Example: `<symptom>`
-
-- **Symptom**: What an operator observes (error rate spike, specific error message, timeout).
-- **Likely cause(s)**:
-- **Diagnosis steps**:
-- **Fix**:
-- **Follow-up**: Link to the postmortem or issue, if one exists.
-
-## Escalation
-
-- **When to page someone vs. handle it yourself**:
-- **Who owns which area**: <!-- can point to CODEOWNERS instead of duplicating -->
-
-## Disaster recovery
-
-- **Backup location and restore procedure**:
-- **RTO / RPO targets**: <!-- if defined -->
+- **TED rate limit (HTTP 429).** The client backs off and retries
+  sequentially ([data/ted.md](data/ted.md)); a run that still fails can be
+  restarted, cached responses are not downloaded again.
+- **Missing input.** `build_page.py` exits if a generated JSON file is
+  missing, instead of printing an empty section; rerun the step that
+  writes it ([data/pipeline.md](data/pipeline.md)).
+- **First Pages deploy right after enabling Pages** can fail with "No
+  artifacts named github-pages"; re-run the workflow.

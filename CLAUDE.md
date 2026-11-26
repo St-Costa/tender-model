@@ -52,7 +52,7 @@ A typical change is "done" when it runs on real TED data, is covered by tests wh
 - Comment only where the *why* isn't obvious from the code itself.
 - Lean on dependencies already in the project before writing your own implementation or adding a new package; don't assume a library lacks a capability without checking its docs/types first.
 - Prefer established, well-maintained libraries over reimplementing common functionality yourself — but only when doing so actually reduces overall complexity or improves reliability, not by default.
-- **Language:** everything in this repository is in English: code, comments, commits, docs, deliverables. (The maintainer may talk to agents in Italian.)
+- **Language:** everything in this repository is in English: code, comments, commits, docs, deliverables.
 - **Written for external readers.** Docs, comments and commits are read by people outside the project; keep them factual and self-contained.
 - **No invented numbers.** Every figure shown in output or docs is computed from data. Illustrative values are labelled as examples. Assumptions (cost of a bid, margin) are explicit parameters with a sensitivity range.
 - **Scope:** as in [docs/plan.md](docs/plan.md). The project does not give bid pricing advice and does not re-implement Brickanta's product; new ideas outside the plan are proposed to the maintainer, not implemented.
