@@ -26,6 +26,10 @@ uv run python scripts/build_page.py
 
 The other outputs change only when the award data is refreshed (full pipeline).
 
+## Published
+
+`.github/workflows/pages.yml` publishes this folder to GitHub Pages on every push to `main` that changes it: <https://st-costa.github.io/tender-model/>.
+
 ## Serve locally
 
 ```bash
