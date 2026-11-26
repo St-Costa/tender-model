@@ -12,8 +12,6 @@ Include as much detail as possible: affected version/commit, reproduction steps,
 
 ## Supported versions
 
-<!-- Fill in once the project has real releases, e.g. a table of version -> supported status -->
-
 | Version | Supported |
 |---|---|
 | latest | ✅ |

@@ -1,18 +1,8 @@
-# Pins exact tool/runtime versions for this project, enforced consistently
-# across local dev, CI, and the devcontainer. Install mise: https://mise.jdx.dev
-#
-# Uncomment and set real versions for your stack. Multiple tools can be
-# pinned at once (e.g. node + python in the same repo).
+# Tool versions for local development (https://mise.jdx.dev): `mise install`.
+# CI installs uv with astral-sh/setup-uv; uv installs Python 3.12 from .python-version.
 
 [tools]
-# node = "22"
 python = "3.12"
 uv = "0.12"
 lefthook = "2"
 gitleaks = "8"
-# go = "1.22"
-# rust = "1.79"
-
-[env]
-# Project-wide env vars available in `mise` shells, e.g.:
-# NODE_ENV = "development"

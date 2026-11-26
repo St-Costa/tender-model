@@ -17,7 +17,7 @@ See [README.md](README.md#getting-started).
 2. Make your change, following the conventions in [CLAUDE.md](CLAUDE.md).
 3. If the change touches stateful behavior, run the implicit state machine pass ([docs/ai/implicit-state-machines.md](docs/ai/implicit-state-machines.md)) and record identified machines in [docs/state-machines/README.md](docs/state-machines/README.md).
 4. Add or update tests.
-5. Run the full test suite and lint/format/type-check commands (see [CLAUDE.md](CLAUDE.md#commands)) before opening a PR.
+5. Run `make test` and `make lint` (see [CLAUDE.md](CLAUDE.md#commands)) before opening a PR.
 6. Update `CLAUDE.md` and/or `README.md` if you changed a command, convention, or the project structure.
 
 ## Commit messages
