@@ -31,6 +31,7 @@ from tender_model import calls as K
 from tender_model import db as store
 from tender_model import decision as D
 from tender_model import propensity as P
+from tender_model import references as R
 from tender_model import tenders as T
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -386,6 +387,24 @@ def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None
     return out
 
 
+def reference(x: dict, tenders: list[dict], grouped: dict[str, str]) -> dict:
+    """The lead's Brickanta customer reference and investor introduction."""
+    lead = x["name"].removesuffix(" group")
+    hook = None
+    if any(a["key"] == "just_won" for a in x["angles"]) and x["last_win"]:
+        w = x["last_win"]
+        hook = f"Congratulations on the {w['buyer']} contract announced {w['date_text']}."
+    return R.match(
+        x["firm"],
+        T.group_key(x["firm"]),
+        lead,
+        [(w["work"], w["bids"]) for w in x["record"]["work"]],
+        tenders,
+        account=lambda f: grouped.get(f, f),
+        hook=hook,
+    )
+
+
 def slugify(name: str) -> str:
     import re
     import unicodedata
@@ -466,6 +485,10 @@ def main() -> None:
         firm_info[head] = firm_info[head] | {"display": names[head]}
     for x in shown:
         x["record"] = BA.account(x["firm"], records, firm_info)
+        x |= reference(x, tenders, grouped)
+    funnel["references"] = dict(
+        Counter(x["reference"]["rule"] if x["reference"] else "none" for x in shown)
+    )
     payload = {
         "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
         "status_date": accounts["status_date"],
