@@ -683,10 +683,10 @@ def ref_counts(funnel: dict) -> str:
     n = funnel.get("references", {})
     m = n.get("case_study", {})
     return (
-        f"case study of {m.get('head_to_head', 0)} a direct competitor · "
-        f"{m.get('same_buyer', 0)} the same buyer · "
-        f"{m.get('same_work', 0)} the same type of work · {m.get('none', 0)} none · "
-        f"{n.get('intro', 0)} with an intro"
+        f"case study by direct competitor {m.get('head_to_head', 0)} · "
+        f"same buyer {m.get('same_buyer', 0)} · "
+        f"same type of work {m.get('same_work', 0)} · none {m.get('none', 0)} · "
+        f"with an intro {n.get('intro', 0)}"
     )
 
 
