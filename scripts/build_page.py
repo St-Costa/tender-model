@@ -709,13 +709,13 @@ def ref_block(c: dict) -> str:
             f'<b class="angle-title">Case study: <a href="{e(m["story"])}">{e(m["customer"])}</a>'
             f'</b><span class="fact">{fact}</span>'
         )
+    if c.get("opener"):
+        out += f'<span class="opener">Opening line: “{e(c["opener"])}”</span>'
     for w in intro:
         out += (
             f'<b class="angle-title intro">Intro via: <a href="{e(w["url"])}">{e(w["via"])}</a>'
             f'</b><span class="fact">{e(w["why"])}</span>'
         )
-    if c.get("opener"):
-        out += f'<span class="opener">Opening line: “{e(c["opener"])}”</span>'
     return out + "</div>"
 
 
@@ -1267,8 +1267,8 @@ def main() -> None:
     } of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
 <p class="keynote"><b>Case study:</b> the Brickanta customer story to send: a direct competitor
 (bid for the same tender), else a customer doing the same type of work (25%+ of their tenders).
-<b>Intro via:</b> someone who can introduce you: a Brickanta customer they are a client of, or a
-Brickanta investor who works there.
+<b>Intro via:</b> someone who can introduce you: a Brickanta customer that says it works for them, or
+a Brickanta investor who works there.
 Full list: {ref_counts(calls["funnel"])}</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>

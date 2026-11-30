@@ -1914,12 +1914,11 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Skanska is a client of Spentab: Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Skanska (its customer story). Ask Spentab to introduce you.",
-          "url": "https://www.brickanta.com/customers/spentab",
-          "line": "Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as Skanska, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
+          "why": "Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Skanska, according to Spentab's customer story on brickanta.com. Ask Spentab to introduce you.",
+          "url": "https://www.brickanta.com/customers/spentab"
         }
       ],
-      "opener": "Congratulations on the Uppsala kommun skol- och omsorgsfastigheter AB contract announced 21 Oct. Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as Skanska, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
+      "opener": "Congratulations on the Uppsala kommun skol- och omsorgsfastigheter AB contract announced 21 Oct. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
     {
       "firm": "sveab anläggning",
@@ -2762,19 +2761,17 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Peab is a client of Spentab: Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Peab (its customer story). Ask Spentab to introduce you.",
-          "url": "https://www.brickanta.com/customers/spentab",
-          "line": "Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as Peab, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
+          "why": "Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Peab, according to Spentab's customer story on brickanta.com. Ask Spentab to introduce you.",
+          "url": "https://www.brickanta.com/customers/spentab"
         },
         {
           "kind": "investor",
           "via": "Tobias Hedlund",
           "why": "Tobias Hedlund invested in Brickanta and works at Peab: the seed announcement lists them as 'Hitachi factory project PM and Peab'. Ask Tobias Hedlund to introduce you inside Peab.",
-          "url": "https://www.brickanta.com/blog-posts/brickanta-seed-announcement",
-          "line": null
+          "url": "https://www.brickanta.com/blog-posts/brickanta-seed-announcement"
         }
       ],
-      "opener": "Congratulations on the Trafikverket Myndighet contract announced 30 Oct. Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as Peab, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
+      "opener": "Congratulations on the Trafikverket Myndighet contract announced 30 Oct. You and Rover bid for the same Trafikverket Myndighet tender (Apr 2025); Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "arcona",
@@ -3640,12 +3637,11 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "NCC is a client of Spentab: Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as NCC (its customer story). Ask Spentab to introduce you.",
-          "url": "https://www.brickanta.com/customers/spentab",
-          "line": "Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as NCC, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
+          "why": "Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as NCC, according to Spentab's customer story on brickanta.com. Ask Spentab to introduce you.",
+          "url": "https://www.brickanta.com/customers/spentab"
         }
       ],
-      "opener": "Congratulations on the Specialfastigheter Sverige AB contract announced 9 Nov. Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as NCC, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
+      "opener": "Congratulations on the Specialfastigheter Sverige AB contract announced 9 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "terranor",

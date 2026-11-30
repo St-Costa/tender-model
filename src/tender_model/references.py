@@ -170,12 +170,12 @@ def intros(group: str, lead: str, customers, investors) -> list[dict]:
         {
             "kind": "customer",
             "via": c.name,
-            "why": f"{lead} is a client of {c.name}: {c.name}, a Brickanta customer, {c.does}"
-            f" for contractors such as {lead} (its customer story). Ask {c.name} to introduce"
-            " you.",
+            # The only source is the customer's story on brickanta.com; no project
+            # record (TED does not name subcontractors) confirms it.
+            "why": f"{c.name}, a Brickanta customer, {c.does} for contractors such as {lead},"
+            f" according to {c.name}'s customer story on brickanta.com. Ask {c.name} to"
+            " introduce you.",
             "url": c.story,
-            "line": f"{c.name}, who {c.does} for contractors such as {lead},"
-            f" uses Brickanta {c.uses}.",
         }
         for c in customers
         if group in c.clients
@@ -188,7 +188,6 @@ def intros(group: str, lead: str, customers, investors) -> list[dict]:
             f" announcement lists them as '{i.role}'. Ask {i.person} to introduce you"
             f" inside {lead}.",
             "url": i.source,
-            "line": None,
         }
         for i in investors
         if i.group == group
@@ -211,14 +210,12 @@ def match(
 
     `firm` is the lead's account, `group` its group key, `lead` the short name
     used in sentences, `work` its (work type, bids) from most to fewest bids.
-    The opening line names the customer who can introduce, else the case study;
-    `hook` (e.g. a recent win) goes first.
+    The opening line comes from the case study: an introduction needs no opening
+    line. `hook` (e.g. a recent win) goes first.
     """
     found = case_studies(firm, work, tenders, account, customers)
     intro = intros(group, lead, customers, investors)
-    line = next((w["line"] for w in intro if w["line"]), None) or (
-        found[0]["line"] if found else None
-    )
+    line = found[0]["line"] if found else None
     opener = f"{hook} {line}" if hook and line else line
     return {
         "case_study": found[0] if found else None,

@@ -94,17 +94,20 @@ def test_customer_and_investor_intros_by_group():
         ("investor", "A Person"),
     ]
     assert out["case_study"] is None
-    assert out["intros"][0]["why"].startswith("Acme is a client of Spentab")
+    assert out["intros"][0]["why"].startswith("Spentab, a Brickanta customer")
     assert out["intros"][0]["why"].endswith("Ask Spentab to introduce you.")
     assert "works at Acme" in out["intros"][1]["why"]
 
 
-def test_opening_line_prefers_the_customer_who_can_introduce():
+def test_opening_line_comes_from_the_case_study_not_the_intro():
     out = run("peab sverige", "peab", (("Buildings", 10),))
-    assert out["case_study"]["customer"] == "H2"
-    assert out["opener"].startswith(
-        "Spentab, who builds sports grounds for contractors such as Acme"
-    )
+    assert out["intros"][0]["via"] == "Spentab"
+    assert out["opener"].startswith("H2, who builds housing")
+
+
+def test_no_case_study_no_opening_line_even_with_an_intro():
+    out = run("peab sverige", "peab", (("Installation", 10),))
+    assert out["intros"] and out["opener"] is None
 
 
 def test_hook_leads_the_opener():
