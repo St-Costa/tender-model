@@ -1,4 +1,4 @@
-"""Reference match: rule order, evidence, thresholds, introductions."""
+"""Mentions and warm intros: rule order, evidence, thresholds, opening line."""
 
 from tender_model.references import Customer, Investor, match
 
@@ -25,6 +25,7 @@ H2 = Customer(
     work=("Buildings",),
 )
 ALL = (ROVER, SPENTAB, H2)
+NOBODY: tuple = ()
 
 
 def tender(tid, bidders, winner, decided="2025-04-03", buyer="Trafikverket"):
@@ -38,61 +39,71 @@ def tender(tid, bidders, winner, decided="2025-04-03", buyer="Trafikverket"):
 
 
 def run(firm="acme", group="acme", work=(("Buildings", 10),), tenders=(), **kw):
+    kw.setdefault("investors", NOBODY)
     return match(firm, group, "Acme", list(work), list(tenders), customers=ALL, **kw)
 
 
-def test_head_to_head_beats_client_and_same_work():
-    t = [tender("1-2025#LOT-1", ["peab sverige", "rover sa"], "other")]
-    out = run("peab sverige", "peab", (("Roads, rail, pipelines", 9),), t)
-    assert out["reference"]["rule"] == "head_to_head"
-    assert [o["rule"] for o in out["others"]] == ["customer_client", "same_work"]
-    assert out["reference"]["url"].endswith("/1-2025")
+def test_direct_competitor_beats_same_work():
+    t = [tender("1-2025#LOT-1", ["acme", "rover sa"], "other")]
+    out = run(work=(("Roads, rail, pipelines", 9),), tenders=t)
+    assert out["mention"]["rule"] == "head_to_head"
+    assert [m["rule"] for m in out["other_mentions"]] == ["same_work"]
+    assert out["mention"]["url"].endswith("/1-2025")
 
 
-def test_head_to_head_uses_latest_shared_tender_and_says_who_won():
+def test_direct_competitor_uses_latest_shared_tender_and_says_who_won():
     t = [
         tender("1-2024", ["acme", "rover sa"], "rover sa", decided="2024-08-27"),
         tender("2-2025", ["acme", "rover sa"], "acme", decided="2025-04-03"),
         tender("3-2026", ["acme", "other"], "acme", decided="2026-01-01"),
     ]
-    ref = run(tenders=t)["reference"]
-    assert ref["url"].endswith("/2-2025")
-    assert "they won" in ref["fact"]
-    assert ref["opener"].startswith("You won Trafikverket's tender (Apr 2025) against Rover")
+    out = run(tenders=t)
+    assert out["mention"]["url"].endswith("/2-2025")
+    assert "they won" in out["mention"]["fact"]
+    assert out["opener"].startswith("You won Trafikverket's tender (Apr 2025) against Rover")
 
 
 def test_customer_entity_counts_through_its_account():
     # A customer entity rolled up into another account is matched by that account.
     t = [tender("1-2025", ["acme", "rover group"], "acme")]
     out = run(tenders=t, account=lambda f: "rover group" if f == "rover sa" else f)
-    assert out["reference"]["rule"] == "head_to_head"
+    assert out["mention"]["rule"] == "head_to_head"
 
 
 def test_same_work_follows_the_leads_order_not_the_customers():
     work = (("General construction", 20), ("Buildings", 15), ("Roads, rail, pipelines", 12))
-    ref = run(work=work)["reference"]
-    assert ref["customer"] == "H2"
-    assert ref["fact"].startswith("15 of their 47 tenders are buildings")
+    m = run(work=work)["mention"]
+    assert m["customer"] == "H2"
+    assert m["fact"].startswith("15 of their 47 tenders are buildings")
 
 
 def test_same_work_needs_a_quarter_of_the_tenders():
-    work = (("General construction", 20), ("Buildings", 3))
-    assert run(work=work)["reference"] is None
+    assert run(work=(("General construction", 20), ("Buildings", 3)))["mention"] is None
 
 
-def test_no_match_gives_no_reference():
+def test_no_match_gives_nothing():
     out = run(work=(("Installation", 10),))
-    assert out == {"reference": None, "others": [], "intro": None}
+    assert out == {"mention": None, "other_mentions": [], "intros": [], "opener": None}
 
 
-def test_intro_by_group_and_independent_of_reference():
+def test_customer_and_investor_intros_by_group():
     inv = (Investor("A Person", "PM at Peab", "peab"),)
     out = run("peab sverige", "peab", (("Installation", 1),), investors=inv)
-    assert out["intro"]["person"] == "A Person"
-    assert out["reference"]["rule"] == "customer_client"
-    assert "contractors such as Acme" in out["reference"]["opener"]
+    assert [(w["kind"], w["via"]) for w in out["intros"]] == [
+        ("customer", "Spentab"),
+        ("investor", "A Person"),
+    ]
+    assert out["mention"] is None
+
+
+def test_opening_line_prefers_the_customer_who_can_introduce():
+    out = run("peab sverige", "peab", (("Buildings", 10),))
+    assert out["mention"]["customer"] == "H2"
+    assert out["opener"].startswith(
+        "Spentab, who builds sports grounds for contractors such as Acme"
+    )
 
 
 def test_hook_leads_the_opener():
-    ref = run(hook="Congratulations on the X contract.")["reference"]
-    assert ref["opener"].startswith("Congratulations on the X contract. H2, who builds housing")
+    out = run(hook="Congratulations on the X contract.")
+    assert out["opener"].startswith("Congratulations on the X contract. H2, who builds housing")

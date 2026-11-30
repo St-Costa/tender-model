@@ -388,7 +388,7 @@ def candidates(con, tenders: list[dict], names: dict, funnel: dict | None = None
 
 
 def reference(x: dict, tenders: list[dict], grouped: dict[str, str]) -> dict:
-    """The lead's Brickanta customer reference and investor introduction."""
+    """The customer to mention to the lead, who can introduce, and an opening line."""
     lead = x["name"].removesuffix(" group")
     hook = None
     if any(a["key"] == "just_won" for a in x["angles"]) and x["last_win"]:
@@ -486,9 +486,10 @@ def main() -> None:
     for x in shown:
         x["record"] = BA.account(x["firm"], records, firm_info)
         x |= reference(x, tenders, grouped)
-    funnel["references"] = dict(
-        Counter(x["reference"]["rule"] if x["reference"] else "none" for x in shown)
-    )
+    funnel["references"] = {
+        "mention": dict(Counter(x["mention"]["rule"] if x["mention"] else "none" for x in shown)),
+        "warm_intro": sum(bool(x["intros"]) for x in shown),
+    }
     payload = {
         "week": {
             "calls": signal["week"],

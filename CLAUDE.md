@@ -4,7 +4,7 @@ Instructions for Claude Code (and other AI coding agents that read this file) wh
 
 ## Project overview
 
-tender-model is a go-to-market tool built on public EU procurement data (TED, the EU's Tenders Electronic Daily), as a working prototype for Brickanta's go-to-market team (Brickanta builds AI agents for construction: tender, contract and change-order analysis). It turns a mathematical model of construction tenders into lead lists: who is a lead, why, which Brickanta feature answers their problem, and which Brickanta customer to cite to them (`src/tender_model/references.py`). The page has four parts: Swedish lead classification, how that list was built, German change orders, German tender corrections.
+tender-model is a go-to-market tool built on public EU procurement data (TED, the EU's Tenders Electronic Daily), as a working prototype for Brickanta's go-to-market team (Brickanta builds AI agents for construction: tender, contract and change-order analysis). It turns a mathematical model of construction tenders into lead lists: who is a lead, why, which Brickanta feature answers their problem, and which Brickanta customer to mention or who can introduce (`src/tender_model/references.py`). The page has four parts: Swedish lead classification, how that list was built, German change orders, German tender corrections.
 
 Findings that shape the code (details in [docs/model/results.md](docs/model/results.md)):
 

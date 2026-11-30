@@ -681,70 +681,67 @@ def lots_note(k: int) -> str:
 
 def ref_counts(funnel: dict) -> str:
     n = funnel.get("references", {})
-    labels = (
-        ("head_to_head", "bid against a customer"),
-        ("customer_client", "a customer works for them"),
-        ("same_work", "same type of work"),
-        ("none", "no reference"),
+    m = n.get("mention", {})
+    return (
+        f"{m.get('head_to_head', 0)} mention a direct competitor · "
+        f"{m.get('same_work', 0)} the same type of work · {m.get('none', 0)} none · "
+        f"{n.get('warm_intro', 0)} with a warm intro"
     )
-    return " · ".join(f"{n.get(k, 0)} {t}" for k, t in labels)
 
 
 def ref_tag(c: dict) -> str:
-    tags = [c["reference"]["tag"]] if c.get("reference") else []
-    if c.get("intro"):
-        tags.append("investor link")
+    tags = [f"mention {c['mention']['customer']}"] if c.get("mention") else []
+    tags += [f"warm intro: {w['via']}" for w in c.get("intros", [])]
     return "".join(f'<span class="ref-tag">{e(t)}</span>' for t in tags)
 
 
 def ref_block(c: dict) -> str:
-    """The customer to cite, the fact behind it, an opening line, and any investor link."""
-    r, i = c.get("reference"), c.get("intro")
-    if not r and not i:
+    """Who to mention, who can introduce, and the opening line."""
+    m, warm = c.get("mention"), c.get("intros", [])
+    if not m and not warm:
         return ""
     out = '<div class="ang ref">'
-    if r:
-        fact = e(r["fact"])
-        if r["url"] != r["story"]:  # the TED notice behind a head-to-head
-            fact = f'<a href="{e(r["url"])}">{fact}</a>'
+    if m:
+        fact = e(m["fact"])
+        if m["url"] != m["story"]:  # the TED notice behind a direct competitor
+            fact = f'<a href="{e(m["url"])}">{fact}</a>'
         out += (
-            f'<b class="angle-title">Reference: <a href="{e(r["story"])}">{e(r["customer"])}</a>'
+            f'<b class="angle-title">Mention: <a href="{e(m["story"])}">{e(m["customer"])}</a>'
             f'</b><span class="fact">{fact}</span>'
         )
-        out += f'<span class="opener">“{e(r["opener"])}”</span>'
-    if i:
+    for w in warm:
         out += (
-            f'<span class="intro">Intro: {e(i["person"])} ({e(i["role"])}), '
-            f'a <a href="{e(i["source"])}">Brickanta investor</a></span>'
+            f'<b class="angle-title intro">Warm intro: <a href="{e(w["url"])}">{e(w["via"])}</a>'
+            f'</b><span class="fact">{e(w["why"])}</span>'
         )
+    if c.get("opener"):
+        out += f'<span class="opener">Opening line: “{e(c["opener"])}”</span>'
     return out + "</div>"
 
 
 def direct_refs(leads: list[dict]) -> str:
-    """Every lead on the list with a reference stronger than the type of work, or an intro."""
-    from tender_model.references import RULES
+    """Every lead on the list with a warm intro or a customer among its direct competitors."""
 
     def strength(c: dict) -> int:
-        return RULES.index(c["reference"]["rule"]) if c.get("reference") else len(RULES)
+        if c.get("intros"):
+            return 0
+        return 1 if c.get("mention") and c["mention"]["rule"] == "head_to_head" else 2
 
-    rows = sorted(
-        (c for c in leads if c.get("intro") or strength(c) < RULES.index("same_work")),
-        key=strength,
-    )
+    rows = sorted((c for c in leads if strength(c) < 2), key=strength)
     if not rows:
         return ""
     body = "".join(
         f'<tr class="row {c["class"]}"><td class="lead">{e(c["name"])}'
         f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span>{ref_tag(c)}</td>'
-        f'<td data-label="Reference" class="angle">{ref_block(c)}</td></tr>'
+        f'<td data-label="Mention and warm intro" class="angle">{ref_block(c)}</td></tr>'
         for c in rows
     )
     return (
-        '<h3 id="references">Leads with a direct path</h3>'
-        '<p class="keynote">Every lead on the full list that bid against a Brickanta customer,'
-        " works with one, or has a Brickanta investor inside.</p>"
+        '<h3 id="references">Warm intros and direct competitors</h3>'
+        '<p class="keynote">Every lead on the full list that someone close to Brickanta can'
+        " introduce, or that bid against a Brickanta customer.</p>"
         '<table class="leads refs"><colgroup><col class="c-lead"><col></colgroup>'
-        "<thead><tr><th>Lead</th><th>Reference and opening line</th></tr></thead>"
+        "<thead><tr><th>Lead</th><th>Mention, warm intro and opening line</th></tr></thead>"
         f"<tbody>{body}</tbody></table>"
     )
 
@@ -952,7 +949,7 @@ font-size:.72rem;font-weight:500;color:var(--accent);border:1px solid var(--acce
 padding:1px 6px}
 .ang.ref{border-top:1px dashed var(--line);padding-top:10px}
 .ref .opener{display:block;margin-top:5px;font-style:italic;color:var(--fg)}
-.ref .intro{display:block;margin-top:5px;color:var(--muted)}
+.ref .angle-title.intro{margin-top:9px}
 .cold-list{font-size:.85rem;color:var(--muted);margin:4px 0 13px}
 i.co{font-style:italic;font-family:Geist,system-ui,sans-serif}
 table.leads td.lead .badge{display:block;width:fit-content;margin:7px 0 0 1px}
@@ -1268,8 +1265,9 @@ def main() -> None:
 <p class="keynote"><b>Lost bid cost:</b> industry rate {
         bid_cost_range(calls["market"])
     } of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
-<p class="keynote"><b>Reference:</b> the Brickanta customer to cite, strongest first: bid for the
-same tender (TED) · works for the lead (customer story) · same type of work (25%+ of their tenders).
+<p class="keynote"><b>Mention:</b> a Brickanta customer to name on the call: a direct competitor
+(bid for the same tender), else the same type of work (25%+ of their tenders).
+<b>Warm intro:</b> a customer that works for them, or a Brickanta investor who works there.
 Full list: {ref_counts(calls["funnel"])}</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>

@@ -1,24 +1,25 @@
-"""Reference match: the Brickanta customer to cite to each lead, and why.
+"""Mentions and warm intros: who to name on a call to each lead, and who can introduce.
 
-Construction software is sold on proof from a peer: a customer that does
-similar work. Each lead gets the strongest reference its data supports, by
-rule, strongest first:
+Construction software is sold on proof from a peer and on introductions.
+Each lead gets two things, kept apart because they do different jobs:
 
-- head_to_head: the lead bid for the same public tender as a Brickanta
-  customer (TED lists every bidder in Sweden);
-- customer_client: the lead is one of the contractors a customer works for,
-  as the customer's own story says;
-- same_work: the type of work (CPV) a customer does is, among those the
-  lead does, the one with the most tenders, and at least MIN_WORK_SHARE
-  of them.
-
-Separately, `intro` names a Brickanta investor who works at the lead, a
-path to a warm introduction rather than a reference.
+- mention: the Brickanta customer to name on the call, a peer that already
+  uses Brickanta. The first rule that matches:
+  - head_to_head: the lead bid for the same public tender as the customer
+    (TED lists every bidder in Sweden): a direct competitor uses it;
+  - same_work: the type of work (CPV) the customer does is, among those the
+    lead does, the one with the most tenders, and at least MIN_WORK_SHARE
+    of them.
+- warm intros: people or firms with a working relationship to the lead, who
+  can introduce Brickanta:
+  - customer: a customer whose own story names the lead among the
+    contractors it works for;
+  - investor: a Brickanta investor who works at the lead.
 
 Customers and investors are the public ones on brickanta.com: what they do
 and what they use Brickanta for are quoted or closely paraphrased from their
-customer stories, with the source on each entry. Sakofall (a 12-person
-housing developer, not in TED and not a contractor) is left out.
+customer stories and the seed announcement. Sakofall (a 12-person housing
+developer, not in TED and not a contractor) is left out.
 """
 
 from __future__ import annotations
@@ -30,12 +31,11 @@ SEED = "https://www.brickanta.com/blog-posts/brickanta-seed-announcement"
 TED_NOTICE = "https://ted.europa.eu/en/notice/-/detail/"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
-# Rules in order of strength; the first that matches is the lead's reference.
-RULES = ("head_to_head", "customer_client", "same_work")
+# Mention rules in order of strength; the first that matches is the lead's mention.
+MENTION_RULES = ("head_to_head", "same_work")
 # same_work needs that type of work in at least this share of the lead's tenders:
 # below it the lead mostly does something else and the peer is not a peer.
 MIN_WORK_SHARE = 0.25
-TAG = {"head_to_head": "vs {c}", "customer_client": "{c} client", "same_work": "like {c}"}
 
 
 @dataclass(frozen=True)
@@ -112,98 +112,113 @@ def head_to_head(firm: str, customer: Customer, tenders: list[dict], account) ->
         "buyer": t["buyer_name"],
         "date": t["decided"],
         "won": t["winner"] == firm,
-        "winner": t["winner"],
         "url": TED_NOTICE + t["id"].split("#")[0],
     }
 
 
-def opener(rule: str, c: Customer, lead: str, evidence: dict | None, hook: str | None) -> str:
-    """One line to open a call or a message, built only from the facts above."""
-    if rule == "head_to_head":
-        when = month(evidence["date"])
-        if evidence["won"]:
-            line = f"You won {evidence['buyer']}'s tender ({when}) against {c.name}"
-        else:
-            line = f"You and {c.name} bid for the same {evidence['buyer']} tender ({when})"
-        line += f"; {c.name} now uses Brickanta {c.uses}."
-    elif rule == "customer_client":
-        line = f"{c.name}, who {c.does} for contractors such as {lead}, uses Brickanta {c.uses}."
-    else:
-        line = f"{c.name}, who {c.does}, uses Brickanta {c.uses}."
-    return f"{hook} {line}" if hook else line
-
-
-def fact(rule: str, c: Customer, lead: str, evidence: dict | None, work: tuple | None) -> str:
-    if rule == "head_to_head":
-        who = "they won" if evidence["won"] else "neither won"
-        return (
-            f"Bid for the same {evidence['buyer']} tender as {c.name}"
-            f" ({month(evidence['date'])}); {who}."
+def mentions(
+    firm: str, work: list[tuple[str, int]], tenders: list[dict], account, customers
+) -> list[dict]:
+    """Every customer the lead could be told about, strongest first."""
+    total = sum(n for _, n in work)
+    rank = {w: i for i, (w, n) in enumerate(work) if n >= MIN_WORK_SHARE * total}
+    out = []
+    for c in customers:
+        ev = head_to_head(firm, c, tenders, account) if c.ted_firms else None
+        if ev:
+            who = "they won" if ev["won"] else "neither won"
+            if ev["won"]:
+                line = f"You won {ev['buyer']}'s tender ({month(ev['date'])}) against {c.name}"
+            else:
+                line = (
+                    f"You and {c.name} bid for the same {ev['buyer']} tender ({month(ev['date'])})"
+                )
+            out.append(
+                {
+                    "rule": "head_to_head",
+                    "customer": c.name,
+                    "story": c.story,
+                    "fact": f"Bid for the same {ev['buyer']} tender as {c.name}"
+                    f" ({month(ev['date'])}); {who}.",
+                    "url": ev["url"],
+                    "line": f"{line}; {c.name} now uses Brickanta {c.uses}.",
+                }
+            )
+    same = sorted(
+        (c for c in customers if any(w in rank for w in c.work)),
+        key=lambda c: min(rank[w] for w in c.work if w in rank),
+    )
+    for c in same:
+        top = min((w for w in c.work if w in rank), key=rank.get)
+        out.append(
+            {
+                "rule": "same_work",
+                "customer": c.name,
+                "story": c.story,
+                "fact": f"{work[rank[top]][1]} of their {total} tenders are {top.lower()},"
+                f" the work {c.name} does.",
+                "url": c.story,
+                "line": f"{c.name}, who {c.does}, uses Brickanta {c.uses}.",
+            }
         )
-    if rule == "customer_client":
-        return f"{c.name} works for contractors such as {lead} (its customer story)."
-    kind, bids, total = work
-    return f"{bids} of their {total} tenders are {kind.lower()}, the work {c.name} does."
+    return out
+
+
+def intros(group: str, lead: str, customers, investors) -> list[dict]:
+    """Customers and investors with a working relationship to the lead."""
+    out = [
+        {
+            "kind": "customer",
+            "via": c.name,
+            "why": f"{c.name} works for contractors such as {lead} (its customer story).",
+            "url": c.story,
+            "line": f"{c.name}, who {c.does} for contractors such as {lead},"
+            f" uses Brickanta {c.uses}.",
+        }
+        for c in customers
+        if group in c.clients
+    ]
+    out += [
+        {
+            "kind": "investor",
+            "via": i.person,
+            "why": f"Brickanta investor; {i.role}.",
+            "url": i.source,
+            "line": None,
+        }
+        for i in investors
+        if i.group == group
+    ]
+    return out
 
 
 def match(
     firm: str,
     group: str,
     lead: str,
-    work: list[str],
+    work: list[tuple[str, int]],
     tenders: list[dict],
     account=lambda f: f,
     hook: str | None = None,
     customers: tuple[Customer, ...] = CUSTOMERS,
     investors: tuple[Investor, ...] = INVESTORS,
 ) -> dict:
-    """Reference and introduction for one lead.
+    """Mention, warm intros and an opening line for one lead.
 
     `firm` is the lead's account, `group` its group key, `lead` the short name
     used in sentences, `work` its (work type, bids) from most to fewest bids.
-    Returns {"reference": ... or None, "others": [...], "intro": ... or None};
-    the reference is the first match in RULES order. Within same_work the
-    customer whose work comes first in the lead's list wins.
+    The opening line names the customer who can introduce, else the mention;
+    `hook` (e.g. a recent win) goes first.
     """
-    total = sum(n for _, n in work)
-    rank = {w: i for i, (w, n) in enumerate(work) if n >= MIN_WORK_SHARE * total}
-    found = []
-    for rule in RULES:
-        pool = customers
-        if rule == "same_work":
-            pool = sorted(
-                (c for c in customers if any(w in rank for w in c.work)),
-                key=lambda c: min(rank[w] for w in c.work if w in rank),
-            )
-        for c in pool:
-            evidence, kind = None, None
-            if rule == "head_to_head":
-                evidence = head_to_head(firm, c, tenders, account) if c.ted_firms else None
-                if not evidence:
-                    continue
-            elif rule == "customer_client":
-                if group not in c.clients:
-                    continue
-            else:
-                top = min((w for w in c.work if w in rank), key=rank.get)
-                kind = (top, work[rank[top]][1], total)
-            found.append(
-                {
-                    "rule": rule,
-                    "customer": c.name,
-                    "tag": TAG[rule].format(c=c.name),
-                    "story": c.story,
-                    "fact": fact(rule, c, lead, evidence, kind),
-                    "url": evidence["url"] if evidence else c.story,
-                    "opener": opener(rule, c, lead, evidence, hook),
-                }
-            )
-    intro = next(
-        (
-            {"person": i.person, "role": i.role, "source": i.source}
-            for i in investors
-            if i.group == group
-        ),
-        None,
+    found = mentions(firm, work, tenders, account, customers)
+    warm = intros(group, lead, customers, investors)
+    line = next((w["line"] for w in warm if w["line"]), None) or (
+        found[0]["line"] if found else None
     )
-    return {"reference": found[0] if found else None, "others": found[1:], "intro": intro}
+    opener = f"{hook} {line}" if hook and line else line
+    return {
+        "mention": found[0] if found else None,
+        "other_mentions": found[1:],
+        "intros": warm,
+        "opener": opener,
+    }
