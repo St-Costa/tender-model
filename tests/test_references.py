@@ -1,4 +1,4 @@
-"""Mentions and warm intros: rule order, evidence, thresholds, opening line."""
+"""Case studies and introductions: rule order, evidence, thresholds, opening line."""
 
 from tender_model.references import Customer, Investor, match
 
@@ -46,9 +46,9 @@ def run(firm="acme", group="acme", work=(("Buildings", 10),), tenders=(), **kw):
 def test_direct_competitor_beats_same_work():
     t = [tender("1-2025#LOT-1", ["acme", "rover sa"], "other")]
     out = run(work=(("Roads, rail, pipelines", 9),), tenders=t)
-    assert out["mention"]["rule"] == "head_to_head"
-    assert [m["rule"] for m in out["other_mentions"]] == ["same_work"]
-    assert out["mention"]["url"].endswith("/1-2025")
+    assert out["case_study"]["rule"] == "head_to_head"
+    assert [m["rule"] for m in out["other_case_studies"]] == ["same_work"]
+    assert out["case_study"]["url"].endswith("/1-2025")
 
 
 def test_direct_competitor_uses_latest_shared_tender_and_says_who_won():
@@ -58,8 +58,8 @@ def test_direct_competitor_uses_latest_shared_tender_and_says_who_won():
         tender("3-2026", ["acme", "other"], "acme", decided="2026-01-01"),
     ]
     out = run(tenders=t)
-    assert out["mention"]["url"].endswith("/2-2025")
-    assert "they won" in out["mention"]["fact"]
+    assert out["case_study"]["url"].endswith("/2-2025")
+    assert "they won" in out["case_study"]["fact"]
     assert out["opener"].startswith("You won Trafikverket's tender (Apr 2025) against Rover")
 
 
@@ -67,23 +67,23 @@ def test_customer_entity_counts_through_its_account():
     # A customer entity rolled up into another account is matched by that account.
     t = [tender("1-2025", ["acme", "rover group"], "acme")]
     out = run(tenders=t, account=lambda f: "rover group" if f == "rover sa" else f)
-    assert out["mention"]["rule"] == "head_to_head"
+    assert out["case_study"]["rule"] == "head_to_head"
 
 
 def test_same_work_follows_the_leads_order_not_the_customers():
     work = (("General construction", 20), ("Buildings", 15), ("Roads, rail, pipelines", 12))
-    m = run(work=work)["mention"]
+    m = run(work=work)["case_study"]
     assert m["customer"] == "H2"
     assert m["fact"].startswith("15 of their 47 tenders are buildings")
 
 
 def test_same_work_needs_a_quarter_of_the_tenders():
-    assert run(work=(("General construction", 20), ("Buildings", 3)))["mention"] is None
+    assert run(work=(("General construction", 20), ("Buildings", 3)))["case_study"] is None
 
 
 def test_no_match_gives_nothing():
     out = run(work=(("Installation", 10),))
-    assert out == {"mention": None, "other_mentions": [], "intros": [], "opener": None}
+    assert out == {"case_study": None, "other_case_studies": [], "intros": [], "opener": None}
 
 
 def test_customer_and_investor_intros_by_group():
@@ -93,12 +93,15 @@ def test_customer_and_investor_intros_by_group():
         ("customer", "Spentab"),
         ("investor", "A Person"),
     ]
-    assert out["mention"] is None
+    assert out["case_study"] is None
+    assert out["intros"][0]["why"].startswith("Acme is a client of Spentab")
+    assert out["intros"][0]["why"].endswith("Ask Spentab to introduce you.")
+    assert "works at Acme" in out["intros"][1]["why"]
 
 
 def test_opening_line_prefers_the_customer_who_can_introduce():
     out = run("peab sverige", "peab", (("Buildings", 10),))
-    assert out["mention"]["customer"] == "H2"
+    assert out["case_study"]["customer"] == "H2"
     assert out["opener"].startswith(
         "Spentab, who builds sports grounds for contractors such as Acme"
     )

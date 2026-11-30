@@ -278,7 +278,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -286,7 +286,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Trafikverket Myndighet contract announced 25 Sep. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -538,7 +538,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -546,7 +546,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Fastighets- och gatukontoret (FGK) contract announced 28 Sep. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -787,7 +787,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -795,7 +795,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Fastighetskontoret contract announced 30 Sep. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -1078,7 +1078,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -1086,7 +1086,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Östersunds kommun contract announced 17 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -1363,7 +1363,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -1371,7 +1371,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Västra Götalandsregionen contract announced 23 Oct. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -1617,8 +1617,8 @@
           }
         ]
       },
-      "mention": null,
-      "other_mentions": [],
+      "case_study": null,
+      "other_case_studies": [],
       "intros": [],
       "opener": null
     },
@@ -1901,7 +1901,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -1909,12 +1909,12 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Spentab works for contractors such as Skanska (its customer story).",
+          "why": "Skanska is a client of Spentab: Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Skanska (its customer story). Ask Spentab to introduce you.",
           "url": "https://www.brickanta.com/customers/spentab",
           "line": "Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as Skanska, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
         }
@@ -2194,8 +2194,8 @@
           }
         ]
       },
-      "mention": null,
-      "other_mentions": [],
+      "case_study": null,
+      "other_case_studies": [],
       "intros": [],
       "opener": null
     },
@@ -2447,7 +2447,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -2455,7 +2455,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Trafikverket Myndighet contract announced 28 Oct. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -2732,7 +2732,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "head_to_head",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -2740,7 +2740,7 @@
         "url": "https://ted.europa.eu/en/notice/-/detail/401638-2025",
         "line": "You and Rover bid for the same Trafikverket Myndighet tender (Apr 2025); Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [
+      "other_case_studies": [
         {
           "rule": "same_work",
           "customer": "Rover",
@@ -2762,14 +2762,14 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Spentab works for contractors such as Peab (its customer story).",
+          "why": "Peab is a client of Spentab: Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Peab (its customer story). Ask Spentab to introduce you.",
           "url": "https://www.brickanta.com/customers/spentab",
           "line": "Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as Peab, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
         },
         {
           "kind": "investor",
           "via": "Tobias Hedlund",
-          "why": "Brickanta investor; Hitachi factory project PM and Peab.",
+          "why": "Tobias Hedlund invested in Brickanta and works at Peab: the seed announcement lists them as 'Hitachi factory project PM and Peab'. Ask Tobias Hedlund to introduce you inside Peab.",
           "url": "https://www.brickanta.com/blog-posts/brickanta-seed-announcement",
           "line": null
         }
@@ -3042,7 +3042,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -3050,7 +3050,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -3327,7 +3327,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -3335,7 +3335,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Räddningstjänsten Mälardalen contract announced 9 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -3618,7 +3618,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -3626,7 +3626,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [
+      "other_case_studies": [
         {
           "rule": "same_work",
           "customer": "H2",
@@ -3640,7 +3640,7 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Spentab works for contractors such as NCC (its customer story).",
+          "why": "NCC is a client of Spentab: Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as NCC (its customer story). Ask Spentab to introduce you.",
           "url": "https://www.brickanta.com/customers/spentab",
           "line": "Spentab, who builds football pitches, schoolyards and sports grounds for contractors such as NCC, uses Brickanta to read every tender as it lands, write a bid/no-bid report and check the contract before signing."
         }
@@ -3932,7 +3932,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -3940,7 +3940,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Stadsmiljöförvaltningen contract announced 16 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -4223,7 +4223,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -4231,7 +4231,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Trafikverket Myndighet contract announced 12 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -4496,7 +4496,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -4504,7 +4504,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Kungsbacka kommun contract announced 12 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -4780,7 +4780,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -4788,7 +4788,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -5040,7 +5040,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -5048,7 +5048,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Skellefteå kommun contract announced 13 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -5331,7 +5331,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -5339,7 +5339,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Kopparstaden AB contract announced 16 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -5615,7 +5615,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "head_to_head",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -5623,7 +5623,7 @@
         "url": "https://ted.europa.eu/en/notice/-/detail/401638-2025",
         "line": "You won Trafikverket Myndighet's tender (Apr 2025) against Rover; Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "You won Trafikverket Myndighet's tender (Apr 2025) against Rover; Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -5899,7 +5899,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "head_to_head",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -5907,7 +5907,7 @@
         "url": "https://ted.europa.eu/en/notice/-/detail/589468-2024",
         "line": "You and Rover bid for the same Trafikverket Myndighet tender (Aug 2024); Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [
+      "other_case_studies": [
         {
           "rule": "same_work",
           "customer": "H2",
@@ -6192,7 +6192,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -6200,7 +6200,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -6476,7 +6476,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -6484,7 +6484,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -6760,7 +6760,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -6768,7 +6768,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -7044,7 +7044,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -7052,7 +7052,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -7303,7 +7303,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "head_to_head",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -7311,7 +7311,7 @@
         "url": "https://ted.europa.eu/en/notice/-/detail/589468-2024",
         "line": "You won Trafikverket Myndighet's tender (Aug 2024) against Rover; Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [
+      "other_case_studies": [
         {
           "rule": "same_work",
           "customer": "Rover",
@@ -7596,7 +7596,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -7604,7 +7604,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -7849,7 +7849,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -7857,7 +7857,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -8097,7 +8097,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -8105,7 +8105,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -8350,7 +8350,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -8358,7 +8358,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [
+      "other_case_studies": [
         {
           "rule": "same_work",
           "customer": "H2",
@@ -8607,7 +8607,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -8615,7 +8615,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -8885,8 +8885,8 @@
           }
         ]
       },
-      "mention": null,
-      "other_mentions": [],
+      "case_study": null,
+      "other_case_studies": [],
       "intros": [],
       "opener": null
     },
@@ -9131,7 +9131,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -9139,7 +9139,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -9384,7 +9384,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -9392,7 +9392,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -9668,8 +9668,8 @@
           }
         ]
       },
-      "mention": null,
-      "other_mentions": [],
+      "case_study": null,
+      "other_case_studies": [],
       "intros": [],
       "opener": null
     },
@@ -9952,7 +9952,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -9960,7 +9960,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Congratulations on the Fortifikationsverket contract announced 6 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -10205,7 +10205,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -10213,7 +10213,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -10453,7 +10453,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -10461,7 +10461,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -10701,7 +10701,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
@@ -10709,7 +10709,7 @@
         "url": "https://www.brickanta.com/customers/rover",
         "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
@@ -10949,7 +10949,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -10957,7 +10957,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -11227,7 +11227,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -11235,7 +11235,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     },
@@ -11517,7 +11517,7 @@
           }
         ]
       },
-      "mention": {
+      "case_study": {
         "rule": "same_work",
         "customer": "H2",
         "story": "https://www.brickanta.com/customers/h2",
@@ -11525,7 +11525,7 @@
         "url": "https://www.brickanta.com/customers/h2",
         "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
       },
-      "other_mentions": [],
+      "other_case_studies": [],
       "intros": [],
       "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
     }
@@ -11544,12 +11544,12 @@
     },
     "shown": 42,
     "references": {
-      "mention": {
+      "case_study": {
         "same_work": 34,
         "none": 4,
         "head_to_head": 4
       },
-      "warm_intro": 3
+      "intro": 3
     }
   }
 }

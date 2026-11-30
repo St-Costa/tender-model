@@ -681,24 +681,24 @@ def lots_note(k: int) -> str:
 
 def ref_counts(funnel: dict) -> str:
     n = funnel.get("references", {})
-    m = n.get("mention", {})
+    m = n.get("case_study", {})
     return (
-        f"{m.get('head_to_head', 0)} mention a direct competitor · "
+        f"{m.get('head_to_head', 0)} case study of a direct competitor · "
         f"{m.get('same_work', 0)} the same type of work · {m.get('none', 0)} none · "
-        f"{n.get('warm_intro', 0)} with a warm intro"
+        f"{n.get('intro', 0)} with an intro"
     )
 
 
 def ref_tag(c: dict) -> str:
-    tags = [f"mention {c['mention']['customer']}"] if c.get("mention") else []
-    tags += [f"warm intro: {w['via']}" for w in c.get("intros", [])]
+    tags = [f"case study: {c['case_study']['customer']}"] if c.get("case_study") else []
+    tags += [f"intro via {w['via']}" for w in c.get("intros", [])]
     return "".join(f'<span class="ref-tag">{e(t)}</span>' for t in tags)
 
 
 def ref_block(c: dict) -> str:
-    """Who to mention, who can introduce, and the opening line."""
-    m, warm = c.get("mention"), c.get("intros", [])
-    if not m and not warm:
+    """The customer story to send, who can introduce, and the opening line."""
+    m, intro = c.get("case_study"), c.get("intros", [])
+    if not m and not intro:
         return ""
     out = '<div class="ang ref">'
     if m:
@@ -706,12 +706,12 @@ def ref_block(c: dict) -> str:
         if m["url"] != m["story"]:  # the TED notice behind a direct competitor
             fact = f'<a href="{e(m["url"])}">{fact}</a>'
         out += (
-            f'<b class="angle-title">Mention: <a href="{e(m["story"])}">{e(m["customer"])}</a>'
+            f'<b class="angle-title">Case study: <a href="{e(m["story"])}">{e(m["customer"])}</a>'
             f'</b><span class="fact">{fact}</span>'
         )
-    for w in warm:
+    for w in intro:
         out += (
-            f'<b class="angle-title intro">Warm intro: <a href="{e(w["url"])}">{e(w["via"])}</a>'
+            f'<b class="angle-title intro">Intro via: <a href="{e(w["url"])}">{e(w["via"])}</a>'
             f'</b><span class="fact">{e(w["why"])}</span>'
         )
     if c.get("opener"):
@@ -720,12 +720,12 @@ def ref_block(c: dict) -> str:
 
 
 def direct_refs(leads: list[dict]) -> str:
-    """Every lead on the list with a warm intro or a customer among its direct competitors."""
+    """Every lead on the list with an intro or a customer among its direct competitors."""
 
     def strength(c: dict) -> int:
         if c.get("intros"):
             return 0
-        return 1 if c.get("mention") and c["mention"]["rule"] == "head_to_head" else 2
+        return 1 if c.get("case_study") and c["case_study"]["rule"] == "head_to_head" else 2
 
     rows = sorted((c for c in leads if strength(c) < 2), key=strength)
     if not rows:
@@ -733,15 +733,15 @@ def direct_refs(leads: list[dict]) -> str:
     body = "".join(
         f'<tr class="row {c["class"]}"><td class="lead">{e(c["name"])}'
         f'<span class="badge {c["class"]}">{CLASS_LABEL[c["class"]]}</span>{ref_tag(c)}</td>'
-        f'<td data-label="Mention and warm intro" class="angle">{ref_block(c)}</td></tr>'
+        f'<td data-label="Case study and intro" class="angle">{ref_block(c)}</td></tr>'
         for c in rows
     )
     return (
-        '<h3 id="references">Warm intros and direct competitors</h3>'
+        '<h3 id="references">Introductions and direct competitors</h3>'
         '<p class="keynote">Every lead on the full list that someone close to Brickanta can'
         " introduce, or that bid against a Brickanta customer.</p>"
         '<table class="leads refs"><colgroup><col class="c-lead"><col></colgroup>'
-        "<thead><tr><th>Lead</th><th>Mention, warm intro and opening line</th></tr></thead>"
+        "<thead><tr><th>Lead</th><th>Case study, intro and opening line</th></tr></thead>"
         f"<tbody>{body}</tbody></table>"
     )
 
@@ -1265,9 +1265,10 @@ def main() -> None:
 <p class="keynote"><b>Lost bid cost:</b> industry rate {
         bid_cost_range(calls["market"])
     } of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
-<p class="keynote"><b>Mention:</b> a Brickanta customer to name on the call: a direct competitor
-(bid for the same tender), else the same type of work (25%+ of their tenders).
-<b>Warm intro:</b> a customer that works for them, or a Brickanta investor who works there.
+<p class="keynote"><b>Case study:</b> the Brickanta customer story to send: a direct competitor
+(bid for the same tender), else a customer doing the same type of work (25%+ of their tenders).
+<b>Intro via:</b> someone who can introduce you: a Brickanta customer they are a client of, or a
+Brickanta investor who works there.
 Full list: {ref_counts(calls["funnel"])}</p>
 <p class="keynote"><b>Scored on quality:</b> awarded for quality (method, organisation…) instead of lowest price</p>
 </section>

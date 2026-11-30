@@ -1,17 +1,17 @@
-"""Mentions and warm intros: who to name on a call to each lead, and who can introduce.
+"""Case studies and introductions: the customer story to send each lead, and who can introduce.
 
 Construction software is sold on proof from a peer and on introductions.
 Each lead gets two things, kept apart because they do different jobs:
 
-- mention: the Brickanta customer to name on the call, a peer that already
-  uses Brickanta. The first rule that matches:
+- case study: the Brickanta customer whose story to send or name on the call,
+  a peer that already uses Brickanta. The first rule that matches:
   - head_to_head: the lead bid for the same public tender as the customer
     (TED lists every bidder in Sweden): a direct competitor uses it;
   - same_work: the type of work (CPV) the customer does is, among those the
     lead does, the one with the most tenders, and at least MIN_WORK_SHARE
     of them.
-- warm intros: people or firms with a working relationship to the lead, who
-  can introduce Brickanta:
+- intros: people or firms with a working relationship to the lead, who can
+  introduce Brickanta:
   - customer: a customer whose own story names the lead among the
     contractors it works for;
   - investor: a Brickanta investor who works at the lead.
@@ -31,8 +31,8 @@ SEED = "https://www.brickanta.com/blog-posts/brickanta-seed-announcement"
 TED_NOTICE = "https://ted.europa.eu/en/notice/-/detail/"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
-# Mention rules in order of strength; the first that matches is the lead's mention.
-MENTION_RULES = ("head_to_head", "same_work")
+# Case-study rules in order of strength; the first that matches is the lead's case study.
+CASE_STUDY_RULES = ("head_to_head", "same_work")
 # same_work needs that type of work in at least this share of the lead's tenders:
 # below it the lead mostly does something else and the peer is not a peer.
 MIN_WORK_SHARE = 0.25
@@ -116,7 +116,7 @@ def head_to_head(firm: str, customer: Customer, tenders: list[dict], account) ->
     }
 
 
-def mentions(
+def case_studies(
     firm: str, work: list[tuple[str, int]], tenders: list[dict], account, customers
 ) -> list[dict]:
     """Every customer the lead could be told about, strongest first."""
@@ -170,7 +170,9 @@ def intros(group: str, lead: str, customers, investors) -> list[dict]:
         {
             "kind": "customer",
             "via": c.name,
-            "why": f"{c.name} works for contractors such as {lead} (its customer story).",
+            "why": f"{lead} is a client of {c.name}: {c.name}, a Brickanta customer, {c.does}"
+            f" for contractors such as {lead} (its customer story). Ask {c.name} to introduce"
+            " you.",
             "url": c.story,
             "line": f"{c.name}, who {c.does} for contractors such as {lead},"
             f" uses Brickanta {c.uses}.",
@@ -182,7 +184,9 @@ def intros(group: str, lead: str, customers, investors) -> list[dict]:
         {
             "kind": "investor",
             "via": i.person,
-            "why": f"Brickanta investor; {i.role}.",
+            "why": f"{i.person} invested in Brickanta and works at {lead}: the seed"
+            f" announcement lists them as '{i.role}'. Ask {i.person} to introduce you"
+            f" inside {lead}.",
             "url": i.source,
             "line": None,
         }
@@ -203,22 +207,22 @@ def match(
     customers: tuple[Customer, ...] = CUSTOMERS,
     investors: tuple[Investor, ...] = INVESTORS,
 ) -> dict:
-    """Mention, warm intros and an opening line for one lead.
+    """Case study, intros and an opening line for one lead.
 
     `firm` is the lead's account, `group` its group key, `lead` the short name
     used in sentences, `work` its (work type, bids) from most to fewest bids.
-    The opening line names the customer who can introduce, else the mention;
+    The opening line names the customer who can introduce, else the case study;
     `hook` (e.g. a recent win) goes first.
     """
-    found = mentions(firm, work, tenders, account, customers)
-    warm = intros(group, lead, customers, investors)
-    line = next((w["line"] for w in warm if w["line"]), None) or (
+    found = case_studies(firm, work, tenders, account, customers)
+    intro = intros(group, lead, customers, investors)
+    line = next((w["line"] for w in intro if w["line"]), None) or (
         found[0]["line"] if found else None
     )
     opener = f"{hook} {line}" if hook and line else line
     return {
-        "mention": found[0] if found else None,
-        "other_mentions": found[1:],
-        "intros": warm,
+        "case_study": found[0] if found else None,
+        "other_case_studies": found[1:],
+        "intros": intro,
         "opener": opener,
     }
