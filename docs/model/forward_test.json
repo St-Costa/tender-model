@@ -1,9 +1,9 @@
 {
   "spec": "docs/model/preregistration.md (Test 2)",
   "freeze_date": "2026-11-23",
-  "scored_on": "2026-11-23",
-  "new_award_notices": 0,
-  "test_tenders": 0,
+  "scored_on": "2026-11-30",
+  "new_award_notices": 20,
+  "test_tenders": 6,
   "first_reading_at": 150,
   "decision_at": 300,
   "frozen": {
@@ -16,5 +16,5 @@
     },
     "B_temperature": 3.648950180781612
   },
-  "status": "waiting: 0 of 150 tenders for a first reading"
+  "status": "waiting: 6 of 150 tenders for a first reading"
 }

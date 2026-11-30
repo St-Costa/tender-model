@@ -1,8 +1,8 @@
 {
   "week": {
-    "from": "2026-11-16",
-    "to": "2026-11-23",
-    "tenders": 33
+    "from": "2026-11-23",
+    "to": "2026-11-30",
+    "tenders": 48
   },
   "status_date": "2026-11-23",
   "market": {
@@ -98,15 +98,15 @@
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
-        "published": "2026-11-18",
-        "deadline": null,
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
         "chance": 0.306162422308131,
         "buyer_bids": 29,
         "buyer_wins": 10,
         "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 15,
-        "expected_bidders": 3.7,
+        "work_region_bids": 10,
+        "expected_bidders": 4.5,
         "crowded": false,
         "their_rate": 0.3448275862068966,
         "avg_rate": 0.3043368633383762,
@@ -383,15 +383,15 @@
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
-        "published": "2026-11-18",
-        "deadline": null,
-        "chance": 0.306162422308131,
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
+        "chance": 0.15536406530386465,
         "buyer_bids": 25,
         "buyer_wins": 5,
         "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 10,
-        "expected_bidders": 3.7,
+        "work_region_bids": 3,
+        "expected_bidders": 4.5,
         "crowded": false,
         "their_rate": 0.30434782608695654,
         "avg_rate": 0.3043368633383762,
@@ -846,6 +846,582 @@
       "intro": null
     },
     {
+      "firm": "bygg dialog",
+      "name": "Bygg Dialog AB",
+      "slug": "bygg-dialog-ab",
+      "org_id": "556705-6097",
+      "class": "hot",
+      "urgency_days": 15,
+      "angles": [
+        {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract, announced 17 Nov.",
+          "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~7 bids expected with win rate 18%.",
+          "offer": "Offer a contract check before signing, to protect margins."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 10 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "fact": "26 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
+        }
+      ],
+      "bids": 74,
+      "per_year": 25.55345316934721,
+      "lost": 52,
+      "loss_rate": 0.7027027027027027,
+      "lost_per_year": 17.95648060548723,
+      "recent": {
+        "bids": 30,
+        "wins": 10,
+        "rate": 0.3333333333333333
+      },
+      "last_win": {
+        "buyer": "Östersunds kommun",
+        "date": "2026-11-17",
+        "date_text": "17 Nov",
+        "days_ago": 6,
+        "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026"
+      },
+      "quality_share": 0.7432432432432432,
+      "earlier": {
+        "bids": 44,
+        "wins": 12,
+        "rate": 0.2727272727272727
+      },
+      "few": {
+        "wins": 17,
+        "bids": 46,
+        "rate": 0.3695652173913043
+      },
+      "crowded": {
+        "wins": 5,
+        "bids": 28,
+        "rate": 0.17857142857142858
+      },
+      "lost_cost": {
+        "lost": 52,
+        "median_contract_msek": 180.0,
+        "low_msek": 37.44,
+        "high_msek": 93.6,
+        "value_won_msek": 4400.0,
+        "share_low": 0.008509090909090909,
+        "share_high": 0.021272727272727273
+      },
+      "now": {
+        "buyer": "Mölndals stad",
+        "url": "https://ted.europa.eu/en/notice/-/detail/823299-2026",
+        "published": "2026-11-26",
+        "deadline": "2026-12-08",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.0588235294117647,
+        "work_region_bids": 10,
+        "expected_bidders": 6.7,
+        "crowded": true,
+        "their_rate": 0.17857142857142858,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "Skanska group",
+          "times": 13,
+          "chance": 0.1919535734253524
+        }
+      },
+      "record": {
+        "firm": "bygg dialog",
+        "name": "Bygg Dialog AB",
+        "org_id": "556705-6097",
+        "segment": "regional / mid-size",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "bygg-dialog-ab",
+        "bids": 74,
+        "wins": 22,
+        "expected_wins": 16.7,
+        "bands": {
+          "2-3": {
+            "bids": 18,
+            "wins": 13,
+            "expected": 7.0
+          },
+          "4-5": {
+            "bids": 28,
+            "wins": 4,
+            "expected": 6.1
+          },
+          "6-9": {
+            "bids": 25,
+            "wins": 4,
+            "expected": 3.3
+          },
+          "10+": {
+            "bids": 3,
+            "wins": 1,
+            "expected": 0.2
+          }
+        },
+        "long_shots": {
+          "bids": 28,
+          "wins": 5,
+          "expected_wins": 3.6,
+          "with_value": 28
+        },
+        "expected_loss_sek": {
+          "optimistic": 932121,
+          "base": 49168111,
+          "conservative": 255471328
+        },
+        "top_buyers": [
+          {
+            "buyer": "Arvika Fastighets AB",
+            "bids": 5,
+            "wins": 0
+          },
+          {
+            "buyer": "Akademiska Hus Aktiebolag",
+            "bids": 5,
+            "wins": 1
+          },
+          {
+            "buyer": "Locum AB",
+            "bids": 4,
+            "wins": 1
+          }
+        ],
+        "competitors": [
+          {
+            "name": "NCC group",
+            "times": 39
+          },
+          {
+            "name": "Skanska group",
+            "times": 36
+          },
+          {
+            "name": "Peab group",
+            "times": 33
+          },
+          {
+            "name": "Byggpartner i Dalarna AB",
+            "times": 23
+          },
+          {
+            "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
+            "times": 12
+          }
+        ],
+        "work": [
+          {
+            "work": "General construction",
+            "bids": 26,
+            "wins": 11
+          },
+          {
+            "work": "Buildings",
+            "bids": 26,
+            "wins": 3
+          },
+          {
+            "work": "Roofing, special trades",
+            "bids": 8,
+            "wins": 2
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "Skanska group",
+            "times": 13
+          },
+          {
+            "name": "NCC group",
+            "times": 7
+          },
+          {
+            "name": "T3 Hus 2 AB",
+            "times": 5
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-10-14",
+            "buyer": "Östersunds kommun",
+            "bidders": 3,
+            "lots": 1,
+            "won": true,
+            "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026"
+          },
+          {
+            "date": "2026-09-29",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 8,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
+          },
+          {
+            "date": "2026-06-25",
+            "buyer": "Åtvidabergs Vatten AB",
+            "bidders": 2,
+            "lots": 1,
+            "won": true,
+            "url": "https://ted.europa.eu/en/notice/-/detail/596616-2026"
+          },
+          {
+            "date": "2026-06-23",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 5,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/676657-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "726845-2026",
+            "lot": null,
+            "date": "2026-09-29",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 8,
+            "value_sek": 350000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
+          },
+          {
+            "id": "442778-2026",
+            "lot": null,
+            "date": "2026-06-03",
+            "buyer": "Falköpings kommun",
+            "bidders": 7,
+            "value_sek": 275000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/442778-2026"
+          },
+          {
+            "id": "417861-2026",
+            "lot": null,
+            "date": "2026-06-02",
+            "buyer": "Hagfors kommun",
+            "bidders": 7,
+            "value_sek": 250000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/417861-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "H2",
+        "tag": "like H2",
+        "story": "https://www.brickanta.com/customers/h2",
+        "fact": "26 of their 60 tenders are buildings, the work H2 does.",
+        "url": "https://www.brickanta.com/customers/h2",
+        "opener": "Congratulations on the Östersunds kommun contract announced 17 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+      },
+      "others": [],
+      "intro": null
+    },
+    {
+      "firm": "brixly",
+      "name": "Brixly",
+      "slug": "brixly",
+      "org_id": "556351-9163",
+      "class": "hot",
+      "urgency_days": 15,
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~7 bids expected with win rate 7%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract, announced 23 Oct.",
+          "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026",
+          "offer": "Offer subcontract packages drafted from the tender documents."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~10 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        }
+      ],
+      "bids": 34,
+      "per_year": 11.74077578051088,
+      "lost": 29,
+      "loss_rate": 0.8529411764705882,
+      "lost_per_year": 10.01419110690634,
+      "recent": {
+        "bids": 19,
+        "wins": 4,
+        "rate": 0.21052631578947367
+      },
+      "last_win": {
+        "buyer": "Västra Götalandsregionen",
+        "date": "2026-10-23",
+        "date_text": "23 Oct",
+        "days_ago": 31,
+        "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026"
+      },
+      "quality_share": 0.38235294117647056,
+      "earlier": {
+        "bids": 15,
+        "wins": 1,
+        "rate": 0.06666666666666667
+      },
+      "few": {
+        "wins": 4,
+        "bids": 20,
+        "rate": 0.2
+      },
+      "crowded": {
+        "wins": 1,
+        "bids": 14,
+        "rate": 0.07142857142857142
+      },
+      "lost_cost": {
+        "lost": 29,
+        "median_contract_msek": 65.0,
+        "low_msek": 7.54,
+        "high_msek": 18.85,
+        "value_won_msek": 247.008785,
+        "share_low": 0.030525230104670165,
+        "share_high": 0.07631307526167543
+      },
+      "now": {
+        "buyer": "Mölndals stad",
+        "url": "https://ted.europa.eu/en/notice/-/detail/823299-2026",
+        "published": "2026-11-26",
+        "deadline": "2026-12-08",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.0588235294117647,
+        "work_region_bids": 13,
+        "expected_bidders": 6.7,
+        "crowded": true,
+        "their_rate": 0.07142857142857142,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "Peab group",
+          "times": 4,
+          "chance": 0.20102727878904003
+        }
+      },
+      "record": {
+        "firm": "brixly",
+        "name": "Brixly",
+        "org_id": "556351-9163",
+        "segment": "regional / mid-size",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "brixly",
+        "bids": 34,
+        "wins": 5,
+        "expected_wins": 7.3,
+        "bands": {
+          "2-3": {
+            "bids": 5,
+            "wins": 3,
+            "expected": 2.0
+          },
+          "4-5": {
+            "bids": 15,
+            "wins": 1,
+            "expected": 3.4
+          },
+          "6-9": {
+            "bids": 12,
+            "wins": 1,
+            "expected": 1.7
+          },
+          "10+": {
+            "bids": 2,
+            "wins": 0,
+            "expected": 0.1
+          }
+        },
+        "long_shots": {
+          "bids": 14,
+          "wins": 1,
+          "expected_wins": 1.9,
+          "with_value": 13
+        },
+        "expected_loss_sek": {
+          "optimistic": 586667,
+          "base": 3698455,
+          "conservative": 20102495
+        },
+        "top_buyers": [
+          {
+            "buyer": "Uddevalla kommun",
+            "bids": 3,
+            "wins": 0
+          },
+          {
+            "buyer": "Tjörns Bostads AB",
+            "bids": 2,
+            "wins": 0
+          },
+          {
+            "buyer": "Aktiebolaget Skövdebostäder",
+            "bids": 2,
+            "wins": 0
+          }
+        ],
+        "competitors": [
+          {
+            "name": "Rune Adielsson Byggnads Aktiebolag",
+            "times": 16
+          },
+          {
+            "name": "Peab group",
+            "times": 14
+          },
+          {
+            "name": "Hansson och Söner Entreprenad AB",
+            "times": 8
+          },
+          {
+            "name": "Skanska group",
+            "times": 8
+          },
+          {
+            "name": "Floden Byggnads AB",
+            "times": 7
+          }
+        ],
+        "work": [
+          {
+            "work": "Buildings",
+            "bids": 18,
+            "wins": 3
+          },
+          {
+            "work": "General construction",
+            "bids": 11,
+            "wins": 2
+          },
+          {
+            "work": "Finishing",
+            "bids": 2,
+            "wins": 0
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "Peab group",
+            "times": 4
+          },
+          {
+            "name": "GBJ Bygg Väst AB",
+            "times": 3
+          },
+          {
+            "name": "Hansson och Söner Entreprenad AB",
+            "times": 2
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-10-09",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/753193-2026"
+          },
+          {
+            "date": "2026-09-22",
+            "buyer": "Kungsbacka kommun",
+            "bidders": 5,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
+          },
+          {
+            "date": "2026-09-08",
+            "buyer": "Västra Götalandsregionen",
+            "bidders": 2,
+            "lots": 1,
+            "won": true,
+            "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026"
+          },
+          {
+            "date": "2026-06-30",
+            "buyer": "Jönköping Energi AB",
+            "bidders": 4,
+            "lots": 1,
+            "won": true,
+            "url": "https://ted.europa.eu/en/notice/-/detail/575623-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "438535-2026",
+            "lot": null,
+            "date": "2026-06-05",
+            "buyer": "Mölndals stad",
+            "bidders": 8,
+            "value_sek": 76000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
+          },
+          {
+            "id": "442778-2026",
+            "lot": null,
+            "date": "2026-06-03",
+            "buyer": "Falköpings kommun",
+            "bidders": 7,
+            "value_sek": 275000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/442778-2026"
+          },
+          {
+            "id": "360331-2026",
+            "lot": null,
+            "date": "2026-03-31",
+            "buyer": "Uddevalla kommun",
+            "bidders": 8,
+            "value_sek": 62000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/360331-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "H2",
+        "tag": "like H2",
+        "story": "https://www.brickanta.com/customers/h2",
+        "fact": "18 of their 31 tenders are buildings, the work H2 does.",
+        "url": "https://www.brickanta.com/customers/h2",
+        "opener": "Congratulations on the Västra Götalandsregionen contract announced 23 Oct. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+      },
+      "others": [],
+      "intro": null
+    },
+    {
       "firm": "linjemontage i grästorp",
       "name": "Linjemontage i Grästorp AB",
       "slug": "linjemontage-i-grastorp-ab",
@@ -1097,12 +1673,12 @@
       "slug": "skanska-group",
       "org_id": "556033-9086",
       "class": "hot",
-      "urgency_days": 21,
+      "urgency_days": 27,
       "angles": [
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 2/8 bids won.",
+          "fact": "For this buyer: 10/43 bids won.",
           "offer": "Offer to check the new bid against this buyer's past requirements."
         },
         {
@@ -1168,16 +1744,16 @@
         "share_high": 0.019398496240601505
       },
       "now": {
-        "buyer": "Specialfastigheter Sverige AB",
-        "url": "https://ted.europa.eu/en/notice/-/detail/792838-2026",
-        "published": "2026-11-16",
-        "deadline": "2026-12-14",
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/827772-2026",
+        "published": "2026-11-27",
+        "deadline": "2027-01-11",
         "chance": 0.306162422308131,
-        "buyer_bids": 8,
-        "buyer_wins": 2,
-        "buyer_avg_bids": 1.9615384615384615,
-        "work_region_bids": 12,
-        "expected_bidders": 4.8,
+        "buyer_bids": 43,
+        "buyer_wins": 10,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 26,
+        "expected_bidders": 4.3,
         "crowded": false,
         "their_rate": 0.2922077922077922,
         "avg_rate": 0.3043368633383762,
@@ -1393,266 +1969,6 @@
       "intro": null
     },
     {
-      "firm": "brixly",
-      "name": "Brixly",
-      "slug": "brixly",
-      "org_id": "556351-9163",
-      "class": "hot",
-      "urgency_days": 29,
-      "angles": [
-        {
-          "key": "just_won",
-          "title": "Just won",
-          "fact": "Won a contract, announced 23 Oct.",
-          "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026",
-          "offer": "Offer subcontract packages drafted from the tender documents."
-        },
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "fact": "~10 lost bids a year.",
-          "offer": "Offer a qualification check (requirements vs their references) before pricing."
-        }
-      ],
-      "bids": 34,
-      "per_year": 11.74077578051088,
-      "lost": 29,
-      "loss_rate": 0.8529411764705882,
-      "lost_per_year": 10.01419110690634,
-      "recent": {
-        "bids": 19,
-        "wins": 4,
-        "rate": 0.21052631578947367
-      },
-      "last_win": {
-        "buyer": "Västra Götalandsregionen",
-        "date": "2026-10-23",
-        "date_text": "23 Oct",
-        "days_ago": 31,
-        "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026"
-      },
-      "quality_share": 0.38235294117647056,
-      "earlier": {
-        "bids": 15,
-        "wins": 1,
-        "rate": 0.06666666666666667
-      },
-      "few": {
-        "wins": 4,
-        "bids": 20,
-        "rate": 0.2
-      },
-      "crowded": {
-        "wins": 1,
-        "bids": 14,
-        "rate": 0.07142857142857142
-      },
-      "lost_cost": {
-        "lost": 29,
-        "median_contract_msek": 65.0,
-        "low_msek": 7.54,
-        "high_msek": 18.85,
-        "value_won_msek": 247.008785,
-        "share_low": 0.030525230104670165,
-        "share_high": 0.07631307526167543
-      },
-      "now": null,
-      "record": {
-        "firm": "brixly",
-        "name": "Brixly",
-        "org_id": "556351-9163",
-        "segment": "regional / mid-size",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "brixly",
-        "bids": 34,
-        "wins": 5,
-        "expected_wins": 7.3,
-        "bands": {
-          "2-3": {
-            "bids": 5,
-            "wins": 3,
-            "expected": 2.0
-          },
-          "4-5": {
-            "bids": 15,
-            "wins": 1,
-            "expected": 3.4
-          },
-          "6-9": {
-            "bids": 12,
-            "wins": 1,
-            "expected": 1.7
-          },
-          "10+": {
-            "bids": 2,
-            "wins": 0,
-            "expected": 0.1
-          }
-        },
-        "long_shots": {
-          "bids": 14,
-          "wins": 1,
-          "expected_wins": 1.9,
-          "with_value": 13
-        },
-        "expected_loss_sek": {
-          "optimistic": 586667,
-          "base": 3698455,
-          "conservative": 20102495
-        },
-        "top_buyers": [
-          {
-            "buyer": "Uddevalla kommun",
-            "bids": 3,
-            "wins": 0
-          },
-          {
-            "buyer": "Tjörns Bostads AB",
-            "bids": 2,
-            "wins": 0
-          },
-          {
-            "buyer": "Aktiebolaget Skövdebostäder",
-            "bids": 2,
-            "wins": 0
-          }
-        ],
-        "competitors": [
-          {
-            "name": "Rune Adielsson Byggnads Aktiebolag",
-            "times": 16
-          },
-          {
-            "name": "Peab group",
-            "times": 14
-          },
-          {
-            "name": "Hansson och Söner Entreprenad AB",
-            "times": 8
-          },
-          {
-            "name": "Skanska group",
-            "times": 8
-          },
-          {
-            "name": "Floden Byggnads AB",
-            "times": 7
-          }
-        ],
-        "work": [
-          {
-            "work": "Buildings",
-            "bids": 18,
-            "wins": 3
-          },
-          {
-            "work": "General construction",
-            "bids": 11,
-            "wins": 2
-          },
-          {
-            "work": "Finishing",
-            "bids": 2,
-            "wins": 0
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "Peab group",
-            "times": 4
-          },
-          {
-            "name": "GBJ Bygg Väst AB",
-            "times": 3
-          },
-          {
-            "name": "Hansson och Söner Entreprenad AB",
-            "times": 2
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-10-09",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 4,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/753193-2026"
-          },
-          {
-            "date": "2026-09-22",
-            "buyer": "Kungsbacka kommun",
-            "bidders": 5,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/788669-2026"
-          },
-          {
-            "date": "2026-09-08",
-            "buyer": "Västra Götalandsregionen",
-            "bidders": 2,
-            "lots": 1,
-            "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/734209-2026"
-          },
-          {
-            "date": "2026-06-30",
-            "buyer": "Jönköping Energi AB",
-            "bidders": 4,
-            "lots": 1,
-            "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/575623-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "438535-2026",
-            "lot": null,
-            "date": "2026-06-05",
-            "buyer": "Mölndals stad",
-            "bidders": 8,
-            "value_sek": 76000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/438535-2026"
-          },
-          {
-            "id": "442778-2026",
-            "lot": null,
-            "date": "2026-06-03",
-            "buyer": "Falköpings kommun",
-            "bidders": 7,
-            "value_sek": 275000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/442778-2026"
-          },
-          {
-            "id": "360331-2026",
-            "lot": null,
-            "date": "2026-03-31",
-            "buyer": "Uddevalla kommun",
-            "bidders": 8,
-            "value_sek": 62000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/360331-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "same_work",
-        "customer": "H2",
-        "tag": "like H2",
-        "story": "https://www.brickanta.com/customers/h2",
-        "fact": "18 of their 31 tenders are buildings, the work H2 does.",
-        "url": "https://www.brickanta.com/customers/h2",
-        "opener": "Congratulations on the Västra Götalandsregionen contract announced 23 Oct. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
-      },
-      "others": [],
-      "intro": null
-    },
-    {
       "firm": "sveab anläggning",
       "name": "SVEAB Anläggning AB",
       "slug": "sveab-anlaggning-ab",
@@ -1665,12 +1981,6 @@
           "title": "Long shot ahead",
           "fact": "~5 bids expected with win rate 25%.",
           "offer": "Offer a bid/no-bid report before they price it."
-        },
-        {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 0/3 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
         },
         {
           "key": "just_won",
@@ -1729,16 +2039,16 @@
         "share_high": 0.07795689449619585
       },
       "now": {
-        "buyer": "Telge Inköp AB",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812093-2026",
-        "published": "2026-11-23",
-        "deadline": "2027-01-12",
+        "buyer": "Swedavia AB",
+        "url": "https://ted.europa.eu/en/notice/-/detail/826223-2026",
+        "published": "2026-11-27",
+        "deadline": null,
         "chance": 0.20102727878904003,
         "buyer_bids": 3,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.75,
+        "buyer_wins": 1,
+        "buyer_avg_bids": 1.4615384615384615,
         "work_region_bids": 22,
-        "expected_bidders": 4.8,
+        "expected_bidders": 4.9,
         "crowded": false,
         "their_rate": 0.25,
         "avg_rate": 0.3043368633383762,
@@ -1951,6 +2261,12 @@
           "offer": "Offer subcontract packages drafted from the tender documents."
         },
         {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~4 bids expected with win rate 47%.",
+          "offer": "Offer a contract check before signing, to protect margins."
+        },
+        {
           "key": "busy_year",
           "title": "Busy year",
           "fact": "Won 6 contracts this year.",
@@ -1999,7 +2315,26 @@
         "share_low": 0.004913747035144399,
         "share_high": 0.012284367587860999
       },
-      "now": null,
+      "now": {
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
+        "chance": 0.15536406530386465,
+        "buyer_bids": 27,
+        "buyer_wins": 9,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 4,
+        "expected_bidders": 4.5,
+        "crowded": false,
+        "their_rate": 0.47368421052631576,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "BDX Rail AB",
+          "times": 2,
+          "chance": 0.15536406530386465
+        }
+      },
       "record": {
         "firm": "infranord",
         "name": "Infranord AB",
@@ -2204,12 +2539,6 @@
       "urgency_days": 36,
       "angles": [
         {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/10 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
-        },
-        {
           "key": "just_won",
           "title": "Just won",
           "fact": "Won a contract, announced 30 Oct.",
@@ -2272,23 +2601,23 @@
         "share_high": 0.031986307259073844
       },
       "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
         "chance": 0.306162422308131,
-        "buyer_bids": 10,
-        "buyer_wins": 1,
-        "buyer_avg_bids": 2.2444444444444445,
+        "buyer_bids": 120,
+        "buyer_wins": 39,
+        "buyer_avg_bids": 5.795121951219512,
         "work_region_bids": 10,
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.1076923076923077,
-        "avg_rate": 0.13161346742457367,
+        "expected_bidders": 4.5,
+        "crowded": false,
+        "their_rate": 0.27972027972027974,
+        "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Skanska group",
           "times": 33,
-          "chance": 0.20102727878904003
+          "chance": 0.15536406530386465
         }
       },
       "record": {
@@ -3090,23 +3419,17 @@
       "urgency_days": 46,
       "angles": [
         {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~6 bids expected with win rate 6%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
-        {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 0/5 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
-        },
-        {
           "key": "just_won",
           "title": "Just won",
           "fact": "Won a contract, announced 9 Nov.",
           "url": "https://ted.europa.eu/en/notice/-/detail/776281-2026",
           "offer": "Offer subcontract packages drafted from the tender documents."
+        },
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~4 bids expected with win rate 34%.",
+          "offer": "Offer a contract check before signing, to protect margins."
         },
         {
           "key": "busy_year",
@@ -3164,19 +3487,19 @@
         "share_high": 0.030568216325300167
       },
       "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
         "chance": 0.306162422308131,
-        "buyer_bids": 5,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 2.2444444444444445,
-        "work_region_bids": 13,
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.05970149253731343,
-        "avg_rate": 0.13161346742457367,
+        "buyer_bids": 63,
+        "buyer_wins": 26,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 21,
+        "expected_bidders": 4.5,
+        "crowded": false,
+        "their_rate": 0.34408602150537637,
+        "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Peab group",
           "times": 34,
@@ -3415,7 +3738,7 @@
         {
           "key": "good_odds",
           "title": "Good odds ahead",
-          "fact": "~5 bids expected with win rate 39%.",
+          "fact": "~4 bids expected with win rate 39%.",
           "offer": "Offer a contract check before signing, to protect margins."
         },
         {
@@ -3474,23 +3797,23 @@
         "share_high": 0.013268819517511235
       },
       "now": {
-        "buyer": "Telge Inköp AB",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812093-2026",
-        "published": "2026-11-23",
-        "deadline": "2027-01-12",
-        "chance": 0.20102727878904003,
-        "buyer_bids": 2,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.75,
-        "work_region_bids": 7,
-        "expected_bidders": 4.8,
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/831611-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-01-25",
+        "chance": 0.306162422308131,
+        "buyer_bids": 46,
+        "buyer_wins": 21,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 8,
+        "expected_bidders": 4.2,
         "crowded": false,
         "their_rate": 0.38636363636363635,
         "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Peab group",
           "times": 4,
-          "chance": 0.20102727878904003
+          "chance": 0.306162422308131
         }
       },
       "record": {
@@ -3746,7 +4069,26 @@
         "share_low": 0.00982640026203734,
         "share_high": 0.02456600065509335
       },
-      "now": null,
+      "now": {
+        "buyer": "Mölndals stad",
+        "url": "https://ted.europa.eu/en/notice/-/detail/823299-2026",
+        "published": "2026-11-26",
+        "deadline": "2026-12-08",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.0588235294117647,
+        "work_region_bids": 11,
+        "expected_bidders": 6.7,
+        "crowded": true,
+        "their_rate": 0.125,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "Skanska group",
+          "times": 3,
+          "chance": 0.1919535734253524
+        }
+      },
       "record": {
         "firm": "floden byggnads",
         "name": "Floden Byggnads AB",
@@ -4487,878 +4829,6 @@
       "intro": null
     },
     {
-      "firm": "bygg dialog",
-      "name": "Bygg Dialog AB",
-      "slug": "bygg-dialog-ab",
-      "org_id": "556705-6097",
-      "class": "hot",
-      "urgency_days": 52,
-      "angles": [
-        {
-          "key": "just_won",
-          "title": "Just won",
-          "fact": "Won a contract, announced 17 Nov.",
-          "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026",
-          "offer": "Offer subcontract packages drafted from the tender documents."
-        },
-        {
-          "key": "good_odds",
-          "title": "Good odds ahead",
-          "fact": "~6 bids expected with win rate 18%.",
-          "offer": "Offer a contract check before signing, to protect margins."
-        },
-        {
-          "key": "busy_year",
-          "title": "Busy year",
-          "fact": "Won 10 contracts this year.",
-          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
-        },
-        {
-          "key": "high_volume",
-          "title": "High volume",
-          "fact": "26 tenders a year.",
-          "offer": "Offer to read each tender as it lands, so the team prices more."
-        }
-      ],
-      "bids": 74,
-      "per_year": 25.55345316934721,
-      "lost": 52,
-      "loss_rate": 0.7027027027027027,
-      "lost_per_year": 17.95648060548723,
-      "recent": {
-        "bids": 30,
-        "wins": 10,
-        "rate": 0.3333333333333333
-      },
-      "last_win": {
-        "buyer": "Östersunds kommun",
-        "date": "2026-11-17",
-        "date_text": "17 Nov",
-        "days_ago": 6,
-        "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026"
-      },
-      "quality_share": 0.7432432432432432,
-      "earlier": {
-        "bids": 44,
-        "wins": 12,
-        "rate": 0.2727272727272727
-      },
-      "few": {
-        "wins": 17,
-        "bids": 46,
-        "rate": 0.3695652173913043
-      },
-      "crowded": {
-        "wins": 5,
-        "bids": 28,
-        "rate": 0.17857142857142858
-      },
-      "lost_cost": {
-        "lost": 52,
-        "median_contract_msek": 180.0,
-        "low_msek": 37.44,
-        "high_msek": 93.6,
-        "value_won_msek": 4400.0,
-        "share_low": 0.008509090909090909,
-        "share_high": 0.021272727272727273
-      },
-      "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
-        "chance": 0.15536406530386465,
-        "buyer_bids": 4,
-        "buyer_wins": 2,
-        "buyer_avg_bids": 2.2444444444444445,
-        "work_region_bids": 5,
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.17857142857142858,
-        "avg_rate": 0.13161346742457367,
-        "rival": {
-          "name": "Skanska group",
-          "times": 13,
-          "chance": 0.20102727878904003
-        }
-      },
-      "record": {
-        "firm": "bygg dialog",
-        "name": "Bygg Dialog AB",
-        "org_id": "556705-6097",
-        "segment": "regional / mid-size",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "bygg-dialog-ab",
-        "bids": 74,
-        "wins": 22,
-        "expected_wins": 16.7,
-        "bands": {
-          "2-3": {
-            "bids": 18,
-            "wins": 13,
-            "expected": 7.0
-          },
-          "4-5": {
-            "bids": 28,
-            "wins": 4,
-            "expected": 6.1
-          },
-          "6-9": {
-            "bids": 25,
-            "wins": 4,
-            "expected": 3.3
-          },
-          "10+": {
-            "bids": 3,
-            "wins": 1,
-            "expected": 0.2
-          }
-        },
-        "long_shots": {
-          "bids": 28,
-          "wins": 5,
-          "expected_wins": 3.6,
-          "with_value": 28
-        },
-        "expected_loss_sek": {
-          "optimistic": 932121,
-          "base": 49168111,
-          "conservative": 255471328
-        },
-        "top_buyers": [
-          {
-            "buyer": "Arvika Fastighets AB",
-            "bids": 5,
-            "wins": 0
-          },
-          {
-            "buyer": "Akademiska Hus Aktiebolag",
-            "bids": 5,
-            "wins": 1
-          },
-          {
-            "buyer": "Locum AB",
-            "bids": 4,
-            "wins": 1
-          }
-        ],
-        "competitors": [
-          {
-            "name": "NCC group",
-            "times": 39
-          },
-          {
-            "name": "Skanska group",
-            "times": 36
-          },
-          {
-            "name": "Peab group",
-            "times": 33
-          },
-          {
-            "name": "Byggpartner i Dalarna AB",
-            "times": 23
-          },
-          {
-            "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
-            "times": 12
-          }
-        ],
-        "work": [
-          {
-            "work": "General construction",
-            "bids": 26,
-            "wins": 11
-          },
-          {
-            "work": "Buildings",
-            "bids": 26,
-            "wins": 3
-          },
-          {
-            "work": "Roofing, special trades",
-            "bids": 8,
-            "wins": 2
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "Skanska group",
-            "times": 13
-          },
-          {
-            "name": "NCC group",
-            "times": 7
-          },
-          {
-            "name": "T3 Hus 2 AB",
-            "times": 5
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-10-14",
-            "buyer": "Östersunds kommun",
-            "bidders": 3,
-            "lots": 1,
-            "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/797259-2026"
-          },
-          {
-            "date": "2026-09-29",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 8,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
-          },
-          {
-            "date": "2026-06-25",
-            "buyer": "Åtvidabergs Vatten AB",
-            "bidders": 2,
-            "lots": 1,
-            "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/596616-2026"
-          },
-          {
-            "date": "2026-06-23",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 5,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/676657-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "726845-2026",
-            "lot": null,
-            "date": "2026-09-29",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 8,
-            "value_sek": 350000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
-          },
-          {
-            "id": "442778-2026",
-            "lot": null,
-            "date": "2026-06-03",
-            "buyer": "Falköpings kommun",
-            "bidders": 7,
-            "value_sek": 275000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/442778-2026"
-          },
-          {
-            "id": "417861-2026",
-            "lot": null,
-            "date": "2026-06-02",
-            "buyer": "Hagfors kommun",
-            "bidders": 7,
-            "value_sek": 250000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/417861-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "same_work",
-        "customer": "H2",
-        "tag": "like H2",
-        "story": "https://www.brickanta.com/customers/h2",
-        "fact": "26 of their 60 tenders are buildings, the work H2 does.",
-        "url": "https://www.brickanta.com/customers/h2",
-        "opener": "Congratulations on the Östersunds kommun contract announced 17 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
-      },
-      "others": [],
-      "intro": null
-    },
-    {
-      "firm": "byggpartner i dalarna",
-      "name": "Byggpartner i Dalarna AB",
-      "slug": "byggpartner-i-dalarna-ab",
-      "org_id": "556531-9984",
-      "class": "hot",
-      "urgency_days": 52,
-      "angles": [
-        {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~6 bids expected with win rate 0%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
-        {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/7 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
-        },
-        {
-          "key": "just_won",
-          "title": "Just won",
-          "fact": "Won a contract, announced 16 Nov.",
-          "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026",
-          "offer": "Offer subcontract packages drafted from the tender documents."
-        },
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "fact": "~14 lost bids a year.",
-          "offer": "Offer a qualification check (requirements vs their references) before pricing."
-        },
-        {
-          "key": "high_volume",
-          "title": "High volume",
-          "fact": "16 tenders a year.",
-          "offer": "Offer to read each tender as it lands, so the team prices more."
-        }
-      ],
-      "bids": 46,
-      "per_year": 15.88457899716178,
-      "lost": 40,
-      "loss_rate": 0.8695652173913043,
-      "lost_per_year": 13.812677388836331,
-      "recent": {
-        "bids": 24,
-        "wins": 4,
-        "rate": 0.16666666666666666
-      },
-      "last_win": {
-        "buyer": "Kopparstaden AB",
-        "date": "2026-11-16",
-        "date_text": "16 Nov",
-        "days_ago": 7,
-        "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026"
-      },
-      "quality_share": 0.5217391304347826,
-      "earlier": {
-        "bids": 22,
-        "wins": 2,
-        "rate": 0.09090909090909091
-      },
-      "few": {
-        "wins": 6,
-        "bids": 25,
-        "rate": 0.24
-      },
-      "crowded": {
-        "wins": 0,
-        "bids": 21,
-        "rate": 0.0
-      },
-      "lost_cost": {
-        "lost": 40,
-        "median_contract_msek": 137.3544365,
-        "low_msek": 21.97670984,
-        "high_msek": 54.9417746,
-        "value_won_msek": 735.086748,
-        "share_low": 0.02989675694711341,
-        "share_high": 0.07474189236778352
-      },
-      "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
-        "chance": 0.306162422308131,
-        "buyer_bids": 7,
-        "buyer_wins": 1,
-        "buyer_avg_bids": 2.2444444444444445,
-        "work_region_bids": 11,
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.0,
-        "avg_rate": 0.13161346742457367,
-        "rival": {
-          "name": "Skanska group",
-          "times": 7,
-          "chance": 0.20102727878904003
-        }
-      },
-      "record": {
-        "firm": "byggpartner i dalarna",
-        "name": "Byggpartner i Dalarna AB",
-        "org_id": "556531-9984",
-        "segment": "regional / mid-size",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "byggpartner-i-dalarna-ab",
-        "bids": 46,
-        "wins": 6,
-        "expected_wins": 9.2,
-        "bands": {
-          "2-3": {
-            "bids": 7,
-            "wins": 2,
-            "expected": 2.7
-          },
-          "4-5": {
-            "bids": 18,
-            "wins": 4,
-            "expected": 3.9
-          },
-          "6-9": {
-            "bids": 19,
-            "wins": 0,
-            "expected": 2.5
-          },
-          "10+": {
-            "bids": 2,
-            "wins": 0,
-            "expected": 0.2
-          }
-        },
-        "long_shots": {
-          "bids": 21,
-          "wins": 0,
-          "expected_wins": 2.6,
-          "with_value": 21
-        },
-        "expected_loss_sek": {
-          "optimistic": 162004,
-          "base": 27807179,
-          "conservative": 108289655
-        },
-        "top_buyers": [
-          {
-            "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-            "bids": 7,
-            "wins": 1
-          },
-          {
-            "buyer": "Upphandlingscenter Falun Borlänge-regionen",
-            "bids": 4,
-            "wins": 0
-          },
-          {
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bids": 4,
-            "wins": 0
-          }
-        ],
-        "competitors": [
-          {
-            "name": "Bygg Dialog AB",
-            "times": 23
-          },
-          {
-            "name": "NCC group",
-            "times": 21
-          },
-          {
-            "name": "Skanska group",
-            "times": 17
-          },
-          {
-            "name": "Peab group",
-            "times": 14
-          },
-          {
-            "name": "In3prenör AB",
-            "times": 13
-          }
-        ],
-        "work": [
-          {
-            "work": "Buildings",
-            "bids": 24,
-            "wins": 2
-          },
-          {
-            "work": "General construction",
-            "bids": 10,
-            "wins": 1
-          },
-          {
-            "work": "Roofing, special trades",
-            "bids": 7,
-            "wins": 0
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "Skanska group",
-            "times": 7
-          },
-          {
-            "name": "Bygg Dialog AB",
-            "times": 5
-          },
-          {
-            "name": "NCC group",
-            "times": 4
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-10-21",
-            "buyer": "Region Örebro Län",
-            "bidders": 5,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
-          },
-          {
-            "date": "2026-09-29",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 8,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
-          },
-          {
-            "date": "2026-09-25",
-            "buyer": "Räddningstjänsten Mälardalen",
-            "bidders": 6,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
-          },
-          {
-            "date": "2026-09-25",
-            "buyer": "Enköpings kommun",
-            "bidders": 3,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/704485-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "726845-2026",
-            "lot": null,
-            "date": "2026-09-29",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 8,
-            "value_sek": 350000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
-          },
-          {
-            "id": "778107-2026",
-            "lot": null,
-            "date": "2026-09-25",
-            "buyer": "Räddningstjänsten Mälardalen",
-            "bidders": 6,
-            "value_sek": 120000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
-          },
-          {
-            "id": "417861-2026",
-            "lot": null,
-            "date": "2026-06-02",
-            "buyer": "Hagfors kommun",
-            "bidders": 7,
-            "value_sek": 250000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/417861-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "same_work",
-        "customer": "H2",
-        "tag": "like H2",
-        "story": "https://www.brickanta.com/customers/h2",
-        "fact": "24 of their 41 tenders are buildings, the work H2 does.",
-        "url": "https://www.brickanta.com/customers/h2",
-        "opener": "Congratulations on the Kopparstaden AB contract announced 16 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
-      },
-      "others": [],
-      "intro": null
-    },
-    {
-      "firm": "hmb construction",
-      "name": "HMB Construction AB",
-      "slug": "hmb-construction-ab",
-      "org_id": "556483-0957",
-      "class": "hot",
-      "urgency_days": 52,
-      "angles": [
-        {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 1/6 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
-        },
-        {
-          "key": "winning_less",
-          "title": "Winning less this year",
-          "fact": "Won 1/10 bids this year (3/14 in '24-'25).",
-          "offer": "Offer a drawings-vs-specs check, so errors don't reach the price."
-        },
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "fact": "~7 lost bids a year.",
-          "offer": "Offer a qualification check (requirements vs their references) before pricing."
-        }
-      ],
-      "bids": 24,
-      "per_year": 8.287606433301798,
-      "lost": 20,
-      "loss_rate": 0.8333333333333334,
-      "lost_per_year": 6.9063386944181655,
-      "recent": {
-        "bids": 10,
-        "wins": 1,
-        "rate": 0.1
-      },
-      "last_win": {
-        "buyer": "Fortifikationsverket",
-        "date": "2026-06-12",
-        "date_text": "12 Jun",
-        "days_ago": 164,
-        "url": "https://ted.europa.eu/en/notice/-/detail/405677-2026"
-      },
-      "quality_share": 0.375,
-      "earlier": {
-        "bids": 14,
-        "wins": 3,
-        "rate": 0.21428571428571427
-      },
-      "few": {
-        "wins": 2,
-        "bids": 10,
-        "rate": 0.2
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 14,
-        "rate": 0.14285714285714285
-      },
-      "lost_cost": {
-        "lost": 20,
-        "median_contract_msek": 122.514458,
-        "low_msek": 9.80115664,
-        "high_msek": 24.5028916,
-        "value_won_msek": 687.84,
-        "share_low": 0.014249180972319144,
-        "share_high": 0.03562295243079786
-      },
-      "now": {
-        "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-        "published": "2026-11-18",
-        "deadline": "2027-01-14",
-        "chance": 0.306162422308131,
-        "buyer_bids": 6,
-        "buyer_wins": 1,
-        "buyer_avg_bids": 2.2444444444444445,
-        "work_region_bids": 6,
-        "expected_bidders": 6.0,
-        "crowded": true,
-        "their_rate": 0.14285714285714285,
-        "avg_rate": 0.13161346742457367,
-        "rival": {
-          "name": "Tuna Entreprenad AB",
-          "times": 3,
-          "chance": 0.15536406530386465
-        }
-      },
-      "record": {
-        "firm": "hmb construction",
-        "name": "HMB Construction AB",
-        "org_id": "556483-0957",
-        "segment": "regional / mid-size",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "hmb-construction-ab",
-        "bids": 24,
-        "wins": 4,
-        "expected_wins": 4.1,
-        "bands": {
-          "2-3": {
-            "bids": 1,
-            "wins": 1,
-            "expected": 0.3
-          },
-          "4-5": {
-            "bids": 9,
-            "wins": 1,
-            "expected": 2.1
-          },
-          "6-9": {
-            "bids": 10,
-            "wins": 0,
-            "expected": 1.4
-          },
-          "10+": {
-            "bids": 4,
-            "wins": 2,
-            "expected": 0.3
-          }
-        },
-        "long_shots": {
-          "bids": 14,
-          "wins": 2,
-          "expected_wins": 1.7,
-          "with_value": 14
-        },
-        "expected_loss_sek": {
-          "optimistic": 447718,
-          "base": 4344793,
-          "conservative": 24366948
-        },
-        "top_buyers": [
-          {
-            "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-            "bids": 6,
-            "wins": 1
-          },
-          {
-            "buyer": "Kopparstaden AB",
-            "bids": 3,
-            "wins": 0
-          },
-          {
-            "buyer": "Västerås stad",
-            "bids": 2,
-            "wins": 1
-          }
-        ],
-        "competitors": [
-          {
-            "name": "Byggpartner i Dalarna AB",
-            "times": 10
-          },
-          {
-            "name": "Peab group",
-            "times": 10
-          },
-          {
-            "name": "Tuna Entreprenad AB",
-            "times": 10
-          },
-          {
-            "name": "NCC group",
-            "times": 9
-          },
-          {
-            "name": "Byggmäster i Mälardalen AB",
-            "times": 7
-          }
-        ],
-        "work": [
-          {
-            "work": "Buildings",
-            "bids": 8,
-            "wins": 1
-          },
-          {
-            "work": "General construction",
-            "bids": 8,
-            "wins": 2
-          },
-          {
-            "work": "Finishing",
-            "bids": 4,
-            "wins": 0
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "Tuna Entreprenad AB",
-            "times": 3
-          },
-          {
-            "name": "Bygg Dialog AB",
-            "times": 2
-          },
-          {
-            "name": "NCC group",
-            "times": 2
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-10-21",
-            "buyer": "Region Örebro Län",
-            "bidders": 5,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
-          },
-          {
-            "date": "2026-09-29",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 8,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
-          },
-          {
-            "date": "2026-06-22",
-            "buyer": "Kopparstaden AB",
-            "bidders": 4,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026"
-          },
-          {
-            "date": "2026-06-22",
-            "buyer": "Kopparstaden AB",
-            "bidders": 4,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/622134-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "726845-2026",
-            "lot": null,
-            "date": "2026-09-29",
-            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
-            "bidders": 8,
-            "value_sek": 350000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
-          },
-          {
-            "id": "343783-2026",
-            "lot": null,
-            "date": "2026-05-07",
-            "buyer": "Region Västmanland",
-            "bidders": 6,
-            "value_sek": 90913000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/343783-2026"
-          },
-          {
-            "id": "409282-2026",
-            "lot": null,
-            "date": "2026-02-27",
-            "buyer": "Svenska Kraftnät",
-            "bidders": 10,
-            "value_sek": 106970000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/409282-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "same_work",
-        "customer": "H2",
-        "tag": "like H2",
-        "story": "https://www.brickanta.com/customers/h2",
-        "fact": "8 of their 20 tenders are buildings, the work H2 does.",
-        "url": "https://www.brickanta.com/customers/h2",
-        "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
-      },
-      "others": [],
-      "intro": null
-    },
-    {
       "firm": "terranor",
       "name": "Terranor AB",
       "slug": "terranor-ab",
@@ -5369,7 +4839,7 @@
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "fact": "~3 bids expected with win rate 23%.",
+          "fact": "~4 bids expected with win rate 23%.",
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
@@ -5442,22 +4912,22 @@
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/797035-2026",
-        "published": "2026-11-17",
-        "deadline": "2027-01-22",
-        "chance": 0.15536406530386465,
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
+        "chance": 0.306162422308131,
         "buyer_bids": 43,
         "buyer_wins": 10,
         "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 3,
-        "expected_bidders": 3.1,
+        "work_region_bids": 6,
+        "expected_bidders": 4.5,
         "crowded": false,
         "their_rate": 0.23076923076923078,
         "avg_rate": 0.3043368633383762,
         "rival": {
-          "name": "Peab group",
-          "times": 6,
-          "chance": 0.15536406530386465
+          "name": "Svevia AB",
+          "times": 18,
+          "chance": 0.306162422308131
         }
       },
       "record": {
@@ -5656,29 +5126,30 @@
       "intro": null
     },
     {
-      "firm": "jsb construction",
-      "name": "JSB Construction AB",
-      "slug": "jsb-construction-ab",
-      "org_id": "556401-1756",
+      "firm": "byggpartner i dalarna",
+      "name": "Byggpartner i Dalarna AB",
+      "slug": "byggpartner-i-dalarna-ab",
+      "org_id": "556531-9984",
       "class": "hot",
-      "urgency_days": 60,
+      "urgency_days": 53,
       "angles": [
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "fact": "~4 bids expected with win rate 15%.",
+          "fact": "~4 bids expected with win rate 24%.",
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 0/3 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
+          "key": "just_won",
+          "title": "Just won",
+          "fact": "Won a contract, announced 16 Nov.",
+          "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026",
+          "offer": "Offer subcontract packages drafted from the tender documents."
         },
         {
           "key": "many_lost",
           "title": "Many lost bids",
-          "fact": "~15 lost bids a year.",
+          "fact": "~14 lost bids a year.",
           "offer": "Offer a qualification check (requirements vs their references) before pricing."
         },
         {
@@ -5690,125 +5161,409 @@
       ],
       "bids": 46,
       "per_year": 15.88457899716178,
-      "lost": 43,
-      "loss_rate": 0.9347826086956522,
-      "lost_per_year": 14.848628192999055,
+      "lost": 40,
+      "loss_rate": 0.8695652173913043,
+      "lost_per_year": 13.812677388836331,
       "recent": {
-        "bids": 15,
-        "wins": 2,
-        "rate": 0.13333333333333333
+        "bids": 24,
+        "wins": 4,
+        "rate": 0.16666666666666666
       },
       "last_win": {
-        "buyer": "Fastighetskontoret",
-        "date": "2026-05-26",
-        "date_text": "26 May",
-        "days_ago": 181,
-        "url": "https://ted.europa.eu/en/notice/-/detail/356657-2026"
+        "buyer": "Kopparstaden AB",
+        "date": "2026-11-16",
+        "date_text": "16 Nov",
+        "days_ago": 7,
+        "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026"
       },
-      "quality_share": 0.21739130434782608,
+      "quality_share": 0.5217391304347826,
       "earlier": {
-        "bids": 31,
-        "wins": 1,
-        "rate": 0.03225806451612903
+        "bids": 22,
+        "wins": 2,
+        "rate": 0.09090909090909091
       },
       "few": {
-        "wins": 3,
-        "bids": 20,
-        "rate": 0.15
+        "wins": 6,
+        "bids": 25,
+        "rate": 0.24
       },
       "crowded": {
         "wins": 0,
-        "bids": 26,
+        "bids": 21,
         "rate": 0.0
       },
       "lost_cost": {
-        "lost": 43,
-        "median_contract_msek": 96.5,
-        "low_msek": 16.598000000000003,
-        "high_msek": 41.495,
-        "value_won_msek": 344.7,
-        "share_low": 0.04815201624601103,
-        "share_high": 0.12038004061502755
+        "lost": 40,
+        "median_contract_msek": 137.3544365,
+        "low_msek": 21.97670984,
+        "high_msek": 54.9417746,
+        "value_won_msek": 735.086748,
+        "share_low": 0.02989675694711341,
+        "share_high": 0.07474189236778352
       },
       "now": {
-        "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
-        "url": "https://ted.europa.eu/en/notice/-/detail/795738-2026",
-        "published": "2026-11-16",
-        "deadline": "2027-01-22",
-        "chance": 0.20102727878904003,
-        "buyer_bids": 3,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.9615384615384615,
-        "work_region_bids": 8,
-        "expected_bidders": 4.5,
+        "buyer": "Fortifikationsverket",
+        "url": "https://ted.europa.eu/en/notice/-/detail/820785-2026",
+        "published": "2026-11-26",
+        "deadline": null,
+        "chance": 0.306162422308131,
+        "buyer_bids": 4,
+        "buyer_wins": 2,
+        "buyer_avg_bids": 2.0517241379310347,
+        "work_region_bids": 11,
+        "expected_bidders": 4.0,
         "crowded": false,
-        "their_rate": 0.15,
+        "their_rate": 0.24,
         "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Skanska group",
-          "times": 2,
-          "chance": 0.1919535734253524
+          "times": 7,
+          "chance": 0.306162422308131
         }
       },
       "record": {
-        "firm": "jsb construction",
-        "name": "JSB Construction AB",
-        "org_id": "556401-1756",
+        "firm": "byggpartner i dalarna",
+        "name": "Byggpartner i Dalarna AB",
+        "org_id": "556531-9984",
         "segment": "regional / mid-size",
         "status": "active",
         "status_reason": "",
         "status_since": null,
         "status_date": "2026-11-23",
-        "slug": "jsb-construction-ab",
+        "slug": "byggpartner-i-dalarna-ab",
         "bids": 46,
-        "wins": 3,
-        "expected_wins": 8.4,
+        "wins": 6,
+        "expected_wins": 9.2,
         "bands": {
           "2-3": {
-            "bids": 6,
-            "wins": 1,
-            "expected": 2.0
-          },
-          "4-5": {
-            "bids": 14,
+            "bids": 7,
             "wins": 2,
-            "expected": 3.3
-          },
-          "6-9": {
-            "bids": 20,
-            "wins": 0,
             "expected": 2.7
           },
-          "10+": {
-            "bids": 6,
+          "4-5": {
+            "bids": 18,
+            "wins": 4,
+            "expected": 3.9
+          },
+          "6-9": {
+            "bids": 19,
             "wins": 0,
-            "expected": 0.5
+            "expected": 2.5
+          },
+          "10+": {
+            "bids": 2,
+            "wins": 0,
+            "expected": 0.2
           }
         },
         "long_shots": {
-          "bids": 26,
+          "bids": 21,
           "wins": 0,
-          "expected_wins": 3.2,
-          "with_value": 26
+          "expected_wins": 2.6,
+          "with_value": 21
         },
         "expected_loss_sek": {
-          "optimistic": 514926,
-          "base": 8184355,
-          "conservative": 38167288
+          "optimistic": 162004,
+          "base": 27807179,
+          "conservative": 108289655
         },
         "top_buyers": [
           {
-            "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
+            "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+            "bids": 7,
+            "wins": 1
+          },
+          {
+            "buyer": "Upphandlingscenter Falun Borlänge-regionen",
+            "bids": 4,
+            "wins": 0
+          },
+          {
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bids": 4,
+            "wins": 0
+          }
+        ],
+        "competitors": [
+          {
+            "name": "Bygg Dialog AB",
+            "times": 23
+          },
+          {
+            "name": "NCC group",
+            "times": 21
+          },
+          {
+            "name": "Skanska group",
+            "times": 17
+          },
+          {
+            "name": "Peab group",
+            "times": 14
+          },
+          {
+            "name": "In3prenör AB",
+            "times": 13
+          }
+        ],
+        "work": [
+          {
+            "work": "Buildings",
+            "bids": 24,
+            "wins": 2
+          },
+          {
+            "work": "General construction",
+            "bids": 10,
+            "wins": 1
+          },
+          {
+            "work": "Roofing, special trades",
+            "bids": 7,
+            "wins": 0
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "Skanska group",
+            "times": 7
+          },
+          {
+            "name": "Bygg Dialog AB",
+            "times": 5
+          },
+          {
+            "name": "NCC group",
+            "times": 4
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-10-21",
+            "buyer": "Region Örebro Län",
+            "bidders": 5,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
+          },
+          {
+            "date": "2026-09-29",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 8,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
+          },
+          {
+            "date": "2026-09-25",
+            "buyer": "Räddningstjänsten Mälardalen",
+            "bidders": 6,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
+          },
+          {
+            "date": "2026-09-25",
+            "buyer": "Enköpings kommun",
+            "bidders": 3,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/704485-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "726845-2026",
+            "lot": null,
+            "date": "2026-09-29",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 8,
+            "value_sek": 350000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
+          },
+          {
+            "id": "778107-2026",
+            "lot": null,
+            "date": "2026-09-25",
+            "buyer": "Räddningstjänsten Mälardalen",
+            "bidders": 6,
+            "value_sek": 120000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/778107-2026"
+          },
+          {
+            "id": "417861-2026",
+            "lot": null,
+            "date": "2026-06-02",
+            "buyer": "Hagfors kommun",
+            "bidders": 7,
+            "value_sek": 250000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/417861-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "H2",
+        "tag": "like H2",
+        "story": "https://www.brickanta.com/customers/h2",
+        "fact": "24 of their 41 tenders are buildings, the work H2 does.",
+        "url": "https://www.brickanta.com/customers/h2",
+        "opener": "Congratulations on the Kopparstaden AB contract announced 16 Nov. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+      },
+      "others": [],
+      "intro": null
+    },
+    {
+      "firm": "mark & energibyggarna i göteborg",
+      "name": "Mark & Energibyggarna i Göteborg Aktiebolag",
+      "slug": "mark-energibyggarna-i-goteborg-aktiebolag",
+      "org_id": "556215-3865",
+      "class": "hot",
+      "urgency_days": 63,
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 25%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "fact": "For this buyer: 3/14 bids won.",
+          "offer": "Offer to check the new bid against this buyer's past requirements."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 5 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        }
+      ],
+      "bids": 24,
+      "per_year": 8.287606433301798,
+      "lost": 18,
+      "loss_rate": 0.75,
+      "lost_per_year": 6.215704824976348,
+      "recent": {
+        "bids": 15,
+        "wins": 5,
+        "rate": 0.3333333333333333
+      },
+      "last_win": {
+        "buyer": "Stadsmiljöförvaltningen",
+        "date": "2026-08-17",
+        "date_text": "17 Aug",
+        "days_ago": 98,
+        "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
+      },
+      "quality_share": 0.25,
+      "earlier": {
+        "bids": 9,
+        "wins": 1,
+        "rate": 0.1111111111111111
+      },
+      "few": {
+        "wins": 5,
+        "bids": 20,
+        "rate": 0.25
+      },
+      "crowded": {
+        "wins": 1,
+        "bids": 4,
+        "rate": 0.25
+      },
+      "lost_cost": {
+        "lost": 18,
+        "median_contract_msek": 103.0465,
+        "low_msek": 7.419348000000001,
+        "high_msek": 18.54837,
+        "value_won_msek": 810.33,
+        "share_low": 0.009155958683499317,
+        "share_high": 0.022889896708748286
+      },
+      "now": {
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/827827-2026",
+        "published": "2026-11-27",
+        "deadline": "2027-01-25",
+        "chance": 0.306162422308131,
+        "buyer_bids": 14,
+        "buyer_wins": 3,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 11,
+        "expected_bidders": 4.2,
+        "crowded": false,
+        "their_rate": 0.25,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Peab group",
+          "times": 4,
+          "chance": 0.306162422308131
+        }
+      },
+      "record": {
+        "firm": "mark & energibyggarna i göteborg",
+        "name": "Mark & Energibyggarna i Göteborg Aktiebolag",
+        "org_id": "556215-3865",
+        "segment": "regional / mid-size",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "mark-energibyggarna-i-goteborg-aktiebolag",
+        "bids": 24,
+        "wins": 6,
+        "expected_wins": 7.2,
+        "bands": {
+          "2-3": {
+            "bids": 14,
+            "wins": 2,
+            "expected": 5.3
+          },
+          "4-5": {
+            "bids": 6,
+            "wins": 3,
+            "expected": 1.3
+          },
+          "6-9": {
             "bids": 3,
-            "wins": 0
+            "wins": 1,
+            "expected": 0.5
+          },
+          "10+": {
+            "bids": 1,
+            "wins": 0,
+            "expected": 0.1
+          }
+        },
+        "long_shots": {
+          "bids": 4,
+          "wins": 1,
+          "expected_wins": 0.6,
+          "with_value": 4
+        },
+        "expected_loss_sek": {
+          "optimistic": 21818,
+          "base": 488353,
+          "conservative": 16703922
+        },
+        "top_buyers": [
+          {
+            "buyer": "Trafikverket Myndighet",
+            "bids": 14,
+            "wins": 3
           },
           {
-            "buyer": "Markaryds kommun",
+            "buyer": "Stadsmiljöförvaltningen",
             "bids": 2,
-            "wins": 0
+            "wins": 2
           },
           {
-            "buyer": "Kommunfastigheter i Laholm AB",
+            "buyer": "Göteborg Energi Aktiebolag",
             "bids": 2,
             "wins": 0
           }
@@ -5816,49 +5571,49 @@
         "competitors": [
           {
             "name": "Peab group",
-            "times": 17
-          },
-          {
-            "name": "Byggmästar´n i Skåne AB",
-            "times": 11
+            "times": 9
           },
           {
             "name": "Skanska group",
+            "times": 8
+          },
+          {
+            "name": "Infrakraft Sverige AB",
             "times": 7
           },
           {
-            "name": "Thage i Skåne AB",
+            "name": "NCC group",
             "times": 7
           },
           {
-            "name": "Treano Bygg AB",
-            "times": 7
+            "name": "Svevia AB",
+            "times": 4
           }
         ],
         "work": [
           {
-            "work": "Buildings",
-            "bids": 37,
-            "wins": 3
-          },
-          {
             "work": "General construction",
-            "bids": 8,
+            "bids": 13,
+            "wins": 5
+          },
+          {
+            "work": "Engineering structures",
+            "bids": 4,
             "wins": 0
           },
           {
-            "work": "Finishing",
-            "bids": 1,
-            "wins": 0
+            "work": "Roads, rail, pipelines",
+            "bids": 4,
+            "wins": 1
           }
         ],
         "beaten_by": [
           {
-            "name": "Lagans Byggnads Aktiebolag",
+            "name": "Peab group",
             "times": 4
           },
           {
-            "name": "Rekab Entreprenad AB",
+            "name": "Infrakraft Sverige AB",
             "times": 3
           },
           {
@@ -5868,79 +5623,79 @@
         ],
         "recent": [
           {
-            "date": "2026-06-30",
-            "buyer": "Jönköping Energi AB",
-            "bidders": 4,
+            "date": "2026-10-27",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 6,
             "lots": 1,
             "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/575623-2026"
+            "url": "https://ted.europa.eu/en/notice/-/detail/785775-2026"
           },
           {
-            "date": "2026-05-13",
-            "buyer": "Hörby kommun",
-            "bidders": 5,
+            "date": "2026-09-28",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 3,
             "lots": 1,
             "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/439976-2026"
+            "url": "https://ted.europa.eu/en/notice/-/detail/707508-2026"
           },
           {
-            "date": "2026-04-07",
-            "buyer": "Fastighetskontoret",
-            "bidders": 5,
+            "date": "2026-06-22",
+            "buyer": "Stadsmiljöförvaltningen",
+            "bidders": 6,
             "lots": 1,
             "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/356657-2026"
+            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
           },
           {
-            "date": "2026-04-07",
-            "buyer": "Kristianstads kommun",
-            "bidders": 4,
+            "date": "2026-06-05",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 11,
             "lots": 1,
             "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/319882-2026"
+            "url": "https://ted.europa.eu/en/notice/-/detail/611423-2026"
           }
         ],
         "recent_long_shots": [
           {
-            "id": "147214-2026",
+            "id": "785775-2026",
             "lot": null,
-            "date": "2026-01-30",
-            "buyer": "Aktiebolaget Karlsborgsbostäder",
-            "bidders": 7,
-            "value_sek": 92000000.0,
+            "date": "2026-10-27",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 6,
+            "value_sek": 55000000.0,
             "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/147214-2026"
+            "url": "https://ted.europa.eu/en/notice/-/detail/785775-2026"
           },
           {
-            "id": "97079-2026",
+            "id": "566833-2026",
             "lot": null,
-            "date": "2026-01-26",
-            "buyer": "Kinda kommun",
-            "bidders": 9,
+            "date": "2026-06-22",
+            "buyer": "Stadsmiljöförvaltningen",
+            "bidders": 6,
             "value_sek": 150000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/97079-2026"
+            "won": true,
+            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
           },
           {
-            "id": "66684-2026",
+            "id": "611423-2026",
             "lot": null,
-            "date": "2026-01-09",
-            "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
-            "bidders": 7,
-            "value_sek": 61800000.0,
+            "date": "2026-06-05",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 11,
+            "value_sek": 60000000.0,
             "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/66684-2026"
+            "url": "https://ted.europa.eu/en/notice/-/detail/611423-2026"
           }
         ]
       },
       "reference": {
-        "rule": "same_work",
-        "customer": "H2",
-        "tag": "like H2",
-        "story": "https://www.brickanta.com/customers/h2",
-        "fact": "37 of their 46 tenders are buildings, the work H2 does.",
-        "url": "https://www.brickanta.com/customers/h2",
-        "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+        "rule": "head_to_head",
+        "customer": "Rover",
+        "tag": "vs Rover",
+        "story": "https://www.brickanta.com/customers/rover",
+        "fact": "Bid for the same Trafikverket Myndighet tender as Rover (Apr 2025); they won.",
+        "url": "https://ted.europa.eu/en/notice/-/detail/401638-2025",
+        "opener": "You won Trafikverket Myndighet's tender (Apr 2025) against Rover; Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
       "others": [],
       "intro": null
@@ -5951,7 +5706,7 @@
       "slug": "grk-sverige-ab",
       "org_id": "556859-2918",
       "class": "hot",
-      "urgency_days": null,
+      "urgency_days": 101,
       "angles": [
         {
           "key": "long_shot",
@@ -6022,15 +5777,15 @@
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
-        "published": "2026-11-18",
-        "deadline": null,
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
         "chance": 0.306162422308131,
         "buyer_bids": 29,
         "buyer_wins": 7,
         "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 19,
-        "expected_bidders": 3.7,
+        "work_region_bids": 7,
+        "expected_bidders": 4.5,
         "crowded": false,
         "their_rate": 0.23076923076923078,
         "avg_rate": 0.3043368633383762,
@@ -6246,583 +6001,11 @@
       "intro": null
     },
     {
-      "firm": "nyab sverige",
-      "name": "NYAB Sverige AB",
-      "slug": "nyab-sverige-ab",
-      "org_id": "556394-6267",
-      "class": "hot",
-      "urgency_days": null,
-      "angles": [
-        {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~4 bids expected with win rate 25%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
-        {
-          "key": "many_lost",
-          "title": "Many lost bids",
-          "fact": "~8 lost bids a year.",
-          "offer": "Offer a qualification check (requirements vs their references) before pricing."
-        }
-      ],
-      "bids": 27,
-      "per_year": 9.323557237464524,
-      "lost": 22,
-      "loss_rate": 0.8148148148148148,
-      "lost_per_year": 7.596972563859982,
-      "recent": {
-        "bids": 13,
-        "wins": 2,
-        "rate": 0.15384615384615385
-      },
-      "last_win": {
-        "buyer": "Roslagsvatten",
-        "date": "2026-05-21",
-        "date_text": "21 May",
-        "days_ago": 186,
-        "url": "https://ted.europa.eu/en/notice/-/detail/349300-2026"
-      },
-      "quality_share": 0.14814814814814814,
-      "earlier": {
-        "bids": 14,
-        "wins": 3,
-        "rate": 0.21428571428571427
-      },
-      "few": {
-        "wins": 4,
-        "bids": 16,
-        "rate": 0.25
-      },
-      "crowded": {
-        "wins": 1,
-        "bids": 11,
-        "rate": 0.09090909090909091
-      },
-      "lost_cost": {
-        "lost": 22,
-        "median_contract_msek": 83.3,
-        "low_msek": 7.3304,
-        "high_msek": 18.326,
-        "value_won_msek": 295.0,
-        "share_low": 0.024848813559322034,
-        "share_high": 0.06212203389830508
-      },
-      "now": {
-        "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
-        "published": "2026-11-18",
-        "deadline": null,
-        "chance": 0.306162422308131,
-        "buyer_bids": 6,
-        "buyer_wins": 2,
-        "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 7,
-        "expected_bidders": 3.7,
-        "crowded": false,
-        "their_rate": 0.25,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "NCC group",
-          "times": 5,
-          "chance": 0.306162422308131
-        }
-      },
-      "record": {
-        "firm": "nyab sverige",
-        "name": "NYAB Sverige AB",
-        "org_id": "556394-6267",
-        "segment": "regional / mid-size",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "nyab-sverige-ab",
-        "bids": 27,
-        "wins": 5,
-        "expected_wins": 5.8,
-        "bands": {
-          "2-3": {
-            "bids": 5,
-            "wins": 2,
-            "expected": 1.8
-          },
-          "4-5": {
-            "bids": 11,
-            "wins": 2,
-            "expected": 2.5
-          },
-          "6-9": {
-            "bids": 9,
-            "wins": 1,
-            "expected": 1.3
-          },
-          "10+": {
-            "bids": 2,
-            "wins": 0,
-            "expected": 0.2
-          }
-        },
-        "long_shots": {
-          "bids": 11,
-          "wins": 1,
-          "expected_wins": 1.5,
-          "with_value": 11
-        },
-        "expected_loss_sek": {
-          "optimistic": 58255,
-          "base": 1508845,
-          "conservative": 69729713
-        },
-        "top_buyers": [
-          {
-            "buyer": "Trafikverket Myndighet",
-            "bids": 6,
-            "wins": 2
-          },
-          {
-            "buyer": "Luleå kommun",
-            "bids": 4,
-            "wins": 0
-          },
-          {
-            "buyer": "Fortifikationsverket",
-            "bids": 4,
-            "wins": 0
-          }
-        ],
-        "competitors": [
-          {
-            "name": "Peab group",
-            "times": 9
-          },
-          {
-            "name": "NCC group",
-            "times": 8
-          },
-          {
-            "name": "Nåiden Bygg AB",
-            "times": 7
-          },
-          {
-            "name": "HÖ Allbygg Aktiebolag",
-            "times": 6
-          },
-          {
-            "name": "GRK Sverige AB",
-            "times": 6
-          }
-        ],
-        "work": [
-          {
-            "work": "General construction",
-            "bids": 8,
-            "wins": 1
-          },
-          {
-            "work": "Roads, rail, pipelines",
-            "bids": 7,
-            "wins": 2
-          },
-          {
-            "work": "Buildings",
-            "bids": 7,
-            "wins": 0
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "NCC group",
-            "times": 5
-          },
-          {
-            "name": "Peab group",
-            "times": 4
-          },
-          {
-            "name": "Civil Works Nordic AB",
-            "times": 2
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-09-23",
-            "buyer": "Ellevio AB",
-            "bidders": 7,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/766325-2026"
-          },
-          {
-            "date": "2026-08-14",
-            "buyer": "Fortifikationsverket",
-            "bidders": 7,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/718120-2026"
-          },
-          {
-            "date": "2026-04-07",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 9,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/332822-2026"
-          },
-          {
-            "date": "2026-03-16",
-            "buyer": "Specialfastigheter Sverige AB",
-            "bidders": 3,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/301649-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "766325-2026",
-            "lot": null,
-            "date": "2026-09-23",
-            "buyer": "Ellevio AB",
-            "bidders": 7,
-            "value_sek": 2.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/766325-2026"
-          },
-          {
-            "id": "718120-2026",
-            "lot": null,
-            "date": "2026-08-14",
-            "buyer": "Fortifikationsverket",
-            "bidders": 7,
-            "value_sek": 84890000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/718120-2026"
-          },
-          {
-            "id": "332822-2026",
-            "lot": null,
-            "date": "2026-04-07",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 9,
-            "value_sek": 56487438.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/332822-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "same_work",
-        "customer": "Rover",
-        "tag": "like Rover",
-        "story": "https://www.brickanta.com/customers/rover",
-        "fact": "7 of their 22 tenders are roads, rail, pipelines, the work Rover does.",
-        "url": "https://www.brickanta.com/customers/rover",
-        "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
-      },
-      "others": [
-        {
-          "rule": "same_work",
-          "customer": "H2",
-          "tag": "like H2",
-          "story": "https://www.brickanta.com/customers/h2",
-          "fact": "7 of their 22 tenders are buildings, the work H2 does.",
-          "url": "https://www.brickanta.com/customers/h2",
-          "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
-        }
-      ],
-      "intro": null
-    },
-    {
-      "firm": "svevia",
-      "name": "Svevia AB",
-      "slug": "svevia-ab",
-      "org_id": "556768-9848",
-      "class": "warm",
-      "urgency_days": 24,
-      "angles": [
-        {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~6 bids expected with win rate 7%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
-        {
-          "key": "busy_year",
-          "title": "Busy year",
-          "fact": "Won 17 contracts this year.",
-          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
-        },
-        {
-          "key": "high_volume",
-          "title": "High volume",
-          "fact": "59 tenders a year.",
-          "offer": "Offer to read each tender as it lands, so the team prices more."
-        }
-      ],
-      "bids": 171,
-      "per_year": 59.04919583727531,
-      "lost": 128,
-      "loss_rate": 0.7485380116959064,
-      "lost_per_year": 44.200567644276255,
-      "recent": {
-        "bids": 75,
-        "wins": 17,
-        "rate": 0.22666666666666666
-      },
-      "last_win": {
-        "buyer": "Trafikverket Myndighet",
-        "date": "2026-08-13",
-        "date_text": "13 Aug",
-        "days_ago": 102,
-        "url": "https://ted.europa.eu/en/notice/-/detail/561065-2026"
-      },
-      "quality_share": 0.1286549707602339,
-      "earlier": {
-        "bids": 96,
-        "wins": 26,
-        "rate": 0.2708333333333333
-      },
-      "few": {
-        "wins": 41,
-        "bids": 141,
-        "rate": 0.2907801418439716
-      },
-      "crowded": {
-        "wins": 2,
-        "bids": 30,
-        "rate": 0.06666666666666667
-      },
-      "lost_cost": {
-        "lost": 128,
-        "median_contract_msek": 69.855356,
-        "low_msek": 35.765942272,
-        "high_msek": 89.41485568,
-        "value_won_msek": 4300.0,
-        "share_low": 0.00831766099348837,
-        "share_high": 0.02079415248372093
-      },
-      "now": {
-        "buyer": "Trafikkontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/800384-2026",
-        "published": "2026-11-18",
-        "deadline": "2026-12-17",
-        "chance": 0.11790247872365112,
-        "buyer_bids": 1,
-        "buyer_wins": 1,
-        "buyer_avg_bids": 1.0952380952380953,
-        "work_region_bids": 4,
-        "expected_bidders": 5.8,
-        "crowded": true,
-        "their_rate": 0.06666666666666667,
-        "avg_rate": 0.13161346742457367,
-        "rival": {
-          "name": "Peab group",
-          "times": 30,
-          "chance": 0.11790247872365112
-        }
-      },
-      "record": {
-        "firm": "svevia",
-        "name": "Svevia AB",
-        "org_id": "556768-9848",
-        "segment": "national group",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "svevia-ab",
-        "bids": 171,
-        "wins": 43,
-        "expected_wins": 47.8,
-        "bands": {
-          "2-3": {
-            "bids": 63,
-            "wins": 21,
-            "expected": 25.5
-          },
-          "4-5": {
-            "bids": 78,
-            "wins": 20,
-            "expected": 18.0
-          },
-          "6-9": {
-            "bids": 28,
-            "wins": 2,
-            "expected": 4.1
-          },
-          "10+": {
-            "bids": 2,
-            "wins": 0,
-            "expected": 0.2
-          }
-        },
-        "long_shots": {
-          "bids": 30,
-          "wins": 2,
-          "expected_wins": 4.3,
-          "with_value": 30
-        },
-        "expected_loss_sek": {
-          "optimistic": 21818,
-          "base": 4335647,
-          "conservative": 88123491
-        },
-        "top_buyers": [
-          {
-            "buyer": "Trafikverket Myndighet",
-            "bids": 131,
-            "wins": 37
-          },
-          {
-            "buyer": "Exploateringskontoret",
-            "bids": 7,
-            "wins": 1
-          },
-          {
-            "buyer": "Linköpings kommun",
-            "bids": 6,
-            "wins": 0
-          }
-        ],
-        "competitors": [
-          {
-            "name": "Peab group",
-            "times": 90
-          },
-          {
-            "name": "Terranor AB",
-            "times": 46
-          },
-          {
-            "name": "NCC group",
-            "times": 41
-          },
-          {
-            "name": "Skanska group",
-            "times": 31
-          },
-          {
-            "name": "NYAB Infrastruktur AB",
-            "times": 16
-          }
-        ],
-        "work": [
-          {
-            "work": "Roads, rail, pipelines",
-            "bids": 80,
-            "wins": 19
-          },
-          {
-            "work": "General construction",
-            "bids": 43,
-            "wins": 7
-          },
-          {
-            "work": "Engineering structures",
-            "bids": 23,
-            "wins": 11
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "Peab group",
-            "times": 30
-          },
-          {
-            "name": "NCC group",
-            "times": 13
-          },
-          {
-            "name": "GOODWAY Entreprenad AB",
-            "times": 9
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-09-29",
-            "buyer": "Kretslopp och vatten",
-            "bidders": 9,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
-          },
-          {
-            "date": "2026-09-04",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 4,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/661000-2026"
-          },
-          {
-            "date": "2026-06-22",
-            "buyer": "Stadsmiljöförvaltningen",
-            "bidders": 6,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
-          },
-          {
-            "date": "2026-06-11",
-            "buyer": "Swedavia AB",
-            "bidders": 4,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/438165-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "806589-2026",
-            "lot": null,
-            "date": "2026-09-29",
-            "buyer": "Kretslopp och vatten",
-            "bidders": 9,
-            "value_sek": 96000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
-          },
-          {
-            "id": "566833-2026",
-            "lot": null,
-            "date": "2026-06-22",
-            "buyer": "Stadsmiljöförvaltningen",
-            "bidders": 6,
-            "value_sek": 150000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
-          },
-          {
-            "id": "611423-2026",
-            "lot": null,
-            "date": "2026-06-05",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 11,
-            "value_sek": 60000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/611423-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "same_work",
-        "customer": "Rover",
-        "tag": "like Rover",
-        "story": "https://www.brickanta.com/customers/rover",
-        "fact": "80 of their 146 tenders are roads, rail, pipelines, the work Rover does.",
-        "url": "https://www.brickanta.com/customers/rover",
-        "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
-      },
-      "others": [],
-      "intro": null
-    },
-    {
       "firm": "veidekke entreprenad",
       "name": "Veidekke Entreprenad AB",
       "slug": "veidekke-entreprenad-ab",
       "org_id": "556508-6583",
-      "class": "warm",
+      "class": "hot",
       "urgency_days": null,
       "angles": [
         {
@@ -6888,22 +6071,22 @@
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
-        "published": "2026-11-18",
+        "url": "https://ted.europa.eu/en/notice/-/detail/821601-2026",
+        "published": "2026-11-26",
         "deadline": null,
-        "chance": 0.15536406530386465,
+        "chance": 0.306162422308131,
         "buyer_bids": 12,
         "buyer_wins": 3,
         "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 4,
-        "expected_bidders": 3.7,
+        "work_region_bids": 9,
+        "expected_bidders": 3.8,
         "crowded": false,
         "their_rate": 0.3125,
         "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Skanska group",
           "times": 10,
-          "chance": 0.15536406530386465
+          "chance": 0.306162422308131
         }
       },
       "record": {
@@ -7112,13 +6295,871 @@
       "intro": null
     },
     {
+      "firm": "hmb construction",
+      "name": "HMB Construction AB",
+      "slug": "hmb-construction-ab",
+      "org_id": "556483-0957",
+      "class": "hot",
+      "urgency_days": null,
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 20%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "winning_less",
+          "title": "Winning less this year",
+          "fact": "Won 1/10 bids this year (3/14 in '24-'25).",
+          "offer": "Offer a drawings-vs-specs check, so errors don't reach the price."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~7 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        }
+      ],
+      "bids": 24,
+      "per_year": 8.287606433301798,
+      "lost": 20,
+      "loss_rate": 0.8333333333333334,
+      "lost_per_year": 6.9063386944181655,
+      "recent": {
+        "bids": 10,
+        "wins": 1,
+        "rate": 0.1
+      },
+      "last_win": {
+        "buyer": "Fortifikationsverket",
+        "date": "2026-06-12",
+        "date_text": "12 Jun",
+        "days_ago": 164,
+        "url": "https://ted.europa.eu/en/notice/-/detail/405677-2026"
+      },
+      "quality_share": 0.375,
+      "earlier": {
+        "bids": 14,
+        "wins": 3,
+        "rate": 0.21428571428571427
+      },
+      "few": {
+        "wins": 2,
+        "bids": 10,
+        "rate": 0.2
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 14,
+        "rate": 0.14285714285714285
+      },
+      "lost_cost": {
+        "lost": 20,
+        "median_contract_msek": 122.514458,
+        "low_msek": 9.80115664,
+        "high_msek": 24.5028916,
+        "value_won_msek": 687.84,
+        "share_low": 0.014249180972319144,
+        "share_high": 0.03562295243079786
+      },
+      "now": {
+        "buyer": "Fortifikationsverket",
+        "url": "https://ted.europa.eu/en/notice/-/detail/820785-2026",
+        "published": "2026-11-26",
+        "deadline": null,
+        "chance": 0.20102727878904003,
+        "buyer_bids": 2,
+        "buyer_wins": 1,
+        "buyer_avg_bids": 2.0517241379310347,
+        "work_region_bids": 6,
+        "expected_bidders": 4.0,
+        "crowded": false,
+        "their_rate": 0.2,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Tuna Entreprenad AB",
+          "times": 3,
+          "chance": 0.19476031541718664
+        }
+      },
+      "record": {
+        "firm": "hmb construction",
+        "name": "HMB Construction AB",
+        "org_id": "556483-0957",
+        "segment": "regional / mid-size",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "hmb-construction-ab",
+        "bids": 24,
+        "wins": 4,
+        "expected_wins": 4.1,
+        "bands": {
+          "2-3": {
+            "bids": 1,
+            "wins": 1,
+            "expected": 0.3
+          },
+          "4-5": {
+            "bids": 9,
+            "wins": 1,
+            "expected": 2.1
+          },
+          "6-9": {
+            "bids": 10,
+            "wins": 0,
+            "expected": 1.4
+          },
+          "10+": {
+            "bids": 4,
+            "wins": 2,
+            "expected": 0.3
+          }
+        },
+        "long_shots": {
+          "bids": 14,
+          "wins": 2,
+          "expected_wins": 1.7,
+          "with_value": 14
+        },
+        "expected_loss_sek": {
+          "optimistic": 447718,
+          "base": 4344793,
+          "conservative": 24366948
+        },
+        "top_buyers": [
+          {
+            "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
+            "bids": 6,
+            "wins": 1
+          },
+          {
+            "buyer": "Kopparstaden AB",
+            "bids": 3,
+            "wins": 0
+          },
+          {
+            "buyer": "Västerås stad",
+            "bids": 2,
+            "wins": 1
+          }
+        ],
+        "competitors": [
+          {
+            "name": "Byggpartner i Dalarna AB",
+            "times": 10
+          },
+          {
+            "name": "Peab group",
+            "times": 10
+          },
+          {
+            "name": "Tuna Entreprenad AB",
+            "times": 10
+          },
+          {
+            "name": "NCC group",
+            "times": 9
+          },
+          {
+            "name": "Byggmäster i Mälardalen AB",
+            "times": 7
+          }
+        ],
+        "work": [
+          {
+            "work": "Buildings",
+            "bids": 8,
+            "wins": 1
+          },
+          {
+            "work": "General construction",
+            "bids": 8,
+            "wins": 2
+          },
+          {
+            "work": "Finishing",
+            "bids": 4,
+            "wins": 0
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "Tuna Entreprenad AB",
+            "times": 3
+          },
+          {
+            "name": "Bygg Dialog AB",
+            "times": 2
+          },
+          {
+            "name": "NCC group",
+            "times": 2
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-10-21",
+            "buyer": "Region Örebro Län",
+            "bidders": 5,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/768118-2026"
+          },
+          {
+            "date": "2026-09-29",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 8,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
+          },
+          {
+            "date": "2026-06-22",
+            "buyer": "Kopparstaden AB",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/795574-2026"
+          },
+          {
+            "date": "2026-06-22",
+            "buyer": "Kopparstaden AB",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/622134-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "726845-2026",
+            "lot": null,
+            "date": "2026-09-29",
+            "buyer": "Uppsala kommun skol- och omsorgsfastigheter AB",
+            "bidders": 8,
+            "value_sek": 350000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/726845-2026"
+          },
+          {
+            "id": "343783-2026",
+            "lot": null,
+            "date": "2026-05-07",
+            "buyer": "Region Västmanland",
+            "bidders": 6,
+            "value_sek": 90913000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/343783-2026"
+          },
+          {
+            "id": "409282-2026",
+            "lot": null,
+            "date": "2026-02-27",
+            "buyer": "Svenska Kraftnät",
+            "bidders": 10,
+            "value_sek": 106970000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/409282-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "H2",
+        "tag": "like H2",
+        "story": "https://www.brickanta.com/customers/h2",
+        "fact": "8 of their 20 tenders are buildings, the work H2 does.",
+        "url": "https://www.brickanta.com/customers/h2",
+        "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+      },
+      "others": [],
+      "intro": null
+    },
+    {
+      "firm": "svevia",
+      "name": "Svevia AB",
+      "slug": "svevia-ab",
+      "org_id": "556768-9848",
+      "class": "warm",
+      "urgency_days": 35,
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~6 bids expected with win rate 7%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "busy_year",
+          "title": "Busy year",
+          "fact": "Won 17 contracts this year.",
+          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "fact": "59 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
+        }
+      ],
+      "bids": 171,
+      "per_year": 59.04919583727531,
+      "lost": 128,
+      "loss_rate": 0.7485380116959064,
+      "lost_per_year": 44.200567644276255,
+      "recent": {
+        "bids": 75,
+        "wins": 17,
+        "rate": 0.22666666666666666
+      },
+      "last_win": {
+        "buyer": "Trafikverket Myndighet",
+        "date": "2026-08-13",
+        "date_text": "13 Aug",
+        "days_ago": 102,
+        "url": "https://ted.europa.eu/en/notice/-/detail/561065-2026"
+      },
+      "quality_share": 0.1286549707602339,
+      "earlier": {
+        "bids": 96,
+        "wins": 26,
+        "rate": 0.2708333333333333
+      },
+      "few": {
+        "wins": 41,
+        "bids": 141,
+        "rate": 0.2907801418439716
+      },
+      "crowded": {
+        "wins": 2,
+        "bids": 30,
+        "rate": 0.06666666666666667
+      },
+      "lost_cost": {
+        "lost": 128,
+        "median_contract_msek": 69.855356,
+        "low_msek": 35.765942272,
+        "high_msek": 89.41485568,
+        "value_won_msek": 4300.0,
+        "share_low": 0.00831766099348837,
+        "share_high": 0.02079415248372093
+      },
+      "now": {
+        "buyer": "Botkyrka kommun",
+        "url": "https://ted.europa.eu/en/notice/-/detail/819845-2026",
+        "published": "2026-11-25",
+        "deadline": "2026-12-28",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.1304347826086956,
+        "work_region_bids": 19,
+        "expected_bidders": 5.8,
+        "crowded": true,
+        "their_rate": 0.06666666666666667,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "Peab group",
+          "times": 30,
+          "chance": 0.1919535734253524
+        }
+      },
+      "record": {
+        "firm": "svevia",
+        "name": "Svevia AB",
+        "org_id": "556768-9848",
+        "segment": "national group",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "svevia-ab",
+        "bids": 171,
+        "wins": 43,
+        "expected_wins": 47.8,
+        "bands": {
+          "2-3": {
+            "bids": 63,
+            "wins": 21,
+            "expected": 25.5
+          },
+          "4-5": {
+            "bids": 78,
+            "wins": 20,
+            "expected": 18.0
+          },
+          "6-9": {
+            "bids": 28,
+            "wins": 2,
+            "expected": 4.1
+          },
+          "10+": {
+            "bids": 2,
+            "wins": 0,
+            "expected": 0.2
+          }
+        },
+        "long_shots": {
+          "bids": 30,
+          "wins": 2,
+          "expected_wins": 4.3,
+          "with_value": 30
+        },
+        "expected_loss_sek": {
+          "optimistic": 21818,
+          "base": 4335647,
+          "conservative": 88123491
+        },
+        "top_buyers": [
+          {
+            "buyer": "Trafikverket Myndighet",
+            "bids": 131,
+            "wins": 37
+          },
+          {
+            "buyer": "Exploateringskontoret",
+            "bids": 7,
+            "wins": 1
+          },
+          {
+            "buyer": "Linköpings kommun",
+            "bids": 6,
+            "wins": 0
+          }
+        ],
+        "competitors": [
+          {
+            "name": "Peab group",
+            "times": 90
+          },
+          {
+            "name": "Terranor AB",
+            "times": 46
+          },
+          {
+            "name": "NCC group",
+            "times": 41
+          },
+          {
+            "name": "Skanska group",
+            "times": 31
+          },
+          {
+            "name": "NYAB Infrastruktur AB",
+            "times": 16
+          }
+        ],
+        "work": [
+          {
+            "work": "Roads, rail, pipelines",
+            "bids": 80,
+            "wins": 19
+          },
+          {
+            "work": "General construction",
+            "bids": 43,
+            "wins": 7
+          },
+          {
+            "work": "Engineering structures",
+            "bids": 23,
+            "wins": 11
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "Peab group",
+            "times": 30
+          },
+          {
+            "name": "NCC group",
+            "times": 13
+          },
+          {
+            "name": "GOODWAY Entreprenad AB",
+            "times": 9
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-09-29",
+            "buyer": "Kretslopp och vatten",
+            "bidders": 9,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
+          },
+          {
+            "date": "2026-09-04",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/661000-2026"
+          },
+          {
+            "date": "2026-06-22",
+            "buyer": "Stadsmiljöförvaltningen",
+            "bidders": 6,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
+          },
+          {
+            "date": "2026-06-11",
+            "buyer": "Swedavia AB",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/438165-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "806589-2026",
+            "lot": null,
+            "date": "2026-09-29",
+            "buyer": "Kretslopp och vatten",
+            "bidders": 9,
+            "value_sek": 96000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/806589-2026"
+          },
+          {
+            "id": "566833-2026",
+            "lot": null,
+            "date": "2026-06-22",
+            "buyer": "Stadsmiljöförvaltningen",
+            "bidders": 6,
+            "value_sek": 150000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
+          },
+          {
+            "id": "611423-2026",
+            "lot": null,
+            "date": "2026-06-05",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 11,
+            "value_sek": 60000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/611423-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "Rover",
+        "tag": "like Rover",
+        "story": "https://www.brickanta.com/customers/rover",
+        "fact": "80 of their 146 tenders are roads, rail, pipelines, the work Rover does.",
+        "url": "https://www.brickanta.com/customers/rover",
+        "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      },
+      "others": [],
+      "intro": null
+    },
+    {
+      "firm": "jsb construction",
+      "name": "JSB Construction AB",
+      "slug": "jsb-construction-ab",
+      "org_id": "556401-1756",
+      "class": "warm",
+      "urgency_days": null,
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 15%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~15 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        },
+        {
+          "key": "high_volume",
+          "title": "High volume",
+          "fact": "16 tenders a year.",
+          "offer": "Offer to read each tender as it lands, so the team prices more."
+        }
+      ],
+      "bids": 46,
+      "per_year": 15.88457899716178,
+      "lost": 43,
+      "loss_rate": 0.9347826086956522,
+      "lost_per_year": 14.848628192999055,
+      "recent": {
+        "bids": 15,
+        "wins": 2,
+        "rate": 0.13333333333333333
+      },
+      "last_win": {
+        "buyer": "Fastighetskontoret",
+        "date": "2026-05-26",
+        "date_text": "26 May",
+        "days_ago": 181,
+        "url": "https://ted.europa.eu/en/notice/-/detail/356657-2026"
+      },
+      "quality_share": 0.21739130434782608,
+      "earlier": {
+        "bids": 31,
+        "wins": 1,
+        "rate": 0.03225806451612903
+      },
+      "few": {
+        "wins": 3,
+        "bids": 20,
+        "rate": 0.15
+      },
+      "crowded": {
+        "wins": 0,
+        "bids": 26,
+        "rate": 0.0
+      },
+      "lost_cost": {
+        "lost": 43,
+        "median_contract_msek": 96.5,
+        "low_msek": 16.598000000000003,
+        "high_msek": 41.495,
+        "value_won_msek": 344.7,
+        "share_low": 0.04815201624601103,
+        "share_high": 0.12038004061502755
+      },
+      "now": {
+        "buyer": "Fortifikationsverket",
+        "url": "https://ted.europa.eu/en/notice/-/detail/820785-2026",
+        "published": "2026-11-26",
+        "deadline": null,
+        "chance": 0.11790247872365112,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 2.0517241379310347,
+        "work_region_bids": 4,
+        "expected_bidders": 4.0,
+        "crowded": false,
+        "their_rate": 0.15,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Skanska group",
+          "times": 2,
+          "chance": 0.306162422308131
+        }
+      },
+      "record": {
+        "firm": "jsb construction",
+        "name": "JSB Construction AB",
+        "org_id": "556401-1756",
+        "segment": "regional / mid-size",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "jsb-construction-ab",
+        "bids": 46,
+        "wins": 3,
+        "expected_wins": 8.4,
+        "bands": {
+          "2-3": {
+            "bids": 6,
+            "wins": 1,
+            "expected": 2.0
+          },
+          "4-5": {
+            "bids": 14,
+            "wins": 2,
+            "expected": 3.3
+          },
+          "6-9": {
+            "bids": 20,
+            "wins": 0,
+            "expected": 2.7
+          },
+          "10+": {
+            "bids": 6,
+            "wins": 0,
+            "expected": 0.5
+          }
+        },
+        "long_shots": {
+          "bids": 26,
+          "wins": 0,
+          "expected_wins": 3.2,
+          "with_value": 26
+        },
+        "expected_loss_sek": {
+          "optimistic": 514926,
+          "base": 8184355,
+          "conservative": 38167288
+        },
+        "top_buyers": [
+          {
+            "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
+            "bids": 3,
+            "wins": 0
+          },
+          {
+            "buyer": "Markaryds kommun",
+            "bids": 2,
+            "wins": 0
+          },
+          {
+            "buyer": "Kommunfastigheter i Laholm AB",
+            "bids": 2,
+            "wins": 0
+          }
+        ],
+        "competitors": [
+          {
+            "name": "Peab group",
+            "times": 17
+          },
+          {
+            "name": "Byggmästar´n i Skåne AB",
+            "times": 11
+          },
+          {
+            "name": "Skanska group",
+            "times": 7
+          },
+          {
+            "name": "Thage i Skåne AB",
+            "times": 7
+          },
+          {
+            "name": "Treano Bygg AB",
+            "times": 7
+          }
+        ],
+        "work": [
+          {
+            "work": "Buildings",
+            "bids": 37,
+            "wins": 3
+          },
+          {
+            "work": "General construction",
+            "bids": 8,
+            "wins": 0
+          },
+          {
+            "work": "Finishing",
+            "bids": 1,
+            "wins": 0
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "Lagans Byggnads Aktiebolag",
+            "times": 4
+          },
+          {
+            "name": "Rekab Entreprenad AB",
+            "times": 3
+          },
+          {
+            "name": "Skanska group",
+            "times": 2
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-06-30",
+            "buyer": "Jönköping Energi AB",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/575623-2026"
+          },
+          {
+            "date": "2026-05-13",
+            "buyer": "Hörby kommun",
+            "bidders": 5,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/439976-2026"
+          },
+          {
+            "date": "2026-04-07",
+            "buyer": "Fastighetskontoret",
+            "bidders": 5,
+            "lots": 1,
+            "won": true,
+            "url": "https://ted.europa.eu/en/notice/-/detail/356657-2026"
+          },
+          {
+            "date": "2026-04-07",
+            "buyer": "Kristianstads kommun",
+            "bidders": 4,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/319882-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "147214-2026",
+            "lot": null,
+            "date": "2026-01-30",
+            "buyer": "Aktiebolaget Karlsborgsbostäder",
+            "bidders": 7,
+            "value_sek": 92000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/147214-2026"
+          },
+          {
+            "id": "97079-2026",
+            "lot": null,
+            "date": "2026-01-26",
+            "buyer": "Kinda kommun",
+            "bidders": 9,
+            "value_sek": 150000000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/97079-2026"
+          },
+          {
+            "id": "66684-2026",
+            "lot": null,
+            "date": "2026-01-09",
+            "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
+            "bidders": 7,
+            "value_sek": 61800000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/66684-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "H2",
+        "tag": "like H2",
+        "story": "https://www.brickanta.com/customers/h2",
+        "fact": "37 of their 46 tenders are buildings, the work H2 does.",
+        "url": "https://www.brickanta.com/customers/h2",
+        "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+      },
+      "others": [],
+      "intro": null
+    },
+    {
       "firm": "sh bygg sten & anläggning",
       "name": "SH Bygg Sten & Anläggning AB",
       "slug": "sh-bygg-sten-anlaggning-ab",
       "org_id": "556051-9232",
       "class": "warm",
-      "urgency_days": null,
+      "urgency_days": 50,
       "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~6 bids expected with win rate 8%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
         {
           "key": "busy_year",
           "title": "Busy year",
@@ -7175,23 +7216,23 @@
         "share_high": 0.10157082759170563
       },
       "now": {
-        "buyer": "Fastighetskontoret",
-        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
-        "published": "2026-11-23",
-        "deadline": "2026-12-29",
-        "chance": 0.20102727878904003,
-        "buyer_bids": 2,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 2.6551724137931036,
+        "buyer": "Täby kommun",
+        "url": "https://ted.europa.eu/en/notice/-/detail/817697-2026",
+        "published": "2026-11-25",
+        "deadline": "2027-01-12",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 1,
+        "buyer_avg_bids": 1.5333333333333334,
         "work_region_bids": 14,
-        "expected_bidders": 1.9,
-        "crowded": false,
-        "their_rate": 0.2857142857142857,
-        "avg_rate": 0.3043368633383762,
+        "expected_bidders": 6.3,
+        "crowded": true,
+        "their_rate": 0.08333333333333333,
+        "avg_rate": 0.13161346742457367,
         "rival": {
           "name": "Peab group",
           "times": 4,
-          "chance": 0.306162422308131
+          "chance": 0.1919535734253524
         }
       },
       "record": {
@@ -7395,8 +7436,14 @@
       "slug": "rune-adielsson-byggnads-aktiebolag",
       "org_id": "556380-0753",
       "class": "warm",
-      "urgency_days": null,
+      "urgency_days": 15,
       "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~7 bids expected with win rate 0%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
         {
           "key": "winning_less",
           "title": "Winning less this year",
@@ -7452,7 +7499,26 @@
         "share_low": 0.03938871740488951,
         "share_high": 0.09847179351222377
       },
-      "now": null,
+      "now": {
+        "buyer": "Mölndals stad",
+        "url": "https://ted.europa.eu/en/notice/-/detail/823299-2026",
+        "published": "2026-11-26",
+        "deadline": "2026-12-08",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.0588235294117647,
+        "work_region_bids": 16,
+        "expected_bidders": 6.7,
+        "crowded": true,
+        "their_rate": 0.0,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "Peab group",
+          "times": 4,
+          "chance": 0.20102727878904003
+        }
+      },
       "record": {
         "firm": "rune adielsson byggnads",
         "name": "Rune Adielsson Byggnads Aktiebolag",
@@ -7654,14 +7720,8 @@
       "slug": "naiden-bygg-ab",
       "org_id": "556326-4216",
       "class": "warm",
-      "urgency_days": 24,
+      "urgency_days": null,
       "angles": [
-        {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~5 bids expected with win rate 6%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
         {
           "key": "many_lost",
           "title": "Many lost bids",
@@ -7711,26 +7771,7 @@
         "share_low": 0.039017142857142854,
         "share_high": 0.09754285714285715
       },
-      "now": {
-        "buyer": "Umeå Hamn AB",
-        "url": "https://ted.europa.eu/en/notice/-/detail/793095-2026",
-        "published": "2026-11-16",
-        "deadline": "2026-12-17",
-        "chance": 0.1919535734253524,
-        "buyer_bids": 1,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.4444444444444444,
-        "work_region_bids": 8,
-        "expected_bidders": 4.7,
-        "crowded": false,
-        "their_rate": 0.058823529411764705,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "Peab group",
-          "times": 5,
-          "chance": 0.1919535734253524
-        }
-      },
+      "now": null,
       "record": {
         "firm": "nåiden bygg",
         "name": "Nåiden Bygg AB",
@@ -8175,19 +8216,301 @@
       "intro": null
     },
     {
+      "firm": "nyab sverige",
+      "name": "NYAB Sverige AB",
+      "slug": "nyab-sverige-ab",
+      "org_id": "556394-6267",
+      "class": "warm",
+      "urgency_days": 101,
+      "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 25%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "many_lost",
+          "title": "Many lost bids",
+          "fact": "~8 lost bids a year.",
+          "offer": "Offer a qualification check (requirements vs their references) before pricing."
+        }
+      ],
+      "bids": 27,
+      "per_year": 9.323557237464524,
+      "lost": 22,
+      "loss_rate": 0.8148148148148148,
+      "lost_per_year": 7.596972563859982,
+      "recent": {
+        "bids": 13,
+        "wins": 2,
+        "rate": 0.15384615384615385
+      },
+      "last_win": {
+        "buyer": "Roslagsvatten",
+        "date": "2026-05-21",
+        "date_text": "21 May",
+        "days_ago": 186,
+        "url": "https://ted.europa.eu/en/notice/-/detail/349300-2026"
+      },
+      "quality_share": 0.14814814814814814,
+      "earlier": {
+        "bids": 14,
+        "wins": 3,
+        "rate": 0.21428571428571427
+      },
+      "few": {
+        "wins": 4,
+        "bids": 16,
+        "rate": 0.25
+      },
+      "crowded": {
+        "wins": 1,
+        "bids": 11,
+        "rate": 0.09090909090909091
+      },
+      "lost_cost": {
+        "lost": 22,
+        "median_contract_msek": 83.3,
+        "low_msek": 7.3304,
+        "high_msek": 18.326,
+        "value_won_msek": 295.0,
+        "share_low": 0.024848813559322034,
+        "share_high": 0.06212203389830508
+      },
+      "now": {
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-03-04",
+        "chance": 0.15536406530386465,
+        "buyer_bids": 6,
+        "buyer_wins": 2,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 3,
+        "expected_bidders": 4.5,
+        "crowded": false,
+        "their_rate": 0.25,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "NCC group",
+          "times": 5,
+          "chance": 0.306162422308131
+        }
+      },
+      "record": {
+        "firm": "nyab sverige",
+        "name": "NYAB Sverige AB",
+        "org_id": "556394-6267",
+        "segment": "regional / mid-size",
+        "status": "active",
+        "status_reason": "",
+        "status_since": null,
+        "status_date": "2026-11-23",
+        "slug": "nyab-sverige-ab",
+        "bids": 27,
+        "wins": 5,
+        "expected_wins": 5.8,
+        "bands": {
+          "2-3": {
+            "bids": 5,
+            "wins": 2,
+            "expected": 1.8
+          },
+          "4-5": {
+            "bids": 11,
+            "wins": 2,
+            "expected": 2.5
+          },
+          "6-9": {
+            "bids": 9,
+            "wins": 1,
+            "expected": 1.3
+          },
+          "10+": {
+            "bids": 2,
+            "wins": 0,
+            "expected": 0.2
+          }
+        },
+        "long_shots": {
+          "bids": 11,
+          "wins": 1,
+          "expected_wins": 1.5,
+          "with_value": 11
+        },
+        "expected_loss_sek": {
+          "optimistic": 58255,
+          "base": 1508845,
+          "conservative": 69729713
+        },
+        "top_buyers": [
+          {
+            "buyer": "Trafikverket Myndighet",
+            "bids": 6,
+            "wins": 2
+          },
+          {
+            "buyer": "Luleå kommun",
+            "bids": 4,
+            "wins": 0
+          },
+          {
+            "buyer": "Fortifikationsverket",
+            "bids": 4,
+            "wins": 0
+          }
+        ],
+        "competitors": [
+          {
+            "name": "Peab group",
+            "times": 9
+          },
+          {
+            "name": "NCC group",
+            "times": 8
+          },
+          {
+            "name": "Nåiden Bygg AB",
+            "times": 7
+          },
+          {
+            "name": "HÖ Allbygg Aktiebolag",
+            "times": 6
+          },
+          {
+            "name": "GRK Sverige AB",
+            "times": 6
+          }
+        ],
+        "work": [
+          {
+            "work": "General construction",
+            "bids": 8,
+            "wins": 1
+          },
+          {
+            "work": "Roads, rail, pipelines",
+            "bids": 7,
+            "wins": 2
+          },
+          {
+            "work": "Buildings",
+            "bids": 7,
+            "wins": 0
+          }
+        ],
+        "beaten_by": [
+          {
+            "name": "NCC group",
+            "times": 5
+          },
+          {
+            "name": "Peab group",
+            "times": 4
+          },
+          {
+            "name": "Civil Works Nordic AB",
+            "times": 2
+          }
+        ],
+        "recent": [
+          {
+            "date": "2026-09-23",
+            "buyer": "Ellevio AB",
+            "bidders": 7,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/766325-2026"
+          },
+          {
+            "date": "2026-08-14",
+            "buyer": "Fortifikationsverket",
+            "bidders": 7,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/718120-2026"
+          },
+          {
+            "date": "2026-04-07",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 9,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/332822-2026"
+          },
+          {
+            "date": "2026-03-16",
+            "buyer": "Specialfastigheter Sverige AB",
+            "bidders": 3,
+            "lots": 1,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/301649-2026"
+          }
+        ],
+        "recent_long_shots": [
+          {
+            "id": "766325-2026",
+            "lot": null,
+            "date": "2026-09-23",
+            "buyer": "Ellevio AB",
+            "bidders": 7,
+            "value_sek": 2.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/766325-2026"
+          },
+          {
+            "id": "718120-2026",
+            "lot": null,
+            "date": "2026-08-14",
+            "buyer": "Fortifikationsverket",
+            "bidders": 7,
+            "value_sek": 84890000.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/718120-2026"
+          },
+          {
+            "id": "332822-2026",
+            "lot": null,
+            "date": "2026-04-07",
+            "buyer": "Trafikverket Myndighet",
+            "bidders": 9,
+            "value_sek": 56487438.0,
+            "won": false,
+            "url": "https://ted.europa.eu/en/notice/-/detail/332822-2026"
+          }
+        ]
+      },
+      "reference": {
+        "rule": "same_work",
+        "customer": "Rover",
+        "tag": "like Rover",
+        "story": "https://www.brickanta.com/customers/rover",
+        "fact": "7 of their 22 tenders are roads, rail, pipelines, the work Rover does.",
+        "url": "https://www.brickanta.com/customers/rover",
+        "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      },
+      "others": [
+        {
+          "rule": "same_work",
+          "customer": "H2",
+          "tag": "like H2",
+          "story": "https://www.brickanta.com/customers/h2",
+          "fact": "7 of their 22 tenders are buildings, the work H2 does.",
+          "url": "https://www.brickanta.com/customers/h2",
+          "opener": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+        }
+      ],
+      "intro": null
+    },
+    {
       "firm": "byggmästarn i skåne",
       "name": "Byggmästar´n i Skåne AB",
       "slug": "byggmastar-n-i-skane-ab",
       "org_id": "556463-5273",
       "class": "warm",
-      "urgency_days": 49,
+      "urgency_days": null,
       "angles": [
-        {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~5 bids expected with win rate 17%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
         {
           "key": "many_lost",
           "title": "Many lost bids",
@@ -8237,22 +8560,7 @@
         "share_low": 0.026523545919075457,
         "share_high": 0.06630886479768865
       },
-      "now": {
-        "buyer": "Serviceförvaltningen (SEF)",
-        "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-        "published": "2026-11-16",
-        "deadline": "2027-01-11",
-        "chance": 0.1919535734253524,
-        "buyer_bids": 1,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.0714285714285714,
-        "work_region_bids": 15,
-        "expected_bidders": 4.6,
-        "crowded": false,
-        "their_rate": 0.16666666666666666,
-        "avg_rate": 0.3043368633383762,
-        "rival": null
-      },
+      "now": null,
       "record": {
         "firm": "byggmästarn i skåne",
         "name": "Byggmästar´n i Skåne AB",
@@ -8444,290 +8752,6 @@
       "intro": null
     },
     {
-      "firm": "mark & energibyggarna i göteborg",
-      "name": "Mark & Energibyggarna i Göteborg Aktiebolag",
-      "slug": "mark-energibyggarna-i-goteborg-aktiebolag",
-      "org_id": "556215-3865",
-      "class": "warm",
-      "urgency_days": 60,
-      "angles": [
-        {
-          "key": "long_shot",
-          "title": "Long shot ahead",
-          "fact": "~3 bids expected with win rate 25%.",
-          "offer": "Offer a bid/no-bid report before they price it."
-        },
-        {
-          "key": "known_buyer",
-          "title": "Known buyer, few wins",
-          "fact": "For this buyer: 3/14 bids won.",
-          "offer": "Offer to check the new bid against this buyer's past requirements."
-        },
-        {
-          "key": "busy_year",
-          "title": "Busy year",
-          "fact": "Won 5 contracts this year.",
-          "offer": "Offer change-order (ÄTA) tracking: agreed vs changed, with sources."
-        }
-      ],
-      "bids": 24,
-      "per_year": 8.287606433301798,
-      "lost": 18,
-      "loss_rate": 0.75,
-      "lost_per_year": 6.215704824976348,
-      "recent": {
-        "bids": 15,
-        "wins": 5,
-        "rate": 0.3333333333333333
-      },
-      "last_win": {
-        "buyer": "Stadsmiljöförvaltningen",
-        "date": "2026-08-17",
-        "date_text": "17 Aug",
-        "days_ago": 98,
-        "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
-      },
-      "quality_share": 0.25,
-      "earlier": {
-        "bids": 9,
-        "wins": 1,
-        "rate": 0.1111111111111111
-      },
-      "few": {
-        "wins": 5,
-        "bids": 20,
-        "rate": 0.25
-      },
-      "crowded": {
-        "wins": 1,
-        "bids": 4,
-        "rate": 0.25
-      },
-      "lost_cost": {
-        "lost": 18,
-        "median_contract_msek": 103.0465,
-        "low_msek": 7.419348000000001,
-        "high_msek": 18.54837,
-        "value_won_msek": 810.33,
-        "share_low": 0.009155958683499317,
-        "share_high": 0.022889896708748286
-      },
-      "now": {
-        "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/797035-2026",
-        "published": "2026-11-17",
-        "deadline": "2027-01-22",
-        "chance": 0.15536406530386465,
-        "buyer_bids": 14,
-        "buyer_wins": 3,
-        "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 3,
-        "expected_bidders": 3.1,
-        "crowded": false,
-        "their_rate": 0.25,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "Peab group",
-          "times": 4,
-          "chance": 0.15536406530386465
-        }
-      },
-      "record": {
-        "firm": "mark & energibyggarna i göteborg",
-        "name": "Mark & Energibyggarna i Göteborg Aktiebolag",
-        "org_id": "556215-3865",
-        "segment": "regional / mid-size",
-        "status": "active",
-        "status_reason": "",
-        "status_since": null,
-        "status_date": "2026-11-23",
-        "slug": "mark-energibyggarna-i-goteborg-aktiebolag",
-        "bids": 24,
-        "wins": 6,
-        "expected_wins": 7.2,
-        "bands": {
-          "2-3": {
-            "bids": 14,
-            "wins": 2,
-            "expected": 5.3
-          },
-          "4-5": {
-            "bids": 6,
-            "wins": 3,
-            "expected": 1.3
-          },
-          "6-9": {
-            "bids": 3,
-            "wins": 1,
-            "expected": 0.5
-          },
-          "10+": {
-            "bids": 1,
-            "wins": 0,
-            "expected": 0.1
-          }
-        },
-        "long_shots": {
-          "bids": 4,
-          "wins": 1,
-          "expected_wins": 0.6,
-          "with_value": 4
-        },
-        "expected_loss_sek": {
-          "optimistic": 21818,
-          "base": 488353,
-          "conservative": 16703922
-        },
-        "top_buyers": [
-          {
-            "buyer": "Trafikverket Myndighet",
-            "bids": 14,
-            "wins": 3
-          },
-          {
-            "buyer": "Stadsmiljöförvaltningen",
-            "bids": 2,
-            "wins": 2
-          },
-          {
-            "buyer": "Göteborg Energi Aktiebolag",
-            "bids": 2,
-            "wins": 0
-          }
-        ],
-        "competitors": [
-          {
-            "name": "Peab group",
-            "times": 9
-          },
-          {
-            "name": "Skanska group",
-            "times": 8
-          },
-          {
-            "name": "Infrakraft Sverige AB",
-            "times": 7
-          },
-          {
-            "name": "NCC group",
-            "times": 7
-          },
-          {
-            "name": "Svevia AB",
-            "times": 4
-          }
-        ],
-        "work": [
-          {
-            "work": "General construction",
-            "bids": 13,
-            "wins": 5
-          },
-          {
-            "work": "Engineering structures",
-            "bids": 4,
-            "wins": 0
-          },
-          {
-            "work": "Roads, rail, pipelines",
-            "bids": 4,
-            "wins": 1
-          }
-        ],
-        "beaten_by": [
-          {
-            "name": "Peab group",
-            "times": 4
-          },
-          {
-            "name": "Infrakraft Sverige AB",
-            "times": 3
-          },
-          {
-            "name": "Skanska group",
-            "times": 2
-          }
-        ],
-        "recent": [
-          {
-            "date": "2026-10-27",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 6,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/785775-2026"
-          },
-          {
-            "date": "2026-09-28",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 3,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/707508-2026"
-          },
-          {
-            "date": "2026-06-22",
-            "buyer": "Stadsmiljöförvaltningen",
-            "bidders": 6,
-            "lots": 1,
-            "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
-          },
-          {
-            "date": "2026-06-05",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 11,
-            "lots": 1,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/611423-2026"
-          }
-        ],
-        "recent_long_shots": [
-          {
-            "id": "785775-2026",
-            "lot": null,
-            "date": "2026-10-27",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 6,
-            "value_sek": 55000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/785775-2026"
-          },
-          {
-            "id": "566833-2026",
-            "lot": null,
-            "date": "2026-06-22",
-            "buyer": "Stadsmiljöförvaltningen",
-            "bidders": 6,
-            "value_sek": 150000000.0,
-            "won": true,
-            "url": "https://ted.europa.eu/en/notice/-/detail/566833-2026"
-          },
-          {
-            "id": "611423-2026",
-            "lot": null,
-            "date": "2026-06-05",
-            "buyer": "Trafikverket Myndighet",
-            "bidders": 11,
-            "value_sek": 60000000.0,
-            "won": false,
-            "url": "https://ted.europa.eu/en/notice/-/detail/611423-2026"
-          }
-        ]
-      },
-      "reference": {
-        "rule": "head_to_head",
-        "customer": "Rover",
-        "tag": "vs Rover",
-        "story": "https://www.brickanta.com/customers/rover",
-        "fact": "Bid for the same Trafikverket Myndighet tender as Rover (Apr 2025); they won.",
-        "url": "https://ted.europa.eu/en/notice/-/detail/401638-2025",
-        "opener": "You won Trafikverket Myndighet's tender (Apr 2025) against Rover; Rover now uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
-      },
-      "others": [],
-      "intro": null
-    },
-    {
       "firm": "asplunds bygg i örebro",
       "name": "Asplunds Bygg i Örebro AB",
       "slug": "asplunds-bygg-i-orebro-ab",
@@ -8735,6 +8759,12 @@
       "class": "warm",
       "urgency_days": null,
       "angles": [
+        {
+          "key": "good_odds",
+          "title": "Good odds ahead",
+          "fact": "~4 bids expected with win rate 39%.",
+          "offer": "Offer a contract check before signing, to protect margins."
+        },
         {
           "key": "winning_less",
           "title": "Winning less this year",
@@ -8784,7 +8814,26 @@
         "share_low": 0.007411347517730496,
         "share_high": 0.018528368794326244
       },
-      "now": null,
+      "now": {
+        "buyer": "Fortifikationsverket",
+        "url": "https://ted.europa.eu/en/notice/-/detail/820785-2026",
+        "published": "2026-11-26",
+        "deadline": null,
+        "chance": 0.11790247872365112,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 2.0517241379310347,
+        "work_region_bids": 3,
+        "expected_bidders": 4.0,
+        "crowded": false,
+        "their_rate": 0.3888888888888889,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Peab group",
+          "times": 2,
+          "chance": 0.306162422308131
+        }
+      },
       "record": {
         "firm": "asplunds bygg i örebro",
         "name": "Asplunds Bygg i Örebro AB",
@@ -9484,8 +9533,14 @@
       "slug": "aktiebolaget-frijo",
       "org_id": "556046-8638",
       "class": "cold",
-      "urgency_days": null,
+      "urgency_days": 14,
       "angles": [
+        {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~7 bids expected with win rate 0%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
         {
           "key": "winning_less",
           "title": "Winning less this year",
@@ -9541,7 +9596,26 @@
         "share_low": 0.029576233933333335,
         "share_high": 0.07394058483333334
       },
-      "now": null,
+      "now": {
+        "buyer": "Haninge kommun",
+        "url": "https://ted.europa.eu/en/notice/-/detail/824604-2026",
+        "published": "2026-11-27",
+        "deadline": "2026-12-07",
+        "chance": 0.1919535734253524,
+        "buyer_bids": 1,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 1.0,
+        "work_region_bids": 15,
+        "expected_bidders": 6.6,
+        "crowded": true,
+        "their_rate": 0.0,
+        "avg_rate": 0.13161346742457367,
+        "rival": {
+          "name": "NYAB Mälardalen AB",
+          "times": 4,
+          "chance": 0.1919535734253524
+        }
+      },
       "record": {
         "firm": "aktiebolaget frijo",
         "name": "Aktiebolaget Frijo",
@@ -9738,6 +9812,18 @@
       "urgency_days": 43,
       "angles": [
         {
+          "key": "long_shot",
+          "title": "Long shot ahead",
+          "fact": "~4 bids expected with win rate 17%.",
+          "offer": "Offer a bid/no-bid report before they price it."
+        },
+        {
+          "key": "known_buyer",
+          "title": "Known buyer, few wins",
+          "fact": "For this buyer: 0/4 bids won.",
+          "offer": "Offer to check the new bid against this buyer's past requirements."
+        },
+        {
           "key": "just_won",
           "title": "Just won",
           "fact": "Won a contract, announced 6 Nov.",
@@ -9793,7 +9879,26 @@
         "share_low": 0.018798331701802038,
         "share_high": 0.0469958292545051
       },
-      "now": null,
+      "now": {
+        "buyer": "Trafikverket Myndighet",
+        "url": "https://ted.europa.eu/en/notice/-/detail/827772-2026",
+        "published": "2026-11-27",
+        "deadline": "2027-01-11",
+        "chance": 0.306162422308131,
+        "buyer_bids": 4,
+        "buyer_wins": 0,
+        "buyer_avg_bids": 5.795121951219512,
+        "work_region_bids": 10,
+        "expected_bidders": 4.3,
+        "crowded": false,
+        "their_rate": 0.16666666666666666,
+        "avg_rate": 0.3043368633383762,
+        "rival": {
+          "name": "Infrakraft Mälardalen AB",
+          "times": 2,
+          "chance": 0.15536406530386465
+        }
+      },
       "record": {
         "firm": "salboheds bygg och anläggningstjänst",
         "name": "Salboheds Bygg och Anläggningstjänst AB",
@@ -10299,26 +10404,7 @@
         "share_low": 0.07998322867393717,
         "share_high": 0.19995807168484298
       },
-      "now": {
-        "buyer": "Serviceförvaltningen (SEF)",
-        "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-        "published": "2026-11-16",
-        "deadline": "2027-01-11",
-        "chance": 0.1919535734253524,
-        "buyer_bids": 1,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.0714285714285714,
-        "work_region_bids": 7,
-        "expected_bidders": 4.6,
-        "crowded": false,
-        "their_rate": 0.0,
-        "avg_rate": 0.3043368633383762,
-        "rival": {
-          "name": "Byggmästar´n i Skåne AB",
-          "times": 2,
-          "chance": 0.1919535734253524
-        }
-      },
+      "now": null,
       "record": {
         "firm": "wästbygg entreprenad",
         "name": "Wästbygg Entreprenad AB",
@@ -10515,7 +10601,7 @@
       "slug": "cleanosol-ab",
       "org_id": "559036-3809",
       "class": "cold",
-      "urgency_days": 21,
+      "urgency_days": 70,
       "angles": [
         {
           "key": "long_shot",
@@ -10580,22 +10666,22 @@
       },
       "now": {
         "buyer": "Trafikverket Myndighet",
-        "url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
-        "published": "2026-11-16",
-        "deadline": "2026-12-14",
-        "chance": 0.306162422308131,
+        "url": "https://ted.europa.eu/en/notice/-/detail/829056-2026",
+        "published": "2026-11-30",
+        "deadline": "2027-02-01",
+        "chance": 0.15536406530386465,
         "buyer_bids": 9,
         "buyer_wins": 1,
         "buyer_avg_bids": 5.795121951219512,
-        "work_region_bids": 6,
-        "expected_bidders": 4.4,
+        "work_region_bids": 3,
+        "expected_bidders": 4.1,
         "crowded": false,
         "their_rate": 0.1111111111111111,
         "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "Gästrike Trafikmålning AB",
           "times": 6,
-          "chance": 0.306162422308131
+          "chance": 0.15536406530386465
         }
       },
       "record": {
@@ -11042,12 +11128,12 @@
       "slug": "mvb-ost-ab",
       "org_id": "556295-7505",
       "class": "cold",
-      "urgency_days": 60,
+      "urgency_days": 35,
       "angles": [
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "fact": "~4 bids expected with win rate 20%.",
+          "fact": "~6 bids expected with win rate 0%.",
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
@@ -11100,23 +11186,23 @@
         "share_high": 0.05333333333333334
       },
       "now": {
-        "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
-        "url": "https://ted.europa.eu/en/notice/-/detail/795738-2026",
-        "published": "2026-11-16",
-        "deadline": "2027-01-22",
-        "chance": 0.1919535734253524,
+        "buyer": "Botkyrka kommun",
+        "url": "https://ted.europa.eu/en/notice/-/detail/819845-2026",
+        "published": "2026-11-25",
+        "deadline": "2026-12-28",
+        "chance": 0.11790247872365112,
         "buyer_bids": 1,
         "buyer_wins": 0,
-        "buyer_avg_bids": 1.9615384615384615,
-        "work_region_bids": 10,
-        "expected_bidders": 4.5,
-        "crowded": false,
-        "their_rate": 0.2,
-        "avg_rate": 0.3043368633383762,
+        "buyer_avg_bids": 1.1304347826086956,
+        "work_region_bids": 3,
+        "expected_bidders": 5.8,
+        "crowded": true,
+        "their_rate": 0.0,
+        "avg_rate": 0.13161346742457367,
         "rival": {
           "name": "WINGE Byggnadsaktiebolag",
           "times": 3,
-          "chance": 0.1919535734253524
+          "chance": 0.11790247872365112
         }
       },
       "record": {
@@ -11320,18 +11406,18 @@
       "slug": "metrolit-byggnads-aktiebolag",
       "org_id": "556436-3538",
       "class": "cold",
-      "urgency_days": 60,
+      "urgency_days": 36,
       "angles": [
         {
           "key": "long_shot",
           "title": "Long shot ahead",
-          "fact": "~4 bids expected with win rate 25%.",
+          "fact": "~2 bids expected with win rate 25%.",
           "offer": "Offer a bid/no-bid report before they price it."
         },
         {
           "key": "known_buyer",
           "title": "Known buyer, few wins",
-          "fact": "For this buyer: 0/4 bids won.",
+          "fact": "For this buyer: 1/5 bids won.",
           "offer": "Offer to check the new bid against this buyer's past requirements."
         },
         {
@@ -11390,23 +11476,23 @@
         "share_high": 0.045372926851217646
       },
       "now": {
-        "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
-        "url": "https://ted.europa.eu/en/notice/-/detail/795738-2026",
-        "published": "2026-11-16",
-        "deadline": "2027-01-22",
+        "buyer": "Fastighetskontoret",
+        "url": "https://ted.europa.eu/en/notice/-/detail/812503-2026",
+        "published": "2026-11-23",
+        "deadline": "2026-12-29",
         "chance": 0.306162422308131,
-        "buyer_bids": 4,
-        "buyer_wins": 0,
-        "buyer_avg_bids": 1.9615384615384615,
-        "work_region_bids": 6,
-        "expected_bidders": 4.5,
+        "buyer_bids": 5,
+        "buyer_wins": 1,
+        "buyer_avg_bids": 2.6551724137931036,
+        "work_region_bids": 9,
+        "expected_bidders": 1.9,
         "crowded": false,
         "their_rate": 0.25,
         "avg_rate": 0.3043368633383762,
         "rival": {
           "name": "M3 Bygg AB",
           "times": 2,
-          "chance": 0.11790247872365112
+          "chance": 0.19476031541718664
         }
       },
       "record": {
@@ -11611,11 +11697,11 @@
     "min_bids": 300,
     "active": 279,
     "sized": 145,
-    "leads": 104,
+    "leads": 107,
     "classes": {
       "hot": 23,
       "warm": 9,
-      "cold": 72
+      "cold": 75
     },
     "shown": 42,
     "references": {

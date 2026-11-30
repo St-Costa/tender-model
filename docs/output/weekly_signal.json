@@ -1,10 +1,10 @@
 {
-  "from": "2026-11-16",
-  "to": "2026-11-23",
-  "published": 51,
-  "main_cpv_construction": 38,
-  "single_lot": 34,
-  "multi_lot_skipped": 4,
+  "from": "2026-11-23",
+  "to": "2026-11-30",
+  "published": 62,
+  "main_cpv_construction": 53,
+  "single_lot": 50,
+  "multi_lot_skipped": 3,
   "model": {
     "spec": "docs/model/preregistration.md (Test 1, passed)",
     "fit": "single-lot Swedish award notices, 2024 to 23 Nov 2026",
@@ -25,75 +25,98 @@
   },
   "tenders": [
     {
-      "id": "798188-2026",
-      "procedure_id": "00d70935-ff14-4993-ab6d-9155110d9f06",
-      "url": "https://ted.europa.eu/en/notice/-/detail/798188-2026",
-      "title": "Brunnsborrning",
-      "buyer": "Sinfra",
-      "published": "2026-11-17",
-      "deadline": "2026-12-18",
-      "estimate": 150000000.0,
+      "id": "815475-2026",
+      "procedure_id": "d9d3a3c6-7bff-4f69-a157-ada034c47fc3",
+      "url": "https://ted.europa.eu/en/notice/-/detail/815475-2026",
+      "title": "Arbetsmaskiner med förare Bollnäs kommun och Helsinge Vatten AB",
+      "buyer": "Bollnäs kommun",
+      "published": "2026-11-24",
+      "deadline": "2027-01-13",
+      "estimate": null,
       "price_only": false,
       "procedure": "open",
       "framework": true,
-      "nuts": "SWE",
-      "cpv": "45262220",
+      "nuts": "SE313",
+      "cpv": "45500000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "Sweden (no region given)",
-      "expected_bidders": 6.8,
-      "p_six_or_more": 0.57,
-      "win_chance": 0.22,
+      "region": "North Middle Sweden",
+      "expected_bidders": 8.0,
+      "p_six_or_more": 0.66,
+      "win_chance": 0.19,
       "frequent_bidders_buyer": [],
       "frequent_bidders_region": [
         {
-          "name": "Geomatikk Sverige AB",
-          "bids": 10
+          "name": "Linjemontage i Grästorp AB",
+          "bids": 15
         },
         {
-          "name": "Eningo AB",
-          "bids": 10
+          "name": "Craftor AB",
+          "bids": 9
         },
         {
-          "name": "Nåiden Bygg AB",
+          "name": "Flytt & Städ Sverige AB",
           "bids": 8
         }
       ]
     },
     {
-      "id": "796797-2026",
-      "procedure_id": "720c45b4-a3b2-48f2-912f-97dc2e94782a",
-      "url": "https://ted.europa.eu/en/notice/-/detail/796797-2026",
-      "title": "Ramavtal Entreprenad Bygg, Luleå, Boden och Sunderbyn",
-      "buyer": "Region Norrbotten",
-      "published": "2026-11-17",
-      "deadline": "2026-12-17",
-      "estimate": 120000000.0,
+      "id": "827351-2026",
+      "procedure_id": "3ab2eada-d0d3-4f7f-b59b-a8ef954c3cfd",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827351-2026",
+      "title": "Ramavtal Fjärrvärme- och fjärrkylaledningar 2027",
+      "buyer": "Södertörns Fjärrvärme AB",
+      "published": "2026-11-27",
+      "deadline": "2026-12-02",
+      "estimate": 450000000.0,
       "price_only": false,
       "procedure": "open",
       "framework": true,
-      "nuts": "SE332",
+      "nuts": "anyw",
       "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "Upper Norrland",
-      "expected_bidders": 6.7,
-      "p_six_or_more": 0.56,
-      "win_chance": 0.23,
-      "frequent_bidders_buyer": [
+      "region": "anyw",
+      "expected_bidders": 7.3,
+      "p_six_or_more": 0.61,
+      "win_chance": 0.21,
+      "frequent_bidders_buyer": [],
+      "frequent_bidders_region": [
         {
-          "name": "Consto AS",
-          "bids": 1
+          "name": "Ponsse AB",
+          "bids": 8
         },
         {
-          "name": "SSEA Svensk Samverkansentreprenadaktiebolag",
-          "bids": 1
+          "name": "John Deere Forestry AB",
+          "bids": 8
         },
         {
-          "name": "NCC Sverige AB",
-          "bids": 1
+          "name": "Komatsu Forest AB",
+          "bids": 8
         }
-      ],
+      ]
+    },
+    {
+      "id": "831669-2026",
+      "procedure_id": "dffcce52-83df-4d17-8ea7-6cf0588cb2c2",
+      "url": "https://ted.europa.eu/en/notice/-/detail/831669-2026",
+      "title": "Ramavtal Byggprojekt",
+      "buyer": "AB Bostaden i Umeå",
+      "published": "2026-11-30",
+      "deadline": "2026-12-29",
+      "estimate": 300000000.0,
+      "price_only": false,
+      "procedure": "open",
+      "framework": true,
+      "nuts": "SE331",
+      "cpv": "45400000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Upper Norrland",
+      "expected_bidders": 7.1,
+      "p_six_or_more": 0.6,
+      "win_chance": 0.22,
+      "frequent_bidders_buyer": [],
       "frequent_bidders_region": [
         {
           "name": "GRK Sverige AB",
@@ -110,38 +133,96 @@
       ]
     },
     {
-      "id": "799735-2026",
-      "procedure_id": "80337616-e37d-4878-82cb-b0a7fc9f750b",
-      "url": "https://ted.europa.eu/en/notice/-/detail/799735-2026",
-      "title": "Beläggningsarbeten och anläggningsarbeten - Hudiksvalls kommun",
-      "buyer": "Hudiksvalls kommun",
-      "published": "2026-11-17",
-      "deadline": "2026-12-18",
-      "estimate": 120000000.0,
+      "id": "823299-2026",
+      "procedure_id": "9fed5b97-d3af-415f-b7cf-c4f8d078bc2c",
+      "url": "https://ted.europa.eu/en/notice/-/detail/823299-2026",
+      "title": "Ramavtal för entreprenadarbeten på byggnadsverk",
+      "buyer": "Mölndals stad",
+      "published": "2026-11-26",
+      "deadline": "2026-12-08",
+      "estimate": 100000000.0,
       "price_only": false,
       "procedure": "open",
       "framework": true,
-      "nuts": "SE313",
+      "nuts": "SE232",
       "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "North Middle Sweden",
+      "region": "West Sweden",
       "expected_bidders": 6.7,
       "p_six_or_more": 0.56,
       "win_chance": 0.23,
-      "frequent_bidders_buyer": [],
-      "frequent_bidders_region": [
+      "frequent_bidders_buyer": [
         {
-          "name": "Linjemontage i Grästorp AB",
-          "bids": 15
+          "name": "Peab Sverige AB",
+          "bids": 2
         },
         {
-          "name": "Craftor AB",
+          "name": "Nihlén Elmontage AB",
+          "bids": 1
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 1
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "NCC Sverige AB",
+          "bids": 26
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 17
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 17
+        }
+      ]
+    },
+    {
+      "id": "827006-2026",
+      "procedure_id": "c79977e7-83f4-455a-b7f3-98558354b505",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827006-2026",
+      "title": "Entreprenadtjänster",
+      "buyer": "Hultsfreds kommun",
+      "published": "2026-11-27",
+      "deadline": "2026-12-28",
+      "estimate": 95000000.0,
+      "price_only": false,
+      "procedure": "open",
+      "framework": true,
+      "nuts": "SE213",
+      "cpv": "45000000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Småland and islands",
+      "expected_bidders": 6.7,
+      "p_six_or_more": 0.55,
+      "win_chance": 0.23,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Adapteo AB",
+          "bids": 2
+        },
+        {
+          "name": "Expandia Moduler AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Sverige AB",
           "bids": 9
         },
         {
-          "name": "Flytt & Städ Sverige AB",
-          "bids": 8
+          "name": "NCC Sverige AB",
+          "bids": 6
+        },
+        {
+          "name": "Malmberg Water AB",
+          "bids": 4
         }
       ]
     },
@@ -182,38 +263,87 @@
       ]
     },
     {
-      "id": "798469-2026",
-      "procedure_id": "78fdb587-9416-4a69-acfe-23e6e2e6c477",
-      "url": "https://ted.europa.eu/en/notice/-/detail/798469-2026",
-      "title": "Bryggor trä, betong och övriga konstruktioner",
-      "buyer": "Kalmar Kommun",
-      "published": "2026-11-17",
-      "deadline": "2027-01-08",
-      "estimate": 40000000.0,
+      "id": "824604-2026",
+      "procedure_id": "218616c2-7bcb-422e-8aad-39063f68f30e",
+      "url": "https://ted.europa.eu/en/notice/-/detail/824604-2026",
+      "title": "Asfalt- och beläggningsarbeten",
+      "buyer": "Haninge kommun",
+      "published": "2026-11-27",
+      "deadline": "2026-12-07",
+      "estimate": 140000000.0,
       "price_only": false,
       "procedure": "open",
       "framework": true,
-      "nuts": "SE213",
-      "cpv": "45244000",
+      "nuts": "SE110",
+      "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "Småland and islands",
-      "expected_bidders": 6.3,
-      "p_six_or_more": 0.52,
+      "region": "Stockholm",
+      "expected_bidders": 6.6,
+      "p_six_or_more": 0.55,
+      "win_chance": 0.23,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Aktiebolaget Frijo",
+          "bids": 1
+        },
+        {
+          "name": "Järfälla VA- & Byggentreprenad Aktiebolag",
+          "bids": 1
+        },
+        {
+          "name": "Frentab Entreprenad & söner AB",
+          "bids": 1
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 23
+        },
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 21
+        }
+      ]
+    },
+    {
+      "id": "817779-2026",
+      "procedure_id": "d17667f0-d371-44a1-bd1a-7bdcbfdd04ec",
+      "url": "https://ted.europa.eu/en/notice/-/detail/817779-2026",
+      "title": "Ramavtal åtgärder vid försäkringsskador",
+      "buyer": "Tyresö Bostäder Aktiebolag",
+      "published": "2026-11-25",
+      "deadline": "2027-01-15",
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "open",
+      "framework": true,
+      "nuts": "SE110",
+      "cpv": "45453000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Stockholm",
+      "expected_bidders": 6.4,
+      "p_six_or_more": 0.53,
       "win_chance": 0.24,
       "frequent_bidders_buyer": [],
       "frequent_bidders_region": [
         {
-          "name": "Peab Sverige AB",
-          "bids": 9
+          "name": "Peab Anläggning AB",
+          "bids": 23
         },
         {
-          "name": "NCC Sverige AB",
-          "bids": 6
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
         },
         {
-          "name": "Malmberg Water AB",
-          "bids": 4
+          "name": "Skanska Sverige AB",
+          "bids": 21
         }
       ]
     },
@@ -254,62 +384,62 @@
       ]
     },
     {
-      "id": "799685-2026",
-      "procedure_id": "18759979-1261-42c2-8c38-09e49b6d6522",
-      "url": "https://ted.europa.eu/en/notice/-/detail/799685-2026",
-      "title": "Ramavtal markentreprenad på Solna sjukhusområde",
-      "buyer": "Locum AB",
-      "published": "2026-11-17",
-      "deadline": "2027-01-19",
-      "estimate": 100000000.0,
+      "id": "817697-2026",
+      "procedure_id": "08d07f5b-fb31-4abf-bf78-33d15821a582",
+      "url": "https://ted.europa.eu/en/notice/-/detail/817697-2026",
+      "title": "Elinstallationer ramavtal",
+      "buyer": "Täby kommun",
+      "published": "2026-11-25",
+      "deadline": "2027-01-12",
+      "estimate": 72000000.0,
       "price_only": false,
       "procedure": "open",
       "framework": true,
       "nuts": "SE110",
-      "cpv": "45232000",
+      "cpv": "45300000",
       "lots": 1,
-      "work_type": "roads and rail",
+      "work_type": "other construction",
       "region": "Stockholm",
-      "expected_bidders": 6.1,
-      "p_six_or_more": 0.5,
-      "win_chance": 0.25,
+      "expected_bidders": 6.3,
+      "p_six_or_more": 0.53,
+      "win_chance": 0.24,
       "frequent_bidders_buyer": [
         {
-          "name": "Arcona Aktiebolag",
-          "bids": 6
+          "name": "Boetten Bygg AB",
+          "bids": 2
         },
         {
-          "name": "Bygg Dialog AB",
-          "bids": 4
+          "name": "Bravida Sverige AB",
+          "bids": 2
         },
         {
-          "name": "Fidior Bygg AB",
-          "bids": 3
+          "name": "Roslagens Energi- och Driftteknik Aktiebolag",
+          "bids": 2
         }
       ],
       "frequent_bidders_region": [
         {
-          "name": "Infranord AB",
-          "bids": 5
+          "name": "Peab Anläggning AB",
+          "bids": 23
         },
         {
-          "name": "Infrakraft Sverige AB",
-          "bids": 5
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
         },
         {
-          "name": "Svevia AB",
-          "bids": 4
+          "name": "Skanska Sverige AB",
+          "bids": 21
         }
       ]
     },
     {
-      "id": "801427-2026",
+      "id": "828123-2026",
       "procedure_id": "9235d29b-9937-41ae-801d-84f317fc51c8",
-      "url": "https://ted.europa.eu/en/notice/-/detail/801427-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/828123-2026",
       "title": "Ramavtal mark- och beläggningsarbeten",
       "buyer": "Österåkers kommun",
-      "published": "2026-11-18",
-      "deadline": "2026-11-30",
+      "published": "2026-11-27",
+      "deadline": "2026-12-01",
       "estimate": 85000000.0,
       "price_only": false,
       "procedure": "open",
@@ -339,136 +469,100 @@
       ]
     },
     {
-      "id": "800606-2026",
-      "procedure_id": "78536549-44fc-49be-9385-1866d9db5b53",
-      "url": "https://ted.europa.eu/en/notice/-/detail/800606-2026",
-      "title": "Ramavtal Byggarbeten",
-      "buyer": "Eskilstuna Kommunfastigheter Aktiebolag",
-      "published": "2026-11-18",
-      "deadline": "2027-01-14",
-      "estimate": 1000000000.0,
-      "price_only": false,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE122",
-      "cpv": "45210000",
-      "lots": 1,
-      "work_type": "buildings",
-      "region": "East Middle Sweden",
-      "expected_bidders": 6.0,
-      "p_six_or_more": 0.48,
-      "win_chance": 0.26,
-      "frequent_bidders_buyer": [
-        {
-          "name": "Peab Sverige AB",
-          "bids": 10
-        },
-        {
-          "name": "Tuna Entreprenad AB",
-          "bids": 8
-        },
-        {
-          "name": "Byggpartner i Dalarna AB",
-          "bids": 7
-        }
-      ],
-      "frequent_bidders_region": [
-        {
-          "name": "NCC Sverige AB",
-          "bids": 13
-        },
-        {
-          "name": "Byggpartner i Dalarna AB",
-          "bids": 11
-        },
-        {
-          "name": "Peab Sverige AB",
-          "bids": 9
-        }
-      ]
-    },
-    {
-      "id": "800384-2026",
-      "procedure_id": "bd52aa1a-d6fb-423d-b5b0-6f57a8d764ad",
-      "url": "https://ted.europa.eu/en/notice/-/detail/800384-2026",
-      "title": "Ramavtal plantering och skötsel av träd",
-      "buyer": "Trafikkontoret",
-      "published": "2026-11-18",
-      "deadline": "2026-12-17",
-      "estimate": 200000000.0,
+      "id": "819845-2026",
+      "procedure_id": "f2114809-b413-4f7d-964a-1930d8a4e3b7",
+      "url": "https://ted.europa.eu/en/notice/-/detail/819845-2026",
+      "title": "Ramavtal avseende måleriarbeten",
+      "buyer": "Botkyrka kommun",
+      "published": "2026-11-25",
+      "deadline": "2026-12-28",
+      "estimate": 64000000.0,
       "price_only": true,
       "procedure": "open",
       "framework": true,
       "nuts": "SE110",
-      "cpv": "45236000",
+      "cpv": "45442100",
       "lots": 1,
-      "work_type": "roads and rail",
+      "work_type": "other construction",
       "region": "Stockholm",
       "expected_bidders": 5.8,
-      "p_six_or_more": 0.47,
+      "p_six_or_more": 0.46,
       "win_chance": 0.26,
       "frequent_bidders_buyer": [
         {
-          "name": "One Nordic AB",
+          "name": "Orca Entreprenad AB",
           "bids": 2
         },
         {
-          "name": "Infratek Sverige AB",
+          "name": "Lestra Entreprenad Sverige AB",
           "bids": 2
         },
         {
-          "name": "RentSafe Sverige AB",
+          "name": "D.N. Trädgård & Markskötsel AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 23
+        },
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 21
+        }
+      ]
+    },
+    {
+      "id": "824955-2026",
+      "procedure_id": "7914044c-0dd3-4472-90f7-bcb9ab2d870a",
+      "url": "https://ted.europa.eu/en/notice/-/detail/824955-2026",
+      "title": "Nyköpings Resecentrum Markentreprenad",
+      "buyer": "Nyköpings kommun",
+      "published": "2026-11-27",
+      "deadline": "2027-01-23",
+      "estimate": null,
+      "price_only": false,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE122",
+      "cpv": "45000000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "East Middle Sweden",
+      "expected_bidders": 5.7,
+      "p_six_or_more": 0.46,
+      "win_chance": 0.27,
+      "frequent_bidders_buyer": [
+        {
+          "name": "S M Entreprenad Aktiebolag",
+          "bids": 2
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 1
+        },
+        {
+          "name": "Exclusive construction Sweden AB",
           "bids": 1
         }
       ],
       "frequent_bidders_region": [
         {
-          "name": "Infranord AB",
-          "bids": 5
-        },
-        {
-          "name": "Infrakraft Sverige AB",
-          "bids": 5
-        },
-        {
-          "name": "Svevia AB",
-          "bids": 4
-        }
-      ]
-    },
-    {
-      "id": "810655-2026",
-      "procedure_id": "e803148e-cd59-429c-a0f8-a1364192f086",
-      "url": "https://ted.europa.eu/en/notice/-/detail/810655-2026",
-      "title": "Upphandling av entreprenadmaskiner inkl förare",
-      "buyer": "Rambo AB",
-      "published": "2026-11-20",
-      "deadline": "2026-12-22",
-      "estimate": 4000000.0,
-      "price_only": false,
-      "procedure": "open",
-      "framework": true,
-      "nuts": "SE232",
-      "cpv": "45000000",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "West Sweden",
-      "expected_bidders": 5.5,
-      "p_six_or_more": 0.44,
-      "win_chance": 0.27,
-      "frequent_bidders_buyer": [],
-      "frequent_bidders_region": [
-        {
-          "name": "NCC Sverige AB",
-          "bids": 26
-        },
-        {
           "name": "Peab Anläggning AB",
-          "bids": 17
+          "bids": 29
         },
         {
           "name": "Skanska Sverige AB",
-          "bids": 17
+          "bids": 26
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 19
         }
       ]
     },
@@ -494,11 +588,11 @@
       "win_chance": 0.28,
       "frequent_bidders_buyer": [
         {
-          "name": "Roslagens Markentreprenad AB",
+          "name": "Norrland VA AB",
           "bids": 2
         },
         {
-          "name": "Karlssons Schakt & Transport AB",
+          "name": "Roslagens Markentreprenad AB",
           "bids": 2
         },
         {
@@ -522,122 +616,135 @@
       ]
     },
     {
-      "id": "796582-2026",
-      "procedure_id": "3d148892-47f9-478c-9a93-1bb7fa394e3a",
-      "url": "https://ted.europa.eu/en/notice/-/detail/796582-2026",
-      "title": "Samverkan Badhus & Sporthall Oxelösund",
-      "buyer": "Oxelösunds kommun",
-      "published": "2026-11-16",
-      "deadline": "2026-12-15",
-      "estimate": 300000000.0,
+      "id": "824984-2026",
+      "procedure_id": "e0c27ba4-7000-4401-b7ad-60279970f8bf",
+      "url": "https://ted.europa.eu/en/notice/-/detail/824984-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Åre Östersund Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
       "price_only": false,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE122",
-      "cpv": "45200000",
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE322",
+      "cpv": "45300000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "East Middle Sweden",
+      "region": "Middle Norrland",
       "expected_bidders": 5.1,
-      "p_six_or_more": 0.38,
-      "win_chance": 0.3,
-      "frequent_bidders_buyer": [],
-      "frequent_bidders_region": [
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 29
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 26
-        },
-        {
-          "name": "NCC Sverige AB",
-          "bids": 19
-        }
-      ]
-    },
-    {
-      "id": "807148-2026",
-      "procedure_id": "d8c974e2-e4d6-4a8f-8ce7-7c7ec3eb257e",
-      "url": "https://ted.europa.eu/en/notice/-/detail/807148-2026",
-      "title": "Ny mottagningsstation och reservkraftsanläggning USÖ",
-      "buyer": "Region Örebro Län",
-      "published": "2026-11-19",
-      "deadline": "2026-12-23",
-      "estimate": 200000000.0,
-      "price_only": false,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE124",
-      "cpv": "45000000",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "East Middle Sweden",
-      "expected_bidders": 4.9,
-      "p_six_or_more": 0.37,
+      "p_six_or_more": 0.39,
       "win_chance": 0.3,
       "frequent_bidders_buyer": [
         {
-          "name": "Göteborgs Brandservice Aktiebolag",
+          "name": "SVEAB Anläggning AB",
           "bids": 3
         },
         {
-          "name": "Dafo Brand Aktiebolag",
-          "bids": 3
+          "name": "Svevia AB",
+          "bids": 2
         },
         {
-          "name": "AB Basic&Safety",
-          "bids": 3
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
         }
       ],
       "frequent_bidders_region": [
         {
+          "name": "Svevia AB",
+          "bids": 9
+        },
+        {
           "name": "Peab Anläggning AB",
-          "bids": 29
+          "bids": 9
         },
         {
-          "name": "Skanska Sverige AB",
-          "bids": 26
-        },
-        {
-          "name": "NCC Sverige AB",
-          "bids": 19
+          "name": "Infrakraft Sundsvall AB",
+          "bids": 7
         }
       ]
     },
     {
-      "id": "792838-2026",
-      "procedure_id": "838f3011-b0fd-4adc-ae5f-cf3654409c29",
-      "url": "https://ted.europa.eu/en/notice/-/detail/792838-2026",
-      "title": "Migrationsverket Åstorp, Ny- och ombyggnation.",
-      "buyer": "Specialfastigheter Sverige AB",
-      "published": "2026-11-16",
-      "deadline": "2026-12-14",
-      "estimate": 600000000.0,
-      "price_only": true,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE224",
-      "cpv": "45000000",
+      "id": "825375-2026",
+      "procedure_id": "b8e45e66-4ebe-4996-8a00-b689f176d0ce",
+      "url": "https://ted.europa.eu/en/notice/-/detail/825375-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Luleå Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE332",
+      "cpv": "45300000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "South Sweden",
-      "expected_bidders": 4.8,
-      "p_six_or_more": 0.35,
-      "win_chance": 0.31,
+      "region": "Upper Norrland",
+      "expected_bidders": 5.1,
+      "p_six_or_more": 0.39,
+      "win_chance": 0.3,
       "frequent_bidders_buyer": [
         {
-          "name": "NCC Sverige AB",
-          "bids": 9
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
         },
         {
-          "name": "Skanska Sverige AB",
-          "bids": 7
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "GRK Sverige AB",
+          "bids": 19
         },
         {
           "name": "Peab Sverige AB",
-          "bids": 6
+          "bids": 18
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 16
+        }
+      ]
+    },
+    {
+      "id": "825914-2026",
+      "procedure_id": "eb765e86-c498-4b22-98ec-955d65fd4ebb",
+      "url": "https://ted.europa.eu/en/notice/-/detail/825914-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Malmö Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE224",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "South Sweden",
+      "expected_bidders": 5.1,
+      "p_six_or_more": 0.39,
+      "win_chance": 0.3,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
         }
       ],
       "frequent_bidders_region": [
@@ -652,6 +759,349 @@
         {
           "name": "NCC Sverige AB",
           "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "826365-2026",
+      "procedure_id": "b6e1428f-5bf6-49a2-91b2-bacae2144b89",
+      "url": "https://ted.europa.eu/en/notice/-/detail/826365-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Visby Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE214",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Småland and islands",
+      "expected_bidders": 5.1,
+      "p_six_or_more": 0.39,
+      "win_chance": 0.3,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Sverige AB",
+          "bids": 9
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 6
+        },
+        {
+          "name": "Malmberg Water AB",
+          "bids": 4
+        }
+      ]
+    },
+    {
+      "id": "826452-2026",
+      "procedure_id": "8997c9cd-ac9b-4b94-8675-d0bcba0225c5",
+      "url": "https://ted.europa.eu/en/notice/-/detail/826452-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Umeå Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE331",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Upper Norrland",
+      "expected_bidders": 5.1,
+      "p_six_or_more": 0.39,
+      "win_chance": 0.3,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "GRK Sverige AB",
+          "bids": 19
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 18
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 16
+        }
+      ]
+    },
+    {
+      "id": "827492-2026",
+      "procedure_id": "db97a069-3d43-4b7d-842f-2bc87b95f168",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827492-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Göteborg Landvetter Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE232",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "West Sweden",
+      "expected_bidders": 5.1,
+      "p_six_or_more": 0.39,
+      "win_chance": 0.3,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "NCC Sverige AB",
+          "bids": 26
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 17
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 17
+        }
+      ]
+    },
+    {
+      "id": "828038-2026",
+      "procedure_id": "7e95b9c3-4b76-4b4c-8497-fba4d3deeb43",
+      "url": "https://ted.europa.eu/en/notice/-/detail/828038-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Kiruna Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE332",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Upper Norrland",
+      "expected_bidders": 5.1,
+      "p_six_or_more": 0.39,
+      "win_chance": 0.3,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "GRK Sverige AB",
+          "bids": 19
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 18
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 16
+        }
+      ]
+    },
+    {
+      "id": "828227-2026",
+      "procedure_id": "7a3d22e2-e17a-4569-9651-0d893b13e469",
+      "url": "https://ted.europa.eu/en/notice/-/detail/828227-2026",
+      "title": "Byggnadsarbeten, Ramavtal",
+      "buyer": "Norrtälje kommun",
+      "published": "2026-11-30",
+      "deadline": null,
+      "estimate": 100000000.0,
+      "price_only": false,
+      "procedure": "restricted",
+      "framework": true,
+      "nuts": "SE110",
+      "cpv": "45000000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Stockholm",
+      "expected_bidders": 5.0,
+      "p_six_or_more": 0.37,
+      "win_chance": 0.3,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Expandia Moduler AB",
+          "bids": 1
+        },
+        {
+          "name": "Adapteo AB",
+          "bids": 1
+        },
+        {
+          "name": "Algeco Sweden AB",
+          "bids": 1
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 23
+        },
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 21
+        }
+      ]
+    },
+    {
+      "id": "826223-2026",
+      "procedure_id": "cb65e35f-52f1-4a4c-a7b3-360985ea60fc",
+      "url": "https://ted.europa.eu/en/notice/-/detail/826223-2026",
+      "title": "Ramavtal Byggtjänst - Kyla Arlanda och Bromma Airport",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE110",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Stockholm",
+      "expected_bidders": 4.9,
+      "p_six_or_more": 0.37,
+      "win_chance": 0.31,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 23
+        },
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 21
+        }
+      ]
+    },
+    {
+      "id": "827534-2026",
+      "procedure_id": "8e0c9ea6-f2ee-4298-9821-c9286d1f14ee",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827534-2026",
+      "title": "Uppdrag - Björnaskolan och Björna simhall",
+      "buyer": "Örnsköldsviks kommun",
+      "published": "2026-11-27",
+      "deadline": "2027-01-23",
+      "estimate": 150000000.0,
+      "price_only": false,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE321",
+      "cpv": "45300000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Middle Norrland",
+      "expected_bidders": 4.9,
+      "p_six_or_more": 0.36,
+      "win_chance": 0.31,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Peab Sverige AB",
+          "bids": 3
+        },
+        {
+          "name": "Rekab Entreprenad AB",
+          "bids": 3
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 1
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 9
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 9
+        },
+        {
+          "name": "Infrakraft Sundsvall AB",
+          "bids": 7
         }
       ]
     },
@@ -677,7 +1127,7 @@
       "win_chance": 0.31,
       "frequent_bidders_buyer": [
         {
-          "name": "NYAB Mälardalen AB",
+          "name": "SVEAB Anläggning AB",
           "bids": 3
         },
         {
@@ -705,234 +1155,100 @@
       ]
     },
     {
-      "id": "793095-2026",
-      "procedure_id": "4cf1599c-9797-45b9-a068-2a6da3ddf13e",
-      "url": "https://ted.europa.eu/en/notice/-/detail/793095-2026",
-      "title": "P 10 Processrör ( Ingår i projekt Nordporten)",
-      "buyer": "Umeå Hamn AB",
-      "published": "2026-11-16",
-      "deadline": "2026-12-17",
-      "estimate": 80000000.0,
+      "id": "815926-2026",
+      "procedure_id": "51681002-3ca3-4a2c-b767-f55533dc4181",
+      "url": "https://ted.europa.eu/en/notice/-/detail/815926-2026",
+      "title": "Sundet Externslammottagning",
+      "buyer": "Växjö kommun",
+      "published": "2026-11-24",
+      "deadline": "2026-12-12",
+      "estimate": 100000000.0,
       "price_only": false,
       "procedure": "open",
       "framework": false,
-      "nuts": "SE331",
-      "cpv": "45000000",
+      "nuts": "SE212",
+      "cpv": "45200000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "Upper Norrland",
-      "expected_bidders": 4.7,
-      "p_six_or_more": 0.34,
+      "region": "Småland and islands",
+      "expected_bidders": 4.8,
+      "p_six_or_more": 0.35,
       "win_chance": 0.32,
       "frequent_bidders_buyer": [
         {
-          "name": "GRK Sverige AB",
-          "bids": 3
+          "name": "Peab Asfalt AB",
+          "bids": 1
         },
         {
-          "name": "NYAB Infrastruktur AB",
-          "bids": 2
+          "name": "Asfaltbolaget Sverige AB",
+          "bids": 1
         },
         {
-          "name": "NCC Sverige AB",
-          "bids": 2
+          "name": "Skanska Industrial Solutions AB",
+          "bids": 1
         }
       ],
       "frequent_bidders_region": [
-        {
-          "name": "GRK Sverige AB",
-          "bids": 19
-        },
         {
           "name": "Peab Sverige AB",
-          "bids": 18
-        },
-        {
-          "name": "NCC Sverige AB",
-          "bids": 16
-        }
-      ]
-    },
-    {
-      "id": "804012-2026",
-      "procedure_id": "46204ae9-4ab1-4a9a-858b-559829fb1c3e",
-      "url": "https://ted.europa.eu/en/notice/-/detail/804012-2026",
-      "title": "Totalentreprenad av Resecentrum; nybyggnation av bussterminal och infrastruktur",
-      "buyer": "Lerums kommun",
-      "published": "2026-11-19",
-      "deadline": "2026-12-18",
-      "estimate": 80000000.0,
-      "price_only": false,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE232",
-      "cpv": "45000000",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "West Sweden",
-      "expected_bidders": 4.7,
-      "p_six_or_more": 0.34,
-      "win_chance": 0.32,
-      "frequent_bidders_buyer": [
-        {
-          "name": "NCC Sverige AB",
-          "bids": 1
-        },
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 1
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 1
-        }
-      ],
-      "frequent_bidders_region": [
-        {
-          "name": "NCC Sverige AB",
-          "bids": 26
-        },
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 17
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 17
-        }
-      ]
-    },
-    {
-      "id": "804175-2026",
-      "procedure_id": "b9ac017b-3810-45c9-9a5d-98c360f21b1d",
-      "url": "https://ted.europa.eu/en/notice/-/detail/804175-2026",
-      "title": "Business Center Trelleborg (BCT)",
-      "buyer": "Trelleborgs kommun",
-      "published": "2026-11-19",
-      "deadline": "2026-12-11",
-      "estimate": 80000000.0,
-      "price_only": false,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE224",
-      "cpv": "45000000",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "South Sweden",
-      "expected_bidders": 4.7,
-      "p_six_or_more": 0.34,
-      "win_chance": 0.32,
-      "frequent_bidders_buyer": [
-        {
-          "name": "NIMAB Entreprenad AB",
-          "bids": 1
-        },
-        {
-          "name": "Wästbygg Entreprenad AB",
-          "bids": 1
-        },
-        {
-          "name": "MVB Syd AB",
-          "bids": 1
-        }
-      ],
-      "frequent_bidders_region": [
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 11
-        },
-        {
-          "name": "Peab Sverige AB",
-          "bids": 10
-        },
-        {
-          "name": "NCC Sverige AB",
           "bids": 9
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 6
+        },
+        {
+          "name": "Malmberg Water AB",
+          "bids": 4
         }
       ]
     },
     {
-      "id": "795479-2026",
-      "procedure_id": "59570baa-299c-4beb-83b6-f16d5dc5e006",
-      "url": "https://ted.europa.eu/en/notice/-/detail/795479-2026",
-      "title": "Nybyggnation skjutbana i Borås",
-      "buyer": "Polismyndigheten",
-      "published": "2026-11-16",
-      "deadline": "2026-12-22",
-      "estimate": 50000000.0,
+      "id": "825749-2026",
+      "procedure_id": "a7aba7df-edac-41e4-bdff-c87925e46d35",
+      "url": "https://ted.europa.eu/en/notice/-/detail/825749-2026",
+      "title": "Nybyggnation Rejektvattenrening",
+      "buyer": "Uppsala Vatten och Avfall AB",
+      "published": "2026-11-27",
+      "deadline": "2027-01-22",
+      "estimate": 80000000.0,
       "price_only": false,
       "procedure": "open",
       "framework": false,
-      "nuts": "SE232",
+      "nuts": "SE121",
       "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "West Sweden",
-      "expected_bidders": 4.6,
-      "p_six_or_more": 0.32,
-      "win_chance": 0.33,
-      "frequent_bidders_buyer": [],
-      "frequent_bidders_region": [
-        {
-          "name": "NCC Sverige AB",
-          "bids": 26
-        },
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 17
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 17
-        }
-      ]
-    },
-    {
-      "id": "796249-2026",
-      "procedure_id": "d497a816-5f4e-4b83-b1c9-8d714234dcb0",
-      "url": "https://ted.europa.eu/en/notice/-/detail/796249-2026",
-      "title": "Hammars Park förskola",
-      "buyer": "Serviceförvaltningen (SEF)",
-      "published": "2026-11-16",
-      "deadline": "2027-01-11",
-      "estimate": 60000000.0,
-      "price_only": true,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE224",
-      "cpv": "45210000",
-      "lots": 1,
-      "work_type": "buildings",
-      "region": "South Sweden",
-      "expected_bidders": 4.6,
-      "p_six_or_more": 0.33,
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.7,
+      "p_six_or_more": 0.34,
       "win_chance": 0.32,
       "frequent_bidders_buyer": [
         {
-          "name": "Peab Sverige AB",
-          "bids": 2
-        },
-        {
-          "name": "Serneke Construction South AB",
+          "name": "Tommy Allström Byggproduktion AB",
           "bids": 1
         },
         {
-          "name": "NBI Bygg AB",
+          "name": "NCC Sverige AB",
+          "bids": 1
+        },
+        {
+          "name": "Bygg Dialog AB",
           "bids": 1
         }
       ],
       "frequent_bidders_region": [
         {
-          "name": "Peab Sverige AB",
-          "bids": 22
+          "name": "Peab Anläggning AB",
+          "bids": 29
         },
         {
-          "name": "Byggmästar´n i Skåne AB",
-          "bids": 15
+          "name": "Skanska Sverige AB",
+          "bids": 26
         },
         {
           "name": "NCC Sverige AB",
-          "bids": 12
+          "bids": 19
         }
       ]
     },
@@ -973,72 +1289,144 @@
       ]
     },
     {
-      "id": "795738-2026",
-      "procedure_id": "13fb2382-756d-4a2d-951c-e15d976226ad",
-      "url": "https://ted.europa.eu/en/notice/-/detail/795738-2026",
-      "title": "Winquists väg 24, ny förskola",
-      "buyer": "Skolfastigheter i Stockholm Aktiebolag (SISAB)",
-      "published": "2026-11-16",
-      "deadline": "2027-01-22",
-      "estimate": 70000000.0,
-      "price_only": true,
+      "id": "817385-2026",
+      "procedure_id": "c8cbcabd-400f-4d8d-851d-2897a1c8cf29",
+      "url": "https://ted.europa.eu/en/notice/-/detail/817385-2026",
+      "title": "Upphandling av partnering för överföringsledning för bortledning av reserv råvatten från intags stationen vid Mörrumsån till det nya vattenverket vid Långasjön",
+      "buyer": "Karlshamn Energi AB",
+      "published": "2026-11-24",
+      "deadline": "2027-01-09",
+      "estimate": 140000000.0,
+      "price_only": false,
       "procedure": "open",
       "framework": false,
-      "nuts": "SE110",
-      "cpv": "45210000",
+      "nuts": "SE221",
+      "cpv": "45232150",
       "lots": 1,
-      "work_type": "buildings",
-      "region": "Stockholm",
-      "expected_bidders": 4.5,
+      "work_type": "roads and rail",
+      "region": "South Sweden",
+      "expected_bidders": 4.6,
       "p_six_or_more": 0.32,
       "win_chance": 0.33,
       "frequent_bidders_buyer": [
         {
-          "name": "GSCC Entreprenad AB",
-          "bids": 5
+          "name": "Lagans Byggnads Aktiebolag",
+          "bids": 1
         },
         {
-          "name": "Boetten Bygg AB",
-          "bids": 5
+          "name": "Ragn-Sells Treatment & Detox AB",
+          "bids": 1
         },
         {
-          "name": "Metrolit Byggnads Aktiebolag",
-          "bids": 4
+          "name": "JSB Construction AB",
+          "bids": 1
         }
       ],
       "frequent_bidders_region": [
         {
-          "name": "NCC Sverige AB",
-          "bids": 16
+          "name": "Aarsleff Pipe Technologies AB",
+          "bids": 5
         },
         {
-          "name": "Arcona Aktiebolag",
-          "bids": 11
+          "name": "Pollex Aktiebolag",
+          "bids": 5
         },
         {
-          "name": "Skanska Sverige AB",
-          "bids": 11
+          "name": "Peab Anläggning AB",
+          "bids": 3
         }
       ]
     },
     {
-      "id": "796199-2026",
-      "procedure_id": "684baa72-3729-4d9a-bc2e-fdc27e8fd3e6",
-      "url": "https://ted.europa.eu/en/notice/-/detail/796199-2026",
-      "title": "Moradal-Bensjöbacken U_N, Spår o växelbyte, produktion",
-      "buyer": "Trafikverket Myndighet",
-      "published": "2026-11-16",
-      "deadline": "2026-12-14",
-      "estimate": 150000000.0,
-      "price_only": true,
+      "id": "818900-2026",
+      "procedure_id": "efa6d5e2-8a6d-40d1-b015-305f74c0f019",
+      "url": "https://ted.europa.eu/en/notice/-/detail/818900-2026",
+      "title": "Upphandling avseende om- och tillbyggnation av lokaler inom Göteborg Landvetter Airport, totalentreprenad i samverkan.",
+      "buyer": "Polismyndigheten",
+      "published": "2026-11-25",
+      "deadline": "2027-01-11",
+      "estimate": 50000000.0,
+      "price_only": false,
       "procedure": "open",
       "framework": false,
-      "nuts": "SE311",
+      "nuts": "SE232",
       "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "North Middle Sweden",
-      "expected_bidders": 4.4,
+      "region": "West Sweden",
+      "expected_bidders": 4.6,
+      "p_six_or_more": 0.32,
+      "win_chance": 0.33,
+      "frequent_bidders_buyer": [],
+      "frequent_bidders_region": [
+        {
+          "name": "NCC Sverige AB",
+          "bids": 26
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 17
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 17
+        }
+      ]
+    },
+    {
+      "id": "817686-2026",
+      "procedure_id": "2b631053-c061-4aba-b400-eabf6d7194ae",
+      "url": "https://ted.europa.eu/en/notice/-/detail/817686-2026",
+      "title": "Rör Stockholm",
+      "buyer": "Sveriges Radio AB",
+      "published": "2026-11-25",
+      "deadline": null,
+      "estimate": 80000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": true,
+      "nuts": "SE110",
+      "cpv": "45330000",
+      "lots": 1,
+      "work_type": "installation",
+      "region": "Stockholm",
+      "expected_bidders": 4.5,
+      "p_six_or_more": 0.31,
+      "win_chance": 0.33,
+      "frequent_bidders_buyer": [],
+      "frequent_bidders_region": [
+        {
+          "name": "Energisparkonsult Paul Albertsson AB",
+          "bids": 15
+        },
+        {
+          "name": "Primärvärme i Stockholm AB",
+          "bids": 14
+        },
+        {
+          "name": "Edekyl & Värme AB",
+          "bids": 7
+        }
+      ]
+    },
+    {
+      "id": "829034-2026",
+      "procedure_id": "290df853-7302-464d-a52d-faad5ff8608f",
+      "url": "https://ted.europa.eu/en/notice/-/detail/829034-2026",
+      "title": "NBE 3630 Norrbotniabanan - Anläggningsentreprenad Innervik",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-03-04",
+      "estimate": 455000000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE331",
+      "cpv": "45230000",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "Upper Norrland",
+      "expected_bidders": 4.5,
       "p_six_or_more": 0.31,
       "win_chance": 0.33,
       "frequent_bidders_buyer": [
@@ -1057,186 +1445,39 @@
       ],
       "frequent_bidders_region": [
         {
-          "name": "Linjemontage i Grästorp AB",
-          "bids": 15
-        },
-        {
-          "name": "Craftor AB",
-          "bids": 9
-        },
-        {
-          "name": "Flytt & Städ Sverige AB",
-          "bids": 8
-        }
-      ]
-    },
-    {
-      "id": "805721-2026",
-      "procedure_id": "83060e4a-f670-4b55-800f-49696114af9b",
-      "url": "https://ted.europa.eu/en/notice/-/detail/805721-2026",
-      "title": "Fiberutbyggnad Björna-Bjurholm",
-      "buyer": "Övik Energi AB",
-      "published": "2026-11-19",
-      "deadline": "2026-12-19",
-      "estimate": 11000000.0,
-      "price_only": false,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE321",
-      "cpv": "45000000",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "Middle Norrland",
-      "expected_bidders": 4.2,
-      "p_six_or_more": 0.27,
-      "win_chance": 0.35,
-      "frequent_bidders_buyer": [
-        {
-          "name": "VTG Entreprenad AB",
-          "bids": 6
-        },
-        {
-          "name": "Network Solutions Infra Sverige AB",
-          "bids": 5
-        },
-        {
-          "name": "Install Fiber i Norr AB",
-          "bids": 4
-        }
-      ],
-      "frequent_bidders_region": [
-        {
           "name": "Svevia AB",
-          "bids": 9
+          "bids": 20
         },
         {
-          "name": "Peab Anläggning AB",
-          "bids": 9
+          "name": "NCC Industry Aktiebolag",
+          "bids": 19
         },
         {
-          "name": "Infrakraft Sundsvall AB",
-          "bids": 7
+          "name": "NYAB Infrastruktur AB",
+          "bids": 10
         }
       ]
     },
     {
-      "id": "800766-2026",
-      "procedure_id": "4c88aa87-d874-41f1-916e-059e0be7228a",
-      "url": "https://ted.europa.eu/en/notice/-/detail/800766-2026",
-      "title": "Totalentreprenad (ABT06) i samverkan avseende nybyggnation vattenverk samt om- och utbyggnation avloppsreningsverk",
-      "buyer": "Gästrike Vatten AB",
-      "published": "2026-11-18",
-      "deadline": "2026-12-22",
-      "estimate": null,
-      "price_only": false,
+      "id": "827772-2026",
+      "procedure_id": "dbd44703-cbb2-42f2-8335-591e372b1140",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827772-2026",
+      "title": "Fyra spår Uppsala FSUE012 Förberedande entreprenad flytt av ledningar Uppsala",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-27",
+      "deadline": "2027-01-11",
+      "estimate": 73000000.0,
+      "price_only": true,
       "procedure": "open",
       "framework": false,
       "nuts": "SE121",
-      "cpv": "45220000",
+      "cpv": "45100000",
       "lots": 1,
-      "work_type": "engineering structures",
+      "work_type": "other construction",
       "region": "East Middle Sweden",
-      "expected_bidders": 4.1,
-      "p_six_or_more": 0.26,
-      "win_chance": 0.36,
-      "frequent_bidders_buyer": [
-        {
-          "name": "NCC Sverige AB",
-          "bids": 1
-        },
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 1
-        },
-        {
-          "name": "Flootech OY",
-          "bids": 1
-        }
-      ],
-      "frequent_bidders_region": [
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 8
-        },
-        {
-          "name": "Svevia AB",
-          "bids": 6
-        },
-        {
-          "name": "Asplunds Bygg i Örebro AB",
-          "bids": 5
-        }
-      ]
-    },
-    {
-      "id": "798246-2026",
-      "procedure_id": "329ee8bf-e1f8-4e56-b35b-c81e4e75466e",
-      "url": "https://ted.europa.eu/en/notice/-/detail/798246-2026",
-      "title": "9977 Utbyggnad Södra Sandby Avloppsreningsverk",
-      "buyer": "VA SYD",
-      "published": "2026-11-17",
-      "deadline": null,
-      "estimate": 400000000.0,
-      "price_only": false,
-      "procedure": "neg-w-call",
-      "framework": false,
-      "nuts": "SE224",
-      "cpv": "45252100",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "South Sweden",
-      "expected_bidders": 4.0,
-      "p_six_or_more": 0.25,
-      "win_chance": 0.37,
-      "frequent_bidders_buyer": [
-        {
-          "name": "Aarsleff Pipe Technologies AB",
-          "bids": 9
-        },
-        {
-          "name": "Pollex Aktiebolag",
-          "bids": 7
-        },
-        {
-          "name": "Malmberg Water AB",
-          "bids": 3
-        }
-      ],
-      "frequent_bidders_region": [
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 11
-        },
-        {
-          "name": "Peab Sverige AB",
-          "bids": 10
-        },
-        {
-          "name": "NCC Sverige AB",
-          "bids": 9
-        }
-      ]
-    },
-    {
-      "id": "803631-2026",
-      "procedure_id": "4701e964-c22e-4b70-a333-297e10212597",
-      "url": "https://ted.europa.eu/en/notice/-/detail/803631-2026",
-      "title": "NBE2603 Norrbotniabanan- Långmyran Järnvägsterass samt broar Bygdeå-Robertsfors",
-      "buyer": "Trafikverket Myndighet",
-      "published": "2026-11-18",
-      "deadline": null,
-      "estimate": 533000000.0,
-      "price_only": true,
-      "procedure": "neg-w-call",
-      "framework": false,
-      "nuts": "SE331",
-      "cpv": "45000000",
-      "lots": 1,
-      "work_type": "other construction",
-      "region": "Upper Norrland",
-      "expected_bidders": 3.7,
-      "p_six_or_more": 0.21,
-      "win_chance": 0.39,
+      "expected_bidders": 4.3,
+      "p_six_or_more": 0.28,
+      "win_chance": 0.35,
       "frequent_bidders_buyer": [
         {
           "name": "Svevia AB",
@@ -1253,100 +1494,577 @@
       ],
       "frequent_bidders_region": [
         {
-          "name": "GRK Sverige AB",
-          "bids": 19
+          "name": "Peab Anläggning AB",
+          "bids": 29
         },
         {
-          "name": "Peab Sverige AB",
-          "bids": 18
+          "name": "Skanska Sverige AB",
+          "bids": 26
         },
         {
           "name": "NCC Sverige AB",
-          "bids": 16
+          "bids": 19
         }
       ]
     },
     {
-      "id": "806139-2026",
-      "procedure_id": "2d023447-3718-40c9-bfd7-99d3633640c0",
-      "url": "https://ted.europa.eu/en/notice/-/detail/806139-2026",
-      "title": "VF - Nybyggnation Tågdepå Sandbäck",
-      "buyer": "Västra Götalandsregionen",
-      "published": "2026-11-19",
-      "deadline": "2026-12-13",
-      "estimate": 370000000.0,
+      "id": "824375-2026",
+      "procedure_id": "d03edb27-04d0-4790-8f12-24de807f1e48",
+      "url": "https://ted.europa.eu/en/notice/-/detail/824375-2026",
+      "title": "Saneringstjänster - rivning och klotter",
+      "buyer": "Nässjö kommun",
+      "published": "2026-11-26",
+      "deadline": "2027-01-11",
+      "estimate": 9800000.0,
       "price_only": false,
       "procedure": "open",
       "framework": false,
-      "nuts": "SE232",
-      "cpv": "45223000",
+      "nuts": "SE211",
+      "cpv": "45262660",
       "lots": 1,
-      "work_type": "engineering structures",
-      "region": "West Sweden",
-      "expected_bidders": 3.7,
-      "p_six_or_more": 0.21,
-      "win_chance": 0.39,
+      "work_type": "other construction",
+      "region": "Småland and islands",
+      "expected_bidders": 4.2,
+      "p_six_or_more": 0.27,
+      "win_chance": 0.35,
       "frequent_bidders_buyer": [
         {
-          "name": "K 21 Entreprenad AB",
-          "bids": 4
+          "name": "Brantås Bygg AB",
+          "bids": 1
         },
         {
-          "name": "Rune Adielsson Byggnads Aktiebolag",
-          "bids": 4
+          "name": "GBJ Bygg AB",
+          "bids": 1
         },
         {
-          "name": "Peab Sverige AB",
-          "bids": 2
+          "name": "Blue Wall Construction AB",
+          "bids": 1
         }
       ],
       "frequent_bidders_region": [
         {
-          "name": "Infrakraft Sverige AB",
-          "bids": 3
+          "name": "Peab Sverige AB",
+          "bids": 9
         },
         {
-          "name": "Mark & Energibyggarna i Göteborg Aktiebolag",
-          "bids": 3
+          "name": "NCC Sverige AB",
+          "bids": 6
         },
         {
-          "name": "Terranor AB",
-          "bids": 3
+          "name": "Malmberg Water AB",
+          "bids": 4
         }
       ]
     },
     {
-      "id": "809702-2026",
-      "procedure_id": "6063759c-5094-438c-9643-78bbf2376c81",
-      "url": "https://ted.europa.eu/en/notice/-/detail/809702-2026",
-      "title": "Dynamiskt inköpssystem för anläggningsarbeten avseende våtmarker",
-      "buyer": "Statens fastighetsverk",
-      "published": "2026-11-20",
-      "deadline": null,
-      "estimate": 250000000.0,
+      "id": "827827-2026",
+      "procedure_id": "d7380082-6523-460a-9b34-2c2a50a69cb9",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827827-2026",
+      "title": "Utförandeentreprenad väg 42 Vårgårda vattenskyddsåtgärder - systemdemo nollutsläpp",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-27",
+      "deadline": "2027-01-25",
+      "estimate": 65000000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE232",
+      "cpv": "45000000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "West Sweden",
+      "expected_bidders": 4.2,
+      "p_six_or_more": 0.28,
+      "win_chance": 0.35,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "NCC Sverige AB",
+          "bids": 26
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 17
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 17
+        }
+      ]
+    },
+    {
+      "id": "831611-2026",
+      "procedure_id": "35663a12-d711-4607-9397-95d8e6eef07a",
+      "url": "https://ted.europa.eu/en/notice/-/detail/831611-2026",
+      "title": "Underhållsbeläggning halvvarmt Dalarnas län (W10), 2027-2028",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-01-25",
+      "estimate": 144000000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE312",
+      "cpv": "45233222",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "North Middle Sweden",
+      "expected_bidders": 4.2,
+      "p_six_or_more": 0.27,
+      "win_chance": 0.35,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 21
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 21
+        },
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 14
+        }
+      ]
+    },
+    {
+      "id": "829056-2026",
+      "procedure_id": "44bc776b-70cb-44ad-8d36-d0c09b68cdf8",
+      "url": "https://ted.europa.eu/en/notice/-/detail/829056-2026",
+      "title": "Värmebeläggning i Uppsala län C37 2027-2029",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-02-01",
+      "estimate": 89027000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE121",
+      "cpv": "45233222",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.26,
+      "win_chance": 0.36,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 23
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 13
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "830437-2026",
+      "procedure_id": "dceedbc2-affa-4f69-b8d1-9b2c404a710c",
+      "url": "https://ted.europa.eu/en/notice/-/detail/830437-2026",
+      "title": "Värmebeläggning i Västmanlands län U31 2027-2028",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-02-01",
+      "estimate": 117000000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE125",
+      "cpv": "45233222",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.27,
+      "win_chance": 0.35,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 23
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 13
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "830659-2026",
+      "procedure_id": "43cdce3e-dbd0-4f38-a931-7939e0839738",
+      "url": "https://ted.europa.eu/en/notice/-/detail/830659-2026",
+      "title": "Underhållsbeläggning varmmassa Örebro län (T2) 2027-2028",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-01-25",
+      "estimate": 90000000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE124",
+      "cpv": "45233222",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.26,
+      "win_chance": 0.36,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 23
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 13
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "830663-2026",
+      "procedure_id": "8285ed05-0a38-4521-85e5-37d6c7a4aec3",
+      "url": "https://ted.europa.eu/en/notice/-/detail/830663-2026",
+      "title": "Tankbeläggning Uppsala län C2 2027-2029",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-02-01",
+      "estimate": 88600000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE121",
+      "cpv": "45233222",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.26,
+      "win_chance": 0.36,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 23
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 13
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "817562-2026",
+      "procedure_id": "98b6a9eb-984e-4365-b86f-5f842e7a9c8e",
+      "url": "https://ted.europa.eu/en/notice/-/detail/817562-2026",
+      "title": "Specialsnickerier till Spelbomskan 16",
+      "buyer": "Kulturförvaltningen",
+      "published": "2026-11-25",
+      "deadline": "2027-01-14",
+      "estimate": 8000000.0,
       "price_only": false,
-      "procedure": "restricted",
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE110",
+      "cpv": "45421000",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Stockholm",
+      "expected_bidders": 4.0,
+      "p_six_or_more": 0.25,
+      "win_chance": 0.37,
+      "frequent_bidders_buyer": [],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 23
+        },
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 21
+        }
+      ]
+    },
+    {
+      "id": "820785-2026",
+      "procedure_id": "283bf065-b793-48fd-bdc8-49d6a092d39b",
+      "url": "https://ted.europa.eu/en/notice/-/detail/820785-2026",
+      "title": "Funktionsförråd och utbildningslokaler, Enköping",
+      "buyer": "Fortifikationsverket",
+      "published": "2026-11-26",
+      "deadline": null,
+      "estimate": 85000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": false,
+      "nuts": "SE121",
+      "cpv": "45216000",
+      "lots": 1,
+      "work_type": "buildings",
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.0,
+      "p_six_or_more": 0.25,
+      "win_chance": 0.37,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Peab Sverige AB",
+          "bids": 9
+        },
+        {
+          "name": "NCC Sverige AB",
+          "bids": 9
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 6
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "NCC Sverige AB",
+          "bids": 13
+        },
+        {
+          "name": "Byggpartner i Dalarna AB",
+          "bids": 11
+        },
+        {
+          "name": "Peab Sverige AB",
+          "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "829065-2026",
+      "procedure_id": "15f6b76c-3ccd-4bb4-9ff7-670d08ec36ed",
+      "url": "https://ted.europa.eu/en/notice/-/detail/829065-2026",
+      "title": "Halvvarm massabeläggning och avvattning Uppsala län C22 2027-2028",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-30",
+      "deadline": "2027-01-25",
+      "estimate": 67100000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE121",
+      "cpv": "45233222",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "East Middle Sweden",
+      "expected_bidders": 4.0,
+      "p_six_or_more": 0.25,
+      "win_chance": 0.36,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 23
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 13
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 9
+        }
+      ]
+    },
+    {
+      "id": "827468-2026",
+      "procedure_id": "5c48276b-1b59-42df-83c8-22f7a2b6d91f",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827468-2026",
+      "title": "VA-Entreprenad Funäsdalen 53:1 Staffansvallen i Tänndalen",
+      "buyer": "Vatten och Miljöresurs Mitt AB",
+      "published": "2026-11-27",
+      "deadline": "2027-01-08",
+      "estimate": 8500000.0,
+      "price_only": false,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE322",
+      "cpv": "45231300",
+      "lots": 1,
+      "work_type": "roads and rail",
+      "region": "Middle Norrland",
+      "expected_bidders": 3.9,
+      "p_six_or_more": 0.24,
+      "win_chance": 0.37,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Kvalitetsbygg R AB",
+          "bids": 4
+        },
+        {
+          "name": "T3 Hus 3 AB",
+          "bids": 4
+        },
+        {
+          "name": "H-B Bygg i Hälsingland AB",
+          "bids": 4
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Svevia AB",
+          "bids": 10
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 8
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 4
+        }
+      ]
+    },
+    {
+      "id": "821601-2026",
+      "procedure_id": "803bbe80-8121-447d-b411-b25e506e4813",
+      "url": "https://ted.europa.eu/en/notice/-/detail/821601-2026",
+      "title": "Älvsjö – Flemingsberg Spår- och växelbyten",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-26",
+      "deadline": null,
+      "estimate": 275000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
       "framework": false,
       "nuts": "SE110",
       "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
       "region": "Stockholm",
-      "expected_bidders": 3.7,
+      "expected_bidders": 3.8,
       "p_six_or_more": 0.22,
       "win_chance": 0.38,
       "frequent_bidders_buyer": [
         {
-          "name": "SVEAB Anläggning AB",
-          "bids": 1
+          "name": "Svevia AB",
+          "bids": 131
         },
         {
-          "name": "Taisei Corporation",
-          "bids": 1
+          "name": "Peab Asfalt AB",
+          "bids": 62
         },
         {
-          "name": "AFRY Infrastructure AB",
-          "bids": 1
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
         }
       ],
       "frequent_bidders_region": [
@@ -1365,87 +2083,51 @@
       ]
     },
     {
-      "id": "797218-2026",
-      "procedure_id": "604d8871-75a4-4b1f-a143-c324c6e1b577",
-      "url": "https://ted.europa.eu/en/notice/-/detail/797218-2026",
-      "title": "Östra Björkborn teknisk infrastruktur",
-      "buyer": "Karlskoga Elnät AB",
-      "published": "2026-11-17",
+      "id": "816666-2026",
+      "procedure_id": "3da4062a-01f9-4349-aaac-38fc36772948",
+      "url": "https://ted.europa.eu/en/notice/-/detail/816666-2026",
+      "title": "Likriktarstationer KG25",
+      "buyer": "Region Stockholm - Trafiknämnden",
+      "published": "2026-11-24",
       "deadline": null,
-      "estimate": 70000000.0,
+      "estimate": 100000000.0,
       "price_only": false,
       "procedure": "neg-w-call",
       "framework": false,
-      "nuts": "SE124",
+      "nuts": "SWE",
       "cpv": "45000000",
       "lots": 1,
       "work_type": "other construction",
-      "region": "East Middle Sweden",
-      "expected_bidders": 3.6,
-      "p_six_or_more": 0.2,
-      "win_chance": 0.4,
-      "frequent_bidders_buyer": [],
-      "frequent_bidders_region": [
-        {
-          "name": "Peab Anläggning AB",
-          "bids": 29
-        },
-        {
-          "name": "Skanska Sverige AB",
-          "bids": 26
-        },
-        {
-          "name": "NCC Sverige AB",
-          "bids": 19
-        }
-      ]
-    },
-    {
-      "id": "797035-2026",
-      "procedure_id": "bc1a3731-6c5c-4404-9686-1505e934840a",
-      "url": "https://ted.europa.eu/en/notice/-/detail/797035-2026",
-      "title": "Reinvestering UE, E6/E20 Etapp 3N och 9S, Hallands län",
-      "buyer": "Trafikverket Myndighet",
-      "published": "2026-11-17",
-      "deadline": "2027-01-22",
-      "estimate": 93000000.0,
-      "price_only": true,
-      "procedure": "open",
-      "framework": false,
-      "nuts": "SE231",
-      "cpv": "45222000",
-      "lots": 1,
-      "work_type": "engineering structures",
-      "region": "West Sweden",
-      "expected_bidders": 3.1,
-      "p_six_or_more": 0.14,
-      "win_chance": 0.44,
+      "region": "Sweden (no region given)",
+      "expected_bidders": 3.7,
+      "p_six_or_more": 0.21,
+      "win_chance": 0.39,
       "frequent_bidders_buyer": [
         {
-          "name": "Svevia AB",
-          "bids": 131
+          "name": "Heving & Hägglund AB",
+          "bids": 1
         },
         {
-          "name": "Peab Asfalt AB",
-          "bids": 62
+          "name": "Aktiebolaget Frijo",
+          "bids": 1
         },
         {
-          "name": "NCC Industry Aktiebolag",
-          "bids": 60
+          "name": "Molöf Bygg AB",
+          "bids": 1
         }
       ],
       "frequent_bidders_region": [
         {
-          "name": "Infrakraft Sverige AB",
-          "bids": 3
+          "name": "Geomatikk Sverige AB",
+          "bids": 10
         },
         {
-          "name": "Mark & Energibyggarna i Göteborg Aktiebolag",
-          "bids": 3
+          "name": "Eningo AB",
+          "bids": 10
         },
         {
-          "name": "Terranor AB",
-          "bids": 3
+          "name": "Nåiden Bygg AB",
+          "bids": 8
         }
       ]
     },
@@ -1484,6 +2166,104 @@
         }
       ],
       "frequent_bidders_region": []
+    },
+    {
+      "id": "826421-2026",
+      "procedure_id": "af54eeaa-2ee3-4422-8bb0-a439a6592e70",
+      "url": "https://ted.europa.eu/en/notice/-/detail/826421-2026",
+      "title": "IB Södermanland 2027-2029",
+      "buyer": "Trafikverket Myndighet",
+      "published": "2026-11-27",
+      "deadline": "2027-01-11",
+      "estimate": 65000000.0,
+      "price_only": true,
+      "procedure": "open",
+      "framework": false,
+      "nuts": "SE122",
+      "cpv": "45221000",
+      "lots": 1,
+      "work_type": "engineering structures",
+      "region": "East Middle Sweden",
+      "expected_bidders": 3.0,
+      "p_six_or_more": 0.13,
+      "win_chance": 0.45,
+      "frequent_bidders_buyer": [
+        {
+          "name": "Svevia AB",
+          "bids": 131
+        },
+        {
+          "name": "Peab Asfalt AB",
+          "bids": 62
+        },
+        {
+          "name": "NCC Industry Aktiebolag",
+          "bids": 60
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 8
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 6
+        },
+        {
+          "name": "Asplunds Bygg i Örebro AB",
+          "bids": 5
+        }
+      ]
+    },
+    {
+      "id": "827603-2026",
+      "procedure_id": "a655ea8b-7855-4753-9580-dc93ecd4b498",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827603-2026",
+      "title": "Boardingdiskar Pir F",
+      "buyer": "Swedavia AB",
+      "published": "2026-11-27",
+      "deadline": null,
+      "estimate": 6000000.0,
+      "price_only": false,
+      "procedure": "neg-w-call",
+      "framework": false,
+      "nuts": "SE110",
+      "cpv": "45421150",
+      "lots": 1,
+      "work_type": "other construction",
+      "region": "Stockholm",
+      "expected_bidders": 3.0,
+      "p_six_or_more": 0.13,
+      "win_chance": 0.45,
+      "frequent_bidders_buyer": [
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 3
+        },
+        {
+          "name": "Svevia AB",
+          "bids": 2
+        },
+        {
+          "name": "NYAB Mälardalen AB",
+          "bids": 2
+        }
+      ],
+      "frequent_bidders_region": [
+        {
+          "name": "Peab Anläggning AB",
+          "bids": 23
+        },
+        {
+          "name": "SVEAB Anläggning AB",
+          "bids": 22
+        },
+        {
+          "name": "Skanska Sverige AB",
+          "bids": 21
+        }
+      ]
     },
     {
       "id": "812503-2026",
