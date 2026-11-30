@@ -30,7 +30,7 @@
 | Bidding chance above 20% | Not in the original plan | Pre-registered (Test 4): merging the top cells halves the over-prediction on late 2026; forward test running, the page keeps the current table |
 | Company filter | Regional and mid-size firms, national groups apart | Aligned with Brickanta's stated contractor customers: national groups back in as one account each, typical tender 50 MSEK+; property owners are not in TED |
 | Company status | Exclude bankrupt and reorganising firms | Done with Bolagsverket's bulk file: five listed firms left out, three of them bankrupt |
-| Case studies and introductions | Not in the original plan | Done: each Swedish lead gets a Brickanta case study to send (a direct competitor in TED, or the same type of work), anyone who can introduce (a customer it is a client of, an investor who works there) and an opening line. Only Brickanta's public customers and investors, so most case studies are by type of work and three leads have an intro |
+| Case studies and introductions | Not in the original plan | Done: each Swedish lead gets a Brickanta case study to send (a direct competitor in TED, the same buyer, or the same type of work), anyone who can introduce (a customer it is a client of, an investor who works there) and an opening line. Only Brickanta's public customers and investors, so 17 of 42 case studies rest on a shared tender or buyer and three leads have an intro |
 
 ## Next
 

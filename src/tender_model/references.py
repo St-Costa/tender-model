@@ -7,6 +7,8 @@ Each lead gets two things, kept apart because they do different jobs:
   a peer that already uses Brickanta. The first rule that matches:
   - head_to_head: the lead bid for the same public tender as the customer
     (TED lists every bidder in Sweden): a direct competitor uses it;
+  - same_buyer: the lead bid MIN_BUYER_BIDS+ times for a buyer the customer
+    also bid for: they compete for the same public client;
   - same_work: the type of work (CPV) the customer does is, among those the
     lead does, the one with the most tenders, and at least MIN_WORK_SHARE
     of them.
@@ -32,7 +34,10 @@ TED_NOTICE = "https://ted.europa.eu/en/notice/-/detail/"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 # Case-study rules in order of strength; the first that matches is the lead's case study.
-CASE_STUDY_RULES = ("head_to_head", "same_work")
+CASE_STUDY_RULES = ("head_to_head", "same_buyer", "same_work")
+# same_buyer needs the lead to bid for that buyer at least this often, so the
+# buyer is a regular client of theirs and not a one-off.
+MIN_BUYER_BIDS = 3
 # same_work needs that type of work in at least this share of the lead's tenders:
 # below it the lead mostly does something else and the peer is not a peer.
 MIN_WORK_SHARE = 0.25
@@ -97,6 +102,28 @@ def month(iso: str | None) -> str:
     return f"{MONTHS[int(m) - 1]} {y}"
 
 
+def same_buyer(firm: str, customer: Customer, tenders: list[dict], account) -> dict | None:
+    """The buyer the lead bid for most often among those the customer also bid for.
+
+    None if the lead bid for no such buyer at least MIN_BUYER_BIDS times.
+    """
+    mine = {account(f) for f in customer.ted_firms}
+    theirs: dict[str, int] = {}
+    lead: dict[str, int] = {}
+    names: dict[str, str] = {}
+    for t in tenders:
+        names.setdefault(t["buyer"], t["buyer_name"])
+        if mine & set(t["tenderers"]):
+            theirs[t["buyer"]] = theirs.get(t["buyer"], 0) + 1
+        if firm in t["tenderers"]:
+            lead[t["buyer"]] = lead.get(t["buyer"], 0) + 1
+    shared = [(n, b) for b, n in lead.items() if b in theirs and n >= MIN_BUYER_BIDS]
+    if not shared:
+        return None
+    n, b = max(shared)
+    return {"buyer": names[b], "bids": n, "total": sum(lead.values()), "theirs": theirs[b]}
+
+
 def head_to_head(firm: str, customer: Customer, tenders: list[dict], account) -> dict | None:
     """The latest tender the lead and the customer both bid for, or None.
 
@@ -142,6 +169,23 @@ def case_studies(
                     f" ({month(ev['date'])}); {who}.",
                     "url": ev["url"],
                     "line": f"{line}; {c.name} now uses Brickanta {c.uses}.",
+                }
+            )
+    for c in customers:
+        if not c.ted_firms or any(o["customer"] == c.name for o in out):
+            continue
+        ev = same_buyer(firm, c, tenders, account)
+        if ev:
+            times = {1: "once", 2: "twice"}.get(ev["theirs"], f"{ev['theirs']} times")
+            out.append(
+                {
+                    "rule": "same_buyer",
+                    "customer": c.name,
+                    "story": c.story,
+                    "fact": f"{ev['bids']} of their {ev['total']} tenders were for {ev['buyer']},"
+                    f" which {c.name} also bid for ({times}).",
+                    "url": c.story,
+                    "line": f"{c.name}, who also bids for {ev['buyer']}, uses Brickanta {c.uses}.",
                 }
             )
     same = sorted(

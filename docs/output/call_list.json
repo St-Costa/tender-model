@@ -279,16 +279,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "11 of their 34 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "29 of their 36 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "11 of their 34 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Congratulations on the Trafikverket Myndighet contract announced 25 Sep. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Trafikverket Myndighet contract announced 25 Sep. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "anläggning & kabel entreprenad i malmö",
@@ -539,16 +548,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "12 of their 37 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "25 of their 38 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "12 of their 37 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Congratulations on the Fastighets- och gatukontoret (FGK) contract announced 28 Sep. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Fastighets- och gatukontoret (FGK) contract announced 28 Sep. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "ssea svensk samverkansentreprenadaktiebolag",
@@ -1902,14 +1920,23 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
-        "customer": "H2",
-        "story": "https://www.brickanta.com/customers/h2",
-        "fact": "65 of their 196 tenders are buildings, the work H2 does.",
-        "url": "https://www.brickanta.com/customers/h2",
-        "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+        "rule": "same_buyer",
+        "customer": "Rover",
+        "story": "https://www.brickanta.com/customers/rover",
+        "fact": "43 of their 229 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
+        "url": "https://www.brickanta.com/customers/rover",
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "H2",
+          "story": "https://www.brickanta.com/customers/h2",
+          "fact": "65 of their 196 tenders are buildings, the work H2 does.",
+          "url": "https://www.brickanta.com/customers/h2",
+          "line": "H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+        }
+      ],
       "intros": [
         {
           "kind": "customer",
@@ -1919,7 +1946,7 @@
           "url": "https://www.brickanta.com/customers/spentab"
         }
       ],
-      "opener": "Congratulations on the Uppsala kommun skol- och omsorgsfastigheter AB contract announced 21 Oct. H2, who develops and builds housing across Sweden, uses Brickanta to create procurement packages from whole projects, following its own rules."
+      "opener": "Congratulations on the Uppsala kommun skol- och omsorgsfastigheter AB contract announced 21 Oct. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "sveab anläggning",
@@ -2448,16 +2475,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "16 of their 28 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "27 of their 29 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "16 of their 28 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Congratulations on the Trafikverket Myndighet contract announced 28 Oct. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Trafikverket Myndighet contract announced 28 Oct. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "peab sverige",
@@ -3619,14 +3655,22 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "75 of their 222 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "63 of their 253 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
       "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "75 of their 222 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        },
         {
           "rule": "same_work",
           "customer": "H2",
@@ -3645,7 +3689,7 @@
           "url": "https://www.brickanta.com/customers/spentab"
         }
       ],
-      "opener": "Congratulations on the Specialfastigheter Sverige AB contract announced 9 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Specialfastigheter Sverige AB contract announced 9 Nov. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "terranor",
@@ -3933,16 +3977,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "23 of their 56 tenders are engineering structures, the work Rover does.",
+        "fact": "43 of their 59 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "23 of their 56 tenders are engineering structures, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Congratulations on the Stadsmiljöförvaltningen contract announced 16 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Stadsmiljöförvaltningen contract announced 16 Nov. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "infrakraft sverige",
@@ -4224,16 +4277,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "24 of their 51 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "46 of their 57 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "24 of their 51 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Congratulations on the Trafikverket Myndighet contract announced 12 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Trafikverket Myndighet contract announced 12 Nov. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "floden byggnads",
@@ -4781,16 +4843,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "11 of their 40 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "20 of their 44 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "11 of their 40 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "rekab entreprenad",
@@ -6477,16 +6548,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "80 of their 146 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "131 of their 171 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "80 of their 146 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "jsb construction",
@@ -8098,16 +8178,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "9 of their 28 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "29 of their 30 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "9 of their 28 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "nyab sverige",
@@ -8351,14 +8440,22 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "7 of their 22 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "6 of their 27 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
       "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "7 of their 22 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        },
         {
           "rule": "same_work",
           "customer": "H2",
@@ -8369,7 +8466,7 @@
         }
       ],
       "intros": [],
-      "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "byggmästarn i skåne",
@@ -9953,16 +10050,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "6 of their 18 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "4 of their 18 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "6 of their 18 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Congratulations on the Fortifikationsverket contract announced 6 Nov. Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Congratulations on the Fortifikationsverket contract announced 6 Nov. Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "consto",
@@ -10702,16 +10808,25 @@
         ]
       },
       "case_study": {
-        "rule": "same_work",
+        "rule": "same_buyer",
         "customer": "Rover",
         "story": "https://www.brickanta.com/customers/rover",
-        "fact": "9 of their 15 tenders are roads, rail, pipelines, the work Rover does.",
+        "fact": "9 of their 15 tenders were for Trafikverket Myndighet, which Rover also bid for (twice).",
         "url": "https://www.brickanta.com/customers/rover",
-        "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        "line": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
       },
-      "other_case_studies": [],
+      "other_case_studies": [
+        {
+          "rule": "same_work",
+          "customer": "Rover",
+          "story": "https://www.brickanta.com/customers/rover",
+          "fact": "9 of their 15 tenders are roads, rail, pipelines, the work Rover does.",
+          "url": "https://www.brickanta.com/customers/rover",
+          "line": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+        }
+      ],
       "intros": [],
-      "opener": "Rover, who builds ports, railways, roads and bridges on four continents, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
+      "opener": "Rover, who also bids for Trafikverket Myndighet, uses Brickanta from tender to quality assurance, to find every requirement and flag legal risks in the contract."
     },
     {
       "firm": "treano bygg",
@@ -11545,7 +11660,8 @@
     "shown": 42,
     "references": {
       "case_study": {
-        "same_work": 34,
+        "same_buyer": 13,
+        "same_work": 21,
         "none": 4,
         "head_to_head": 4
       },

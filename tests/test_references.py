@@ -35,6 +35,7 @@ def tender(tid, bidders, winner, decided="2025-04-03", buyer="Trafikverket"):
         "winner": winner,
         "decided": decided,
         "buyer_name": buyer,
+        "buyer": buyer.lower(),
     }
 
 
@@ -116,3 +117,20 @@ def test_no_case_study_no_opening_line_even_with_an_intro():
 def test_hook_leads_the_opener():
     out = run(hook="Congratulations on the X contract.")
     assert out["opener"].startswith("Congratulations on the X contract. H2, who builds housing")
+
+
+def test_same_buyer_sits_between_direct_competitor_and_same_work():
+    t = [tender(f"{i}-2025", ["acme"], "acme", buyer="Trafikverket") for i in range(3)]
+    t += [tender("9-2025", ["rover sa", "other"], "other", buyer="Trafikverket")]
+    out = run(work=(("Buildings", 10),), tenders=t)
+    assert out["case_study"]["rule"] == "same_buyer"
+    assert out["case_study"]["fact"] == (
+        "3 of their 3 tenders were for Trafikverket, which Rover also bid for (once)."
+    )
+    assert [m["rule"] for m in out["other_case_studies"]] == ["same_work"]
+
+
+def test_same_buyer_needs_three_bids_for_that_buyer():
+    t = [tender(f"{i}-2025", ["acme"], "acme", buyer="Trafikverket") for i in range(2)]
+    t += [tender("9-2025", ["rover sa"], "rover sa", buyer="Trafikverket")]
+    assert run(work=(("Installation", 10),), tenders=t)["case_study"] is None

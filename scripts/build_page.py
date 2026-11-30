@@ -683,7 +683,8 @@ def ref_counts(funnel: dict) -> str:
     n = funnel.get("references", {})
     m = n.get("case_study", {})
     return (
-        f"{m.get('head_to_head', 0)} case study of a direct competitor · "
+        f"case study of {m.get('head_to_head', 0)} a direct competitor · "
+        f"{m.get('same_buyer', 0)} the same buyer · "
         f"{m.get('same_work', 0)} the same type of work · {m.get('none', 0)} none · "
         f"{n.get('intro', 0)} with an intro"
     )
@@ -1267,7 +1268,8 @@ def main() -> None:
         bid_cost_range(calls["market"])
     } of their median contract; as a share of value won: green under 2%, orange 2-5%, red above 5% (more than contractors usually earn)</p>
 <p class="keynote"><b>Case study:</b> the Brickanta customer story to send: a direct competitor
-(bid for the same tender), else a customer doing the same type of work (25%+ of their tenders).
+(bid for the same tender), else a customer bidding for the same buyer (3+ of their tenders),
+else one doing the same type of work (25%+ of their tenders).
 <b>Intro via:</b> someone who can introduce you: a Brickanta customer that says it works for them, or
 a Brickanta investor who works there.
 Full list: {ref_counts(calls["funnel"])}</p>
