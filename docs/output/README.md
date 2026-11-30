@@ -28,7 +28,7 @@ Each lead on `call_list.json` carries the Brickanta customer to cite, chosen by 
 ## Refresh weekly
 
 ```bash
-uv run python scripts/weekly_signal.py   # downloads the last seven days of competition notices
+uv run python scripts/weekly_signal.py   # this Monday-Sunday week: tenders published the week before
 uv run python scripts/forward_test.py    # downloads new awards, scores the frozen win model
 uv run python scripts/build_call_list.py # matches this week's tenders to the listed companies
 uv run python scripts/build_page.py

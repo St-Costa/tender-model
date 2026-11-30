@@ -490,7 +490,12 @@ def main() -> None:
         Counter(x["reference"]["rule"] if x["reference"] else "none" for x in shown)
     )
     payload = {
-        "week": {"from": signal["from"], "to": signal["to"], "tenders": len(new)},
+        "week": {
+            "calls": signal["week"],
+            "from": signal["from"],
+            "to": signal["to"],
+            "tenders": len(new),
+        },
         "status_date": accounts["status_date"],
         "market": ctx["market"],
         "propensity_test": prop["test"],

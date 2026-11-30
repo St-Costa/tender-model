@@ -1246,8 +1246,8 @@ def main() -> None:
 <body>
 <div class="frame">
 <header class="bar"><span class="mark"></span><span>brickanta-lead-classification</span>
-<span class="week">Week of {e(short_date(signal["from"]))} – {
-        e(short_date(signal["to"]))
+<span class="week">Week of {e(short_date(signal["week"][0]))} – {
+        e(short_date(signal["week"][1]))
     }</span></header>
 
 {part(1, "Lead classification", "leads")}
@@ -1260,6 +1260,9 @@ def main() -> None:
 <p class="keynote"><b>Shown:</b> 3 leads per class, out of {n_class["hot"]} Hot, {
         n_class["warm"]
     } Warm, {n_class["cold"]} Cold this week</p>
+<p class="keynote"><b>New tenders:</b> published on TED {e(short_date(signal["from"]))} – {
+        e(short_date(signal["to"]))
+    }, open for bids this week</p>
 <p class="keynote"><b>Bidding chance:</b> <span class="dot high"></span>20%+ <span class="dot mid"></span>10–20%
 <span class="quiet">(a random company: {base_rate:.1%})</span></p>
 <p class="keynote"><b>Lost bid cost:</b> industry rate {

@@ -1,7 +1,7 @@
 """Weekly signal: this week's Swedish construction tenders, and how crowded they will be.
 
-Downloads the competition notices published in the last seven days, and for
-each single-lot tender predicts, with the crowding model that passed its
+Downloads the competition notices published the week before the calling week
+(Monday to Sunday), and for each single-lot tender predicts, with the crowding model that passed its
 pre-registered test (docs/model/preregistration.md, Test 1):
 
 - the expected number of bidders and the chance of six or more;
@@ -158,10 +158,18 @@ def fit_crowding(con) -> C.NBModel:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--to", type=dt.date.fromisoformat, default=dt.date.today())
+    ap.add_argument(
+        "--week",
+        type=dt.date.fromisoformat,
+        default=dt.date.today(),
+        help="any day of the calling week (Monday to Sunday); default today",
+    )
     args = ap.parse_args()
-    date_to = args.to
-    date_from = date_to - dt.timedelta(days=7)
+    # The list is for a calling week, Monday to Sunday. Its tenders are the ones
+    # published the full week before (Monday to Sunday), open for bids now.
+    monday = args.week - dt.timedelta(days=args.week.weekday())
+    date_from = monday - dt.timedelta(days=7)
+    date_to = monday - dt.timedelta(days=1)
 
     raw_path = RAW / f"SWE-cn-{date_from:%Y%m%d}-{date_to:%Y%m%d}.json"
     if not raw_path.exists():
@@ -208,6 +216,7 @@ def main() -> None:
     tenders.sort(key=lambda t: -t["expected_bidders"])
 
     payload = {
+        "week": [monday.isoformat(), (monday + dt.timedelta(days=6)).isoformat()],
         "from": date_from.isoformat(),
         "to": date_to.isoformat(),
         "published": len(notices),
@@ -226,7 +235,7 @@ def main() -> None:
     (OUT_DIR / "weekly_signal.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     FORECASTS.mkdir(parents=True, exist_ok=True)
     registry = {
-        "made_on": date_to.isoformat(),
+        "made_on": monday.isoformat(),
         "window": [date_from.isoformat(), date_to.isoformat()],
         "forecasts": [
             {
@@ -238,17 +247,18 @@ def main() -> None:
             for t in tenders
         ],
     }
-    (FORECASTS / f"{date_to.isoformat()}.json").write_text(json.dumps(registry, indent=2))
+    (FORECASTS / f"{monday.isoformat()}.json").write_text(json.dumps(registry, indent=2))
     (OUT_DIR / "weekly_signal.md").write_text(markdown(payload), encoding="utf-8")
     print(f"{len(tenders)} single-lot tenders, {payload['multi_lot_skipped']} multi-lot skipped")
 
 
 def markdown(p: dict) -> str:
     lines = [
-        f"# Weekly signal: {p['from']} to {p['to']}",
+        f"# Weekly signal: week of {p['week'][0]} to {p['week'][1]}",
         "",
         f"{p['published']} Swedish tenders with a construction code were published on TED "
-        f"this week; {p['main_cpv_construction']} have construction as their main code, and "
+        f"the week before ({p['from']} to {p['to']}); {p['main_cpv_construction']} have "
+        "construction as their main code, and "
         f"the {p['single_lot']} single-lot ones are forecast below "
         f"({p['multi_lot_skipped']} multi-lot tenders are skipped: the model is fitted on "
         "single-lot notices).",
