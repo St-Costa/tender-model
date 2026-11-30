@@ -94,9 +94,12 @@ def test_customer_and_investor_intros_by_group():
         ("investor", "A Person"),
     ]
     assert out["case_study"] is None
-    assert out["intros"][0]["why"].startswith("Spentab, a Brickanta customer")
-    assert out["intros"][0]["why"].endswith("Ask Spentab to introduce you.")
-    assert "works at Acme" in out["intros"][1]["why"]
+    spentab, person = out["intros"]
+    assert spentab["role"] == "Brickanta customer"
+    assert spentab["why"].startswith("Builds sports grounds for contractors such as Acme")
+    assert "Spentab" not in spentab["why"]
+    assert person["role"] == "Brickanta investor"
+    assert person["why"].startswith("Listed with Acme in Brickanta's seed announcement")
 
 
 def test_opening_line_comes_from_the_case_study_not_the_intro():

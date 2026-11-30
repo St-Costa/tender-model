@@ -1914,7 +1914,8 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Skanska, according to Spentab's customer story on brickanta.com. Ask Spentab to introduce you.",
+          "role": "Brickanta customer",
+          "why": "Builds football pitches, schoolyards and sports grounds for contractors such as Skanska, according to its customer story on brickanta.com. Ask them to introduce you.",
           "url": "https://www.brickanta.com/customers/spentab"
         }
       ],
@@ -2761,13 +2762,15 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as Peab, according to Spentab's customer story on brickanta.com. Ask Spentab to introduce you.",
+          "role": "Brickanta customer",
+          "why": "Builds football pitches, schoolyards and sports grounds for contractors such as Peab, according to its customer story on brickanta.com. Ask them to introduce you.",
           "url": "https://www.brickanta.com/customers/spentab"
         },
         {
           "kind": "investor",
           "via": "Tobias Hedlund",
-          "why": "Tobias Hedlund invested in Brickanta and works at Peab: the seed announcement lists them as 'Hitachi factory project PM and Peab'. Ask Tobias Hedlund to introduce you inside Peab.",
+          "role": "Brickanta investor",
+          "why": "Listed with Peab in Brickanta's seed announcement: 'Hitachi factory project PM and Peab'. Ask them to introduce you inside Peab.",
           "url": "https://www.brickanta.com/blog-posts/brickanta-seed-announcement"
         }
       ],
@@ -3637,7 +3640,8 @@
         {
           "kind": "customer",
           "via": "Spentab",
-          "why": "Spentab, a Brickanta customer, builds football pitches, schoolyards and sports grounds for contractors such as NCC, according to Spentab's customer story on brickanta.com. Ask Spentab to introduce you.",
+          "role": "Brickanta customer",
+          "why": "Builds football pitches, schoolyards and sports grounds for contractors such as NCC, according to its customer story on brickanta.com. Ask them to introduce you.",
           "url": "https://www.brickanta.com/customers/spentab"
         }
       ],

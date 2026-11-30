@@ -170,11 +170,11 @@ def intros(group: str, lead: str, customers, investors) -> list[dict]:
         {
             "kind": "customer",
             "via": c.name,
+            "role": "Brickanta customer",
             # The only source is the customer's story on brickanta.com; no project
             # record (TED does not name subcontractors) confirms it.
-            "why": f"{c.name}, a Brickanta customer, {c.does} for contractors such as {lead},"
-            f" according to {c.name}'s customer story on brickanta.com. Ask {c.name} to"
-            " introduce you.",
+            "why": f"{c.does[0].upper()}{c.does[1:]} for contractors such as {lead},"
+            " according to its customer story on brickanta.com. Ask them to introduce you.",
             "url": c.story,
         }
         for c in customers
@@ -184,9 +184,10 @@ def intros(group: str, lead: str, customers, investors) -> list[dict]:
         {
             "kind": "investor",
             "via": i.person,
-            "why": f"{i.person} invested in Brickanta and works at {lead}: the seed"
-            f" announcement lists them as '{i.role}'. Ask {i.person} to introduce you"
-            f" inside {lead}.",
+            "role": "Brickanta investor",
+            # The seed announcement gives an affiliation, not a current job title.
+            "why": f"Listed with {lead} in Brickanta's seed announcement: '{i.role}'."
+            f" Ask them to introduce you inside {lead}.",
             "url": i.source,
         }
         for i in investors

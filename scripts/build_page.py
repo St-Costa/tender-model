@@ -690,8 +690,8 @@ def ref_counts(funnel: dict) -> str:
 
 
 def ref_tag(c: dict) -> str:
-    tags = [f"case study: {c['case_study']['customer']}"] if c.get("case_study") else []
-    tags += [f"intro via {w['via']}" for w in c.get("intros", [])]
+    tags = ["Case study"] if c.get("case_study") else []
+    tags += ["Warm intro"] if c.get("intros") else []
     return "".join(f'<span class="ref-tag">{e(t)}</span>' for t in tags)
 
 
@@ -714,7 +714,7 @@ def ref_block(c: dict) -> str:
     for w in intro:
         out += (
             f'<b class="angle-title intro">Intro via: <a href="{e(w["url"])}">{e(w["via"])}</a>'
-            f'</b><span class="fact">{e(w["why"])}</span>'
+            f' <span class="role">({e(w["role"])})</span></b><span class="fact">{e(w["why"])}</span>'
         )
     return out + "</div>"
 
@@ -928,8 +928,8 @@ font-size:1.05rem}
 .list{padding:7px 22px 25px}
 table.leads{width:100%;border-collapse:collapse;margin:7px 0 13px;font-size:.98rem;
 table-layout:fixed}
-table.leads .c-lead{width:15%}table.leads .c-why{width:28%}table.leads .c-now{width:30%}
-table.leads .c-say{width:27%}
+table.leads .c-lead{width:14%}table.leads .c-why{width:25%}table.leads .c-now{width:21%}
+table.leads .c-say{width:40%}
 table.leads ul{margin:0;padding-left:1.1em}table.leads li{margin:0 0 .25em}
 .bad{color:var(--red)}.good{color:var(--good)}.warn{color:#e0a100}
 sup.avg{font-size:.62em;color:var(--quiet);margin-left:.3em;vertical-align:.7em;font-weight:400;
@@ -946,7 +946,8 @@ table.leads td.angle{font-weight:400}
 .angle .fact,.angle .offer{display:block}.ang + .ang{margin-top:14px}.angle .offer{margin-top:4px;color:var(--muted)}
 .ref-tag{display:block;width:fit-content;margin:6px 0 0 1px;font-family:Geist,system-ui,sans-serif;
 font-size:.72rem;font-weight:500;color:var(--accent);border:1px solid var(--accent);border-radius:3px;
-padding:1px 6px}
+padding:1px 6px;text-transform:uppercase;letter-spacing:.06em}
+.ref .role{font-weight:400;color:var(--muted)}
 .ang.ref{border-top:1px dashed var(--line);padding-top:10px}
 .ref .opener{display:block;margin-top:5px;font-style:italic;color:var(--fg)}
 .ref .angle-title.intro{margin-top:9px}
