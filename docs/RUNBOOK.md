@@ -5,12 +5,13 @@ pipeline and committed. There is no server, database or secret to operate.
 
 ## Refresh the page
 
-Weekly, from a machine with the TED cache in `data/` (commands in
-[output/README.md](output/README.md#refresh-weekly)):
-
-1. Run the weekly scripts, then `scripts/build_page.py`.
-2. `make lint test`.
-3. Commit `docs/output/` and push to `main`.
+Automatic: `.github/workflows/weekly.yml` runs every Monday at 05:00 UTC
+(and by hand: Actions → Weekly refresh → Run workflow). It reads the frozen
+database `data/ted.duckdb`, downloads the new TED notices, rebuilds parts
+1, 2 and 4 and the page, runs `make lint test`, commits `docs/output/` and
+`docs/model/` and publishes. Part 3 (change orders) needs the monthly bulk
+packs and is refreshed only by the full pipeline
+([data/pipeline.md](data/pipeline.md)) on a machine with the TED cache.
 
 ## Deploy
 
@@ -31,5 +32,7 @@ publishes the previous page.
 - **Missing input.** `build_page.py` exits if a generated JSON file is
   missing, instead of printing an empty section; rerun the step that
   writes it ([data/pipeline.md](data/pipeline.md)).
+- **Weekly run failed.** GitHub sends an e-mail; the page stays at the
+  previous week. Re-run the workflow; most failures are TED rate limits.
 - **First Pages deploy right after enabling Pages** can fail with "No
   artifacts named github-pages"; re-run the workflow.

@@ -29,6 +29,8 @@ Each lead on `call_list.json` carries two things, from `src/tender_model/referen
 
 ## Refresh weekly
 
+Automatic every Monday (`.github/workflows/weekly.yml`), which runs these steps plus part 4 (`fetch_deu_corrections.py`, `build_corrections.py`). By hand:
+
 ```bash
 uv run python scripts/weekly_signal.py   # this Monday-Sunday week: tenders published the week before
 uv run python scripts/forward_test.py    # downloads new awards, scores the frozen win model
