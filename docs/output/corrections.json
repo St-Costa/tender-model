@@ -1,36 +1,36 @@
 {
-  "tenders": 52508,
-  "corrections": 9526,
-  "tenders_corrected": 6909,
-  "share_corrected": 0.1316,
-  "share_corrected_db": 0.5336,
-  "share_corrected_other": 0.1223,
-  "docs_changed": 1554,
-  "with_text": 7847,
+  "tenders": 54098,
+  "corrections": 9971,
+  "tenders_corrected": 7217,
+  "share_corrected": 0.1334,
+  "share_corrected_db": 0.5398,
+  "share_corrected_other": 0.124,
+  "docs_changed": 1635,
+  "with_text": 8223,
   "topics": [
     {
       "topic": "deadline",
-      "corrections": 5377
+      "corrections": 5643
     },
     {
       "topic": "bill of quantities",
-      "corrections": 1443
+      "corrections": 1532
     },
     {
       "topic": "contract terms",
-      "corrections": 457
+      "corrections": 475
     },
     {
       "topic": "drawings",
-      "corrections": 199
+      "corrections": 215
     },
     {
       "topic": "bidder questions",
-      "corrections": 957
+      "corrections": 1011
     },
     {
       "topic": "qualification",
-      "corrections": 433
+      "corrections": 459
     }
   ],
   "buyers_min_tenders": 20,
@@ -71,6 +71,13 @@
       "share": 0.619
     },
     {
+      "buyer": "rtw planungsgesellschaft mbh",
+      "display": "RTW Planungsgesellschaft mbH",
+      "tenders": 30,
+      "corrected": 18,
+      "share": 0.6
+    },
+    {
       "buyer": "gemeinde ahorn",
       "display": "Gemeinde Ahorn",
       "tenders": 22,
@@ -78,18 +85,11 @@
       "share": 0.5909
     },
     {
-      "buyer": "rtw planungsgesellschaft mbh",
-      "display": "RTW Planungsgesellschaft mbH",
-      "tenders": 29,
-      "corrected": 17,
-      "share": 0.5862
-    },
-    {
-      "buyer": "gottfried wilhelm leibniz universität hannover stiftung öffentlichen rechts dezernat 3 gebäudemanagement sachgebiet 36 vergabe und vertragswesen",
-      "display": "Gottfried Wilhelm Leibniz Universität Hannover Stiftung Öffentlichen Rechts/ Dezernat 3, Gebäudemanagement Sachgebiet 36 Vergabe- und Vertragswesen",
-      "tenders": 34,
-      "corrected": 19,
-      "share": 0.5588
+      "buyer": "klinikum memmingen aör",
+      "display": "Klinikum Memmingen AöR",
+      "tenders": 53,
+      "corrected": 30,
+      "share": 0.566
     }
   ],
   "period": "2025–2026",
@@ -104,127 +104,132 @@
       "display": "Stadt Mülheim an der Ruhr",
       "change_rate": 0.3346,
       "tenders": 35,
-      "share_corrected": 0.1143
+      "share_corrected": 0.1429
     },
     {
       "display": "ProPotsdam GmbH",
       "change_rate": 0.301,
       "tenders": 12,
-      "share_corrected": 0.5833
+      "share_corrected": 0.6667
     },
     {
       "display": "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V. - Einkauf B12 - Vergabestelle Bau",
       "change_rate": 0.2261,
-      "tenders": 266,
-      "share_corrected": 0.2707
+      "tenders": 278,
+      "share_corrected": 0.2734
     }
   ],
   "change_order_buyers_charted": 8,
   "leads": {
-    "as_of": "2026-11-25",
+    "as_of": "2026-12-16",
     "recent_days": 30,
     "classes": {
-      "hot": 490,
-      "warm": 2448
+      "hot": 479,
+      "warm": 2146
     },
     "averages": {
-      "won_corrected": 0.59,
-      "open_now": 0.99
+      "won_corrected": 0.69,
+      "open_now": 1.74
     },
-    "tenders_doc_corrected": 2501,
-    "doc_share": 0.0476,
-    "open_corrected": 78,
+    "tenders_doc_corrected": 2629,
+    "doc_share": 0.0486,
+    "open_corrected": 73,
     "rows": [
       {
         "key": "strabag|ag",
-        "won": 176,
+        "won": 184,
         "won_corrected": 15,
-        "open_now": 9,
+        "open_now": 8,
         "class": "hot",
         "open": [
           {
-            "pub": "814783-2026",
-            "buyer": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale, Zentralstelle Vergabe- und Vertragsmanagement",
-            "title": "Hochschule der Sächs. Polizei (FH) Rothenburg - BA 03 Trainingszentrum",
-            "corrected": "2026-11-24",
-            "deadline": "2026-12-15",
-            "topics": [
-              "contract terms"
-            ]
-          },
-          {
-            "pub": "816937-2026",
-            "buyer": "Stadt Leipzig",
-            "title": "Oberschule Zum Wäldchen 4, Modernisierung + Neubau, Los 311 Gussasphaltestricharbeiten",
-            "corrected": "2026-11-24",
-            "deadline": "2026-12-07",
+            "pub": "868216-2026",
+            "buyer": "Landeshauptstadt Düsseldorf, Der Oberbürgermeister, Amt für Recht, Vergabe und Versicherungen, Zentrale Vergabestelle",
+            "title": "Ausbauarbeiten Schule Bernburger Straße",
+            "corrected": "2026-12-14",
+            "deadline": "2026-12-21",
             "topics": [
               "bill of quantities"
             ]
           },
           {
-            "pub": "809808-2026",
-            "buyer": "Bau- und Liegenschaftsbetrieb NRW Köln",
-            "title": "BLB NRW Köln / Technische Hochschule Köln, Campus Deutz, Neubau Gebäude E+P2, Systemparkhaus",
-            "corrected": "2026-11-20",
-            "deadline": "2026-12-07",
-            "topics": []
+            "pub": "861599-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "VB Niederau-Priestewitz GE km 95,3-90,3",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-12",
+            "topics": [
+              "bill of quantities"
+            ]
           },
           {
-            "pub": "805082-2026",
-            "buyer": "Stadtwerke München GmbH",
-            "title": "SV-MSI-261019-004 - Neubau Betriebshofzulaufstrecke Ständlerstraße, Fahrleitung",
-            "corrected": "2026-11-19",
-            "deadline": "2026-12-03",
-            "topics": []
+            "pub": "862247-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "Hanau Hbf Paket Gleis- und Weichenerneuerungen",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-08",
+            "topics": [
+              "bill of quantities"
+            ]
+          },
+          {
+            "pub": "863776-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "27_WE_SE2_Hockenheim-Schwetzingen-Waghäusel",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-29",
+            "topics": [
+              "bill of quantities"
+            ]
           }
         ],
         "display": "STRABAG AG"
       },
       {
         "key": "leonhard weiss|kg",
-        "won": 99,
+        "won": 106,
         "won_corrected": 11,
-        "open_now": 6,
+        "open_now": 11,
         "class": "hot",
         "open": [
           {
-            "pub": "814783-2026",
-            "buyer": "Staatsbetrieb Sächsisches Immobilien- und Baumanagement, Zentrale, Zentralstelle Vergabe- und Vertragsmanagement",
-            "title": "Hochschule der Sächs. Polizei (FH) Rothenburg - BA 03 Trainingszentrum",
-            "corrected": "2026-11-24",
-            "deadline": "2026-12-15",
-            "topics": [
-              "contract terms"
-            ]
-          },
-          {
-            "pub": "812850-2026",
+            "pub": "873299-2026",
             "buyer": "SBH | Schulbau Hamburg",
-            "title": "Leuschnerstraße 13 - Maler",
-            "corrected": "2026-11-23",
-            "deadline": "2026-12-09",
+            "title": "Tieloh 28 - Dachdecker",
+            "corrected": "2026-12-16",
+            "deadline": "2027-01-08",
             "topics": [
               "bill of quantities"
             ]
           },
           {
-            "pub": "809808-2026",
-            "buyer": "Bau- und Liegenschaftsbetrieb NRW Köln",
-            "title": "BLB NRW Köln / Technische Hochschule Köln, Campus Deutz, Neubau Gebäude E+P2, Systemparkhaus",
-            "corrected": "2026-11-20",
-            "deadline": "2026-12-07",
-            "topics": []
+            "pub": "861599-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "VB Niederau-Priestewitz GE km 95,3-90,3",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-12",
+            "topics": [
+              "bill of quantities"
+            ]
           },
           {
-            "pub": "804910-2026",
-            "buyer": "Stadt Brühl - Der Bürgermeister",
-            "title": "Neubau Feuer- und Rettungswache_Metallbauarbeiten II - Fenster + Türen",
-            "corrected": "2026-11-19",
-            "deadline": "2026-12-09",
+            "pub": "862247-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "Hanau Hbf Paket Gleis- und Weichenerneuerungen",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-08",
             "topics": [
-              "bill of quantities",
-              "drawings"
+              "bill of quantities"
+            ]
+          },
+          {
+            "pub": "863776-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "27_WE_SE2_Hockenheim-Schwetzingen-Waghäusel",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-29",
+            "topics": [
+              "bill of quantities"
             ]
           }
         ],
@@ -234,15 +239,35 @@
         "key": "spitzke|se",
         "won": 36,
         "won_corrected": 10,
-        "open_now": 1,
+        "open_now": 3,
         "class": "hot",
         "open": [
           {
-            "pub": "761379-2026",
+            "pub": "861599-2026",
             "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
-            "title": "Ern. Krbw Scharnhorst (2132/10,825) & EÜ Flughafenstraße (2132/11,134)",
-            "corrected": "2026-11-03",
-            "deadline": "2026-12-01",
+            "title": "VB Niederau-Priestewitz GE km 95,3-90,3",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-12",
+            "topics": [
+              "bill of quantities"
+            ]
+          },
+          {
+            "pub": "862247-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "Hanau Hbf Paket Gleis- und Weichenerneuerungen",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-08",
+            "topics": [
+              "bill of quantities"
+            ]
+          },
+          {
+            "pub": "863776-2026",
+            "buyer": "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+            "title": "27_WE_SE2_Hockenheim-Schwetzingen-Waghäusel",
+            "corrected": "2026-12-11",
+            "deadline": "2027-01-29",
             "topics": [
               "bill of quantities"
             ]
@@ -251,22 +276,13 @@
         "display": "SPITZKE SE"
       },
       {
-        "key": "bickhardt bau|se",
-        "won": 33,
-        "won_corrected": 6,
-        "open_now": 0,
-        "class": "warm",
-        "open": [],
-        "display": "Bickhardt Bau SE"
-      },
-      {
-        "key": "gebrueder peters gebaeudetechnik|se",
-        "won": 37,
+        "key": "iso basaran|gmbh",
+        "won": 45,
         "won_corrected": 4,
         "open_now": 0,
         "class": "warm",
         "open": [],
-        "display": "Gebrüder Peters Gebäudetechnik SE"
+        "display": "ISO-Basaran GmbH"
       },
       {
         "key": "boetker metall + glas|kg",
@@ -276,6 +292,15 @@
         "class": "warm",
         "open": [],
         "display": "Boetker Metall + Glas GmbH & Co. KG"
+      },
+      {
+        "key": "appold|gmbh",
+        "won": 11,
+        "won_corrected": 4,
+        "open_now": 0,
+        "class": "warm",
+        "open": [],
+        "display": "Appold GmbH"
       }
     ]
   }

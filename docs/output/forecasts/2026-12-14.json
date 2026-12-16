@@ -1,0 +1,183 @@
+{
+  "made_on": "2026-12-14",
+  "window": [
+    "2026-12-07",
+    "2026-12-13"
+  ],
+  "forecasts": [
+    {
+      "notice": "857542-2026",
+      "procedure_id": "6bce7674-799f-4acd-93ab-7740faf6106e",
+      "expected_bidders": 6.9,
+      "p_six_or_more": 0.57
+    },
+    {
+      "notice": "847161-2026",
+      "procedure_id": "9fed5b97-d3af-415f-b7cf-c4f8d078bc2c",
+      "expected_bidders": 6.7,
+      "p_six_or_more": 0.56
+    },
+    {
+      "notice": "856863-2026",
+      "procedure_id": "36a6f72d-c165-41ac-a6fe-4a87c98839b2",
+      "expected_bidders": 6.5,
+      "p_six_or_more": 0.54
+    },
+    {
+      "notice": "848355-2026",
+      "procedure_id": "bbabeba8-9cf9-46c0-9110-2b66fe2a74a4",
+      "expected_bidders": 6.3,
+      "p_six_or_more": 0.52
+    },
+    {
+      "notice": "848900-2026",
+      "procedure_id": "d909b94c-36d5-45ca-af26-a94a5627d06c",
+      "expected_bidders": 6.1,
+      "p_six_or_more": 0.5
+    },
+    {
+      "notice": "849338-2026",
+      "procedure_id": "c81b14ff-960c-4ab7-a1ed-b05a8b6b82fc",
+      "expected_bidders": 5.6,
+      "p_six_or_more": 0.45
+    },
+    {
+      "notice": "861952-2026",
+      "procedure_id": "942bd782-db1d-43c9-b05b-f3c7f68d2b27",
+      "expected_bidders": 5.6,
+      "p_six_or_more": 0.45
+    },
+    {
+      "notice": "846953-2026",
+      "procedure_id": "febdbe90-fe78-4f77-ab92-31cea88bade7",
+      "expected_bidders": 5.4,
+      "p_six_or_more": 0.42
+    },
+    {
+      "notice": "850248-2026",
+      "procedure_id": "d92df60c-b3b1-4dd4-af0f-ab78f2985650",
+      "expected_bidders": 5.4,
+      "p_six_or_more": 0.42
+    },
+    {
+      "notice": "851536-2026",
+      "procedure_id": "8cab9705-15ef-4c13-8620-eb01872008d4",
+      "expected_bidders": 5.4,
+      "p_six_or_more": 0.42
+    },
+    {
+      "notice": "849871-2026",
+      "procedure_id": "823997d5-fc0a-4438-9553-8b17248fd26a",
+      "expected_bidders": 4.8,
+      "p_six_or_more": 0.35
+    },
+    {
+      "notice": "848262-2026",
+      "procedure_id": "efa6d5e2-8a6d-40d1-b015-305f74c0f019",
+      "expected_bidders": 4.6,
+      "p_six_or_more": 0.32
+    },
+    {
+      "notice": "849902-2026",
+      "procedure_id": "efa6d5e2-8a6d-40d1-b015-305f74c0f019",
+      "expected_bidders": 4.6,
+      "p_six_or_more": 0.32
+    },
+    {
+      "notice": "857818-2026",
+      "procedure_id": "3b00294c-406c-411d-9224-7d312af151a8",
+      "expected_bidders": 4.6,
+      "p_six_or_more": 0.32
+    },
+    {
+      "notice": "849886-2026",
+      "procedure_id": "527f9c14-7bfd-44a5-97d1-88447ffa3327",
+      "expected_bidders": 4.4,
+      "p_six_or_more": 0.3
+    },
+    {
+      "notice": "856658-2026",
+      "procedure_id": "4ef36217-dedf-412b-9c19-f5add45d919c",
+      "expected_bidders": 4.3,
+      "p_six_or_more": 0.28
+    },
+    {
+      "notice": "846972-2026",
+      "procedure_id": "d1db06de-5734-40f9-924f-52e596d08876",
+      "expected_bidders": 4.2,
+      "p_six_or_more": 0.28
+    },
+    {
+      "notice": "852839-2026",
+      "procedure_id": "1d8a9049-e8c9-4b05-82fc-f6cb456b70aa",
+      "expected_bidders": 4.2,
+      "p_six_or_more": 0.28
+    },
+    {
+      "notice": "851501-2026",
+      "procedure_id": "f72cb101-7f18-43a4-8654-03b9891a13df",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.26
+    },
+    {
+      "notice": "860605-2026",
+      "procedure_id": "60049b2f-a0cc-41fd-a193-4433d5361a9a",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.26
+    },
+    {
+      "notice": "864019-2026",
+      "procedure_id": "79e144cd-686a-4cf3-a4b5-e261de8c7da7",
+      "expected_bidders": 4.1,
+      "p_six_or_more": 0.27
+    },
+    {
+      "notice": "858631-2026",
+      "procedure_id": "b661089a-795a-484c-bafb-b86b6421d251",
+      "expected_bidders": 4.0,
+      "p_six_or_more": 0.25
+    },
+    {
+      "notice": "848093-2026",
+      "procedure_id": "2d023447-3718-40c9-bfd7-99d3633640c0",
+      "expected_bidders": 3.7,
+      "p_six_or_more": 0.21
+    },
+    {
+      "notice": "849118-2026",
+      "procedure_id": "a5719098-7f30-4877-af42-9386b44eae5f",
+      "expected_bidders": 3.6,
+      "p_six_or_more": 0.19
+    },
+    {
+      "notice": "860946-2026",
+      "procedure_id": "de656d67-a9a7-4180-b015-44af6d35876a",
+      "expected_bidders": 3.4,
+      "p_six_or_more": 0.17
+    },
+    {
+      "notice": "849525-2026",
+      "procedure_id": "05097db3-bd2e-4afe-bc99-20f0cb74d597",
+      "expected_bidders": 3.3,
+      "p_six_or_more": 0.17
+    },
+    {
+      "notice": "851587-2026",
+      "procedure_id": "c524ef5d-d81b-489b-897b-a02ed9e075f4",
+      "expected_bidders": 3.2,
+      "p_six_or_more": 0.16
+    },
+    {
+      "notice": "852056-2026",
+      "procedure_id": "ea0bebb4-1ff2-44b0-a30f-27dc98cabcff",
+      "expected_bidders": 3.1,
+      "p_six_or_more": 0.15
+    },
+    {
+      "notice": "862903-2026",
+      "procedure_id": "ee366973-657e-494e-81b5-efa5a3164160",
+      "expected_bidders": 2.5,
+      "p_six_or_more": 0.08
+    }
+  ]
+}
