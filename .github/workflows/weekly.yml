@@ -57,5 +57,15 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+        # deploy-pages sometimes misses the artifact on the first attempt
+        # ("No artifacts named github-pages"); a rerun passes.
+        run: |
+          gh workflow run pages.yml --ref main
+          sleep 15
+          id=$(gh run list --workflow pages.yml --event workflow_dispatch -L 1 --json databaseId --jq '.[0].databaseId')
+          if ! gh run watch "$id" --exit-status --interval 15; then
+            gh run rerun "$id"
+            sleep 10
+            gh run watch "$id" --exit-status --interval 15
+          fi
 
